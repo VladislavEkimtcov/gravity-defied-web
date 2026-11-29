@@ -284,6 +284,14 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   resize()
   gameCanvas.requestRepaint(0)
   restart(false)
+
+  // Restore the previously active career pack (and last level/track) from localStorage.
+  const careerSave = MenuManager.loadCareerSave()
+  if (careerSave !== null) {
+    await menuManager.restoreCareerFromSave(careerSave)
+    restart(false)
+  }
+
   menuManager.showMenuScreen(0)
 
   function loop(now: number): void {

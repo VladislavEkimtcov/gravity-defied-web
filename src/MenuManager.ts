@@ -19,12 +19,23 @@ import ALT_CAREER_MRG_URL from './assets/alt-career.mrg?url'
 import LEVELS_MRG_URL from './assets/levels.mrg?url'
 import RASTER_URL from './assets/raster.png?url'
 
+/** Persisted career session (separate from the 19-byte RecordStore state buffer). */
+export type CareerSave = {
+  /** 'original' | 'alt100' | 'custom:<fnv32hex>' */
+  packId: string
+  /** Last level (difficulty) index played, 0–2. */
+  resumeLevel: number
+  /** Last track index played within that level. */
+  resumeTrack: number
+}
+
 type OpenFilePickerFn = (options?: {
   multiple?: boolean
   types?: Array<{ description?: string; accept: Record<string, string[]> }>
 }) => Promise<FileSystemFileHandle[]>
 
 export class MenuManager implements IMenuManager {
+  private static readonly CAREER_SAVE_KEY = 'gravity_defied_career'
   private readonly persistedStateBuffer = new Int8Array(19)
   private readonly micro: Micro
   private recordManager: RecordManager | null = null
@@ -828,6 +839,7 @@ export class MenuManager implements IMenuManager {
     }
 
     if (this.recordStore === null) {
+      this.saveCareerState()
       return
     }
 
@@ -840,6 +852,83 @@ export class MenuManager implements IMenuManager {
         this.recordStore.setRecord(this.recordStoreRecordId, this.persistedStateBuffer, 0, 19)
       } catch {}
     }
+
+    this.saveCareerState()
+  }
+
+  // ---------------------------------------------------------------------------
+  // Career save helpers
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Derives the stable pack identifier from the currently active pack.
+   * - 'original' for the built-in original career
+   * - 'alt100'   for the built-in 100% Pro Career
+   * - 'custom:<fnv32hex>' for any user-loaded .mrg file
+   */
+  private getActivePackId(): string {
+    if (this.activePackLabel === 'Original') return 'original'
+    if (this.activePackLabel === '100% Pro Career') return 'alt100'
+    // For custom files the packPrefix already contains the fnv32 hash
+    return `custom:${this.recordManager?.getPackPrefix() ?? ''}`
+  }
+
+  /** Writes the career session JSON to localStorage. */
+  saveCareerState(): void {
+    const save: CareerSave = {
+      packId: this.getActivePackId(),
+      resumeLevel: this.resumeLevelIndex,
+      resumeTrack: this.resumeTrackIndex,
+    }
+    try {
+      window.localStorage.setItem(MenuManager.CAREER_SAVE_KEY, JSON.stringify(save))
+    } catch {
+      // localStorage may be unavailable (private mode quota, etc.) – ignore
+    }
+  }
+
+  /** Reads and validates the stored career session. Returns null if absent or malformed. */
+  static loadCareerSave(): CareerSave | null {
+    try {
+      const raw = window.localStorage.getItem(MenuManager.CAREER_SAVE_KEY)
+      if (raw === null) return null
+      const parsed = JSON.parse(raw) as Partial<CareerSave>
+      if (typeof parsed.packId !== 'string') return null
+      return {
+        packId: parsed.packId,
+        resumeLevel: typeof parsed.resumeLevel === 'number' ? parsed.resumeLevel : 0,
+        resumeTrack: typeof parsed.resumeTrack === 'number' ? parsed.resumeTrack : 0,
+      }
+    } catch {
+      return null
+    }
+  }
+
+  /**
+   * Applies a previously saved career pack on startup.
+   * - 'original' → no-op (already the default)
+   * - 'alt100'   → fetches and loads the alt career asynchronously
+   * - 'custom:…' → cannot restore the file handle; leaves the original pack loaded
+   *                but preserves the per-career highscores under their prefixed keys.
+   *
+   * Returns a Promise that resolves when the pack (if applicable) has been loaded.
+   */
+  async restoreCareerFromSave(save: CareerSave): Promise<void> {
+    if (save.packId === 'alt100') {
+      await this.loadBuiltInLevelPack(ALT_CAREER_MRG_URL, '100% Pro Career', 'alt100_')
+    }
+    // After the pack is applied (or immediately for 'original'), set selection indices.
+    // The level/track indices from the 19-byte buffer (bytes 10/11) have already been
+    // applied by initPart(3), but we sync resume indices from the career save so the
+    // in-game resume menu shows the right track name.
+    const level = Math.max(0, Math.min(2, save.resumeLevel))
+    const trackCount = this.micro.levelLoader?.getTrackCount(level) ?? 0
+    const track = trackCount > 0 ? Math.max(0, Math.min(trackCount - 1, save.resumeTrack)) : 0
+    this.resumeLevelIndex = level
+    this.resumeTrackIndex = track
+    this.settingStringLevel?.setCurrentOptionPos(level)
+    this.settingsStringTrack?.setCurrentOptionPos(track)
+    this.selectedTrackByLevel[level] = track
   }
 
   run(): void {}
@@ -858,6 +947,9 @@ export class MenuManager implements IMenuManager {
         this.micro.gamePhysics?.disableGenerateInputAI()
         this.micro.levelLoader?.loadLevel(this.settingStringLevel.getCurrentOptionPos(), this.settingsStringTrack.getCurrentOptionPos())
         this.micro.gamePhysics?.setMotoLeague(this.settingsStringLeague.getCurrentOptionPos())
+        this.resumeLevelIndex = this.settingStringLevel.getCurrentOptionPos()
+        this.resumeTrackIndex = this.settingsStringTrack.getCurrentOptionPos()
+        this.saveCareerState()
         this.restartRequested = true
         this.micro.menuToGame()
       }
