@@ -1,6 +1,37 @@
 // LAN multiplayer protocol shared by the browser and the Node launcher (multi.md §5).
+// Everything here is pure (no DOM, no Node APIs) so both sides can import it.
 
+export const PROTOCOL_VERSION = 1
+export const DISCOVERY_PORT = 47999
+export const GAME_PORT_RANGE = [47900, 47909] as const
+export const AGENT_WS_PATH = '/gdmp/agent'
+export const BEACON_INTERVAL_MS = 1000
+export const BEACON_TTL_MS = 4000
+export const TICK_MS = 30
+export const PHYSICS_STEPS_PER_TICK = 2
+export const RUN_MS_PER_STEP = 20
+export const SNAPSHOT_INTERVAL_MS = 50
+export const GHOST_INTERP_DELAY_MS = 100
+export const GHOST_STALE_MS = 2000
+export const COUNTDOWN_MS = 3000
+export const RESULTS_MS = 10000
+export const TIME_LIMIT_OPTIONS_S = [60, 120, 180, 240, 300, 420, 600] as const
+export const DEFAULT_TIME_LIMIT_INDEX = 1
+export const MAX_HUMANS = 8
+export const MAX_BOTS = 7
+export const PLAYER_NAME_MAX = 12
+export const SERVER_NAME_MAX = 20
+export const FINISH_GRACE_MS = 250
+export const IDLE_SHUTDOWN_MS = 600000
+export const RECONNECT_HOLD_MS = 60000
 export const PERSPECTIVE_Y_OFFSET_F16 = 131072
+export const MAX_PACK_BYTES = 1048576
+export const LEAGUE_NAMES = ['100cc', '175cc', '220cc', '325cc'] as const
+export const LEVEL_NAMES = ['Easy', 'Medium', 'Pro'] as const
+
+// ---------------------------------------------------------------------------
+// Shared types
+// ---------------------------------------------------------------------------
 
 /** Render-state snapshot of one rider, perspective-free (multi.md §4.3, §4.5). */
 export type GhostSnap = {
@@ -11,4 +42,478 @@ export type GhostSnap = {
   /** riderPoseBlendF16 */
   r: number
   c: 0 | 1
+}
+export type RosterEntry = { id: string; name: string; hue: number; isBot: boolean; connected: boolean }
+/** All times are server ms. */
+export type MapInfo = { mapSeq: number; level: number; track: number; trackName: string; league: number; startsAt: number; endsAt: number; resultsUntil: number }
+export type StandingRow = { id: string; name: string; isBot: boolean; bestTimeCs: number | null; bestProgressF16: number; achievedAt: number }
+export type Leader = { kind: 'time'; id: string; name: string; timeCs: number } | { kind: 'distance'; id: string; name: string; progressF16: number }
+export type Standings = { leader: Leader | null; rows: StandingRow[] }
+export type ServerInfo = { serverId: string; name: string; timeLimitS: number; maxHumans: number; bots: number }
+export type HostConfig = { serverName: string; timeLimitS: number; bots: number; level: number; track: number; league: number }
+export type Beacon = {
+  proto: 'gdmp'
+  v: 1
+  serverId: string
+  name: string
+  port: number
+  humans: number
+  bots: number
+  maxHumans: number
+  trackName: string
+  level: number
+  league: number
+  timeLimitS: number
+}
+export type DiscoveredServer = Beacon & { address: string; firstSeenAt: number; lastSeenAt: number; isLocal: boolean }
+export type PackPayload = { hash: string; b64: string }
+
+export type C2S =
+  | { t: 'hello'; v: number; name: string; clientId: string; hostToken?: string }
+  | { t: 'ping'; id: number; clientSentAt: number }
+  | { t: 'runStart'; runId: number }
+  | { t: 'state'; runId: number; runCs: number; progressF16: number; s: GhostSnap }
+  | { t: 'crash'; runId: number; progressF16: number }
+  | { t: 'finish'; runId: number; timeCs: number }
+  | { t: 'admin'; op: 'stop' }
+  | { t: 'bye' }
+
+export type GhostFrame = { id: string; runId: number; at: number; s: GhostSnap }
+export type ClosedReason = 'stopped' | 'idle' | 'error'
+export type ErrorCode = 'version' | 'full' | 'badHello' | 'rejected'
+
+export type Welcome = {
+  t: 'welcome'
+  v: number
+  playerId: string
+  isHost: boolean
+  server: ServerInfo
+  pack: PackPayload
+  roster: RosterEntry[]
+  map: MapInfo
+  standings: Standings
+  serverNow: number
+}
+export type ResultsMsg = { t: 'results'; mapSeq: number; winner: Leader | null; rows: StandingRow[]; nextAt: number }
+
+export type S2C =
+  | Welcome
+  | { t: 'pong'; id: number; clientSentAt: number; serverNow: number }
+  | { t: 'roster'; roster: RosterEntry[] }
+  | { t: 'map'; map: MapInfo }
+  | { t: 'ghosts'; serverNow: number; g: GhostFrame[] }
+  | { t: 'standings'; standings: Standings }
+  | ResultsMsg
+  | { t: 'closed'; reason: ClosedReason }
+  | { t: 'error'; code: ErrorCode; message: string }
+
+export type HostingInfo = { serverId: string; port: number; hostToken: string; name: string }
+
+/** Browser → local agent (/gdmp/agent). */
+export type B2A = { t: 'discover'; on: boolean } | { t: 'host'; config: HostConfig; pack: PackPayload } | { t: 'stopHost' }
+
+/** Local agent → browser. */
+export type A2B =
+  | { t: 'agent'; v: number; hosting: HostingInfo | null }
+  | { t: 'servers'; list: DiscoveredServer[] }
+  | { t: 'hosted'; serverId: string; port: number; hostToken: string }
+  | { t: 'hostError'; message: string }
+
+// ---------------------------------------------------------------------------
+// Pure helpers shared by both sides
+// ---------------------------------------------------------------------------
+
+/** Strips control characters, trims, cuts to `max` characters; falls back when empty. */
+export function sanitizeName(raw: unknown, max: number, fallback: string): string {
+  if (typeof raw !== 'string') {
+    return fallback
+  }
+  // eslint-disable-next-line no-control-regex
+  const cleaned = raw.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, '').trim()
+  const cut = Array.from(cleaned).slice(0, max).join('').trim()
+  return cut.length > 0 ? cut : fallback
+}
+
+/** Career order (multi.md §0): next track in the level, then next level's first, wrapping Pro → Easy. */
+export function nextTrack(level: number, track: number, trackCounts: readonly number[]): { level: number; track: number } {
+  const count = trackCounts[level] ?? 0
+  if (track + 1 < count) {
+    return { level, track: track + 1 }
+  }
+  return { level: (level + 1) % 3, track: 0 }
+}
+
+export function timeLimitIndexOf(timeLimitS: number): number {
+  const i = (TIME_LIMIT_OPTIONS_S as readonly number[]).indexOf(timeLimitS)
+  return i === -1 ? DEFAULT_TIME_LIMIT_INDEX : i
+}
+
+/** Validates and clamps a host configuration against the active pack's track counts. */
+export function clampHostConfig(raw: unknown, trackCounts: readonly number[], fallbackName = 'LAN game'): HostConfig {
+  const o = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>
+  const level = isInt(o.level, 0, 2) ? (o.level as number) : 0
+  const count = Math.max(1, trackCounts[level] ?? 1)
+  const track = isInt(o.track, 0, count - 1) ? (o.track as number) : 0
+  const timeLimitS = (TIME_LIMIT_OPTIONS_S as readonly number[]).includes(o.timeLimitS as number)
+    ? (o.timeLimitS as number)
+    : TIME_LIMIT_OPTIONS_S[DEFAULT_TIME_LIMIT_INDEX]
+  return {
+    serverName: sanitizeName(o.serverName, SERVER_NAME_MAX, fallbackName),
+    timeLimitS,
+    bots: isInt(o.bots, 0, MAX_BOTS) ? (o.bots as number) : 0,
+    level,
+    track,
+    league: isInt(o.league, 0, 3) ? (o.league as number) : 0,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Validators: both sides run every inbound frame through these.
+// ---------------------------------------------------------------------------
+
+const INT32_MIN = -2147483648
+const INT32_MAX = 2147483647
+const ID_MAX = 64
+const MAX_C2S_BYTES = 65536
+const MAX_S2C_BYTES = 4 * 1024 * 1024
+const MAX_ROSTER = MAX_HUMANS + MAX_BOTS + 16
+
+type Obj = Record<string, unknown>
+
+function isObj(x: unknown): x is Obj {
+  return typeof x === 'object' && x !== null && !Array.isArray(x)
+}
+
+function isInt(x: unknown, min = INT32_MIN, max = INT32_MAX): x is number {
+  return typeof x === 'number' && Number.isInteger(x) && x >= min && x <= max
+}
+
+function isNum(x: unknown): x is number {
+  return typeof x === 'number' && Number.isFinite(x)
+}
+
+function isStr(x: unknown, max: number): x is string {
+  return typeof x === 'string' && x.length <= max
+}
+
+function isBool(x: unknown): x is boolean {
+  return typeof x === 'boolean'
+}
+
+function isId(x: unknown): x is string {
+  return typeof x === 'string' && x.length > 0 && x.length <= ID_MAX && /^[A-Za-z0-9_-]+$/.test(x)
+}
+
+function parseJson(raw: string, max: number): Obj | null {
+  if (typeof raw !== 'string' || raw.length > max) {
+    return null
+  }
+  try {
+    const v: unknown = JSON.parse(raw)
+    return isObj(v) && typeof v.t === 'string' ? v : null
+  } catch {
+    return null
+  }
+}
+
+export function parseGhostSnap(x: unknown): GhostSnap | null {
+  if (!isObj(x) || !Array.isArray(x.p) || x.p.length !== 12 || !Array.isArray(x.w) || x.w.length !== 2) {
+    return null
+  }
+  for (const v of x.p) {
+    if (!isInt(v)) return null
+  }
+  if (!isInt(x.w[0]) || !isInt(x.w[1]) || !isInt(x.r, 0, 65536) || (x.c !== 0 && x.c !== 1)) {
+    return null
+  }
+  return { p: (x.p as number[]).slice(), w: [x.w[0], x.w[1]], r: x.r, c: x.c }
+}
+
+const TIME_CS_MAX = 100 * 60 * 60 * 24
+const RUN_ID_MAX = 1e9
+
+export function parseC2S(raw: string): C2S | null {
+  const o = parseJson(raw, MAX_C2S_BYTES)
+  if (o === null) return null
+  switch (o.t) {
+    case 'hello':
+      if (!isInt(o.v, 0, 1e6) || typeof o.name !== 'string' || !isId(o.clientId)) return null
+      if (o.hostToken !== undefined && !isId(o.hostToken)) return null
+      return {
+        t: 'hello',
+        v: o.v,
+        name: sanitizeName(o.name.slice(0, 256), PLAYER_NAME_MAX, 'Rider'),
+        clientId: o.clientId,
+        ...(o.hostToken !== undefined ? { hostToken: o.hostToken as string } : {}),
+      }
+    case 'ping':
+      if (!isInt(o.id, 0, 1e9) || !isNum(o.clientSentAt)) return null
+      return { t: 'ping', id: o.id, clientSentAt: o.clientSentAt }
+    case 'runStart':
+      if (!isInt(o.runId, 0, RUN_ID_MAX)) return null
+      return { t: 'runStart', runId: o.runId }
+    case 'state': {
+      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.runCs, -1000, TIME_CS_MAX) || !isInt(o.progressF16, 0, 65536)) return null
+      const s = parseGhostSnap(o.s)
+      if (s === null) return null
+      return { t: 'state', runId: o.runId, runCs: o.runCs, progressF16: o.progressF16, s }
+    }
+    case 'crash':
+      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.progressF16, 0, 65536)) return null
+      return { t: 'crash', runId: o.runId, progressF16: o.progressF16 }
+    case 'finish':
+      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.timeCs, 0, TIME_CS_MAX)) return null
+      return { t: 'finish', runId: o.runId, timeCs: o.timeCs }
+    case 'admin':
+      return o.op === 'stop' ? { t: 'admin', op: 'stop' } : null
+    case 'bye':
+      return { t: 'bye' }
+    default:
+      return null
+  }
+}
+
+function parseRosterEntry(x: unknown): RosterEntry | null {
+  if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64) || !isInt(x.hue, 0, 359) || !isBool(x.isBot) || !isBool(x.connected)) return null
+  return { id: x.id, name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'), hue: x.hue, isBot: x.isBot, connected: x.connected }
+}
+
+function parseList<T>(x: unknown, max: number, item: (v: unknown) => T | null): T[] | null {
+  if (!Array.isArray(x) || x.length > max) return null
+  const out: T[] = []
+  for (const v of x) {
+    const parsed = item(v)
+    if (parsed === null) return null
+    out.push(parsed)
+  }
+  return out
+}
+
+export function parseMapInfo(x: unknown): MapInfo | null {
+  if (
+    !isObj(x) ||
+    !isInt(x.mapSeq, 0, 1e9) ||
+    !isInt(x.level, 0, 2) ||
+    !isInt(x.track, 0, 10000) ||
+    !isStr(x.trackName, 64) ||
+    !isInt(x.league, 0, 3) ||
+    !isNum(x.startsAt) ||
+    !isNum(x.endsAt) ||
+    !isNum(x.resultsUntil)
+  ) {
+    return null
+  }
+  return {
+    mapSeq: x.mapSeq,
+    level: x.level,
+    track: x.track,
+    trackName: sanitizeName(x.trackName, 40, '---'),
+    league: x.league,
+    startsAt: x.startsAt,
+    endsAt: x.endsAt,
+    resultsUntil: x.resultsUntil,
+  }
+}
+
+function parseStandingRow(x: unknown): StandingRow | null {
+  if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64) || !isBool(x.isBot) || !isInt(x.bestProgressF16, 0, 65536) || !isNum(x.achievedAt)) return null
+  if (x.bestTimeCs !== null && !isInt(x.bestTimeCs, 0, TIME_CS_MAX)) return null
+  return {
+    id: x.id,
+    name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'),
+    isBot: x.isBot,
+    bestTimeCs: x.bestTimeCs as number | null,
+    bestProgressF16: x.bestProgressF16,
+    achievedAt: x.achievedAt,
+  }
+}
+
+function parseLeader(x: unknown): Leader | null | undefined {
+  if (x === null) return null
+  if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64)) return undefined
+  const name = sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider')
+  if (x.kind === 'time' && isInt(x.timeCs, 0, TIME_CS_MAX)) return { kind: 'time', id: x.id, name, timeCs: x.timeCs }
+  if (x.kind === 'distance' && isInt(x.progressF16, 0, 65536)) return { kind: 'distance', id: x.id, name, progressF16: x.progressF16 }
+  return undefined
+}
+
+function parseStandings(x: unknown): Standings | null {
+  if (!isObj(x)) return null
+  const leader = parseLeader(x.leader)
+  const rows = parseList(x.rows, MAX_ROSTER, parseStandingRow)
+  if (leader === undefined || rows === null) return null
+  return { leader, rows }
+}
+
+function parseServerInfo(x: unknown): ServerInfo | null {
+  if (!isObj(x) || !isId(x.serverId) || !isStr(x.name, 64) || !isInt(x.timeLimitS, 1, 3600) || !isInt(x.maxHumans, 1, 64) || !isInt(x.bots, 0, MAX_BOTS)) return null
+  return { serverId: x.serverId, name: sanitizeName(x.name, SERVER_NAME_MAX, 'LAN game'), timeLimitS: x.timeLimitS, maxHumans: x.maxHumans, bots: x.bots }
+}
+
+function parsePack(x: unknown): PackPayload | null {
+  const maxB64 = Math.ceil(MAX_PACK_BYTES / 3) * 4
+  if (!isObj(x) || !isStr(x.hash, 16) || !/^[0-9a-f]{1,8}$/.test(x.hash) || !isStr(x.b64, maxB64) || !/^[A-Za-z0-9+/]*={0,2}$/.test(x.b64)) return null
+  return { hash: x.hash, b64: x.b64 }
+}
+
+function parseGhostFrame(x: unknown): GhostFrame | null {
+  if (!isObj(x) || !isId(x.id) || !isInt(x.runId, 0, RUN_ID_MAX) || !isNum(x.at)) return null
+  const s = parseGhostSnap(x.s)
+  return s === null ? null : { id: x.id, runId: x.runId, at: x.at, s }
+}
+
+export function parseS2C(raw: string): S2C | null {
+  const o = parseJson(raw, MAX_S2C_BYTES)
+  if (o === null) return null
+  switch (o.t) {
+    case 'welcome': {
+      const server = parseServerInfo(o.server)
+      const pack = parsePack(o.pack)
+      const roster = parseList(o.roster, MAX_ROSTER, parseRosterEntry)
+      const map = parseMapInfo(o.map)
+      const standings = parseStandings(o.standings)
+      if (!isInt(o.v, 0, 1e6) || !isId(o.playerId) || !isBool(o.isHost) || !isNum(o.serverNow) || server === null || pack === null || roster === null || map === null || standings === null) {
+        return null
+      }
+      return { t: 'welcome', v: o.v, playerId: o.playerId, isHost: o.isHost, server, pack, roster, map, standings, serverNow: o.serverNow }
+    }
+    case 'pong':
+      if (!isInt(o.id, 0, 1e9) || !isNum(o.clientSentAt) || !isNum(o.serverNow)) return null
+      return { t: 'pong', id: o.id, clientSentAt: o.clientSentAt, serverNow: o.serverNow }
+    case 'roster': {
+      const roster = parseList(o.roster, MAX_ROSTER, parseRosterEntry)
+      return roster === null ? null : { t: 'roster', roster }
+    }
+    case 'map': {
+      const map = parseMapInfo(o.map)
+      return map === null ? null : { t: 'map', map }
+    }
+    case 'ghosts': {
+      const g = parseList(o.g, MAX_ROSTER, parseGhostFrame)
+      return g === null || !isNum(o.serverNow) ? null : { t: 'ghosts', serverNow: o.serverNow, g }
+    }
+    case 'standings': {
+      const standings = parseStandings(o.standings)
+      return standings === null ? null : { t: 'standings', standings }
+    }
+    case 'results': {
+      const winner = parseLeader(o.winner)
+      const rows = parseList(o.rows, MAX_ROSTER, parseStandingRow)
+      if (winner === undefined || rows === null || !isInt(o.mapSeq, 0, 1e9) || !isNum(o.nextAt)) return null
+      return { t: 'results', mapSeq: o.mapSeq, winner, rows, nextAt: o.nextAt }
+    }
+    case 'closed':
+      return o.reason === 'stopped' || o.reason === 'idle' || o.reason === 'error' ? { t: 'closed', reason: o.reason } : null
+    case 'error':
+      if ((o.code !== 'version' && o.code !== 'full' && o.code !== 'badHello' && o.code !== 'rejected') || !isStr(o.message, 200)) return null
+      return { t: 'error', code: o.code, message: o.message }
+    default:
+      return null
+  }
+}
+
+export function parseBeacon(x: unknown): Beacon | null {
+  if (
+    !isObj(x) ||
+    x.proto !== 'gdmp' ||
+    x.v !== PROTOCOL_VERSION ||
+    !isId(x.serverId) ||
+    !isStr(x.name, 64) ||
+    !isInt(x.port, 1, 65535) ||
+    !isInt(x.humans, 0, 64) ||
+    !isInt(x.bots, 0, MAX_BOTS) ||
+    !isInt(x.maxHumans, 1, 64) ||
+    !isStr(x.trackName, 64) ||
+    !isInt(x.level, 0, 2) ||
+    !isInt(x.league, 0, 3) ||
+    !isInt(x.timeLimitS, 1, 3600)
+  ) {
+    return null
+  }
+  return {
+    proto: 'gdmp',
+    v: 1,
+    serverId: x.serverId,
+    name: sanitizeName(x.name, SERVER_NAME_MAX, 'LAN game'),
+    port: x.port,
+    humans: x.humans,
+    bots: x.bots,
+    maxHumans: x.maxHumans,
+    trackName: sanitizeName(x.trackName, 40, '---'),
+    level: x.level,
+    league: x.league,
+    timeLimitS: x.timeLimitS,
+  }
+}
+
+function parseDiscovered(x: unknown): DiscoveredServer | null {
+  const b = parseBeacon(x)
+  if (b === null || !isObj(x) || !isStr(x.address, 64) || !isNum(x.firstSeenAt) || !isNum(x.lastSeenAt) || !isBool(x.isLocal)) return null
+  return { ...b, address: x.address, firstSeenAt: x.firstSeenAt, lastSeenAt: x.lastSeenAt, isLocal: x.isLocal }
+}
+
+export function parseB2A(raw: string): B2A | null {
+  const o = parseJson(raw, Math.ceil(MAX_PACK_BYTES / 3) * 4 + 4096)
+  if (o === null) return null
+  switch (o.t) {
+    case 'discover':
+      return isBool(o.on) ? { t: 'discover', on: o.on } : null
+    case 'host': {
+      const pack = parsePack(o.pack)
+      if (pack === null || !isObj(o.config)) return null
+      // Clamped again by the agent once the pack's track counts are known.
+      return { t: 'host', config: o.config as unknown as HostConfig, pack }
+    }
+    case 'stopHost':
+      return { t: 'stopHost' }
+    default:
+      return null
+  }
+}
+
+export function parseA2B(raw: string): A2B | null {
+  const o = parseJson(raw, 1024 * 1024)
+  if (o === null) return null
+  switch (o.t) {
+    case 'agent': {
+      if (!isInt(o.v, 0, 1e6)) return null
+      if (o.hosting === null) return { t: 'agent', v: o.v, hosting: null }
+      const h = o.hosting
+      if (!isObj(h) || !isId(h.serverId) || !isInt(h.port, 1, 65535) || !isId(h.hostToken) || !isStr(h.name, 64)) return null
+      return { t: 'agent', v: o.v, hosting: { serverId: h.serverId, port: h.port, hostToken: h.hostToken, name: h.name } }
+    }
+    case 'servers': {
+      const list = parseList(o.list, 256, parseDiscovered)
+      return list === null ? null : { t: 'servers', list }
+    }
+    case 'hosted':
+      if (!isId(o.serverId) || !isInt(o.port, 1, 65535) || !isId(o.hostToken)) return null
+      return { t: 'hosted', serverId: o.serverId, port: o.port, hostToken: o.hostToken }
+    case 'hostError':
+      return isStr(o.message, 500) ? { t: 'hostError', message: o.message } : null
+    default:
+      return null
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Base64 helpers (btoa/atob exist in browsers and Node 16+)
+// ---------------------------------------------------------------------------
+
+export function bytesToBase64(bytes: Uint8Array): string {
+  let bin = ''
+  const CHUNK = 0x8000
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + CHUNK))
+  }
+  return btoa(bin)
+}
+
+export function base64ToBytes(b64: string): Uint8Array {
+  const bin = atob(b64)
+  const out = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; ++i) {
+    out[i] = bin.charCodeAt(i)
+  }
+  return out
 }

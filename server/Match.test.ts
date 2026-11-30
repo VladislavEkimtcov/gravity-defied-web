@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { Match, type MatchEvent } from './Match.ts'
+import { COUNTDOWN_MS, FINISH_GRACE_MS, RECONNECT_HOLD_MS, RESULTS_MS, nextTrack, type GhostSnap, type HostConfig } from '../src/mp/protocol.ts'
+
+const NAMES = [
+  ['E1', 'E2', 'E3'],
+  ['M1', 'M2'],
+  ['P1', 'P2', 'P3', 'P4'],
+]
+const SNAP: GhostSnap = { p: new Array(12).fill(0), w: [0, 0], r: 32768, c: 0 }
+
+function cfg(over: Partial<HostConfig> = {}): HostConfig {
+  return { serverName: 'Test', timeLimitS: 60, bots: 0, level: 0, track: 0, league: 1, ...over }
+}
+
+test('phase timing follows countdown → racing → results', () => {
+  const m = new Match(cfg(), NAMES, 1000)
+  const map = m.getMap()
+  assert.equal(map.mapSeq, 1)
+  assert.equal(map.startsAt, 1000 + COUNTDOWN_MS)
+  assert.equal(map.endsAt, map.startsAt + 60000)
+  assert.equal(map.resultsUntil, map.endsAt + RESULTS_MS)
+  assert.equal(m.phase(1000), 'countdown')
+  assert.equal(m.phase(map.startsAt), 'racing')
+  assert.equal(m.phase(map.endsAt - 1), 'racing')
+  assert.equal(m.phase(map.endsAt), 'results')
+})
+
+test('update emits results once, then the next map in career order', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  m.takeEvents()
+  const map = m.getMap()
+  assert.deepEqual(m.update(map.endsAt - 1), [])
+  const ev = m.update(map.endsAt)
+  assert.equal(ev.length, 1)
+  assert.equal(ev[0].type, 'results')
+  assert.deepEqual(m.update(map.endsAt + 5), [])
+  const ev2 = m.update(map.resultsUntil)
+  assert.equal(ev2.length, 1)
+  assert.equal(ev2[0].type, 'map')
+  const next = (ev2[0] as Extract<MatchEvent, { type: 'map' }>).map
+  assert.equal(next.mapSeq, 2)
+  assert.deepEqual([next.level, next.track, next.trackName], [0, 1, 'E2'])
+})
+
+test('a long stall goes straight to results and the next map', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  m.takeEvents()
+  const ev = m.update(10 * 60 * 1000)
+  assert.deepEqual(
+    ev.map((e) => e.type),
+    ['results', 'map'],
+  )
+})
+
+test('career-order rotation wraps levels and Pro-last → Easy-first with uneven counts', () => {
+  const counts = NAMES.map((n) => n.length)
+  assert.deepEqual(nextTrack(0, 0, counts), { level: 0, track: 1 })
+  assert.deepEqual(nextTrack(0, 2, counts), { level: 1, track: 0 })
+  assert.deepEqual(nextTrack(1, 1, counts), { level: 2, track: 0 })
+  assert.deepEqual(nextTrack(2, 3, counts), { level: 0, track: 0 })
+  const m = new Match(cfg({ level: 2, track: 3 }), NAMES, 0)
+  m.update(m.getMap().resultsUntil)
+  assert.deepEqual([m.getMap().level, m.getMap().track], [0, 0])
+})
+
+test('standings: finishers by time with earlier tie-break, then distance', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const a = m.addHuman({ clientId: 'ca', name: 'A', hue: 0 })
+  const b = m.addHuman({ clientId: 'cb', name: 'B', hue: 100 })
+  const c = m.addHuman({ clientId: 'cc', name: 'C', hue: 200 })
+  const d = m.addBot({ name: 'Bot D', hue: 300 })
+  assert.equal(m.leader(), null)
+  m.reportState(c.id, 0, 30000, SNAP, s + 100)
+  m.reportState(d.id, 0, 40000, SNAP, s + 200)
+  assert.deepEqual(m.leader(), { kind: 'distance', id: d.id, name: 'Bot D', progressF16: 40000 })
+  m.reportState(c.id, 0, 40000, SNAP, s + 300) // equal progress, later → still behind d
+  assert.equal(m.standings().rows[0].id, d.id)
+  assert.ok(m.reportFinish(b.id, 0, 4500, s + 1000))
+  assert.ok(m.reportFinish(a.id, 0, 4500, s + 2000)) // same time, later
+  const rows = m.standings().rows
+  assert.deepEqual(
+    rows.map((r) => r.id),
+    [b.id, a.id, d.id, c.id],
+  )
+  assert.deepEqual(m.leader(), { kind: 'time', id: b.id, name: 'B', timeCs: 4500 })
+  assert.equal(rows[0].bestProgressF16, 65536)
+})
+
+test('winner by time vs distance vs no winner in the results event', () => {
+  const run = (setup: (m: Match, s: number) => void) => {
+    const m = new Match(cfg(), NAMES, 0)
+    setup(m, m.getMap().startsAt)
+    const ev = m.update(m.getMap().endsAt).find((e) => e.type === 'results')
+    assert.ok(ev && ev.type === 'results')
+    return ev.winner
+  }
+  assert.equal(
+    run(() => {}),
+    null,
+  )
+  assert.equal(
+    run((m, s) => {
+      const p = m.addHuman({ clientId: 'x', name: 'X', hue: 1 })
+      m.reportCrash(p.id, 0, 1234, s + 10)
+    })?.kind,
+    'distance',
+  )
+  assert.equal(
+    run((m, s) => {
+      const p = m.addHuman({ clientId: 'x', name: 'X', hue: 1 })
+      m.reportFinish(p.id, 0, 999, s + 10)
+    })?.kind,
+    'time',
+  )
+})
+
+test('stale runId reports are rejected', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const p = m.addHuman({ clientId: 'x', name: 'X', hue: 1 })
+  m.reportRunStart(p.id, 3)
+  m.reportState(p.id, 2, 50000, SNAP, s + 10)
+  assert.equal(m.standings().rows[0].bestProgressF16, 0)
+  assert.equal(m.reportFinish(p.id, 2, 100, s + 20), false)
+  m.reportState(p.id, 3, 20000, SNAP, s + 30)
+  assert.equal(m.standings().rows[0].bestProgressF16, 20000)
+  assert.ok(m.reportFinish(p.id, 3, 100, s + 40))
+  assert.equal(m.reportFinish(p.id, 3, 50, s + 50), false, 'one finish per run')
+})
+
+test('state outside racing is ignored', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const p = m.addHuman({ clientId: 'x', name: 'X', hue: 1 })
+  m.reportState(p.id, 0, 30000, SNAP, 10)
+  assert.equal(m.standings().rows[0].bestProgressF16, 0)
+})
+
+test('finish grace window', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const e = m.getMap().endsAt
+  const p = m.addHuman({ clientId: 'x', name: 'X', hue: 1 })
+  const q = m.addHuman({ clientId: 'y', name: 'Y', hue: 2 })
+  assert.ok(m.reportFinish(p.id, 0, 5000, e + FINISH_GRACE_MS))
+  assert.equal(m.reportFinish(q.id, 0, 4000, e + FINISH_GRACE_MS + 1), false)
+  assert.equal(m.reportFinish(q.id, 0, 4000, 10), false, 'before the start')
+})
+
+test('reconnect hold keeps bests; purge drops them after the hold', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const p = m.addHuman({ clientId: 'tab1', name: 'X', hue: 1 })
+  m.reportFinish(p.id, 0, 777, s + 5)
+  m.disconnect(p.id, s + 10)
+  assert.equal(m.connectedHumans(), 0)
+  assert.deepEqual(m.purgeHeld(s + 10 + RECONNECT_HOLD_MS - 1), [])
+  const again = m.reattach('tab1')
+  assert.equal(again?.id, p.id)
+  assert.equal(again?.bestTimeCs, 777)
+  assert.equal(m.reattach('tab1'), null, 'already attached')
+  m.disconnect(p.id, s + 20)
+  assert.deepEqual(m.purgeHeld(s + 20 + RECONNECT_HOLD_MS), [p.id])
+  assert.equal(m.reattach('tab1'), null)
+  assert.equal(m.standings().rows.length, 0)
+})
+
+test('a new map clears every player bests', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const p = m.addHuman({ clientId: 'x', name: 'X', hue: 1 })
+  m.reportFinish(p.id, 0, 777, m.getMap().startsAt + 5)
+  m.update(m.getMap().resultsUntil)
+  const row = m.standings().rows[0]
+  assert.equal(row.bestTimeCs, null)
+  assert.equal(row.bestProgressF16, 0)
+})
