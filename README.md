@@ -21,7 +21,7 @@ This fork extends the TypeScript/Canvas browser port with **Dark Mode**, a **Nat
 ## What's New in This Fork
 
 - **Dark Mode (`Options > Dark mode`)**: `Auto` (follows system `prefers-color-scheme`), `On`, or `Off`, theming the canvas renderer, dimmed menu backdrop, HUD, page shell, and touch controls without FOUC.
-- **Native Level Loader (`Play Menu / Options > Load levels`)**: Switch between **Original Career**, **100% Pro Career**, or load/reload custom `.mrg` track archives directly from disk.
+- **Native Level Loader (`Singleplayer / Options > Load levels`)**: Switch between **Original Career**, **100% Pro Career**, or load/reload custom `.mrg` track archives directly from disk.
 - **100% Pro Career (`src/assets/alt-career.mrg`)**: 30 new `100%`-inspired technical trials tracks across Easy, Medium, and Pro tiers (`100% Redux`, `Skyline 100`, `200% Finale`, etc.), physics-verified across `GamePhysics`.
 - **No Track Locks (`?` & Top Medals)**: All levels, tracks, and leagues (`100cc`–`325cc`) are unlocked from the start. Incomplete tracks display `?`; completed tracks display your top earned medal (Gold, Silver, or Bronze).
 
@@ -108,6 +108,57 @@ Preview the production build:
 npm preview
 ```
 
+## LAN Multiplayer
+
+Group time attack on your local network: every track has a time limit (2:00 by default, 1–10 minutes when hosting). Riders retry as often as they like until time runs out. The fastest finish wins; if nobody finishes, the rider who got furthest wins. Results show for 10 seconds, then the next track starts in career order (next track, then the next level, wrapping from the last Pro track back to Easy).
+
+- Other riders appear as tinted, 50% transparent ghosts. There are no collisions.
+- Bottom left shows the time left on the track, bottom right your run time.
+- The current leader is marked on the track: a small flag under the furthest point reached, or, once someone has finished, their name and time above the finish flag.
+- `Backspace` (or **Retry** in the pause menu) restarts your run. Pausing voids the run; the track clock keeps going.
+- Multiplayer never writes highscores or medals.
+
+### Requirements
+
+LAN play needs the **desktop launcher** on every machine: `./run.sh` (macOS/Linux), `run.ps1` (Windows) or `npm run dev`. Always open the game from your own launcher at `http://localhost:3000`. The static web build (GitHub Pages) can't discover or host games.
+
+### Hosting and joining
+
+1. **Host:** `Multiplayer > Host game`. Set the server name, your name, time limit, bots (0–7), and the starting level, track and league, then **Start server**. Your active level pack (Original, 100% Pro or a custom `.mrg`) is sent to everyone who joins.
+2. **Join:** `Multiplayer > Join game` lists the games found on the network. Pick one to join; you can join mid-track.
+
+The server runs inside the host's launcher, not the browser tab, so the host can reload or close the tab and use **Rejoin server** to get back with host controls. It stops when the host chooses **Stop server**, when no human has been connected for 10 minutes, or when the launcher exits (Ctrl-C). Restarting the dev server (for example after editing `vite.config.ts`) also ends a hosted game.
+
+Headless server without a browser:
+
+```bash
+npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--pack path/to/file.mrg]
+```
+
+### Network and firewall
+
+| Port | Protocol | Purpose |
+|---|---|---|
+| 47999 | UDP | discovery beacons (broadcast, once a second) |
+| 47900–47909 | TCP | game server (WebSocket, first free port) |
+
+The Vite page itself stays on `localhost`; only the game server port listens on the network.
+
+- **macOS:** allow incoming connections for `node` when asked.
+- **Windows:** allow Node.js on **Private** networks in the Windows Defender Firewall prompt.
+- Guest or "client isolation" Wi-Fi blocks discovery and connections between machines.
+
+### Development checks
+
+```bash
+npm test                 # unit + end-to-end server tests (node --test)
+npm run golden           # single-player physics must stay bit-identical
+npm run bots:ladder      # bot skill ladder and CPU budget
+node scripts/render_mp_icons.mjs   # docs/multiplayer/icons-preview.png
+```
+
+The design is described in [multi.md](multi.md).
+
 ## Project Structure
 
 ```
@@ -115,7 +166,9 @@ gravity-defied-web/
 ├── src/              # Source code
 │   ├── app.ts       # Main application entry point
 │   ├── main.ts      # Application initialization
+│   ├── mp/          # LAN multiplayer client (menus, session, ghosts, HUD, protocol)
 │   └── ...          # Game logic, canvas rendering, physics, etc.
+├── server/          # LAN multiplayer launcher side (agent, game server, bots)
 ├── index.html       # HTML entry point
 ├── vite.config.ts   # Vite configuration
 └── package.json     # Dependencies and scripts
