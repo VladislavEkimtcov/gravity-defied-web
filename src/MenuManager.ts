@@ -5,6 +5,7 @@ import type { IMenuManager } from './IMenuManager.ts'
 import { LevelLoader } from './LevelLoader.ts'
 import { Micro } from './Micro.ts'
 import { RecordManager } from './RecordManager.ts'
+import { downloadSource, loadSharingView, type SharingView } from './Sharing.ts'
 import { SettingsStringRender, type TrackBadge } from './SettingsStringRender.ts'
 import { TextRender } from './TextRender.ts'
 import { ThemeManager, themeManager } from './ThemeManager.ts'
@@ -55,6 +56,9 @@ export class MenuManager implements IMenuManager {
   private gameMenuPlay: GameMenu | null = null
   private gameMenuOptions: GameMenu | null = null
   private gameMenuAbout: GameMenu | null = null
+  private gameMenuSharing: GameMenu | null = null
+  private downloadSourceAction: SettingsStringRender | null = null
+  private sharingView: SharingView | null = null
   private gameMenuHelp: GameMenu | null = null
   private gameMenuConfirmClear: GameMenu | null = null
   private gameMenuConfirmReset: GameMenu | null = null
@@ -96,6 +100,7 @@ export class MenuManager implements IMenuManager {
   private confirmYes: SettingsStringRender | null = null
   private confirmNo: SettingsStringRender | null = null
   private taskAbout: TimerOrMotoPartOrMenuElem | null = null
+  private taskSharing: TimerOrMotoPartOrMenuElem | null = null
   private objectiveMenu: GameMenu | null = null
   private objectiveItem: TimerOrMotoPartOrMenuElem | null = null
   private keysMenu: GameMenu | null = null
@@ -305,6 +310,7 @@ export class MenuManager implements IMenuManager {
         this.gameMenuPlay = new GameMenu('Play', this.micro, this.gameMenuMain)
         this.gameMenuOptions = new GameMenu('Options', this.micro, this.gameMenuMain)
         this.gameMenuAbout = new GameMenu('About', this.micro, this.gameMenuMain)
+        this.gameMenuSharing = new GameMenu('Sharing', this.micro, this.gameMenuMain)
         this.gameMenuHelp = new GameMenu('Help', this.micro, this.gameMenuMain)
         this.settingStringBack = new SettingsStringRender('Back', 0, this, [], false, this.micro, this.gameMenuMain, true)
         this.settingStringGoToMain = new SettingsStringRender('Go to Main', 0, this, [], false, this.micro, this.gameMenuMain, true)
@@ -332,6 +338,8 @@ export class MenuManager implements IMenuManager {
         this.taskOptions = new TimerOrMotoPartOrMenuElem('Options', this.gameMenuOptions, this)
         this.taskHelp = new TimerOrMotoPartOrMenuElem('Help', this.gameMenuHelp, this)
         this.taskAbout = new TimerOrMotoPartOrMenuElem('About', this.gameMenuAbout, this)
+        this.taskSharing = new TimerOrMotoPartOrMenuElem('Sharing', this.gameMenuSharing, this)
+        this.downloadSourceAction = new SettingsStringRender('Download source>', 0, this, [], false, this.micro, this.gameMenuSharing, true)
         this.settingStringExitGame = new SettingsStringRender('Exit Game', 0, this, [], false, this.micro, this.gameMenuMain, true)
         this.gameMenuMain?.addMenuElement(this.taskPlayMenu)
         if (this.mpSession !== null && this.gameMenuMain !== null) {
@@ -341,6 +349,7 @@ export class MenuManager implements IMenuManager {
         this.gameMenuMain?.addMenuElement(this.taskOptions)
         this.gameMenuMain?.addMenuElement(this.taskHelp)
         this.gameMenuMain?.addMenuElement(this.taskAbout)
+        this.gameMenuMain?.addMenuElement(this.taskSharing)
         this.gameMenuMain?.addMenuElement(this.settingStringExitGame)
         this.settingStringLevel = new SettingsStringRender('Level', this.selectedLevelIndex, this, this.levelDifficultyNames, false, this.micro, this.gameMenuPlay, false)
         this.settingsStringTrack = new SettingsStringRender('Track', this.selectedTrackByLevel[this.selectedLevelIndex], this, this.levelNames[this.selectedLevelIndex], false, this.micro, this.gameMenuPlay, false)
@@ -441,7 +450,7 @@ export class MenuManager implements IMenuManager {
           mpHelp.addMenuElement(this.spacerTextRender)
           this.addTextRender(mpHelp, 'Other riders are tinted ghosts; there are no collisions. Backspace or Retry restarts your run, and pausing voids it. Hosting can add bots.')
           mpHelp.addMenuElement(this.spacerTextRender)
-          this.addTextRender(mpHelp, 'LAN play needs the desktop launcher (run.sh / run.ps1) on every machine. It does not work on the static web build.')
+          this.addTextRender(mpHelp, 'LAN play needs the desktop launcher (run.sh / run.ps1) on one machine. Others can open the address in Main > Sharing to play in their browser, or run their own launcher to host. It does not work on the static web build.')
           mpHelp.addMenuElement(this.settingStringBack!)
           this.gameMenuHelp?.addMenuElement(new TimerOrMotoPartOrMenuElem('Multiplayer', mpHelp, this))
         }
@@ -862,6 +871,8 @@ export class MenuManager implements IMenuManager {
         this.highscoreLeagueIndex = this.settingsStringLeague.getCurrentOptionPos()
         this.rebuildHighscoreMenu(this.highscoreLeagueIndex)
       }
+    } else if (gm === this.gameMenuSharing) {
+      this.refreshSharingMenu()
     } else if (gm === this.gameMenuFinished) {
       this.playerNameBytes = this.gameMenuEnterName?.getStrArr() ?? this.playerNameBytes
       this.finishNameAction?.setText(`Name - ${this.makeString(this.playerNameBytes)}`)
@@ -1130,6 +1141,11 @@ export class MenuManager implements IMenuManager {
       }
       themeManager.setModeIndex(this.darkModeSetting.getCurrentOptionPos())
       this.repaint()
+      return
+    }
+
+    if (menuElement === this.downloadSourceAction) {
+      if (this.sharingView !== null) downloadSource(this.sharingView.downloadUrl)
       return
     }
 
@@ -1440,6 +1456,61 @@ export class MenuManager implements IMenuManager {
     const trackCount = this.micro.levelLoader?.getTrackCount(levelIndex) ?? this.levelNames[levelIndex]?.length ?? 0
     this.settingsStringTrack.setAvailableOptions(Math.max(0, trackCount - 1))
     this.settingsStringTrack.setTrackBadges(this.getTrackBadgesForLevel(levelIndex))
+  }
+
+  /** Looks up the share addresses each time the menu opens: networks change (Wi-Fi, VPN). */
+  private refreshSharingMenu(): void {
+    this.rebuildSharingMenu()
+    void loadSharingView().then((view) => {
+      this.sharingView = view
+      this.rebuildSharingMenu()
+      this.repaint()
+    })
+  }
+
+  private rebuildSharingMenu(): void {
+    const menu = this.gameMenuSharing
+    if (menu === null || this.settingStringBack === null || this.downloadSourceAction === null) {
+      return
+    }
+    const bold = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_SMALL)
+    const addUrls = (urls: string[]) => {
+      for (const url of urls) {
+        const row = new TextRender(url, this.micro)
+        row.setFont(bold)
+        menu.addMenuElement(row)
+      }
+    }
+    const view = this.sharingView
+    menu.clearVector()
+    if (view === null) {
+      menu.addMenuElement(new TextRender('Looking up addresses...', this.micro))
+    } else if (view.launcher) {
+      this.addTextRender(menu, view.lan.length > 0 ? 'Others on your network can play in their browser at:' : 'No local network found. Connect to Wi-Fi or Ethernet to share on your network.')
+      addUrls(view.lan)
+      menu.addMenuElement(this.spacerTextRender)
+      if (view.internet.length > 0) {
+        this.addTextRender(menu, 'Over the internet:')
+        addUrls(view.internet)
+      } else {
+        this.addTextRender(menu, 'Internet: not reachable from outside your network (needs port forwarding or a VPN).')
+      }
+    } else {
+      if (view.internet.length > 0) {
+        this.addTextRender(menu, 'Share this page:')
+        addUrls(view.internet)
+      }
+      this.addTextRender(menu, 'LAN sharing needs the desktop launcher (run.sh / run.ps1).')
+    }
+    menu.addMenuElement(this.spacerTextRender)
+    if (view !== null) {
+      menu.addMenuElement(this.downloadSourceAction)
+      this.addTextRender(menu, 'To run it yourself: unzip, then start run.sh (macOS/Linux) or run.ps1 (Windows). Needs Node.js 22.18+.')
+    }
+    menu.addMenuElement(this.settingStringBack)
+    if (view !== null && this.currentGameMenu === menu) {
+      menu.selectFirstMenuItem()
+    }
   }
 
   private rebuildLevelLoaderMenu(): void {

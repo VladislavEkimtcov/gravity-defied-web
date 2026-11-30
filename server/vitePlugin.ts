@@ -4,6 +4,7 @@ import type { Duplex } from 'node:stream'
 import type { Plugin } from 'vite'
 import { AGENT_WS_PATH } from '../src/mp/protocol.ts'
 import { createAgent, type Agent } from './agent.ts'
+import { shareMiddleware } from './share.ts'
 
 const liveAgents = new Set<Agent>()
 let signalsHooked = false
@@ -46,9 +47,11 @@ export function gdmpPlugin(): Plugin {
   return {
     name: 'gdmp-lan-multiplayer',
     configureServer(server) {
+      server.middlewares.use(shareMiddleware)
       attach(server.httpServer as HttpServer | null)
     },
     configurePreviewServer(server) {
+      server.middlewares.use(shareMiddleware)
       attach(server.httpServer as HttpServer | null)
     },
   }

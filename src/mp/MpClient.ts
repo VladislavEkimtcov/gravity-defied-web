@@ -1,5 +1,5 @@
 // WebSocket client for one game server: validation, clock sync and auto-reconnect (multi.md §7.3).
-import { PROTOCOL_VERSION, parseS2C, type C2S, type S2C, type Welcome } from './protocol.ts'
+import { PROTOCOL_VERSION, isLoopbackHost, parseS2C, type C2S, type S2C, type Welcome } from './protocol.ts'
 
 const CONNECT_TIMEOUT_MS = 4000
 const PING_INTERVAL_MS = 2000
@@ -67,6 +67,8 @@ export class MpClient {
   }
 
   async connect(address: string, port: number, hello: HelloInfo): Promise<Welcome> {
+    // The launcher reports its own server as 127.0.0.1; a page opened from another device reaches it via the page's host.
+    if (isLoopbackHost(address) && !isLoopbackHost(location.hostname)) address = location.hostname
     const host = address.includes(':') && !address.startsWith('[') ? `[${address}]` : address
     this.url = `ws://${host}:${port}/`
     this.hello = hello

@@ -13,7 +13,7 @@ import type { AgentClient } from './AgentClient.ts'
 import { getHostPrefs, getPlayerName, getServerName, setHostPrefs, setPlayerName, setServerName } from './Cookies.ts'
 import { formatClock } from './format.ts'
 import { MpSession } from './MpSession.ts'
-import { LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, type DiscoveredServer, type HostConfig } from './protocol.ts'
+import { LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, type DiscoveredServer, type HostConfig } from './protocol.ts'
 import { SpinnerRow } from './SpinnerRow.ts'
 import { TextEntryMenu } from './TextEntryMenu.ts'
 import { TextFieldItem } from './TextFieldItem.ts'
@@ -368,7 +368,9 @@ export class MultiplayerMenus implements IMenuManager {
       this.menuManager.showAlert('Needs the launcher', NO_LAUNCHER_TEXT, null)
       return
     }
-    this.runBusy('Starting server…', () => this.session.hostAndJoin(this.readHostConfig(), this.playerName), () => 'Host failed')
+    this.runBusy('Starting server…', () => this.session.hostAndJoin(this.readHostConfig(), this.playerName), (err) =>
+      err instanceof Error && err.message === REMOTE_HOST_ERROR ? REMOTE_HOST_ERROR : 'Host failed',
+    )
   }
 
   // --- pause ---------------------------------------------------------------------

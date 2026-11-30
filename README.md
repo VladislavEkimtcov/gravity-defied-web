@@ -120,7 +120,13 @@ Group time attack on your local network: every track has a time limit (2:00 by d
 
 ### Requirements
 
-LAN play needs the **desktop launcher** on every machine: `./run.sh` (macOS/Linux), `run.ps1` (Windows) or `npm run dev`. Always open the game from your own launcher at `http://localhost:3000`. The static web build (GitHub Pages) can't discover or host games.
+LAN play needs the **desktop launcher** (`./run.sh` on macOS/Linux, `run.ps1` on Windows, or `npm run dev`) on at least one machine. Anyone else on the network can either run their own launcher or just open the address shown in **Main > Sharing** (for example `http://192.168.1.5:3000/`) in a browser, no install needed. Browsers that open someone else's launcher can join games but not host them. The static web build (GitHub Pages) can't discover or host games.
+
+### Sharing
+
+**Main > Sharing** lists the addresses other devices can use to open the game from your launcher: your LAN addresses, plus an internet address when the machine has a public IP (or the page itself is served from a public host). Reaching it from outside your network otherwise needs port forwarding or a VPN such as Tailscale.
+
+**Download source** saves a zip of this copy of the game (the same files `git` tracks, without `node_modules`, `dist`, `.env*` or `*.local` files), so people can unzip it and run their own launcher. On the static web build it links to the GitHub archive instead.
 
 ### Hosting and joining
 
@@ -141,8 +147,9 @@ npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 -
 |---|---|---|
 | 47999 | UDP | discovery beacons (broadcast, once a second) |
 | 47900–47909 | TCP | game server (WebSocket, first free port) |
+| 3000 | TCP | the game page, for devices that open it from your launcher (Vite picks the next free port if 3000 is busy) |
 
-The Vite page itself stays on `localhost`; only the game server port listens on the network.
+The launcher serves the page on all network interfaces so other devices can open it; files outside the project folder are not served.
 
 - **macOS:** allow incoming connections for `node` when asked.
 - **Windows:** allow Node.js on **Private** networks in the Windows Defender Firewall prompt.

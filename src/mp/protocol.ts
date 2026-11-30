@@ -5,6 +5,29 @@ export const PROTOCOL_VERSION = 1
 export const DISCOVERY_PORT = 47999
 export const GAME_PORT_RANGE = [47900, 47909] as const
 export const AGENT_WS_PATH = '/gdmp/agent'
+export const SHARE_INFO_PATH = '/gdmp/share'
+export const SOURCE_ZIP_PATH = '/gdmp/source.zip'
+/** Sent to browsers on other machines: hosting stays with the launcher's own machine. */
+export const REMOTE_HOST_ERROR = 'Host from your own launcher'
+
+/** What the launcher reports for the Sharing menu. */
+export type ShareInfo = { lan: string[]; internet: string[]; port: number }
+
+export function parseShareInfo(x: unknown): ShareInfo | null {
+  if (typeof x !== 'object' || x === null) return null
+  const o = x as Record<string, unknown>
+  const urls = (v: unknown) => (Array.isArray(v) && v.every((u) => typeof u === 'string' && u.length <= 200) ? (v as string[]).slice(0, 16) : null)
+  const lan = urls(o.lan)
+  const internet = urls(o.internet)
+  if (lan === null || internet === null || typeof o.port !== 'number') return null
+  return { lan, internet, port: o.port }
+}
+
+/** True for addresses that only reach the machine itself. */
+export function isLoopbackHost(host: string): boolean {
+  const h = host.replace(/^\[|\]$/g, '').toLowerCase()
+  return h === 'localhost' || h === '::1' || h.startsWith('127.') || h === '::ffff:127.0.0.1'
+}
 export const BEACON_INTERVAL_MS = 1000
 export const BEACON_TTL_MS = 4000
 export const TICK_MS = 30

@@ -7,7 +7,9 @@ import {
   BEACON_TTL_MS,
   MAX_PACK_BYTES,
   PROTOCOL_VERSION,
+  REMOTE_HOST_ERROR,
   base64ToBytes,
+  isLoopbackHost,
   clampHostConfig,
   parseB2A,
   type A2B,
@@ -47,6 +49,8 @@ export function isAllowedOrigin(origin: string | undefined, host: string | undef
 export function createAgent(): Agent {
   const wss = new WebSocketServer({ noServer: true, maxPayload: Math.ceil(MAX_PACK_BYTES / 3) * 4 + 65536 })
   const browsers = new Set<WebSocket>()
+  /** Browsers on this machine. Pages opened from other LAN devices can discover and join, not host. */
+  const localBrowsers = new WeakSet<WebSocket>()
   const subscribers = new Set<WebSocket>()
   let discovery: DiscoveryListener | null = null
   let releaseTimer: NodeJS.Timeout | null = null
@@ -110,8 +114,10 @@ export function createAgent(): Agent {
     }, DISCOVERY_RELEASE_MS)
   }
 
+  const helloFor = (ws: WebSocket): A2B => ({ t: 'agent', v: PROTOCOL_VERSION, hosting: localBrowsers.has(ws) ? hostingInfo() : null })
+
   const broadcastAgentHello = () => {
-    for (const ws of browsers) send(ws, { t: 'agent', v: PROTOCOL_VERSION, hosting: hostingInfo() })
+    for (const ws of browsers) send(ws, helloFor(ws))
   }
 
   // Subscribers also see the local server's player count change.
@@ -120,6 +126,10 @@ export function createAgent(): Agent {
   }, 1000)
 
   const startHosting = async (ws: WebSocket, msg: Extract<B2A, { t: 'host' }>) => {
+    if (!localBrowsers.has(ws)) {
+      send(ws, { t: 'hostError', message: REMOTE_HOST_ERROR })
+      return
+    }
     if (hosted !== null) {
       send(ws, { t: 'hosted', serverId: hosted.serverId, port: hosted.port, hostToken: hosted.hostToken })
       return
@@ -183,14 +193,15 @@ export function createAgent(): Agent {
         void startHosting(ws, msg)
         return
       case 'stopHost':
-        hosted?.stop('stopped')
+        if (localBrowsers.has(ws)) hosted?.stop('stopped')
         return
     }
   }
 
-  wss.on('connection', (ws) => {
+  wss.on('connection', (ws, req: IncomingMessage) => {
     browsers.add(ws)
-    send(ws, { t: 'agent', v: PROTOCOL_VERSION, hosting: hostingInfo() })
+    if (isLoopbackHost(req.socket.remoteAddress ?? '')) localBrowsers.add(ws)
+    send(ws, helloFor(ws))
     ws.on('message', (data, isBinary) => {
       if (!isBinary) {
         try {
