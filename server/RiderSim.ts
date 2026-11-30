@@ -1,0 +1,120 @@
+// Headless run state machine mirroring app.ts outerStep / goalLoopStep (multi.md §6.7).
+import { GamePhysics } from '../src/GamePhysics.ts'
+import type { LevelLoader } from '../src/LevelLoader.ts'
+import { PHYSICS_STEPS_PER_TICK, RUN_MS_PER_STEP, type GhostSnap } from '../src/mp/protocol.ts'
+
+export interface BotPolicy {
+  reset(): void
+  onSpawn(p: GamePhysics): void
+  apply(p: GamePhysics): void
+}
+
+export type RiderEvent =
+  | { type: 'runStart'; runId: number }
+  | { type: 'crash'; runId: number; progressF16: number }
+  | { type: 'finish'; runId: number; timeCs: number }
+
+export type RiderState = 'waiting' | 'riding' | 'crashPending' | 'goal'
+
+export class RiderSim {
+  readonly physics: GamePhysics
+  runId = 0
+  runMs = 0
+  timerRunning = false
+  state: RiderState = 'waiting'
+  respawnAt = 0
+  crashDeadline = 0
+  /** Physics steps simulated in the current run. */
+  runSteps = 0
+
+  constructor(loader: LevelLoader) {
+    this.physics = new GamePhysics(loader, 'sim')
+  }
+
+  spawn(now: number, policy: BotPolicy, events: RiderEvent[]): void {
+    void now
+    this.physics.resetSmth(true)
+    this.runMs = 0
+    this.timerRunning = false
+    this.crashDeadline = 0
+    this.respawnAt = 0
+    this.runSteps = 0
+    ++this.runId
+    this.state = 'riding'
+    policy.onSpawn(this.physics)
+    this.physics.syncRenderStateFromSimulation()
+    events.push({ type: 'runStart', runId: this.runId })
+  }
+
+  tick(now: number, policy: BotPolicy): RiderEvent[] {
+    const events: RiderEvent[] = []
+    if (this.state === 'waiting') {
+      return events
+    }
+    if (this.state === 'crashPending') {
+      if (now >= this.respawnAt) this.spawn(now, policy, events)
+      return events
+    }
+    if (this.state === 'goal') {
+      if (now >= this.respawnAt) {
+        this.spawn(now, policy, events)
+        return events
+      }
+      for (let i = 0; i < PHYSICS_STEPS_PER_TICK; i++) {
+        this.physics.setInputDirection(0, 0)
+        if (this.physics.updatePhysics() === 5) break
+      }
+      this.physics.syncRenderStateFromSimulation()
+      return events
+    }
+
+    for (let i = 0; i < PHYSICS_STEPS_PER_TICK; i++) {
+      policy.apply(this.physics)
+      if (this.timerRunning) this.runMs += RUN_MS_PER_STEP
+      const res = this.physics.updatePhysics()
+      this.runSteps++
+      if (res === 3 && this.crashDeadline === 0) {
+        this.crashDeadline = now + 3000
+        events.push({ type: 'crash', runId: this.runId, progressF16: this.progressFromSim() })
+      }
+      if (this.crashDeadline !== 0 && this.crashDeadline < now) {
+        this.spawn(now, policy, events)
+        return events
+      }
+      if (res === 5) {
+        events.push({ type: 'crash', runId: this.runId, progressF16: this.progressFromSim() })
+        let wait = 1000
+        if (this.crashDeadline > 0) wait = Math.min(this.crashDeadline - now, 1000)
+        this.respawnAt = now + Math.max(0, wait)
+        this.state = 'crashPending'
+        break
+      }
+      if (res === 4) {
+        this.runMs = 0
+      } else if (res === 1 || res === 2) {
+        if (res === 2) this.runMs -= 10
+        events.push({ type: 'finish', runId: this.runId, timeCs: Math.trunc(this.runMs / 10) })
+        this.state = 'goal'
+        this.respawnAt = now + 1000
+        this.timerRunning = true
+        break
+      }
+      this.timerRunning = res !== 4
+    }
+    this.physics.syncRenderStateFromSimulation()
+    return events
+  }
+
+  private progressFromSim(): number {
+    this.physics.syncRenderStateFromSimulation()
+    return this.physics.getRunProgressF16()
+  }
+
+  progressF16(): number {
+    return this.physics.getRunProgressF16()
+  }
+
+  snapshot(): GhostSnap {
+    return this.physics.getRenderSnapshot()
+  }
+}

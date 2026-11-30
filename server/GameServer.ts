@@ -1,0 +1,466 @@
+// Authoritative LAN game server: sockets, match clock, ghosts and beacon (multi.md §6.5).
+import { randomBytes } from 'node:crypto'
+import http from 'node:http'
+import { WebSocket, WebSocketServer, type RawData } from 'ws'
+import { LevelLoader } from '../src/LevelLoader.ts'
+import { FileStream } from '../src/utils/FileStream.ts'
+import {
+  GAME_PORT_RANGE,
+  GHOST_STALE_MS,
+  IDLE_SHUTDOWN_MS,
+  MAX_HUMANS,
+  PLAYER_NAME_MAX,
+  PROTOCOL_VERSION,
+  SNAPSHOT_INTERVAL_MS,
+  TICK_MS,
+  bytesToBase64,
+  parseC2S,
+  type Beacon as BeaconPayload,
+  type C2S,
+  type ClosedReason,
+  type GhostFrame,
+  type HostConfig,
+  type PackPayload,
+  type S2C,
+  type ServerInfo,
+} from '../src/mp/protocol.ts'
+import { Beacon } from './beacon.ts'
+import { Match, type MatchEvent } from './Match.ts'
+import { assignHue, uniqueName } from './names.ts'
+import { BotDriver } from './bots/BotDriver.ts'
+
+export { assignHue, uniqueName } from './names.ts'
+
+const HELLO_TIMEOUT_MS = 5000
+const RATE_LIMIT_PER_S = 60
+const WS_PING_MS = 5000
+const WS_DEAD_MS = 15000
+const STANDINGS_MIN_INTERVAL_MS = 250
+const MAX_CATCHUP_TICKS = 5
+
+type Conn = {
+  ws: WebSocket
+  playerId: string | null
+  isHost: boolean
+  windowStart: number
+  windowCount: number
+  lastPongAt: number
+  helloTimer: NodeJS.Timeout | null
+}
+
+export type HostedServerOptions = {
+  /** Called once after the server has fully stopped. */
+  onStopped?: (reason: ClosedReason) => void
+  log?: (line: string) => void
+}
+
+/** Builds a LevelLoader from raw pack bytes; throws on an invalid pack. */
+export function loaderFromPack(bytes: Uint8Array): LevelLoader {
+  const buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
+  const loader = new LevelLoader(new FileStream(buf))
+  loader.loadFromBuffer(buf.slice(0))
+  return loader
+}
+
+async function listenFirstFree(server: http.Server, host: string): Promise<number> {
+  for (let port = GAME_PORT_RANGE[0]; port <= GAME_PORT_RANGE[1]; port++) {
+    const ok = await new Promise<boolean>((resolve) => {
+      const onError = (err: NodeJS.ErrnoException) => {
+        server.off('listening', onListening)
+        if (err.code === 'EADDRINUSE' || err.code === 'EACCES') resolve(false)
+        else resolve(false)
+      }
+      const onListening = () => {
+        server.off('error', onError)
+        resolve(true)
+      }
+      server.once('error', onError)
+      server.once('listening', onListening)
+      server.listen(port, host)
+    })
+    if (ok) return port
+  }
+  throw new Error(`No free game port in ${GAME_PORT_RANGE[0]}-${GAME_PORT_RANGE[1]}`)
+}
+
+export class HostedServer {
+  readonly serverId: string
+  readonly hostToken: string
+  readonly name: string
+  readonly config: HostConfig
+  readonly startedAt: number
+  port = 0
+
+  private readonly loader: LevelLoader
+  private readonly match: Match
+  private readonly bots: BotDriver | null
+  private readonly pack: PackPayload
+  private readonly http: http.Server
+  private readonly wss: WebSocketServer
+  private readonly beacon = new Beacon()
+  private readonly conns = new Set<Conn>()
+  private readonly byPlayer = new Map<string, Conn>()
+  private readonly opts: HostedServerOptions
+  private tickTimer: NodeJS.Timeout | null = null
+  private pingTimer: NodeJS.Timeout | null = null
+  private lastTickPerf = 0
+  private tickAccumulator = 0
+  private lastGhostsAt = 0
+  private lastStandingsAt = 0
+  private standingsDirty = false
+  private lastHumanSeenAt: number
+  private stopped = false
+
+  private constructor(config: HostConfig, packBytes: Uint8Array, opts: HostedServerOptions) {
+    this.serverId = randomBytes(8).toString('hex')
+    this.hostToken = randomBytes(16).toString('hex')
+    this.config = config
+    this.name = config.serverName
+    this.opts = opts
+    this.startedAt = Date.now()
+    this.lastHumanSeenAt = this.startedAt
+    this.loader = loaderFromPack(packBytes)
+    this.pack = { hash: LevelLoader.hashPack(packBytes), b64: bytesToBase64(packBytes) }
+    this.match = new Match(config, this.loader.levelNames, this.startedAt)
+    this.match.takeEvents()
+    this.bots = config.bots > 0 ? new BotDriver(this.loader, this.match, config) : null
+    this.bots?.onMap(this.match.getMap())
+    this.http = http.createServer((_req, res) => {
+      res.writeHead(426, { 'content-type': 'text/plain' })
+      res.end('Gravity Defied LAN game server (WebSocket only)\n')
+    })
+    this.wss = new WebSocketServer({ server: this.http, maxPayload: 65536 })
+    this.wss.on('connection', (ws) => this.onConnection(ws))
+  }
+
+  static async start(config: HostConfig, packBytes: Uint8Array, opts: HostedServerOptions = {}): Promise<HostedServer> {
+    const s = new HostedServer(config, packBytes, opts)
+    s.port = await listenFirstFree(s.http, '0.0.0.0')
+    s.beacon.start(() => s.beaconPayload())
+    s.lastTickPerf = performance.now()
+    s.tickTimer = setInterval(() => s.safeTick(), TICK_MS)
+    s.pingTimer = setInterval(() => s.pingAll(), WS_PING_MS)
+    s.log(`hosting "${s.name}" on port ${s.port} (${config.bots} bots, ${config.timeLimitS}s per map)`)
+    s.logMap()
+    return s
+  }
+
+  private log(line: string): void {
+    ;(this.opts.log ?? ((l: string) => console.log(`[gdmp] ${l}`)))(line)
+  }
+
+  private logMap(): void {
+    const m = this.match.getMap()
+    this.log(`map ${m.mapSeq}: ${m.trackName} (level ${m.level}, track ${m.track})`)
+  }
+
+  humans(): number {
+    return this.match.connectedHumans()
+  }
+
+  beaconPayload(): BeaconPayload {
+    const m = this.match.getMap()
+    return {
+      proto: 'gdmp',
+      v: 1,
+      serverId: this.serverId,
+      name: this.name,
+      port: this.port,
+      humans: this.humans(),
+      bots: this.config.bots,
+      maxHumans: MAX_HUMANS,
+      trackName: m.trackName,
+      level: m.level,
+      league: m.league,
+      timeLimitS: this.config.timeLimitS,
+    }
+  }
+
+  private serverInfo(): ServerInfo {
+    return { serverId: this.serverId, name: this.name, timeLimitS: this.config.timeLimitS, maxHumans: MAX_HUMANS, bots: this.config.bots }
+  }
+
+  // --- tick loop ---------------------------------------------------------------
+
+  private safeTick(): void {
+    try {
+      const nowPerf = performance.now()
+      this.tickAccumulator += nowPerf - this.lastTickPerf
+      this.lastTickPerf = nowPerf
+      let ticks = 0
+      while (this.tickAccumulator >= TICK_MS && ticks < MAX_CATCHUP_TICKS) {
+        this.tickAccumulator -= TICK_MS
+        this.tick(Date.now())
+        ticks++
+        if (this.stopped) return
+      }
+      if (this.tickAccumulator > TICK_MS * MAX_CATCHUP_TICKS) this.tickAccumulator = 0
+    } catch (err) {
+      console.error('[gdmp] tick error:', err)
+    }
+  }
+
+  private tick(now: number): void {
+    for (const ev of this.match.update(now)) this.onMatchEvent(ev)
+    this.bots?.tick(now)
+
+    if (now - this.lastGhostsAt >= SNAPSHOT_INTERVAL_MS) {
+      this.lastGhostsAt = now
+      this.broadcastGhosts(now)
+    }
+
+    if (this.match.consumeDirty()) this.standingsDirty = true
+    if (this.standingsDirty && now - this.lastStandingsAt >= STANDINGS_MIN_INTERVAL_MS) {
+      this.standingsDirty = false
+      this.lastStandingsAt = now
+      this.broadcast({ t: 'standings', standings: this.match.standings() })
+    }
+
+    const purged = this.match.purgeHeld(now)
+    if (purged.length > 0) this.broadcastRoster()
+
+    if (this.humans() > 0) {
+      this.lastHumanSeenAt = now
+    } else if (now - this.lastHumanSeenAt >= IDLE_SHUTDOWN_MS) {
+      this.stop('idle')
+    }
+  }
+
+  private onMatchEvent(ev: MatchEvent): void {
+    if (ev.type === 'results') {
+      const w = ev.winner
+      this.log(`results map ${ev.mapSeq}: ${w === null ? 'no winner' : w.kind === 'time' ? `${w.name} (${w.timeCs} cs)` : `${w.name} (${Math.floor((w.progressF16 * 100) / 65536)}%)`}`)
+      this.broadcast({ t: 'results', mapSeq: ev.mapSeq, winner: ev.winner, rows: ev.rows, nextAt: ev.nextAt })
+    } else {
+      this.logMap()
+      this.bots?.onMap(ev.map)
+      this.broadcast({ t: 'map', map: ev.map })
+      this.standingsDirty = true
+    }
+  }
+
+  private broadcastGhosts(now: number): void {
+    const phase = this.match.phase(now)
+    if (phase === 'results') return
+    const frames: GhostFrame[] = []
+    for (const p of this.match.all()) {
+      if (p.lastSnap !== null && now - p.lastSnapAt < GHOST_STALE_MS) {
+        frames.push({ id: p.id, runId: p.lastSnapRunId, at: p.lastSnapAt, s: p.lastSnap })
+      }
+    }
+    if (frames.length === 0) return
+    for (const c of this.conns) {
+      if (c.playerId === null) continue
+      const g = frames.filter((f) => f.id !== c.playerId)
+      if (g.length > 0) this.send(c, { t: 'ghosts', serverNow: now, g })
+    }
+  }
+
+  // --- connections -------------------------------------------------------------
+
+  private onConnection(ws: WebSocket): void {
+    const conn: Conn = { ws, playerId: null, isHost: false, windowStart: Date.now(), windowCount: 0, lastPongAt: Date.now(), helloTimer: null }
+    this.conns.add(conn)
+    conn.helloTimer = setTimeout(() => {
+      if (conn.playerId === null) {
+        this.send(conn, { t: 'error', code: 'badHello', message: 'No hello received' })
+        ws.close(4000, 'no hello')
+      }
+    }, HELLO_TIMEOUT_MS)
+    ws.on('pong', () => {
+      conn.lastPongAt = Date.now()
+    })
+    ws.on('message', (data: RawData, isBinary: boolean) => {
+      try {
+        this.onMessage(conn, data, isBinary)
+      } catch (err) {
+        console.error('[gdmp] message handler error:', err)
+      }
+    })
+    ws.on('close', () => this.onClose(conn))
+    ws.on('error', () => {
+      /* close follows */
+    })
+  }
+
+  private onMessage(conn: Conn, data: RawData, isBinary: boolean): void {
+    const now = Date.now()
+    if (now - conn.windowStart >= 1000) {
+      conn.windowStart = now
+      conn.windowCount = 0
+    }
+    if (++conn.windowCount > RATE_LIMIT_PER_S || isBinary) return
+    const msg = parseC2S(data.toString())
+    if (msg === null) {
+      if (conn.playerId === null) {
+        this.send(conn, { t: 'error', code: 'badHello', message: 'Malformed hello' })
+        conn.ws.close(4000, 'bad hello')
+      }
+      return
+    }
+    if (conn.playerId === null) {
+      if (msg.t !== 'hello') {
+        this.send(conn, { t: 'error', code: 'badHello', message: 'Expected hello' })
+        conn.ws.close(4000, 'bad hello')
+        return
+      }
+      this.onHello(conn, msg, now)
+      return
+    }
+    this.onPlayerMessage(conn, conn.playerId, msg, now)
+  }
+
+  private onHello(conn: Conn, msg: Extract<C2S, { t: 'hello' }>, now: number): void {
+    if (conn.helloTimer !== null) clearTimeout(conn.helloTimer)
+    conn.helloTimer = null
+    if (msg.v !== PROTOCOL_VERSION) {
+      this.send(conn, { t: 'error', code: 'version', message: 'Different game version' })
+      conn.ws.close(4001, 'version')
+      return
+    }
+    // A second socket for the same tab (e.g. a reconnect racing the old close) replaces the first.
+    const existing = this.match.all().find((p) => !p.isBot && p.clientId === msg.clientId && p.connected)
+    if (existing !== undefined) {
+      const old = this.byPlayer.get(existing.id)
+      if (old !== undefined) {
+        old.playerId = null
+        this.byPlayer.delete(existing.id)
+        old.ws.close(4002, 'replaced')
+      }
+      this.match.disconnect(existing.id, now)
+    }
+    let rec = this.match.reattach(msg.clientId)
+    if (rec === null) {
+      if (this.humans() >= MAX_HUMANS) {
+        this.send(conn, { t: 'error', code: 'full', message: 'Server full' })
+        conn.ws.close(4003, 'full')
+        return
+      }
+      const all = this.match.all()
+      rec = this.match.addHuman({
+        clientId: msg.clientId,
+        name: uniqueName(msg.name, all.map((p) => p.name), PLAYER_NAME_MAX),
+        hue: assignHue(all.map((p) => p.hue)),
+      })
+      this.log(`${rec.name} joined`)
+    } else {
+      this.log(`${rec.name} rejoined`)
+    }
+    conn.playerId = rec.id
+    conn.isHost = msg.hostToken !== undefined && msg.hostToken === this.hostToken
+    this.byPlayer.set(rec.id, conn)
+    this.send(conn, {
+      t: 'welcome',
+      v: PROTOCOL_VERSION,
+      playerId: rec.id,
+      isHost: conn.isHost,
+      server: this.serverInfo(),
+      pack: this.pack,
+      roster: this.match.rosterEntries(),
+      map: this.match.getMap(),
+      standings: this.match.standings(),
+      serverNow: now,
+    })
+    this.broadcastRoster()
+  }
+
+  private onPlayerMessage(conn: Conn, id: string, msg: C2S, now: number): void {
+    switch (msg.t) {
+      case 'ping':
+        this.send(conn, { t: 'pong', id: msg.id, clientSentAt: msg.clientSentAt, serverNow: Date.now() })
+        return
+      case 'runStart':
+        this.match.reportRunStart(id, msg.runId)
+        return
+      case 'state':
+        this.match.reportState(id, msg.runId, msg.progressF16, msg.s, now)
+        return
+      case 'crash':
+        this.match.reportCrash(id, msg.runId, msg.progressF16, now)
+        return
+      case 'finish':
+        this.match.reportFinish(id, msg.runId, msg.timeCs, now)
+        return
+      case 'admin':
+        if (conn.isHost && msg.op === 'stop') this.stop('stopped')
+        return
+      case 'bye':
+        conn.ws.close(1000, 'bye')
+        return
+      case 'hello':
+        return
+    }
+  }
+
+  private onClose(conn: Conn): void {
+    if (conn.helloTimer !== null) clearTimeout(conn.helloTimer)
+    this.conns.delete(conn)
+    const id = conn.playerId
+    if (id === null || this.stopped) return
+    if (this.byPlayer.get(id) === conn) this.byPlayer.delete(id)
+    this.match.disconnect(id, Date.now())
+    this.log(`${this.match.get(id)?.name ?? id} left`)
+    this.broadcastRoster()
+  }
+
+  private pingAll(): void {
+    const now = Date.now()
+    for (const c of this.conns) {
+      if (now - c.lastPongAt > WS_DEAD_MS) {
+        c.ws.terminate()
+        continue
+      }
+      try {
+        c.ws.ping()
+      } catch {
+        /* closing */
+      }
+    }
+  }
+
+  private send(conn: Conn, msg: S2C): void {
+    if (conn.ws.readyState === WebSocket.OPEN) conn.ws.send(JSON.stringify(msg))
+  }
+
+  private broadcast(msg: S2C): void {
+    const raw = JSON.stringify(msg)
+    for (const c of this.conns) {
+      if (c.playerId !== null && c.ws.readyState === WebSocket.OPEN) c.ws.send(raw)
+    }
+  }
+
+  private broadcastRoster(): void {
+    this.broadcast({ t: 'roster', roster: this.match.rosterEntries() })
+  }
+
+  // --- lifecycle ---------------------------------------------------------------
+
+  isStopped(): boolean {
+    return this.stopped
+  }
+
+  stop(reason: ClosedReason): void {
+    if (this.stopped) return
+    this.stopped = true
+    this.log(`stopping (${reason})`)
+    const raw = JSON.stringify({ t: 'closed', reason } satisfies S2C)
+    for (const c of this.conns) {
+      try {
+        if (c.ws.readyState === WebSocket.OPEN) c.ws.send(raw)
+        c.ws.close(1001, reason)
+      } catch {
+        /* ignore */
+      }
+    }
+    if (this.tickTimer !== null) clearInterval(this.tickTimer)
+    if (this.pingTimer !== null) clearInterval(this.pingTimer)
+    this.beacon.stop()
+    // Give the close frames a moment to flush before tearing the sockets down.
+    setTimeout(() => {
+      for (const c of this.conns) c.ws.terminate()
+      this.wss.close()
+      this.http.close()
+    }, 200)
+    this.opts.onStopped?.(reason)
+  }
+}
