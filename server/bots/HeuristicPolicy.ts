@@ -1,6 +1,7 @@
 // Terrain-aware controller ported from scripts/verify_career.mjs runBotAttempt (multi.md §10.3).
 import type { GamePhysics } from '../../src/GamePhysics.ts'
 import type { BotPolicy } from '../RiderSim.ts'
+import { STEP_S, type Mimic } from './Mimic.ts'
 import { inspectAhead } from './terrain.ts'
 
 export type BotProfile = {
@@ -63,10 +64,18 @@ export class HeuristicController {
   maxProgressX = -Infinity
   lastProgressCheckX = -Infinity
   stuckTicks = 0
+  /** Front-wheel x on the previous step, for the speed estimate. */
+  prevFx = NaN
+  /** Smoothed speed, world units per second of game time (comparable with the teacher's). */
+  speed = 0
+  /** Sigma-delta residue that turns a blended throttle back into -1 / 0 / +1. */
+  throttleAcc = 0
+  readonly mimic: Mimic | null
 
-  constructor(profile: BotProfile, leadSteps = 7.5) {
+  constructor(profile: BotProfile, leadSteps = 7.5, mimic: Mimic | null = null) {
     this.profile = profile
     this.leadSteps = leadSteps
+    this.mimic = mimic
   }
 
   reset(): void {
@@ -75,6 +84,9 @@ export class HeuristicController {
     this.maxProgressX = -Infinity
     this.lastProgressCheckX = -Infinity
     this.stuckTicks = 0
+    this.prevFx = NaN
+    this.speed = 0
+    this.throttleAcc = 0
   }
 
   copyFrom(o: HeuristicController): void {
@@ -83,6 +95,9 @@ export class HeuristicController {
     this.maxProgressX = o.maxProgressX
     this.lastProgressCheckX = o.lastProgressCheckX
     this.stuckTicks = o.stuckTicks
+    this.prevFx = o.prevFx
+    this.speed = o.speed
+    this.throttleAcc = o.throttleAcc
   }
 
   /** Decides the input for the current step and advances the controller's memory. */
@@ -92,6 +107,8 @@ export class HeuristicController {
     const { fx, fy, rx, ry, vx, pitch } = readPose(p)
     const pitchVel = pitch - this.prevPitch
     this.prevPitch = pitch
+    if (!Number.isNaN(this.prevFx)) this.speed += ((fx - this.prevFx) / STEP_S - this.speed) * 0.3
+    this.prevFx = fx
     if (this.maxProgressX === -Infinity) {
       this.maxProgressX = fx
       this.lastProgressCheckX = fx
@@ -122,6 +139,9 @@ export class HeuristicController {
       targetPitch = Math.max(groundAngle + 0.1, 0.12)
     }
     targetPitch = Math.max(profile.minPitch, Math.min(profile.maxPitch, targetPitch))
+    // Steer toward the teacher: the more this bot has failed here, the more of its pitch it takes.
+    const g = this.mimic?.guide(fx + Math.max(0, this.speed) * STEP_S * 2) ?? null
+    if (g !== null) targetPitch += angleDiff(g.pitch, targetPitch) * g.w
 
     const pitchErr = targetPitch - (pitch + pitchVel * this.leadSteps)
     let lean = 0
@@ -129,9 +149,11 @@ export class HeuristicController {
     else if (pitchErr < -0.04) lean = 1
 
     let throttle = 1
+    // Where the teacher held this pose, its pose is evidence enough: skip the safety rails.
+    const followTeacher = g !== null && g.w > 0.5 && Math.abs(angleDiff(pitch, g.pitch)) < 0.25
     if (inAir) {
       throttle = profile.airThrottle
-    } else {
+    } else if (!followTeacher) {
       if (pitch > 1.22 && pitchVel > 0) {
         throttle = 0
         lean = 1
@@ -147,12 +169,23 @@ export class HeuristicController {
       if (!ahead.hasGap && vx > profile.speedCap) throttle = 0
       if (ahead.hasGap && ahead.distToGap < 12 && ahead.frontSlope < -0.2 && vx > 18) throttle = -1
     }
+    if (g !== null && !inAir && !Number.isNaN(g.speed)) {
+      const err = g.speed - this.speed
+      const copy = err > -1 ? 1 : err > -6 ? 0 : -1
+      const want = throttle * (1 - g.w) + copy * g.w + this.throttleAcc
+      throttle = Math.max(-1, Math.min(1, Math.round(want)))
+      this.throttleAcc = want - throttle
+    }
     if (this.stuckTicks >= 1 && step % 90 < 35) {
       throttle = 1
       lean = step % 90 < 18 ? -1 : 1
     }
     return [throttle, lean]
   }
+}
+
+function angleDiff(a: number, b: number): number {
+  return Math.atan2(Math.sin(a - b), Math.cos(a - b))
 }
 
 export type HumanizeOptions = { delayMs: number; mistakeP: number; rand?: () => number }
@@ -206,9 +239,9 @@ export class HeuristicPolicy implements BotPolicy {
   private readonly controller: HeuristicController
   private readonly humanizer: Humanizer
 
-  constructor(profile: BotProfile, humanize: HumanizeOptions = { delayMs: 0, mistakeP: 0 }) {
+  constructor(profile: BotProfile, humanize: HumanizeOptions = { delayMs: 0, mistakeP: 0 }, mimic: Mimic | null = null) {
     // Look further ahead by the reaction delay so the pitch loop stays stable.
-    this.controller = new HeuristicController(profile, 7.5 + Math.round(humanize.delayMs / 15))
+    this.controller = new HeuristicController(profile, 7.5 + Math.round(humanize.delayMs / 15), mimic)
     this.humanizer = new Humanizer(humanize)
   }
 

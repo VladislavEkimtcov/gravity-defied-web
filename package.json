@@ -24,7 +24,8 @@
     "golden": "node scripts/physics_golden.mjs",
     "server": "node server/dedicated.ts",
     "test": "node --test \"server/**/*.test.ts\"",
-    "bots:ladder": "node scripts/bot_ladder.mjs"
+    "bots:ladder": "node scripts/bot_ladder.mjs",
+    "bots:mimic": "node scripts/bot_mimic.mjs"
   },
   "dependencies": {
     "ws": "^8.23.1"

@@ -11,6 +11,7 @@ import { MpClient, MpConnectError } from './MpClient.ts'
 import { MpRenderer } from './MpRenderer.ts'
 import {
   COUNTDOWN_MS,
+  MAX_INPUT_CHUNK,
   SNAPSHOT_INTERVAL_MS,
   base64ToBytes,
   bytesToBase64,
@@ -61,6 +62,8 @@ export class MpSession {
   private runId = 0
   private lastStateSentAt = 0
   private runVoided = false
+  /** Input bits of the current run not yet sent (one hex digit per physics step). */
+  private pendingInputs = ''
   private unsubscribers: Array<() => void> = []
 
   constructor(deps: MpSessionDeps) {
@@ -236,7 +239,7 @@ export class MpSession {
     if (this.map === null || this.map.mapSeq !== w.map.mapSeq) {
       this.applyMap(w.map)
     } else if (this.state === 'racing') {
-      this.client?.send({ t: 'runStart', runId: this.runId })
+      this.client?.send({ t: 'runStart', runId: this.runId, persp: LevelLoader.isEnabledPerspective ? 1 : 0 })
     }
   }
 
@@ -281,7 +284,21 @@ export class MpSession {
     ++this.runId
     this.runVoided = false
     this.lastStateSentAt = 0
-    this.client?.send({ t: 'runStart', runId: this.runId })
+    this.pendingInputs = ''
+    this.client?.send({ t: 'runStart', runId: this.runId, persp: LevelLoader.isEnabledPerspective ? 1 : 0 })
+  }
+
+  /** Called right before each run physics step with what that step will read (bots learn from it). */
+  recordInput(bits: number): void {
+    if (this.state !== 'racing' || this.runVoided) return
+    this.pendingInputs += bits.toString(16)
+  }
+
+  private takeInputs(): { in?: string } {
+    if (this.pendingInputs.length === 0) return {}
+    const chunk = this.pendingInputs.slice(0, MAX_INPUT_CHUNK)
+    this.pendingInputs = this.pendingInputs.slice(chunk.length)
+    return { in: chunk }
   }
 
   afterPhysics(now: number): void {
@@ -295,17 +312,18 @@ export class MpSession {
       runCs: Math.trunc(micro.gameTimeMs / 10),
       progressF16: gamePhysics.getRunProgressF16(),
       s: gamePhysics.getRenderSnapshot(),
+      ...this.takeInputs(),
     })
   }
 
   onLocalCrash(): void {
     if (this.state !== 'racing' || this.runVoided) return
-    this.client?.send({ t: 'crash', runId: this.runId, progressF16: this.deps.gamePhysics.getRunProgressF16() })
+    this.client?.send({ t: 'crash', runId: this.runId, progressF16: this.deps.gamePhysics.getRunProgressF16(), ...this.takeInputs() })
   }
 
   onLocalFinish(timeCs: number): void {
     if (this.state !== 'racing' || this.runVoided) return
-    this.client?.send({ t: 'finish', runId: this.runId, timeCs: Math.max(0, Math.trunc(timeCs)) })
+    this.client?.send({ t: 'finish', runId: this.runId, timeCs: Math.max(0, Math.trunc(timeCs)), ...this.takeInputs() })
   }
 
   /** The "Finished" goal loop ended: respawn instead of opening the Finished menu. */

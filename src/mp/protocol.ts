@@ -94,10 +94,12 @@ export type PackPayload = { hash: string; b64: string }
 export type C2S =
   | { t: 'hello'; v: number; name: string; clientId: string; hostToken?: string }
   | { t: 'ping'; id: number; clientSentAt: number }
-  | { t: 'runStart'; runId: number }
-  | { t: 'state'; runId: number; runCs: number; progressF16: number; s: GhostSnap }
-  | { t: 'crash'; runId: number; progressF16: number }
-  | { t: 'finish'; runId: number; timeCs: number }
+  /** persp: the rider's perspective setting, which the physics depends on (1 = on). */
+  | { t: 'runStart'; runId: number; persp?: 0 | 1 }
+  /** in: input bits (GamePhysics.getInputBits, one hex digit per physics step) since the last message of this run. */
+  | { t: 'state'; runId: number; runCs: number; progressF16: number; s: GhostSnap; in?: string }
+  | { t: 'crash'; runId: number; progressF16: number; in?: string }
+  | { t: 'finish'; runId: number; timeCs: number; in?: string }
   | { t: 'admin'; op: 'stop' }
   | { t: 'bye' }
 
@@ -255,6 +257,15 @@ export function parseGhostSnap(x: unknown): GhostSnap | null {
 const TIME_CS_MAX = 100 * 60 * 60 * 24
 const RUN_ID_MAX = 1e9
 
+/** Input chunks: hex digits, bounded so a frame stays well inside MAX_C2S_BYTES. */
+export const MAX_INPUT_CHUNK = 4096
+function isInputs(x: unknown): x is string | undefined {
+  return x === undefined || (typeof x === 'string' && x.length <= MAX_INPUT_CHUNK && /^[0-9a-f]*$/.test(x))
+}
+function inputsField(x: string | undefined): { in?: string } {
+  return x === undefined ? {} : { in: x }
+}
+
 export function parseC2S(raw: string): C2S | null {
   const o = parseJson(raw, MAX_C2S_BYTES)
   if (o === null) return null
@@ -274,19 +285,20 @@ export function parseC2S(raw: string): C2S | null {
       return { t: 'ping', id: o.id, clientSentAt: o.clientSentAt }
     case 'runStart':
       if (!isInt(o.runId, 0, RUN_ID_MAX)) return null
-      return { t: 'runStart', runId: o.runId }
+      if (o.persp !== undefined && o.persp !== 0 && o.persp !== 1) return null
+      return { t: 'runStart', runId: o.runId, ...(o.persp !== undefined ? { persp: o.persp } : {}) }
     case 'state': {
-      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.runCs, -1000, TIME_CS_MAX) || !isInt(o.progressF16, 0, 65536)) return null
+      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.runCs, -1000, TIME_CS_MAX) || !isInt(o.progressF16, 0, 65536) || !isInputs(o.in)) return null
       const s = parseGhostSnap(o.s)
       if (s === null) return null
-      return { t: 'state', runId: o.runId, runCs: o.runCs, progressF16: o.progressF16, s }
+      return { t: 'state', runId: o.runId, runCs: o.runCs, progressF16: o.progressF16, s, ...inputsField(o.in) }
     }
     case 'crash':
-      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.progressF16, 0, 65536)) return null
-      return { t: 'crash', runId: o.runId, progressF16: o.progressF16 }
+      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.progressF16, 0, 65536) || !isInputs(o.in)) return null
+      return { t: 'crash', runId: o.runId, progressF16: o.progressF16, ...inputsField(o.in) }
     case 'finish':
-      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.timeCs, 0, TIME_CS_MAX)) return null
-      return { t: 'finish', runId: o.runId, timeCs: o.timeCs }
+      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.timeCs, 0, TIME_CS_MAX) || !isInputs(o.in)) return null
+      return { t: 'finish', runId: o.runId, timeCs: o.timeCs, ...inputsField(o.in) }
     case 'admin':
       return o.op === 'stop' ? { t: 'admin', op: 'stop' } : null
     case 'bye':

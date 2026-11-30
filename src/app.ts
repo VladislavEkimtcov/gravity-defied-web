@@ -196,6 +196,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
         micro.timeMs = Date.now()
       }
 
+      mpSession.recordInput(gamePhysics.getInputBits())
       const var5 = gamePhysics.updatePhysics()
       if (var5 === 3 && micro.crashRestartDeadlineMs === 0) {
         mpSession.onLocalCrash()

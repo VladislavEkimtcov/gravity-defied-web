@@ -141,6 +141,12 @@ Headless server without a browser:
 npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--pack path/to/file.mrg]
 ```
 
+### Bots learn from you
+
+Bots watch the humans. The server records each human run from the position updates it already receives, and keeps the best one on the current track (a finish beats a crash, a faster finish beats a slower one). Whenever a bot crashes or stalls somewhere that run got past, it trusts it a bit more, and most of all on the stretch just before where it failed. Trusted stretches pull the bot's plan toward the pitch and speed you held there. A bot that keeps failing ends up copying you outright, even the demo-AI bot, which otherwise rides its own way. Two things make a bot ease off again. One is beating your time. The other is crashing while copying at a spot it once rode past on its own: that spot gets less trust. Everything resets on each new track, and the host log names the run the bots are studying.
+
+The browser also sends the keys you held at each physics step. The physics is deterministic, so when you finish, the server replays your keys and checks they produce exactly your time. It then works out variants that lift off the throttle or brake briefly near the end. A bot that trusts you completely replays one of these variants and crosses the line about 1% behind you, never ahead: a photo finish every time, until you get faster.
+
 ### Network and firewall
 
 | Port | Protocol | Purpose |
@@ -161,6 +167,7 @@ The launcher serves the page on all network interfaces so other devices can open
 npm test                 # unit + end-to-end server tests (node --test)
 npm run golden           # single-player physics must stay bit-identical
 npm run bots:ladder      # bot skill ladder and CPU budget
+npm run bots:mimic       # weak bots with vs without copying a recorded run
 node scripts/render_mp_icons.mjs   # docs/multiplayer/icons-preview.png
 ```
 

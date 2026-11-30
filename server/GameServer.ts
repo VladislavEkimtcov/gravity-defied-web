@@ -125,6 +125,12 @@ export class HostedServer {
     this.match.takeEvents()
     this.bots = config.bots > 0 ? new BotDriver(this.loader, this.match, config) : null
     this.bots?.onMap(this.match.getMap())
+    if (this.bots !== null) {
+      this.bots.board.onNewTeacher = (t) =>
+        this.log(`bots now studying ${t.name}'s run (${t.finished ? `finished, ${t.timeCs} cs` : `reached x=${Math.round(t.reachX)}`})`)
+      this.bots.onPhotoFinish = (t, o) =>
+        this.log(o.ok ? `bots can replay ${t.name}'s run: photo finish at ${o.photo.plans[0].timeCs} cs vs ${t.timeCs} cs` : `${t.name}'s run cannot be replayed: ${o.reason}`)
+    }
     this.http = http.createServer((_req, res) => {
       res.writeHead(426, { 'content-type': 'text/plain' })
       res.end('Gravity Defied LAN game server (WebSocket only)\n')
@@ -371,15 +377,19 @@ export class HostedServer {
         return
       case 'runStart':
         this.match.reportRunStart(id, msg.runId)
+        this.bots?.observeRunStart(id, this.playerName(id), msg.runId, msg.persp)
         return
       case 'state':
         this.match.reportState(id, msg.runId, msg.progressF16, msg.s, now)
+        if (this.match.phase(now) === 'racing') this.bots?.observeState(id, this.playerName(id), msg.runId, msg.runCs, msg.s, msg.in)
         return
       case 'crash':
         this.match.reportCrash(id, msg.runId, msg.progressF16, now)
+        this.bots?.observeCrash(id, msg.runId, msg.in)
         return
       case 'finish':
-        this.match.reportFinish(id, msg.runId, msg.timeCs, now)
+        if (this.match.reportFinish(id, msg.runId, msg.timeCs, now)) this.bots?.observeFinish(id, msg.runId, msg.timeCs, msg.in)
+        else this.bots?.observeCrash(id, msg.runId, msg.in)
         return
       case 'admin':
         if (conn.isHost && msg.op === 'stop') this.stop('stopped')
@@ -390,6 +400,10 @@ export class HostedServer {
       case 'hello':
         return
     }
+  }
+
+  private playerName(id: string): string {
+    return this.match.get(id)?.name ?? 'someone'
   }
 
   private onClose(conn: Conn): void {

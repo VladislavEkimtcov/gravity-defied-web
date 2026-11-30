@@ -381,6 +381,19 @@ export class GamePhysics {
     }
   }
 
+  /** The held directions as bits (up 1, down 2, left 4, right 8): what updatePhysics() will read. */
+  getInputBits(): number {
+    return (this.isInputUp ? 1 : 0) | (this.isInputDown ? 2 : 0) | (this.isInputLeft ? 4 : 0) | (this.isInputRight ? 8 : 0)
+  }
+
+  /** Sets the held directions from getInputBits() bits (input replay). */
+  setInputBits(bits: number): void {
+    this.isInputUp = (bits & 1) !== 0
+    this.isInputDown = (bits & 2) !== 0
+    this.isInputLeft = (bits & 4) !== 0
+    this.isInputRight = (bits & 8) !== 0
+  }
+
   enableGenerateInputAI(): void {
     this.resetSmth(true)
     this.isGenerateInputAI = true

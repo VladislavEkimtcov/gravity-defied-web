@@ -3,6 +3,7 @@ import { GamePhysics } from '../../src/GamePhysics.ts'
 import type { BotPolicy } from '../RiderSim.ts'
 import type { BotScheduler } from './BotDriver.ts'
 import { HeuristicController, Humanizer, PROFILES, readPose, type Action } from './HeuristicPolicy.ts'
+import { STEP_S, type Mimic } from './Mimic.ts'
 import { inspectAhead } from './terrain.ts'
 
 /** The 9 actions: throttle {+1, 0, -1} × lean {-1, 0, +1}. */
@@ -21,6 +22,7 @@ export type PlannerOptions = {
   temperature: number
   scheduler: BotScheduler | null
   rand?: () => number
+  mimic?: Mimic | null
 }
 
 const CRASH_SCORE = -1e6
@@ -30,8 +32,9 @@ export class PlannerPolicy implements BotPolicy {
   readonly budget: PlannerBudget
   private readonly opts: PlannerOptions
   private readonly rand: () => number
-  private readonly controller = new HeuristicController(PROFILES.attack)
-  private readonly rolloutController = new HeuristicController(PROFILES.attack)
+  private readonly controller: HeuristicController
+  private readonly rolloutController: HeuristicController
+  private readonly mimic: Mimic | null
   private readonly humanizer: Humanizer
   private scratch: GamePhysics | null = null
   private plan: number[] = []
@@ -46,6 +49,9 @@ export class PlannerPolicy implements BotPolicy {
     this.budget = budget
     this.opts = opts
     this.rand = opts.rand ?? Math.random
+    this.mimic = opts.mimic ?? null
+    this.controller = new HeuristicController(PROFILES.attack, 7.5, this.mimic)
+    this.rolloutController = new HeuristicController(PROFILES.attack, 7.5, this.mimic)
     this.humanizer = new Humanizer({ delayMs: opts.delayMs, mistakeP: 0, rand: this.rand })
   }
 
@@ -150,6 +156,8 @@ export class PlannerPolicy implements BotPolicy {
     let prevPitch = start.pitch
     let maxAbsOmega = 0
     let stepIndex = 0
+    let lastFx = start.fx
+    let endSpeed = 0
     for (let d = 0; d < D; d++) {
       let a: Action = plan === null ? [0, 0] : ACTIONS[plan[d]]
       for (let k = 0; k < K; k++) {
@@ -161,6 +169,8 @@ export class PlannerPolicy implements BotPolicy {
         const res = s.updatePhysics()
         stepIndex++
         const pose = readPose(s)
+        endSpeed += ((pose.fx - lastFx) / STEP_S - endSpeed) * 0.3
+        lastFx = pose.fx
         maxAbsOmega = Math.max(maxAbsOmega, Math.abs(pose.pitch - prevPitch))
         prevPitch = pose.pitch
         if (res === 3 || res === 5) return { score: CRASH_SCORE + (pose.fx - start.fx), recorded: pad(recorded, D) }
@@ -178,7 +188,15 @@ export class PlannerPolicy implements BotPolicy {
       pitchRisk = Math.max(0, Math.abs(rel) - 0.55)
       terrainValue = -0.5 * Math.abs(rel - PROFILES.attack.baseRelPitch)
     }
-    const score = end.fx - start.fx + 0.02 * end.vx - 0.5 * maxAbsOmega * 10 - 2 * pitchRisk + terrainValue // ω is per step; ×10 puts it on the scale of Δx
+    // Pull toward the teacher's pose and speed where this bot has learned to trust it.
+    let teacherCost = 0
+    const g = this.mimic?.guide(end.fx) ?? null
+    if (g !== null) {
+      const dp = Math.abs(Math.atan2(Math.sin(end.pitch - g.pitch), Math.cos(end.pitch - g.pitch)))
+      teacherCost = g.w * (6 * dp + (Number.isNaN(g.speed) ? 0 : 0.15 * Math.abs(endSpeed - g.speed)))
+      terrainValue *= 1 - g.w
+    }
+    const score = end.fx - start.fx + 0.02 * end.vx - 0.5 * maxAbsOmega * 10 - 2 * pitchRisk + terrainValue - teacherCost // ω is per step; ×10 puts it on the scale of Δx
     return { score, recorded: pad(recorded, D) }
   }
 }
