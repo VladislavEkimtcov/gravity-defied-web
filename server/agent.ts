@@ -1,5 +1,6 @@
 // Per-launcher control channel for the local browser: discovery relay and hosting (multi.md §6.2).
 import type { IncomingMessage } from 'node:http'
+import { isIP } from 'node:net'
 import type { Duplex } from 'node:stream'
 import { WebSocket, WebSocketServer } from 'ws'
 import {
@@ -38,7 +39,9 @@ export function isAllowedOrigin(origin: string | undefined, host: string | undef
     return false
   }
   if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname === '::1') return true
-  return host !== undefined && originHost === host
+  // Same-host fallback only for IP-literal hosts: a DNS-rebinding page uses a hostname, never a bare IP.
+  const bare = hostname.replace(/^\[|\]$/g, '')
+  return host !== undefined && originHost === host && isIP(bare) !== 0
 }
 
 export function createAgent(): Agent {
@@ -88,6 +91,7 @@ export function createAgent(): Agent {
       clearTimeout(releaseTimer)
       releaseTimer = null
     }
+    if (discovery !== null && !discovery.running) discovery = null
     if (discovery === null) {
       discovery = new DiscoveryListener()
       discovery.on('change', pushServers)

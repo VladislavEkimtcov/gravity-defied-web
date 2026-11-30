@@ -22,6 +22,11 @@ export class DiscoveryListener extends EventEmitter {
   private readonly servers = new Map<string, DiscoveredServer>()
   private locals = localAddresses()
 
+  /** False after a socket error (or stop()); the owner should create a fresh listener. */
+  get running(): boolean {
+    return this.socket !== null
+  }
+
   start(): void {
     if (this.socket !== null) return
     const socket = dgram.createSocket({ type: 'udp4', reuseAddr: true })

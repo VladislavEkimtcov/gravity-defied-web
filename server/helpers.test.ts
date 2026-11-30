@@ -28,3 +28,12 @@ test('formatRunTime matches drawTime m:ss.cc', () => {
   assert.equal(formatClock(0), '0:00')
   assert.equal(formatPercent(57017), '87%')
 })
+
+test('isAllowedOrigin: loopback and same-host IP literals only (no DNS-rebinding)', async () => {
+  const { isAllowedOrigin } = await import('./agent.ts')
+  assert.equal(isAllowedOrigin('http://localhost:5173', 'localhost:5173'), true)
+  assert.equal(isAllowedOrigin('http://192.168.1.5:5173', '192.168.1.5:5173'), true)
+  assert.equal(isAllowedOrigin('http://evil.example:5173', 'evil.example:5173'), false)
+  assert.equal(isAllowedOrigin('http://192.168.1.5:5173', '10.0.0.1:5173'), false)
+  assert.equal(isAllowedOrigin(undefined, 'localhost'), false)
+})

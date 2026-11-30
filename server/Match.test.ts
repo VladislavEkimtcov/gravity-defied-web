@@ -31,11 +31,11 @@ test('update emits results once, then the next map in career order', () => {
   const m = new Match(cfg(), NAMES, 0)
   m.takeEvents()
   const map = m.getMap()
-  assert.deepEqual(m.update(map.endsAt - 1), [])
-  const ev = m.update(map.endsAt)
+  assert.deepEqual(m.update(map.endsAt + FINISH_GRACE_MS - 1), [])
+  const ev = m.update(map.endsAt + FINISH_GRACE_MS)
   assert.equal(ev.length, 1)
   assert.equal(ev[0].type, 'results')
-  assert.deepEqual(m.update(map.endsAt + 5), [])
+  assert.deepEqual(m.update(map.endsAt + FINISH_GRACE_MS + 5), [])
   const ev2 = m.update(map.resultsUntil)
   assert.equal(ev2.length, 1)
   assert.equal(ev2[0].type, 'map')
@@ -93,7 +93,7 @@ test('winner by time vs distance vs no winner in the results event', () => {
   const run = (setup: (m: Match, s: number) => void) => {
     const m = new Match(cfg(), NAMES, 0)
     setup(m, m.getMap().startsAt)
-    const ev = m.update(m.getMap().endsAt).find((e) => e.type === 'results')
+    const ev = m.update(m.getMap().endsAt + FINISH_GRACE_MS).find((e) => e.type === 'results')
     assert.ok(ev && ev.type === 'results')
     return ev.winner
   }
@@ -146,6 +146,18 @@ test('finish grace window', () => {
   assert.ok(m.reportFinish(p.id, 0, 5000, e + FINISH_GRACE_MS))
   assert.equal(m.reportFinish(q.id, 0, 4000, e + FINISH_GRACE_MS + 1), false)
   assert.equal(m.reportFinish(q.id, 0, 4000, 10), false, 'before the start')
+})
+
+test('reattach forgets run counters so a reloaded tab (runId restarting at 0) is accepted', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const p = m.addHuman({ clientId: 'tab1', name: 'X', hue: 1 })
+  m.reportFinish(p.id, 5, 900, s + 5)
+  m.disconnect(p.id, s + 10)
+  m.reattach('tab1')
+  m.reportRunStart(p.id, 0)
+  assert.ok(m.reportFinish(p.id, 0, 800, s + 30))
+  assert.equal(m.reattach('tab1'), null)
 })
 
 test('reconnect hold keeps bests; purge drops them after the hold', () => {

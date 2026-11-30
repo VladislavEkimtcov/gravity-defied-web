@@ -203,7 +203,7 @@ export class MpSession {
 
   private enter(w: Welcome): void {
     const { levelLoader, gamePhysics, gameCanvas, menuManager } = this.deps
-    this.spState = menuManager.captureSpState()
+    this.spState ??= menuManager.captureSpState() // keep the original single-player state when re-entering after a server swap
     if (w.pack.hash !== LevelLoader.hashPack(levelLoader.getPackBytes())) {
       const bytes = base64ToBytes(w.pack.b64)
       levelLoader.loadFromBuffer(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer)
@@ -223,6 +223,11 @@ export class MpSession {
   }
 
   private onReconnected(w: Welcome): void {
+    // A different server (or pack) on the same address is a new match, not a continuation.
+    if (this.server !== null && (w.server.serverId !== this.server.serverId || w.pack.hash !== LevelLoader.hashPack(this.deps.levelLoader.getPackBytes()))) {
+      this.enter(w)
+      return
+    }
     this.playerId = w.playerId
     this.hostFlag = w.isHost
     this.server = w.server

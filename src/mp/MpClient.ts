@@ -122,14 +122,21 @@ export class MpClient {
         if (msg.t === 'closed') this.serverClosed = true
         this.emit(msg.t, msg as never)
       }
-      ws.onclose = () => {
+      ws.onclose = (ev) => {
         clearTimeout(timer)
+        // 4002: another socket with our clientId took over; reconnecting would just fight it.
+        const replaced = ev.code === 4002 && welcomed
         if (!welcomed) {
           reject(new MpConnectError('connect', 'Could not connect'))
           return
         }
         if (this.ws === ws) this.ws = null
         this.stopPings()
+        if (replaced && !this.closedByUs) {
+          this.serverClosed = true
+          this.emit('lost', { reason: 'Replaced by another tab' })
+          return
+        }
         if (!this.closedByUs && !this.serverClosed) void this.reconnect()
       }
       ws.onerror = () => {

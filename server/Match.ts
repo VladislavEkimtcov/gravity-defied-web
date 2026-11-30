@@ -100,7 +100,8 @@ export class Match {
 
   /** Advances the clock; returns the events to broadcast (in order). */
   update(now: number): MatchEvent[] {
-    if (now >= this.map.endsAt && this.resultsEmittedFor !== this.map.mapSeq) {
+    // Wait out the finish grace so a finish accepted just after endsAt is in the broadcast standings.
+    if (now >= this.map.endsAt + FINISH_GRACE_MS && this.resultsEmittedFor !== this.map.mapSeq) {
       this.resultsEmittedFor = this.map.mapSeq
       const s = this.standings()
       this.pendingEvents.push({ type: 'results', mapSeq: this.map.mapSeq, winner: s.leader, rows: s.rows, nextAt: this.map.resultsUntil })
@@ -186,6 +187,10 @@ export class Match {
       if (!p.isBot && p.clientId === clientId && !p.connected) {
         p.connected = true
         p.disconnectedAt = 0
+        // A reloaded tab keeps its clientId but restarts runId at 0; forget the old run counters.
+        p.currentRunId = -1
+        p.finishedRunId = -1
+        p.lastSnapRunId = -1
         return p
       }
     }
