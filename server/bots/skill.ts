@@ -1,13 +1,17 @@
-// Bot skill spectrum (multi.md §10.2).
+// Bot skill spectrum (multi.md §10.2): demo AI (0) → heuristic → physics-model planner (1).
 import type { BotPolicy } from '../RiderSim.ts'
 import type { BotScheduler } from './BotDriver.ts'
+import { HeuristicPolicy, PROFILES, type BotProfile } from './HeuristicPolicy.ts'
+import { PlannerPolicy, type PlannerBudget } from './PlannerPolicy.ts'
 import { SimplePolicy } from './SimplePolicy.ts'
 
-/** Stratified skills in [0.02, 0.98], one per bot, shuffled. */
+const lerp = (a: number, b: number, t: number) => a + (b - a) * Math.max(0, Math.min(1, t))
+
+/** Stratified skills in [0.02, 0.98], one per bot, shuffled; with one bot it lands near 0.5. */
 export function assignSkills(n: number, rand: () => number = Math.random): number[] {
   const out: number[] = []
   for (let i = 0; i < n; i++) {
-    const jitter = ((rand() * 0.6 - 0.3) / n)
+    const jitter = (rand() * 0.6 - 0.3) / n
     out.push(Math.max(0.02, Math.min(0.98, (i + 0.5) / n + jitter)))
   }
   for (let i = out.length - 1; i > 0; i--) {
@@ -17,8 +21,27 @@ export function assignSkills(n: number, rand: () => number = Math.random): numbe
   return out
 }
 
-export function policyFor(skill: number, scheduler: BotScheduler): BotPolicy {
-  void skill
-  void scheduler
-  return new SimplePolicy()
+/**
+ * Mid-tier bots all use the robust `attack` profile; skill comes from the speed cap and rare
+ * mistakes. Measured with the bot ladder: blending steady → flow → attack numerically stalls
+ * early on many tracks, and any reaction delay destabilises this bang-bang pitch controller,
+ * making it weaker than the s = 0 demo AI.
+ */
+export function heuristicProfile(t: number): BotProfile {
+  return { ...PROFILES.attack, speedCap: lerp(40, 75, t) }
+}
+
+export function plannerBudget(s: number): PlannerBudget {
+  const t = (s - 0.65) / 0.35
+  return { N: Math.round(lerp(4, 16, t)), D: s < 0.8 ? 4 : 6, K: 6 }
+}
+
+export function policyFor(skill: number, scheduler: BotScheduler | null, rand: () => number = Math.random): BotPolicy {
+  if (skill < 0.2) return new SimplePolicy()
+  if (skill < 0.65) {
+    const t = (skill - 0.2) / 0.45
+    return new HeuristicPolicy(heuristicProfile(t), { delayMs: 0, mistakeP: lerp(0.012, 0, t), rand })
+  }
+  const t = (skill - 0.65) / 0.35
+  return new PlannerPolicy(plannerBudget(skill), { delayMs: lerp(60, 0, t), temperature: lerp(0.5, 0, t), scheduler, rand })
 }

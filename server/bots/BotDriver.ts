@@ -24,8 +24,9 @@ export class BotScheduler {
     this.spentMs = 0
   }
 
-  canPlan(): boolean {
-    return this.spentMs < this.budgetMs
+  /** A replan may start if its estimated cost fits; the first one in a tick always may. */
+  canPlan(estimateMs = 0): boolean {
+    return this.spentMs === 0 || this.spentMs + estimateMs <= this.budgetMs
   }
 
   spend(ms: number): void {

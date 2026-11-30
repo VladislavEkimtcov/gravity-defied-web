@@ -591,6 +591,12 @@ export class GamePhysics {
 
         if (var5 === 0) {
           var4 = (var3 + var4) >> 1
+          if (var4 <= var3) {
+            // The sub-step bisected to zero: a zero step leaves the state unchanged, so the
+            // original loop would spin forever (seen with a crashed bike embedded in the track).
+            // Treat it as the rider going down; the caller then respawns as after any crash.
+            return 5
+          }
           continue
         }
 
@@ -1369,6 +1375,10 @@ export class GamePhysics {
     this.isInputRight = src.isInputRight
     this.isGenerateInputAI = src.isGenerateInputAI
     this.cursor.copyFrom(src.cursor)
+  }
+
+  getLevelLoader(): LevelLoader {
+    return this.levelLoader
   }
 
   /** Current simulation state of bike part `i` (what `index01` points at). */
