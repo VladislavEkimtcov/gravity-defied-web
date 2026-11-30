@@ -22,6 +22,11 @@ export class FileStream {
     return new FileStream(buffer)
   }
 
+  /** The backing bytes of the whole stream. */
+  getBytes(): Uint8Array {
+    return this.bytes
+  }
+
   isOpen(): boolean {
     return true
   }

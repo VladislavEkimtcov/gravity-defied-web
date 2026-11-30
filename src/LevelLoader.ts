@@ -1,5 +1,6 @@
 import { INT_MAX, INT_MIN, abs, divideF16, multiplyF16 } from './cpp.ts'
-import { GameCanvas } from './GameCanvas.ts'
+import { CollisionCursor } from './CollisionCursor.ts'
+import type { GameCanvas } from './GameCanvas.ts'
 import { GameLevel } from './GameLevel.ts'
 import { GamePhysics } from './GamePhysics.ts'
 import { themeManager } from './ThemeManager.ts'
@@ -18,13 +19,12 @@ export class LevelLoader {
   private edgeNormalsF16: number[][] = []
   private readonly outerCollisionRadiusSqByShape = [0, 0, 0]
   private readonly innerCollisionRadiusSqByShape = [0, 0, 0]
-  private static levelOffsetInFile: number[][] = [[], [], []]
+  private levelOffsetInFile: number[][] = [[], [], []]
   private edgeNormalsCapacity = 0
-  private static visibleStartPointIndex = 0
-  private static visibleEndPointIndex = 0
-  private static visibleStartPointX = 0
-  private static visibleEndPointX = 0
   private levelFileStream: FileStream
+
+  /** Collision window used by the primary (player) physics; also drives shadow projection. */
+  readonly defaultCursor = new CollisionCursor(true)
 
   gameLevel: GameLevel | null = null
   currentLeagueIndex = 0
@@ -56,7 +56,7 @@ export class LevelLoader {
 
   private loadLevels(): void {
     const { offsets, names } = this.parseTrackDirectory(this.levelFileStream)
-    LevelLoader.levelOffsetInFile = offsets
+    this.levelOffsetInFile = offsets
     this.levelNames = names
   }
 
@@ -151,11 +151,26 @@ export class LevelLoader {
     }
 
     this.levelFileStream = tempStream
-    LevelLoader.levelOffsetInFile = offsets
+    this.levelOffsetInFile = offsets
     this.levelNames = names
     this.currentLeagueIndex = 0
     this.currentTrackIndex = -1
     this.loadNextLevel()
+  }
+
+  /** Raw bytes of the active level pack. */
+  getPackBytes(): Uint8Array {
+    return this.levelFileStream.getBytes()
+  }
+
+  /** FNV-1a 32-bit hex of a pack (same algorithm as MenuManager.hashString, over bytes). */
+  static hashPack(bytes: Uint8Array): string {
+    let hash = 0x811c9dc5
+    for (let i = 0; i < bytes.length; ++i) {
+      hash ^= bytes[i]
+      hash = Math.imul(hash, 0x01000193)
+    }
+    return (hash >>> 0).toString(16)
   }
 
   getTrackCount(level: number): number {
@@ -182,7 +197,7 @@ export class LevelLoader {
   }
 
   readLevelFromArchive(var1: number, var2: number): void {
-    this.levelFileStream.setPos(LevelLoader.levelOffsetInFile[var1 - 1][var2 - 1])
+    this.levelFileStream.setPos(this.levelOffsetInFile[var1 - 1][var2 - 1])
     if (this.gameLevel === null) {
       this.gameLevel = new GameLevel()
     }
@@ -242,10 +257,11 @@ export class LevelLoader {
       }
     }
 
-    LevelLoader.visibleStartPointIndex = 0
-    LevelLoader.visibleEndPointIndex = 0
-    LevelLoader.visibleStartPointX = gameLevel.pointPositions[LevelLoader.visibleStartPointIndex][0]
-    LevelLoader.visibleEndPointX = gameLevel.pointPositions[LevelLoader.visibleEndPointIndex][0]
+    const cursor = this.defaultCursor
+    cursor.startIndex = 0
+    cursor.endIndex = 0
+    cursor.startX = gameLevel.pointPositions[cursor.startIndex][0]
+    cursor.endX = gameLevel.pointPositions[cursor.endIndex][0]
 
     for (let var3 = 0; var3 < var2; ++var3) {
       const var4 = gameLevel.pointPositions[(var3 + 1) % var2][0] - gameLevel.pointPositions[var3][0]
@@ -269,10 +285,7 @@ export class LevelLoader {
       }
     }
 
-    LevelLoader.visibleStartPointIndex = 0
-    LevelLoader.visibleEndPointIndex = 0
-    LevelLoader.visibleStartPointX = 0
-    LevelLoader.visibleEndPointX = 0
+    cursor.reset()
   }
 
   setMinMaxX(minX: number, maxX: number): void {
@@ -307,48 +320,51 @@ export class LevelLoader {
     this.gameLevel.renderTrackNearestGreenLine(canvas)
   }
 
-  updateVisiblePointRange(var1: number, var2: number, var3: number): void {
+  updateVisiblePointRange(var1: number, var2: number, var3: number, cursor: CollisionCursor = this.defaultCursor): void {
     if (this.gameLevel === null) {
       return
     }
 
-    this.gameLevel.setShadowProjectionState((var1 + 98304) >> 1, (var2 - 98304) >> 1, var3 >> 1)
+    if (cursor.updatesShadow) {
+      this.gameLevel.setShadowProjectionState((var1 + 98304) >> 1, (var2 - 98304) >> 1, var3 >> 1)
+    }
     var2 >>= 1
     var1 >>= 1
 
-    LevelLoader.visibleEndPointIndex = LevelLoader.visibleEndPointIndex < this.gameLevel.pointsCount - 1 ? LevelLoader.visibleEndPointIndex : this.gameLevel.pointsCount - 1
-    LevelLoader.visibleStartPointIndex = LevelLoader.visibleStartPointIndex < 0 ? 0 : LevelLoader.visibleStartPointIndex
+    const pts = this.gameLevel.pointPositions
+    const count = this.gameLevel.pointsCount
+    cursor.endIndex = cursor.endIndex < count - 1 ? cursor.endIndex : count - 1
+    cursor.startIndex = cursor.startIndex < 0 ? 0 : cursor.startIndex
 
-    if (var2 > LevelLoader.visibleEndPointX) {
-      while (LevelLoader.visibleEndPointIndex < this.gameLevel.pointsCount - 1 && var2 > this.gameLevel.pointPositions[++LevelLoader.visibleEndPointIndex][0]) {
+    if (var2 > cursor.endX) {
+      while (cursor.endIndex < count - 1 && var2 > pts[++cursor.endIndex][0]) {
         /* advance visible end index */
       }
-    } else if (var1 < LevelLoader.visibleStartPointX) {
-      while (LevelLoader.visibleStartPointIndex > 0 && var1 < this.gameLevel.pointPositions[--LevelLoader.visibleStartPointIndex][0]) {
+    } else if (var1 < cursor.startX) {
+      while (cursor.startIndex > 0 && var1 < pts[--cursor.startIndex][0]) {
         /* rewind visible start index */
       }
     } else {
-      while (LevelLoader.visibleStartPointIndex < this.gameLevel.pointsCount && var1 > this.gameLevel.pointPositions[++LevelLoader.visibleStartPointIndex][0]) {
+      while (cursor.startIndex < count && var1 > pts[++cursor.startIndex][0]) {
         /* advance visible start index */
       }
 
-      if (LevelLoader.visibleStartPointIndex > 0) {
-        --LevelLoader.visibleStartPointIndex
+      if (cursor.startIndex > 0) {
+        --cursor.startIndex
       }
 
-      while (LevelLoader.visibleEndPointIndex > 0 && var2 < this.gameLevel.pointPositions[--LevelLoader.visibleEndPointIndex][0]) {
+      while (cursor.endIndex > 0 && var2 < pts[--cursor.endIndex][0]) {
         /* rewind visible end index */
       }
 
-      LevelLoader.visibleEndPointIndex =
-        LevelLoader.visibleEndPointIndex + 1 < this.gameLevel.pointsCount - 1 ? LevelLoader.visibleEndPointIndex + 1 : this.gameLevel.pointsCount - 1
+      cursor.endIndex = cursor.endIndex + 1 < count - 1 ? cursor.endIndex + 1 : count - 1
     }
 
-    LevelLoader.visibleStartPointX = this.gameLevel.pointPositions[LevelLoader.visibleStartPointIndex][0]
-    LevelLoader.visibleEndPointX = this.gameLevel.pointPositions[LevelLoader.visibleEndPointIndex][0]
+    cursor.startX = pts[cursor.startIndex][0]
+    cursor.endX = pts[cursor.endIndex][0]
   }
 
-  detectCollision(var1: TimerOrMotoPartOrMenuElem, var2: number): number {
+  detectCollision(var1: TimerOrMotoPartOrMenuElem, var2: number, cursor: CollisionCursor = this.defaultCursor): number {
     if (this.gameLevel === null) {
       return 2
     }
@@ -365,7 +381,7 @@ export class LevelLoader {
     let var20 = 0
     let var21 = 0
 
-    for (let var22 = LevelLoader.visibleStartPointIndex; var22 < LevelLoader.visibleEndPointIndex; ++var22) {
+    for (let var22 = cursor.startIndex; var22 < cursor.endIndex; ++var22) {
       const var4 = this.gameLevel.pointPositions[var22][0]
       const var5 = this.gameLevel.pointPositions[var22][1]
       const var6 = this.gameLevel.pointPositions[var22 + 1][0]

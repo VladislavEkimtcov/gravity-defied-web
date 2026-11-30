@@ -1,5 +1,5 @@
 import { abs, divideF16, multiplyF16 } from './cpp.ts'
-import { GameCanvas } from './GameCanvas.ts'
+import type { GameCanvas } from './GameCanvas.ts'
 import { GamePhysics } from './GamePhysics.ts'
 import { LevelLoader } from './LevelLoader.ts'
 import { themeManager } from './ThemeManager.ts'
@@ -71,6 +71,43 @@ export class GameLevel {
     const var3 = this.pointPositions[this.finishFlagPoint][0] - this.pointPositions[this.startFlagPoint][0]
 
     return abs(var3) >= 3 && var2 <= var3 ? divideF16(var2, var3) : 65536
+  }
+
+  /** Level x (F16, level units) of a progress value between the start and finish flags. */
+  progressToLevelX(progressF16: number): number {
+    const x0 = this.pointPositions[this.startFlagPoint][0]
+    const x1 = this.pointPositions[this.finishFlagPoint][0]
+    return x0 + multiplyF16(progressF16, x1 - x0)
+  }
+
+  /** Track surface y (near line) at a level x, linearly interpolated and clamped to the ends. */
+  surfaceYAtLevelX(x: number): number {
+    const pts = this.pointPositions
+    const n = this.pointsCount
+    if (n === 0) {
+      return 0
+    }
+    if (x <= pts[0][0]) {
+      return pts[0][1]
+    }
+    if (x >= pts[n - 1][0]) {
+      return pts[n - 1][1]
+    }
+    let lo = 0
+    let hi = n - 1
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1
+      if (pts[mid][0] <= x) {
+        lo = mid
+      } else {
+        hi = mid
+      }
+    }
+    const dx = pts[hi][0] - pts[lo][0]
+    if (dx <= 0) {
+      return pts[lo][1]
+    }
+    return Math.round(pts[lo][1] + ((pts[hi][1] - pts[lo][1]) * (x - pts[lo][0])) / dx)
   }
 
   setMinMaxX(minX: number, maxX: number): void {

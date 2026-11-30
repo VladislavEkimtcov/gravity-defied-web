@@ -4,8 +4,24 @@ import { Micro } from './Micro.ts'
 import { TimerOrMotoPartOrMenuElem } from './TimerOrMotoPartOrMenuElem.ts'
 import { class_10 } from './class_10.ts'
 import { abs, divideF16, multiplyF16 } from './cpp.ts'
-import { GameCanvas } from './GameCanvas.ts'
+import { CollisionCursor } from './CollisionCursor.ts'
+import { FlagAnimation } from './FlagAnimation.ts'
+import type { GameCanvas } from './GameCanvas.ts'
 import { themeManager } from './ThemeManager.ts'
+import { PERSPECTIVE_Y_OFFSET_F16, type GhostSnap } from './mp/protocol.ts'
+
+/**
+ * - `primary`: the player's bike. Uses the loader's default collision cursor, advances the
+ *   flag animation and updates level shadows (the original behaviour).
+ * - `sim`: bots and planner scratch copies. Own cursor, no shadow or flag side effects.
+ * - `puppet`: ghost renderer. Never simulated; same restrictions as `sim`.
+ */
+export type PhysicsRole = 'primary' | 'sim' | 'puppet'
+
+export type RenderHooks = {
+  beforeLocalBike?(): void
+  afterForeground?(): void
+}
 
 function max3(a: number, b: number, c: number): number {
   return Math.max(a, b, c)
@@ -73,6 +89,9 @@ export class GamePhysics {
   static motoParam8 = 0
   static motoParam9 = 0
 
+  readonly role: PhysicsRole
+  readonly cursor: CollisionCursor
+
   bikeParts: class_10[] = []
   unusedFlag41 = false
   mode = 0
@@ -82,7 +101,9 @@ export class GamePhysics {
   isTrackFinished = false
   isGenerateInputAI = false
 
-  constructor(levelLoader: LevelLoader) {
+  constructor(levelLoader: LevelLoader, role: PhysicsRole = 'primary') {
+    this.role = role
+    this.cursor = role === 'primary' ? levelLoader.defaultCursor : new CollisionCursor(false)
     void this.leanStepF16
     void this.unusedFlag42
     void this.unusedCounter44
@@ -209,10 +230,14 @@ export class GamePhysics {
     this.isGenerateInputAI = false
     this.unusedFlag41 = false
     this.unusedFlag42 = false
-    this.levelLoader.gameLevel?.setShadowProjectionRange(
-      this.bikeParts[2].motoComponents[5].xF16 + 98304 - GamePhysics.const175_1_half[0],
-      this.bikeParts[1].motoComponents[5].xF16 - 98304 + GamePhysics.const175_1_half[0],
-    )
+    if (this.role === 'primary') {
+      this.levelLoader.gameLevel?.setShadowProjectionRange(
+        this.bikeParts[2].motoComponents[5].xF16 + 98304 - GamePhysics.const175_1_half[0],
+        this.bikeParts[1].motoComponents[5].xF16 - 98304 + GamePhysics.const175_1_half[0],
+      )
+    } else {
+      this.cursor.reset()
+    }
   }
 
   applyPerspectiveOffset(var1: boolean): void {
@@ -523,7 +548,9 @@ export class GamePhysics {
       this.setInputFromAI()
     }
 
-    GameCanvas.advanceFlagAnimation()
+    if (this.role === 'primary') {
+      FlagAnimation.advance()
+    }
     this.updateBikeControl()
     const var1 = this.solvePhysicsStep(GamePhysics.physicsStepCount)
     if (var1 !== 5 && !this.isRiderDown) {
@@ -759,7 +786,7 @@ export class GamePhysics {
     let var2 = 2
     const var4 = max3(this.bikeParts[1].motoComponents[var1].xF16, this.bikeParts[2].motoComponents[var1].xF16, this.bikeParts[5].motoComponents[var1].xF16)
     const var5 = min3(this.bikeParts[1].motoComponents[var1].xF16, this.bikeParts[2].motoComponents[var1].xF16, this.bikeParts[5].motoComponents[var1].xF16)
-    this.levelLoader.updateVisiblePointRange(var5 - GamePhysics.const175_1_half[0], var4 + GamePhysics.const175_1_half[0], this.bikeParts[5].motoComponents[var1].yF16)
+    this.levelLoader.updateVisiblePointRange(var5 - GamePhysics.const175_1_half[0], var4 + GamePhysics.const175_1_half[0], this.bikeParts[5].motoComponents[var1].yF16, this.cursor)
     let var6 = this.bikeParts[1].motoComponents[var1].xF16 - this.bikeParts[2].motoComponents[var1].xF16
     const var7 = this.bikeParts[1].motoComponents[var1].yF16 - this.bikeParts[2].motoComponents[var1].yF16
     const var8 = GamePhysics.getSmthLikeMaxAbs(var6, var7)
@@ -775,7 +802,7 @@ export class GamePhysics {
           var3.yF16 += var10
         }
 
-        const var12 = this.levelLoader.detectCollision(var3, this.bikeParts[var11].collisionShapeIndex)
+        const var12 = this.levelLoader.detectCollision(var3, this.bikeParts[var11].collisionShapeIndex, this.cursor)
         if (var11 === 0) {
           var3.xF16 -= var9
           var3.yF16 -= var10
@@ -1222,18 +1249,9 @@ export class GamePhysics {
     gameCanvas.drawLineF16(var27, var28, var29, var30)
   }
 
-  renderGame(gameCanvas: GameCanvas): void {
+  renderGame(gameCanvas: GameCanvas, hooks?: RenderHooks): void {
     gameCanvas.clearScreenWithWhite()
-    let xxF16 = this.motoComponents[3].xF16 - this.motoComponents[4].xF16
-    let yyF16 = this.motoComponents[3].yF16 - this.motoComponents[4].yF16
-    const maxAbs = GamePhysics.getSmthLikeMaxAbs(xxF16, yyF16)
-    if (maxAbs !== 0) {
-      xxF16 = divideF16(xxF16, maxAbs)
-      yyF16 = divideF16(yyF16, maxAbs)
-    }
-
-    const var5 = -yyF16
-    if (this.isCrashed) {
+    if (this.isCrashed && this.role === 'primary') {
       let var8 = this.motoComponents[4].xF16
       let var7 = this.motoComponents[3].xF16
       if (var7 >= var8) {
@@ -1248,6 +1266,23 @@ export class GamePhysics {
       this.levelLoader.renderLevel3D(gameCanvas, this.motoComponents[0].xF16, this.motoComponents[0].yF16)
     }
 
+    hooks?.beforeLocalBike?.()
+    this.renderBikeOnly(gameCanvas)
+    this.levelLoader.renderTrackNearestLine(gameCanvas)
+    hooks?.afterForeground?.()
+  }
+
+  /** Draws only the bike and rider (no clear, level, nearest line or shadow side effects). */
+  renderBikeOnly(gameCanvas: GameCanvas): void {
+    let xxF16 = this.motoComponents[3].xF16 - this.motoComponents[4].xF16
+    let yyF16 = this.motoComponents[3].yF16 - this.motoComponents[4].yF16
+    const maxAbs = GamePhysics.getSmthLikeMaxAbs(xxF16, yyF16)
+    if (maxAbs !== 0) {
+      xxF16 = divideF16(xxF16, maxAbs)
+      yyF16 = divideF16(yyF16, maxAbs)
+    }
+
+    const var5 = -yyF16
     if (this.isRenderMotoWithSprites) {
       this.renderEngine(gameCanvas, xxF16, yyF16)
     }
@@ -1278,7 +1313,120 @@ export class GamePhysics {
     if (!this.isRenderMotoWithSprites) {
       this.renderMotoAsLines(gameCanvas, xxF16, yyF16, var5, xxF16)
     }
+  }
 
-    this.levelLoader.renderTrackNearestLine(gameCanvas)
+  // ---------------------------------------------------------------------------
+  // Multiplayer / headless helpers (multi.md §4.3)
+  // ---------------------------------------------------------------------------
+
+  /** Copies everything the simulation mutates from `src`, without allocating. */
+  copyStateFrom(src: GamePhysics): void {
+    for (let i = 0; i < 6; ++i) {
+      const d = this.bikeParts[i]
+      const o = src.bikeParts[i]
+      d.collisionRadiusF16 = o.collisionRadiusF16
+      d.collisionShapeIndex = o.collisionShapeIndex
+      d.inverseMassF16 = o.inverseMassF16
+      d.angularForceFactorF16 = o.angularForceFactorF16
+      for (let k = 0; k < 6; ++k) {
+        const dc = d.motoComponents[k]
+        const oc = o.motoComponents[k]
+        dc.xF16 = oc.xF16
+        dc.yF16 = oc.yF16
+        dc.angleF16 = oc.angleF16
+        dc.velocityXF16 = oc.velocityXF16
+        dc.velocityYF16 = oc.velocityYF16
+        dc.angularVelocityF16 = oc.angularVelocityF16
+        dc.forceXF16 = oc.forceXF16
+        dc.forceYF16 = oc.forceYF16
+        dc.torqueF16 = oc.torqueF16
+      }
+    }
+    for (let i = 0; i < 10; ++i) {
+      this.constraints[i].xF16 = src.constraints[i].xF16
+      this.constraints[i].yF16 = src.constraints[i].yF16
+      this.constraints[i].angleF16 = src.constraints[i].angleF16
+    }
+    this.wheelTorqueF16 = src.wheelTorqueF16
+    this.rotationSpeedF16 = src.rotationSpeedF16
+    this.isCrashed = src.isCrashed
+    this.isRiderDown = src.isRiderDown
+    this.riderPoseBlendF16 = src.riderPoseBlendF16
+    this.finishTriggerLatched = src.finishTriggerLatched
+    this.isTrackFinished = src.isTrackFinished
+    this.index01 = src.index01
+    this.index10 = src.index10
+    this.collisionBodyIndex = src.collisionBodyIndex
+    this.collisionNormalXF16 = src.collisionNormalXF16
+    this.collisionNormalYF16 = src.collisionNormalYF16
+    this.isInputAcceleration = src.isInputAcceleration
+    this.isInputBreak = src.isInputBreak
+    this.isInputBack = src.isInputBack
+    this.isInputForward = src.isInputForward
+    this.isInputUp = src.isInputUp
+    this.isInputDown = src.isInputDown
+    this.isInputLeft = src.isInputLeft
+    this.isInputRight = src.isInputRight
+    this.isGenerateInputAI = src.isGenerateInputAI
+    this.cursor.copyFrom(src.cursor)
+  }
+
+  /** Current simulation state of bike part `i` (what `index01` points at). */
+  getSimPart(i: number): TimerOrMotoPartOrMenuElem {
+    return this.bikeParts[i].motoComponents[this.index01]
+  }
+
+  isBikeCrashed(): boolean {
+    return this.isCrashed
+  }
+
+  private perspOffset(): number {
+    return LevelLoader.isEnabledPerspective ? PERSPECTIVE_Y_OFFSET_F16 : 0
+  }
+
+  /** Perspective-free snapshot of the render state. Call after syncRenderStateFromSimulation(). */
+  getRenderSnapshot(): GhostSnap {
+    const off = this.perspOffset()
+    const p = new Array<number>(12)
+    for (let i = 0; i < 6; ++i) {
+      const c = this.bikeParts[i].motoComponents[5]
+      p[i * 2] = c.xF16
+      p[i * 2 + 1] = c.yF16 - off
+    }
+    return {
+      p,
+      w: [this.bikeParts[1].motoComponents[5].angleF16, this.bikeParts[2].motoComponents[5].angleF16],
+      r: this.riderPoseBlendF16,
+      c: this.isCrashed ? 1 : 0,
+    }
+  }
+
+  /** Puppet only: writes a snapshot into the render state, re-offset for the local perspective setting. */
+  applyRenderSnapshot(s: GhostSnap): void {
+    const off = this.perspOffset()
+    for (let i = 0; i < 6; ++i) {
+      const c = this.bikeParts[i].motoComponents[5]
+      c.xF16 = s.p[i * 2] | 0
+      c.yF16 = (s.p[i * 2 + 1] + off) | 0
+    }
+    this.bikeParts[1].motoComponents[5].angleF16 = s.w[0] | 0
+    this.bikeParts[2].motoComponents[5].angleF16 = s.w[1] | 0
+    this.riderPoseBlendF16 = s.r | 0
+    this.isCrashed = s.c === 1
+    this.setMotoComponents()
+  }
+
+  /** Like getProgressF16() but computed from render state and clamped to 0..65536. */
+  getRunProgressF16(): number {
+    const front = this.bikeParts[1].motoComponents[5].xF16
+    const rear = this.bikeParts[2].motoComponents[5].xF16
+    const x = this.isCrashed ? this.bikeParts[0].motoComponents[5].xF16 : front < rear ? rear : front
+    const progress = this.levelLoader.getProgressF16(x)
+    return progress < 0 ? 0 : progress > 65536 ? 65536 : progress
+  }
+
+  copyDisplaySettingsFrom(src: GamePhysics): void {
+    this.isRenderDriverWithSprites = src.isRenderDriverWithSprites
+    this.isRenderMotoWithSprites = src.isRenderMotoWithSprites
   }
 }

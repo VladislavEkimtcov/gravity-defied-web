@@ -1,10 +1,12 @@
+import { FlagAnimation } from './FlagAnimation.ts'
 import { MathF16 } from './MathF16.ts'
 import type { MenuManager } from './MenuManager.ts'
 import { Micro } from './Micro.ts'
 import { themeManager } from './ThemeManager.ts'
 import { Timer } from './Timer.ts'
 import { toInt } from './cpp.ts'
-import type { GamePhysics } from './GamePhysics.ts'
+import type { GamePhysics, RenderHooks } from './GamePhysics.ts'
+import { getHudIcon, type IconName } from './mp/HudIcons.ts'
 import { Font } from './lcdui/Font.ts'
 import { FontStorage } from './lcdui/FontStorage.ts'
 import { Graphics } from './lcdui/Graphics.ts'
@@ -18,6 +20,16 @@ import BLUELEG_URL from './assets/blueleg.png?url'
 import BLUEBODY_URL from './assets/bluebody.png?url'
 import ENGINE_URL from './assets/engine.png?url'
 import FENDER_URL from './assets/fender.png?url'
+
+export type Rect = { x: number; y: number; w: number; h: number }
+
+/** Multiplayer drawing hooks (implemented by mp/MpRenderer). */
+export type MpRenderHooks = {
+  drawGhosts(): void
+  drawWorldOverlays(): void
+  drawHud(): void
+  drawScreenOverlays(): void
+}
 
 type GameCanvasAssetCaches = {
   splashImage: Image
@@ -39,7 +51,14 @@ export class GameCanvas {
 
   private readonly canvas: HTMLCanvasElement
   private readonly ctx: CanvasRenderingContext2D
-  private readonly graphics: Graphics
+  private graphics: Graphics
+  private layerCanvas: HTMLCanvasElement | null = null
+  private layerGraphics: Graphics | null = null
+  private savedGraphics: Graphics | null = null
+  private ghostBBox: Rect = { x: 0, y: 0, w: 0, h: 0 }
+  private mpRenderer: MpRenderHooks | null = null
+  private mpRenderHooks: RenderHooks | null = null
+  private hudTextMetrics: { ascent: number; descent: number } | null = null
   private readonly micro: Micro
   private readonly assetCaches: GameCanvasAssetCaches
   private menuManager: MenuManager | null = null
@@ -69,8 +88,6 @@ export class GameCanvas {
   private static stringWithTime = ''
   private readonly time10MsToStringCache = new Array<string>(100).fill('')
   private timeInSeconds = -1
-  private static flagAnimationTime = 0
-  private static flagAnimationPhase = 0
   private readonly startFlagAnimationTimeToSpriteNo = [12, 10, 11, 10]
   private readonly finishFlagAnumationTimeToSpriteNo = [14, 13, 15, 13]
   private readonly actionInputDelta = [[0, 0], [1, 0], [0, -1], [0, 0], [0, 0], [0, 1], [-1, 0]]
@@ -96,6 +113,8 @@ export class GameCanvas {
   engineImage: Image | null = null
   fenderImage: Image | null = null
   spritesImage: Image
+  /** Screen anchor of the finish flag drawn this frame (multiplayer finish label), or null. */
+  finishFlagScreen: { x: number; topY: number } | null = null
 
   static async create(canvas: HTMLCanvasElement, micro: Micro): Promise<GameCanvas> {
     const [
@@ -164,6 +183,14 @@ export class GameCanvas {
     this.width = Math.ceil(width / zoom)
     this.height = Math.ceil(height / zoom)
     this.height2 = this.height
+    if (this.layerCanvas !== null) {
+      this.layerCanvas.width = width
+      this.layerCanvas.height = height
+      const layerCtx = this.layerCanvas.getContext('2d')
+      if (layerCtx !== null) {
+        this.layerGraphics = new Graphics(layerCtx)
+      }
+    }
   }
 
   getZoom(): number {
@@ -191,6 +218,7 @@ export class GameCanvas {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
     this.ctx.setTransform(this.zoom, 0, 0, this.zoom, 0, 0)
     this.ctx.imageSmoothingEnabled = false
+    this.finishFlagScreen = null
     this.processTimers()
   }
 
@@ -391,30 +419,119 @@ export class GameCanvas {
   }
 
   static advanceFlagAnimation(): void {
-    GameCanvas.flagAnimationPhase += 655
-    const sinVal = MathF16.sinF16(GameCanvas.flagAnimationPhase)
-    const var0 = 32768 + ((sinVal < 0 ? -sinVal : sinVal) >> 1)
-    GameCanvas.flagAnimationTime += (6553 * var0) >> 16
+    FlagAnimation.advance()
   }
 
   renderStartFlag(x: number, y: number): void {
-    if (GameCanvas.flagAnimationTime > 229376) {
-      GameCanvas.flagAnimationTime = 0
+    if (FlagAnimation.time > 229376) {
+      FlagAnimation.time = 0
     }
 
     this.setForegroundColor()
     this.drawLine(x, y, x, y + 32)
-    this.drawSprite(this.graphics, this.startFlagAnimationTimeToSpriteNo[GameCanvas.flagAnimationTime >> 16], this.addDx(x), this.addDy(y) - 32)
+    this.drawSprite(this.graphics, this.startFlagAnimationTimeToSpriteNo[FlagAnimation.time >> 16], this.addDx(x), this.addDy(y) - 32)
   }
 
   renderFinishFlag(x: number, y: number): void {
-    if (GameCanvas.flagAnimationTime > 229376) {
-      GameCanvas.flagAnimationTime = 0
+    if (FlagAnimation.time > 229376) {
+      FlagAnimation.time = 0
     }
 
     this.setForegroundColor()
     this.drawLine(x, y, x, y + 32)
-    this.drawSprite(this.graphics, this.finishFlagAnumationTimeToSpriteNo[GameCanvas.flagAnimationTime >> 16], this.addDx(x), this.addDy(y) - 32)
+    this.drawSprite(this.graphics, this.finishFlagAnumationTimeToSpriteNo[FlagAnimation.time >> 16], this.addDx(x), this.addDy(y) - 32)
+    const sx = this.addDx(x)
+    const topY = this.addDy(y) - 32
+    this.finishFlagScreen = { x: sx, topY: this.finishFlagScreen === null ? topY : Math.min(this.finishFlagScreen.topY, topY) }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Multiplayer drawing support (multi.md §4.6)
+  // ---------------------------------------------------------------------------
+
+  /** Redirects drawing into an offscreen layer until endGhostLayer(); `bbox` is in logical px. */
+  beginGhostLayer(bbox: Rect): void {
+    if (this.layerCanvas === null) {
+      this.layerCanvas = document.createElement('canvas')
+      this.layerCanvas.width = this.canvas.width
+      this.layerCanvas.height = this.canvas.height
+      const layerCtx = this.layerCanvas.getContext('2d')
+      if (layerCtx === null) {
+        throw new Error('Canvas 2D context is not available')
+      }
+      this.layerGraphics = new Graphics(layerCtx)
+    }
+    if (this.layerGraphics === null) {
+      return
+    }
+    const ctx = this.layerGraphics.getContext()
+    ctx.setTransform(this.zoom, 0, 0, this.zoom, 0, 0)
+    ctx.imageSmoothingEnabled = false
+    ctx.clearRect(bbox.x, bbox.y, bbox.w, bbox.h)
+    this.ghostBBox = bbox
+    this.savedGraphics = this.graphics
+    this.graphics = this.layerGraphics
+  }
+
+  /** Tints the layer content and composites it onto the main canvas at uniform `alpha`. */
+  endGhostLayer(tint: string, alpha: number): void {
+    if (this.savedGraphics === null || this.layerCanvas === null || this.layerGraphics === null) {
+      return
+    }
+    const bbox = this.ghostBBox
+    const layerCtx = this.layerGraphics.getContext()
+    layerCtx.save()
+    layerCtx.globalCompositeOperation = 'source-atop'
+    layerCtx.globalAlpha = 0.6
+    layerCtx.fillStyle = tint
+    layerCtx.fillRect(bbox.x, bbox.y, bbox.w, bbox.h)
+    layerCtx.restore()
+
+    const z = this.zoom
+    const sx = Math.max(0, Math.floor(bbox.x * z))
+    const sy = Math.max(0, Math.floor(bbox.y * z))
+    const ex = Math.min(this.layerCanvas.width, Math.ceil((bbox.x + bbox.w) * z))
+    const ey = Math.min(this.layerCanvas.height, Math.ceil((bbox.y + bbox.h) * z))
+    this.graphics = this.savedGraphics
+    this.savedGraphics = null
+    if (ex <= sx || ey <= sy) {
+      return
+    }
+    this.ctx.save()
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0)
+    this.ctx.globalAlpha = alpha
+    this.ctx.drawImage(this.layerCanvas, sx, sy, ex - sx, ey - sy, sx, sy, ex - sx, ey - sy)
+    this.ctx.restore()
+  }
+
+  drawHudIcon(name: IconName, x: number, y: number): void {
+    this.graphics.drawCanvas(getHudIcon(name, themeManager.isDark()), x, y)
+  }
+
+  /** Ascent/descent of a '0' in the bold medium HUD font (cached). */
+  getHudTextMetrics(): { ascent: number; descent: number } {
+    if (this.hudTextMetrics === null) {
+      this.ctx.save()
+      this.ctx.font = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_MEDIUM).getCssFont()
+      const m = this.ctx.measureText('0')
+      this.ctx.restore()
+      this.hudTextMetrics = {
+        ascent: Math.ceil(m.actualBoundingBoxAscent || 12),
+        descent: Math.ceil(m.actualBoundingBoxDescent || 0),
+      }
+    }
+    return this.hudTextMetrics
+  }
+
+  setMultiplayerRenderer(r: MpRenderHooks | null): void {
+    this.mpRenderer = r
+    this.mpRenderHooks =
+      r === null
+        ? null
+        : {
+            beforeLocalBike: () => r.drawGhosts(),
+            afterForeground: () => r.drawWorldOverlays(),
+          }
   }
 
   drawWheelTires(x: number, y: number, wheelIsThin: number): void {
@@ -475,7 +592,7 @@ export class GameCanvas {
     this.graphics.setClip(0, 0, this.width, this.getHeight())
   }
 
-  private setForegroundColor(): void {
+  setForegroundColor(): void {
     if (themeManager.isDark()) {
       this.setColor(235, 240, 246)
     } else {
@@ -483,7 +600,7 @@ export class GameCanvas {
     }
   }
 
-  private setBackgroundColor(g: Graphics = this.graphics): void {
+  setBackgroundColor(g: Graphics = this.graphics): void {
     if (themeManager.isDark()) {
       g.setColor(18, 21, 26)
     } else {
@@ -581,12 +698,27 @@ export class GameCanvas {
 
     this.gamePhysics.setMotoComponents()
     this.setViewPosition(-this.gamePhysics.getCamPosX() + this.cameraOffsetX + (this.width >> 1), this.gamePhysics.getCamPosY() + this.cameraOffsetY + (this.height2 >> 1))
-    this.gamePhysics.renderGame(this)
+    const r = this.mpRenderer
+    if (r === null) {
+      this.gamePhysics.renderGame(this)
+      if (this.isDrawingTime) {
+        this.drawTime(this.micro.gameTimeMs / 10)
+      }
+      this.drawTimerMessage()
+      this.drawProgressBar(this.gamePhysics.getProgressF16(), false)
+      return
+    }
+
+    this.gamePhysics.renderGame(this, this.mpRenderHooks ?? undefined)
     if (this.isDrawingTime) {
       this.drawTime(this.micro.gameTimeMs / 10)
+      r.drawHud()
     }
     this.drawTimerMessage()
     this.drawProgressBar(this.gamePhysics.getProgressF16(), false)
+    if (!Micro.isInGameMenu) {
+      r.drawScreenOverlays()
+    }
   }
 
   paint(g: Graphics): void {

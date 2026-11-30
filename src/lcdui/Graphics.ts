@@ -114,6 +114,18 @@ export class Graphics {
     })
   }
 
+  /** Draws a canvas (e.g. a cached icon) with its top-left at (x, y), respecting the clip. */
+  drawCanvas(src: CanvasImageSource, x: number, y: number): void {
+    this.withClip(() => {
+      this.ctx.drawImage(src, x, y)
+    })
+  }
+
+  /** The underlying 2D context, for compositing passes that the lcdui API cannot express. */
+  getContext(): CanvasRenderingContext2D {
+    return this.ctx
+  }
+
   private withClip(draw: () => void): void {
     if (this.clipRect === null) {
       draw()
