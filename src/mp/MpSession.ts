@@ -1,0 +1,370 @@
+// Client-side multiplayer controller owned by app.ts (multi.md §7.4).
+import type { GameCanvas } from '../GameCanvas.ts'
+import type { GamePhysics } from '../GamePhysics.ts'
+import { LevelLoader } from '../LevelLoader.ts'
+import type { MenuManager, SpState } from '../MenuManager.ts'
+import { Micro } from '../Micro.ts'
+import { AgentClient } from './AgentClient.ts'
+import { getClientId, getPlayerName } from './Cookies.ts'
+import { GhostStore } from './GhostStore.ts'
+import { MpClient, MpConnectError } from './MpClient.ts'
+import { MpRenderer } from './MpRenderer.ts'
+import {
+  COUNTDOWN_MS,
+  SNAPSHOT_INTERVAL_MS,
+  base64ToBytes,
+  bytesToBase64,
+  type HostConfig,
+  type MapInfo,
+  type ResultsMsg,
+  type RosterEntry,
+  type ServerInfo,
+  type Standings,
+  type Welcome,
+} from './protocol.ts'
+
+export type SessionState = 'idle' | 'connecting' | 'countdown' | 'racing' | 'results'
+export type LeaveReason = 'user' | 'stopped' | 'idle' | 'lost' | 'unload'
+
+export type MpSessionDeps = {
+  micro: Micro
+  levelLoader: LevelLoader
+  gamePhysics: GamePhysics
+  gameCanvas: GameCanvas
+  menuManager: MenuManager
+  restart(showName: boolean): void
+}
+
+export type ResultsView = { winner: ResultsMsg['winner']; rows: ResultsMsg['rows']; nextAt: number }
+
+const LEAVE_ALERTS: Partial<Record<LeaveReason, string>> = {
+  stopped: 'Server closed',
+  idle: 'Server stopped (idle)',
+  lost: 'Connection lost',
+}
+
+export class MpSession {
+  readonly agent = new AgentClient()
+  readonly ghosts = new GhostStore()
+  readonly renderer: MpRenderer
+  private readonly deps: MpSessionDeps
+  private state: SessionState = 'idle'
+  private client: MpClient | null = null
+  private playerId = ''
+  private hostFlag = false
+  private server: ServerInfo | null = null
+  private map: MapInfo | null = null
+  private standings: Standings = { leader: null, rows: [] }
+  private roster: RosterEntry[] = []
+  private results: ResultsView | null = null
+  private spState: SpState | null = null
+  private runId = 0
+  private lastStateSentAt = 0
+  private runVoided = false
+  private unsubscribers: Array<() => void> = []
+
+  constructor(deps: MpSessionDeps) {
+    this.deps = deps
+    this.renderer = new MpRenderer(this, deps.gameCanvas, deps.levelLoader, deps.gamePhysics)
+  }
+
+  // --- queries -----------------------------------------------------------------
+
+  isActive(): boolean {
+    return this.state !== 'idle' && this.state !== 'connecting'
+  }
+
+  getState(): SessionState {
+    return this.state
+  }
+
+  isHost(): boolean {
+    return this.hostFlag
+  }
+
+  getPlayerId(): string {
+    return this.playerId
+  }
+
+  getTrackName(): string {
+    return this.map?.trackName ?? ''
+  }
+
+  getMap(): MapInfo | null {
+    return this.map
+  }
+
+  getServer(): ServerInfo | null {
+    return this.server
+  }
+
+  getStandings(): Standings {
+    return this.standings
+  }
+
+  getRoster(): RosterEntry[] {
+    return this.roster
+  }
+
+  getResults(): ResultsView | null {
+    return this.results
+  }
+
+  isReconnecting(): boolean {
+    return this.client?.isReconnecting() ?? false
+  }
+
+  serverNow(): number {
+    return this.client?.serverNow() ?? Date.now()
+  }
+
+  getTimeLeftMs(): number {
+    const m = this.map
+    if (m === null || this.server === null) return 0
+    if (this.state === 'countdown') return this.server.timeLimitS * 1000
+    if (this.state === 'results') return 0
+    return Math.max(0, m.endsAt - this.serverNow())
+  }
+
+  shouldStepPhysics(): boolean {
+    return this.state === 'racing' && !Micro.isInGameMenu
+  }
+
+  // --- joining / hosting ---------------------------------------------------------
+
+  async join(target: { address: string; port: number }, name = getPlayerName(), hostToken?: string): Promise<void> {
+    if (this.state !== 'idle') throw new Error('Already in a game')
+    this.state = 'connecting'
+    const client = new MpClient()
+    let welcome: Welcome
+    try {
+      welcome = await client.connect(target.address, target.port, { name, clientId: getClientId(), ...(hostToken !== undefined ? { hostToken } : {}) })
+    } catch (err) {
+      this.state = 'idle'
+      throw err
+    }
+    this.client = client
+    this.bindClient(client)
+    this.enter(welcome)
+    this.deps.menuManager.closeMenusForMultiplayer()
+    this.deps.micro.menuToGame()
+  }
+
+  async hostAndJoin(config: HostConfig, name = getPlayerName()): Promise<void> {
+    const bytes = this.deps.levelLoader.getPackBytes()
+    const pack = { hash: LevelLoader.hashPack(bytes), b64: bytesToBase64(bytes) }
+    const hosted = await this.agent.host(config, pack)
+    await this.join({ address: '127.0.0.1', port: hosted.port }, name, hosted.hostToken)
+  }
+
+  /** Rejoins this launcher's hosted server with host controls. */
+  async rejoinHosted(name = getPlayerName()): Promise<void> {
+    const h = this.agent.hosting
+    if (h === null) throw new Error('Not hosting')
+    await this.join({ address: '127.0.0.1', port: h.port }, name, h.hostToken)
+  }
+
+  static describeError(err: unknown): string {
+    if (err instanceof MpConnectError) {
+      if (err.code === 'version') return 'Different game version'
+      if (err.code === 'full') return 'Server full'
+    }
+    return 'Could not connect'
+  }
+
+  private bindClient(client: MpClient): void {
+    for (const u of this.unsubscribers) u()
+    this.unsubscribers = [
+      client.on('map', (m) => this.applyMap(m.map)),
+      client.on('roster', (m) => this.setRoster(m.roster)),
+      client.on('standings', (m) => {
+        this.standings = m.standings
+      }),
+      client.on('ghosts', (m) => {
+        for (const g of m.g) this.ghosts.push(g.id, g.runId, g.at, g.s)
+      }),
+      client.on('results', (m) => {
+        if (this.map !== null && m.mapSeq === this.map.mapSeq) {
+          this.results = { winner: m.winner, rows: m.rows, nextAt: m.nextAt }
+          this.state = 'results'
+        }
+      }),
+      client.on('closed', (m) => this.leave(m.reason === 'idle' ? 'idle' : m.reason === 'stopped' ? 'stopped' : 'lost')),
+      client.on('lost', () => this.leave('lost')),
+      client.on('reconnected', (w) => this.onReconnected(w)),
+    ]
+  }
+
+  private setRoster(roster: RosterEntry[]): void {
+    const keep = new Set(roster.map((r) => r.id))
+    for (const id of this.ghosts.ids()) if (!keep.has(id)) this.ghosts.remove(id)
+    this.roster = roster
+  }
+
+  private enter(w: Welcome): void {
+    const { levelLoader, gamePhysics, gameCanvas, menuManager } = this.deps
+    this.spState = menuManager.captureSpState()
+    if (w.pack.hash !== LevelLoader.hashPack(levelLoader.getPackBytes())) {
+      const bytes = base64ToBytes(w.pack.b64)
+      levelLoader.loadFromBuffer(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer)
+    }
+    gamePhysics.disableGenerateInputAI()
+    this.playerId = w.playerId
+    this.hostFlag = w.isHost
+    this.server = w.server
+    this.standings = w.standings
+    this.setRoster(w.roster)
+    gameCanvas.setMultiplayerRenderer(this.renderer)
+    this.applyMap(w.map)
+    if (this.serverNow() >= w.map.endsAt) {
+      this.state = 'results'
+      this.results = { winner: w.standings.leader, rows: w.standings.rows, nextAt: w.map.resultsUntil }
+    }
+  }
+
+  private onReconnected(w: Welcome): void {
+    this.playerId = w.playerId
+    this.hostFlag = w.isHost
+    this.server = w.server
+    this.standings = w.standings
+    this.setRoster(w.roster)
+    if (this.map === null || this.map.mapSeq !== w.map.mapSeq) {
+      this.applyMap(w.map)
+    } else if (this.state === 'racing') {
+      this.client?.send({ t: 'runStart', runId: this.runId })
+    }
+  }
+
+  private applyMap(map: MapInfo): void {
+    const { levelLoader, gamePhysics, gameCanvas } = this.deps
+    this.map = map
+    this.results = null
+    levelLoader.loadLevel(map.level, map.track)
+    gamePhysics.setMotoLeague(map.league)
+    this.deps.restart(false)
+    gameCanvas.scheduleGameTimerTask(map.trackName, COUNTDOWN_MS)
+    this.state = 'countdown'
+    this.ghosts.clear()
+  }
+
+  // --- per-frame -----------------------------------------------------------------
+
+  update(now: number): void {
+    void now
+    if (!this.isActive() || this.map === null) return
+    const sn = this.serverNow()
+    if (this.state === 'countdown' && sn >= this.map.startsAt) {
+      if (sn >= this.map.endsAt) {
+        this.state = 'results'
+      } else {
+        this.state = 'racing'
+        this.startLocalRun()
+      }
+    } else if (this.state === 'racing' && sn >= this.map.endsAt) {
+      // Freeze the local run; the authoritative winner arrives in the results message.
+      this.state = 'results'
+      if (this.results === null) this.results = { winner: this.standings.leader, rows: this.standings.rows, nextAt: this.map.resultsUntil }
+    }
+  }
+
+  private startLocalRun(): void {
+    this.deps.restart(false)
+    this.onLocalRunStart()
+  }
+
+  onLocalRunStart(): void {
+    ++this.runId
+    this.runVoided = false
+    this.lastStateSentAt = 0
+    this.client?.send({ t: 'runStart', runId: this.runId })
+  }
+
+  afterPhysics(now: number): void {
+    if (this.state !== 'racing' || Micro.isInGameMenu || this.runVoided) return
+    if (now - this.lastStateSentAt < SNAPSHOT_INTERVAL_MS) return
+    this.lastStateSentAt = now
+    const { gamePhysics, micro } = this.deps
+    this.client?.send({
+      t: 'state',
+      runId: this.runId,
+      runCs: Math.trunc(micro.gameTimeMs / 10),
+      progressF16: gamePhysics.getRunProgressF16(),
+      s: gamePhysics.getRenderSnapshot(),
+    })
+  }
+
+  onLocalCrash(): void {
+    if (this.state !== 'racing' || this.runVoided) return
+    this.client?.send({ t: 'crash', runId: this.runId, progressF16: this.deps.gamePhysics.getRunProgressF16() })
+  }
+
+  onLocalFinish(timeCs: number): void {
+    if (this.state !== 'racing' || this.runVoided) return
+    this.client?.send({ t: 'finish', runId: this.runId, timeCs: Math.max(0, Math.trunc(timeCs)) })
+  }
+
+  /** The "Finished" goal loop ended: respawn instead of opening the Finished menu. */
+  onGoalLoopEnded(): void {
+    if (this.state === 'racing') {
+      this.deps.restart(true)
+      this.onLocalRunStart()
+    } else {
+      this.deps.restart(false)
+    }
+  }
+
+  /** Crash auto-respawn. */
+  respawn(): void {
+    this.deps.restart(true)
+    if (this.state === 'racing') this.onLocalRunStart()
+  }
+
+  retryNow(): void {
+    if (this.state !== 'racing') return
+    this.deps.restart(true)
+    this.onLocalRunStart()
+  }
+
+  onPauseOpened(): void {
+    this.runVoided = true
+  }
+
+  onPauseResumed(): void {
+    if (this.state === 'racing') this.retryNow()
+  }
+
+  // --- leaving -------------------------------------------------------------------
+
+  leave(reason: LeaveReason): void {
+    if (this.state === 'idle') return
+    const wasActive = this.isActive()
+    this.state = 'idle'
+    for (const u of this.unsubscribers) u()
+    this.unsubscribers = []
+    if (this.client !== null) {
+      this.client.send({ t: 'bye' })
+      this.client.close()
+      this.client = null
+    }
+    this.ghosts.clear()
+    this.map = null
+    this.results = null
+    this.hostFlag = false
+    const { gameCanvas, menuManager } = this.deps
+    gameCanvas.setMultiplayerRenderer(null)
+    if (!wasActive || reason === 'unload') return
+    if (this.spState !== null) menuManager.restoreSpState(this.spState)
+    this.spState = null
+    this.deps.restart(false)
+    menuManager.openMultiplayerMenuAfterLeave()
+    const alert = LEAVE_ALERTS[reason]
+    if (alert !== undefined) menuManager.showAlert(alert, alert, null)
+  }
+
+  stopServer(): void {
+    if (!this.hostFlag) return
+    this.client?.send({ t: 'admin', op: 'stop' })
+    void this.agent.stopHost()
+    this.leave('user')
+  }
+}

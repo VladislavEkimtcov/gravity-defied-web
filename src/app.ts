@@ -5,6 +5,7 @@ import { MenuManager } from './MenuManager.ts'
 import { Micro } from './Micro.ts'
 import { themeManager } from './ThemeManager.ts'
 import { TouchControls } from './TouchControls.ts'
+import { MpSession } from './mp/MpSession.ts'
 import LEVELS_MRG_URL from './assets/levels.mrg?url'
 
 type AppState = {
@@ -60,6 +61,9 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
     menuManager.initPart(i)
   }
   resize()
+  // LAN multiplayer (multi.md §7.12): the session must exist before initPart(5) builds the main menu.
+  const mpSession = new MpSession({ micro, levelLoader, gamePhysics, gameCanvas, menuManager, restart: (showName) => restart(showName) })
+  menuManager.setMultiplayerSession(mpSession)
   for (let i = 4; i <= 7; ++i) {
     menuManager.initPart(i)
   }
@@ -139,12 +143,18 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
     state.lastGoalLoopStepMs = 0
     state.forcedRestartMs = 0
     if (var1) {
-      gameCanvas.scheduleGameTimerTask(levelLoader.getName(menuManager.getCurrentLevel(), menuManager.getCurrentTrack()), 3000)
+      const trackName = mpSession.isActive() ? mpSession.getTrackName() : levelLoader.getName(menuManager.getCurrentLevel(), menuManager.getCurrentTrack())
+      gameCanvas.scheduleGameTimerTask(trackName, 3000)
     }
     gameCanvas.resetInputState()
   }
 
   function openFinishedMenu(): void {
+    if (mpSession.isActive()) {
+      // Multiplayer writes no highscores: respawn for the next attempt instead.
+      mpSession.onGoalLoopEnded()
+      return
+    }
     menuManager.setFinishTime(micro.gameTimeMs / 10)
     menuManager.showMenuScreen(2)
   }
@@ -172,7 +182,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
 
     if (state.forcedRestartMs !== 0) {
       if (nowMs >= state.forcedRestartMs) {
-        restart(true)
+        respawnAfterCrash()
       }
       return
     }
@@ -188,6 +198,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
 
       const var5 = gamePhysics.updatePhysics()
       if (var5 === 3 && micro.crashRestartDeadlineMs === 0) {
+        mpSession.onLocalCrash()
         micro.crashRestartDeadlineMs = Date.now() + 3000
         gameCanvas.scheduleGameTimerTask('Crashed', 3000)
         gameCanvas.repaint()
@@ -195,11 +206,12 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       }
 
       if (micro.crashRestartDeadlineMs !== 0 && micro.crashRestartDeadlineMs < Date.now()) {
-        restart(true)
+        respawnAfterCrash()
         return
       }
 
       if (var5 === 5) {
+        mpSession.onLocalCrash()
         gameCanvas.scheduleGameTimerTask('Crashed', 3000)
         gameCanvas.repaint()
         gameCanvas.serviceRepaints()
@@ -222,6 +234,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
           micro.gameTimeMs -= 10
         }
 
+        mpSession.onLocalFinish(micro.gameTimeMs / 10)
         startGoalLoop(nowMs)
         micro.isTimerRunning = true
         return
@@ -231,6 +244,14 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
     }
 
     gamePhysics.syncRenderStateFromSimulation()
+  }
+
+  function respawnAfterCrash(): void {
+    if (mpSession.isActive()) {
+      mpSession.respawn()
+    } else {
+      restart(true)
+    }
   }
 
   function goalLoopStep(nowMs: number): void {
@@ -295,6 +316,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   menuManager.showMenuScreen(0)
 
   function loop(now: number): void {
+    mpSession.update(now)
     if (menuManager.getZoom() !== gameCanvas.getZoom()) {
       resize()
     }
@@ -325,8 +347,19 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       restart(true)
     }
 
+    if (mpSession.isActive() && !mpSession.shouldStepPhysics()) {
+      // Countdown or results: the server clock runs, the local bike waits.
+      state.lastOuterStepMs = now
+      state.outerAccumulatorMs = 0
+      gamePhysics.syncRenderStateFromSimulation()
+      render()
+      requestAnimationFrame(loop)
+      return
+    }
+
     if (state.isGoalLoopActive) {
       goalLoopStep(now)
+      mpSession.afterPhysics(now)
       render()
       requestAnimationFrame(loop)
       return
@@ -342,6 +375,8 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
         break
       }
     }
+
+    mpSession.afterPhysics(now)
 
     if (menuManager.consumeRestartRequested()) {
       restart(true)
@@ -365,6 +400,19 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   window.visualViewport?.addEventListener('resize', handleResize)
 
   window.addEventListener('keydown', (event) => {
+    if (Micro.isInGameMenu && menuManager.isTextEntryActive() && !event.ctrlKey && !event.metaKey && !event.altKey && menuManager.processTextKey(event.key)) {
+      event.preventDefault()
+      render()
+      return
+    }
+
+    if (mpSession.isActive() && !Micro.isInGameMenu && event.code === 'Backspace') {
+      event.preventDefault()
+      mpSession.retryNow()
+      render()
+      return
+    }
+
     let handled = false
     const keyCode = browserKeyCodeToGameKeyCode(event.code)
 
@@ -392,6 +440,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   })
 
   window.addEventListener('pagehide', () => {
+    mpSession.leave('unload')
     menuManager.persistState()
   })
 

@@ -1,0 +1,400 @@
+// Multiplayer menu tree (multi.md §7.10, §8.1). Its elements report to this object, so their
+// selections never reach MenuManager.handleMenuSelection.
+import type { GameMenu } from '../GameMenu.ts'
+import { GameMenu as GameMenuClass } from '../GameMenu.ts'
+import type { IGameMenuElement } from '../IGameMenuElement.ts'
+import type { IMenuManager } from '../IMenuManager.ts'
+import type { MenuManager } from '../MenuManager.ts'
+import type { Micro } from '../Micro.ts'
+import { SettingsStringRender } from '../SettingsStringRender.ts'
+import { TextRender } from '../TextRender.ts'
+import { TimerOrMotoPartOrMenuElem } from '../TimerOrMotoPartOrMenuElem.ts'
+import type { AgentClient } from './AgentClient.ts'
+import { getHostPrefs, getPlayerName, getServerName, setHostPrefs, setPlayerName, setServerName } from './Cookies.ts'
+import { formatClock } from './format.ts'
+import { MpSession } from './MpSession.ts'
+import { LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, type DiscoveredServer, type HostConfig } from './protocol.ts'
+import { SpinnerRow } from './SpinnerRow.ts'
+import { TextEntryMenu } from './TextEntryMenu.ts'
+import { TextFieldItem } from './TextFieldItem.ts'
+
+const NO_GAMES_AFTER_MS = 3000
+const NO_LAUNCHER_TEXT = 'LAN play needs the desktop launcher (run.sh / run.ps1)'
+
+export class MultiplayerMenus implements IMenuManager {
+  private readonly micro: Micro
+  private readonly menuManager: MenuManager
+  private readonly mainMenu: GameMenu
+  private readonly session: MpSession
+  private readonly agent: AgentClient
+  private readonly getLevelLoaderMenu: () => GameMenu | null
+
+  private playerName: string
+  private serverName: string
+
+  private readonly mainEntry: TimerOrMotoPartOrMenuElem
+  readonly mpMenu: GameMenu
+  readonly joinMenu: GameMenu
+  readonly hostMenu: GameMenu
+  private hostItemsBuilt = false
+  readonly pauseMenu: GameMenu
+  private readonly nameEntry: TextEntryMenu
+  private readonly serverEntry: TextEntryMenu
+
+  private readonly back: SettingsStringRender
+  private readonly joinItem: TimerOrMotoPartOrMenuElem
+  private readonly hostItem: TimerOrMotoPartOrMenuElem
+  private readonly joinNameField: TextFieldItem
+  private readonly spinner: SpinnerRow
+  private readonly noGamesRow: TextRender
+  private serverRows = new Map<IGameMenuElement, DiscoveredServer>()
+  private servers: DiscoveredServer[] = []
+  private joinOpenedAt = 0
+  private agentAvailable = true
+  private busy = false
+
+  // host menu items (built lazily on first open)
+  private hostServerField: TextFieldItem | null = null
+  private hostNameField: TextFieldItem | null = null
+  private timeSetting: SettingsStringRender | null = null
+  private botsSetting: SettingsStringRender | null = null
+  private startItem: SettingsStringRender | null = null
+  private rejoinItem: SettingsStringRender | null = null
+  private stopItem: SettingsStringRender | null = null
+  private levelSetting: SettingsStringRender | null = null
+  private trackSetting: SettingsStringRender | null = null
+  private leagueSetting: SettingsStringRender | null = null
+  private loadLevelsItem: TimerOrMotoPartOrMenuElem | null = null
+
+  private readonly continueItem: SettingsStringRender
+  private readonly retryItem: SettingsStringRender
+  private readonly leaveItem: SettingsStringRender
+  private readonly pauseStopItem: SettingsStringRender
+
+  constructor(micro: Micro, menuManager: MenuManager, mainMenu: GameMenu, session: MpSession, agent: AgentClient, getLevelLoaderMenu: () => GameMenu | null) {
+    this.micro = micro
+    this.menuManager = menuManager
+    this.mainMenu = mainMenu
+    this.session = session
+    this.agent = agent
+    this.getLevelLoaderMenu = getLevelLoaderMenu
+    this.playerName = getPlayerName()
+    this.serverName = getServerName(this.playerName)
+
+    this.mpMenu = new GameMenuClass('Multiplayer', micro, mainMenu)
+    this.joinMenu = new GameMenuClass('Join game', micro, this.mpMenu)
+    this.hostMenu = new GameMenuClass('Host game', micro, this.mpMenu)
+    this.pauseMenu = new GameMenuClass('Paused', micro, null)
+    this.mainEntry = new TimerOrMotoPartOrMenuElem('Multiplayer', this.mpMenu, this)
+    this.back = new SettingsStringRender('Back', 0, this, [], false, micro, mainMenu, true)
+    this.joinItem = new TimerOrMotoPartOrMenuElem('Join game', this.joinMenu, this)
+    this.hostItem = new TimerOrMotoPartOrMenuElem('Host game', this.hostMenu, this)
+    this.mpMenu.addMenuElement(this.joinItem)
+    this.mpMenu.addMenuElement(this.hostItem)
+    this.mpMenu.addMenuElement(this.back)
+
+    this.nameEntry = new TextEntryMenu('Player name', micro, this.joinMenu, {
+      maxLen: PLAYER_NAME_MAX,
+      initial: this.playerName,
+      onConfirm: (v) => {
+        this.playerName = v
+        setPlayerName(v)
+      },
+    })
+    this.serverEntry = new TextEntryMenu('Server name', micro, null, {
+      maxLen: SERVER_NAME_MAX,
+      initial: this.serverName,
+      onConfirm: (v) => {
+        this.serverName = v
+        setServerName(v)
+      },
+    })
+    this.joinNameField = new TextFieldItem('Name', () => this.playerName, () => this.openEntry(this.nameEntry, this.playerName), micro)
+    this.spinner = new SpinnerRow('Searching LAN…', micro)
+    this.noGamesRow = new TextRender('No games found yet', micro)
+
+    this.continueItem = new SettingsStringRender('Continue', 0, this, [], false, micro, this.pauseMenu, true)
+    this.retryItem = new SettingsStringRender('Retry', 0, this, [], false, micro, this.pauseMenu, true)
+    this.leaveItem = new SettingsStringRender('Leave game', 0, this, [], false, micro, this.pauseMenu, true)
+    this.pauseStopItem = new SettingsStringRender('Stop server', 0, this, [], false, micro, this.pauseMenu, true)
+
+    agent.onServers((list) => {
+      this.servers = list
+      if (this.menuManager.getCurrentMenu() === this.joinMenu) this.rebuildJoinMenu(true)
+    })
+    agent.onHostingChange(() => {
+      if (this.menuManager.getCurrentMenu() === this.hostMenu) this.rebuildHostMenu(true)
+    })
+    this.rebuildJoinMenu(false)
+  }
+
+  getMainMenuEntry(): TimerOrMotoPartOrMenuElem {
+    return this.mainEntry
+  }
+
+  // --- IMenuManager ------------------------------------------------------------
+
+  getCurrentMenu(): GameMenu | null {
+    return this.menuManager.getCurrentMenu()
+  }
+
+  openMenu(menu: GameMenu | null, preserveSelection: boolean): void {
+    this.menuManager.openMenu(menu, preserveSelection)
+  }
+
+  saveAndClose(): void {
+    this.menuManager.saveAndClose()
+  }
+
+  handleMenuSelection(el: IGameMenuElement): void {
+    if (el === this.hostItem || el === this.joinItem || el === this.mainEntry) {
+      return
+    }
+    if (el === this.back) {
+      this.openMenu(this.getCurrentMenu()?.getParentMenu() ?? this.mainMenu, true)
+      return
+    }
+    const row = this.serverRows.get(el)
+    if (row !== undefined) {
+      this.joinServer(row)
+      return
+    }
+    if (el === this.startItem) {
+      this.startHosting()
+      return
+    }
+    if (el === this.rejoinItem) {
+      this.runBusy('Joining…', () => this.session.rejoinHosted(this.playerName), (err) => MpSession.describeError(err))
+      return
+    }
+    if (el === this.stopItem) {
+      void this.agent.stopHost()
+      this.menuManager.showAlert('Server stopped', 'Server stopped', null)
+      return
+    }
+    if (el === this.continueItem || el === this.retryItem) {
+      this.resumeFromPause()
+      return
+    }
+    if (el === this.leaveItem) {
+      this.session.leave('user')
+      return
+    }
+    if (el === this.pauseStopItem) {
+      this.session.stopServer()
+      return
+    }
+    if (el instanceof SettingsStringRender) this.onSettingChanged(el)
+  }
+
+  /** Called by MenuManager.openMenu before it switches to `menu`. */
+  onMenuOpened(menu: GameMenu | null, preserveSelection: boolean): void {
+    const prev = this.menuManager.getCurrentMenu()
+    if (prev === this.joinMenu && menu !== this.joinMenu && menu !== this.nameEntry) {
+      this.agent.subscribe(false)
+    }
+    if (menu === this.joinMenu) {
+      if (prev !== this.nameEntry) {
+        this.joinOpenedAt = performance.now()
+        void this.agent.connect().then((ok) => {
+          this.agentAvailable = ok
+          if (ok) {
+            this.agent.subscribe(true)
+            this.servers = this.agent.lastServers
+          }
+          if (this.menuManager.getCurrentMenu() === this.joinMenu) this.rebuildJoinMenu(true)
+        })
+        setTimeout(() => {
+          if (this.menuManager.getCurrentMenu() === this.joinMenu) this.rebuildJoinMenu(true)
+        }, NO_GAMES_AFTER_MS + 50)
+      }
+      this.rebuildJoinMenu(preserveSelection)
+    } else if (menu !== null && menu === this.hostMenu) {
+      this.ensureHostItems()
+      this.refreshTrackOptions()
+      this.rebuildHostMenu(preserveSelection)
+      void this.agent.connect().then((ok) => {
+        this.agentAvailable = ok
+        if (this.menuManager.getCurrentMenu() === this.hostMenu) this.rebuildHostMenu(true)
+      })
+    }
+  }
+
+  // --- join ----------------------------------------------------------------------
+
+  private openEntry(entry: TextEntryMenu, value: string): void {
+    entry.setValue(value)
+    entry.setParentMenu(this.getCurrentMenu())
+    this.openMenu(entry, false)
+  }
+
+  private selectNear(menu: GameMenu, prevIndex: number, preserve: boolean): void {
+    if (!preserve || prevIndex < 0) {
+      menu.selectFirstMenuItem()
+      return
+    }
+    menu.scrollToSelection(Math.max(0, prevIndex))
+  }
+
+  private rebuildJoinMenu(preserve: boolean): void {
+    const menu = this.joinMenu
+    const prev = menu.getSelectedIndex()
+    menu.clearVector()
+    this.serverRows = new Map()
+    menu.addMenuElement(this.joinNameField)
+    if (!this.agentAvailable) {
+      for (const r of TextRender.makeMultilineTextRenders(NO_LAUNCHER_TEXT, this.micro)) menu.addMenuElement(r)
+    } else {
+      this.spinner.setText('Searching LAN…')
+      menu.addMenuElement(this.spinner)
+      for (const s of this.servers) {
+        const bots = s.bots > 0 ? ` +${s.bots} bots` : ''
+        const row = new SettingsStringRender(`${s.name} · ${s.trackName} · ${s.humans}/${s.maxHumans}${bots}`, 0, this, [], false, this.micro, this.joinMenu, true)
+        this.serverRows.set(row, s)
+        menu.addMenuElement(row)
+      }
+      if (this.servers.length === 0 && performance.now() - this.joinOpenedAt >= NO_GAMES_AFTER_MS) {
+        menu.addMenuElement(this.noGamesRow)
+      }
+    }
+    menu.addMenuElement(this.back)
+    this.selectNear(menu, prev, preserve)
+  }
+
+  private joinServer(s: DiscoveredServer): void {
+    const hostToken = this.agent.hosting !== null && this.agent.hosting.serverId === s.serverId ? this.agent.hosting.hostToken : undefined
+    this.runBusy('Joining…', () => this.session.join({ address: s.address, port: s.port }, this.playerName, hostToken), (err) => MpSession.describeError(err))
+  }
+
+  private runBusy(label: string, fn: () => Promise<void>, describe: (err: unknown) => string): void {
+    if (this.busy) return
+    this.busy = true
+    this.menuManager.showAlert(label, label, null)
+    fn()
+      .catch((err: unknown) => {
+        const msg = describe(err)
+        this.menuManager.showAlert(msg, err instanceof Error ? err.message : msg, null)
+      })
+      .finally(() => {
+        this.busy = false
+      })
+  }
+
+  // --- host ----------------------------------------------------------------------
+
+  /** Host items are built on first open: the level loader menu only exists after MenuManager.initPart(5). */
+  private ensureHostItems(): void {
+    if (this.hostItemsBuilt) return
+    this.hostItemsBuilt = true
+    const micro = this.micro
+    const host = this.hostMenu
+    const prefs = getHostPrefs()
+    const levelNames = micro.levelLoader?.levelNames ?? [[], [], []]
+    const track = prefs.track < (levelNames[prefs.level]?.length ?? 0) ? prefs.track : 0
+    this.hostServerField = new TextFieldItem('Server', () => this.serverName, () => this.openEntry(this.serverEntry, this.serverName), micro)
+    this.hostNameField = new TextFieldItem('Name', () => this.playerName, () => this.openEntry(this.nameEntry, this.playerName), micro)
+    this.timeSetting = new SettingsStringRender('Time limit', prefs.timeIdx, this, TIME_LIMIT_OPTIONS_S.map((s) => formatClock(s * 1000)), false, micro, host, false)
+    this.botsSetting = new SettingsStringRender('Bots', prefs.bots, this, Array.from({ length: MAX_BOTS + 1 }, (_, i) => String(i)), false, micro, host, false)
+    this.startItem = new SettingsStringRender('Start server>', 0, this, [], false, micro, host, true)
+    this.rejoinItem = new SettingsStringRender('Rejoin server>', 0, this, [], false, micro, host, true)
+    this.stopItem = new SettingsStringRender('Stop server>', 0, this, [], false, micro, host, true)
+    this.levelSetting = new SettingsStringRender('Level', prefs.level, this, [...LEVEL_NAMES], false, micro, host, false)
+    this.trackSetting = new SettingsStringRender('Track', track, this, levelNames[prefs.level] ?? [], false, micro, host, false)
+    this.leagueSetting = new SettingsStringRender('League', prefs.league, this, [...LEAGUE_NAMES], false, micro, host, false)
+    this.loadLevelsItem = new TimerOrMotoPartOrMenuElem('Load levels', this.getLevelLoaderMenu(), this)
+  }
+
+  private refreshTrackOptions(): void {
+    if (this.levelSetting === null || this.trackSetting === null) return
+    const names = this.micro.levelLoader?.levelNames[this.levelSetting.getCurrentOptionPos()] ?? []
+    const pos = this.trackSetting.getCurrentOptionPos()
+    this.trackSetting.setOptionsList(names)
+    this.trackSetting.setCurrentOptionPos(pos < names.length ? pos : 0)
+  }
+
+  private rebuildHostMenu(preserve: boolean): void {
+    const host = this.hostMenu
+    if (!this.hostItemsBuilt) return
+    const prev = host.getSelectedIndex()
+    host.clearVector()
+    const items: Array<IGameMenuElement | null> = [this.hostServerField, this.hostNameField, this.timeSetting, this.botsSetting]
+    if (this.agent.hosting !== null) items.push(this.rejoinItem, this.stopItem)
+    else items.push(this.startItem)
+    items.push(this.levelSetting, this.trackSetting, this.leagueSetting, this.loadLevelsItem, this.back)
+    for (const it of items) if (it !== null) host.addMenuElement(it)
+    this.selectNear(host, prev, preserve)
+  }
+
+  private onSettingChanged(s: SettingsStringRender): void {
+    if (s.consumeSelectionMenuRequested()) {
+      const sub = s.getCurrentMenu()
+      this.openMenu(sub, false)
+      sub?.scrollToSelection(s.getCurrentOptionPos())
+    }
+    if (s === this.levelSetting && this.trackSetting !== null) {
+      const names = this.micro.levelLoader?.levelNames[s.getCurrentOptionPos()] ?? []
+      this.trackSetting.setOptionsList(names)
+      this.trackSetting.setCurrentOptionPos(0)
+    }
+    this.saveHostPrefs()
+  }
+
+  private saveHostPrefs(): void {
+    setHostPrefs({
+      timeIdx: this.timeSetting?.getCurrentOptionPos() ?? 1,
+      bots: this.botsSetting?.getCurrentOptionPos() ?? 0,
+      level: this.levelSetting?.getCurrentOptionPos() ?? 0,
+      track: this.trackSetting?.getCurrentOptionPos() ?? 0,
+      league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
+    })
+  }
+
+  readHostConfig(): HostConfig {
+    return {
+      serverName: this.serverName,
+      timeLimitS: TIME_LIMIT_OPTIONS_S[this.timeSetting?.getCurrentOptionPos() ?? 1] ?? 120,
+      bots: this.botsSetting?.getCurrentOptionPos() ?? 0,
+      level: this.levelSetting?.getCurrentOptionPos() ?? 0,
+      track: this.trackSetting?.getCurrentOptionPos() ?? 0,
+      league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
+    }
+  }
+
+  private startHosting(): void {
+    setPlayerName(this.playerName)
+    setServerName(this.serverName)
+    this.saveHostPrefs()
+    if (!this.agentAvailable) {
+      this.menuManager.showAlert('Needs the launcher', NO_LAUNCHER_TEXT, null)
+      return
+    }
+    this.runBusy('Starting server…', () => this.session.hostAndJoin(this.readHostConfig(), this.playerName), () => 'Host failed')
+  }
+
+  // --- pause ---------------------------------------------------------------------
+
+  getPauseMenu(): GameMenu {
+    const m = this.pauseMenu
+    m.clearVector()
+    m.addMenuElement(this.continueItem)
+    m.addMenuElement(this.retryItem)
+    m.addMenuElement(this.leaveItem)
+    if (this.session.isHost()) m.addMenuElement(this.pauseStopItem)
+    return m
+  }
+
+  isPauseMenu(menu: GameMenu | null): boolean {
+    return menu !== null && menu === this.pauseMenu
+  }
+
+  resumeFromPause(): void {
+    this.micro.menuToGame()
+    this.session.onPauseResumed()
+  }
+
+  /** The Multiplayer menu, used when a game ends. */
+  getMpMenu(): GameMenu {
+    this.mpMenu.setParentMenu(this.mainMenu)
+    return this.mpMenu
+  }
+}

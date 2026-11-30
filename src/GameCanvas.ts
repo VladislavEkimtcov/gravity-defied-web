@@ -205,6 +205,10 @@ export class GameCanvas {
     return this.height2
   }
 
+  getMicro(): Micro {
+    return this.micro
+  }
+
   getGraphics(): Graphics {
     return this.graphics
   }
@@ -590,6 +594,14 @@ export class GameCanvas {
       Graphics.LEFT | Graphics.TOP,
     )
     this.graphics.setClip(0, 0, this.width, this.getHeight())
+  }
+
+  getForegroundRgb(): [number, number, number] {
+    return themeManager.isDark() ? [235, 240, 246] : [0, 0, 0]
+  }
+
+  getBackgroundRgb(): [number, number, number] {
+    return themeManager.isDark() ? [18, 21, 26] : [255, 255, 255]
   }
 
   setForegroundColor(): void {

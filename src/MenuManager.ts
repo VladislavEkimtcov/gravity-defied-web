@@ -15,6 +15,9 @@ import { Graphics } from './lcdui/Graphics.ts'
 import { Image } from './lcdui/Image.ts'
 import { RecordStore } from './rms/RecordStore.ts'
 import { Time } from './utils/Time.ts'
+import type { MpSession } from './mp/MpSession.ts'
+import { MultiplayerMenus } from './mp/MultiplayerMenus.ts'
+import { TextEntryMenu } from './mp/TextEntryMenu.ts'
 import ALT_CAREER_MRG_URL from './assets/alt-career.mrg?url'
 import LEVELS_MRG_URL from './assets/levels.mrg?url'
 import RASTER_URL from './assets/raster.png?url'
@@ -27,6 +30,15 @@ export type CareerSave = {
   resumeLevel: number
   /** Last track index played within that level. */
   resumeTrack: number
+}
+
+/** Single-player selection captured when entering multiplayer and restored on leave. */
+export type SpState = {
+  packBytes: Uint8Array
+  packHash: string
+  level: number
+  track: number
+  league: number
 }
 
 type OpenFilePickerFn = (options?: {
@@ -144,6 +156,8 @@ export class MenuManager implements IMenuManager {
   private inputModeNames: string[] = []
   private readonly zoomNames = ['1x', '2x', '3x', '4x']
   private readonly spacerTextRender: TextRender
+  private mpSession: MpSession | null = null
+  private multiplayerMenus: MultiplayerMenus | null = null
 
   currentGameMenu: GameMenu | null = null
   highscoreLeagueIndex = 0
@@ -314,12 +328,16 @@ export class MenuManager implements IMenuManager {
         this.gameMenuEnterName = new GameMenu('Enter Name', this.micro, this.gameMenuFinished, this.playerNameBytes)
         this.gameMenuConfirmClear = new GameMenu('Confirm Clear', this.micro, this.gameMenuOptions)
         this.gameMenuConfirmReset = new GameMenu('Confirm Reset', this.micro, this.gameMenuConfirmClear)
-        this.taskPlayMenu = new TimerOrMotoPartOrMenuElem('Play Menu', this.gameMenuPlay, this)
+        this.taskPlayMenu = new TimerOrMotoPartOrMenuElem('Singleplayer', this.gameMenuPlay, this)
         this.taskOptions = new TimerOrMotoPartOrMenuElem('Options', this.gameMenuOptions, this)
         this.taskHelp = new TimerOrMotoPartOrMenuElem('Help', this.gameMenuHelp, this)
         this.taskAbout = new TimerOrMotoPartOrMenuElem('About', this.gameMenuAbout, this)
         this.settingStringExitGame = new SettingsStringRender('Exit Game', 0, this, [], false, this.micro, this.gameMenuMain, true)
         this.gameMenuMain?.addMenuElement(this.taskPlayMenu)
+        if (this.mpSession !== null && this.gameMenuMain !== null) {
+          this.multiplayerMenus = new MultiplayerMenus(this.micro, this, this.gameMenuMain, this.mpSession, this.mpSession.agent, () => this.gameMenuLevelLoader)
+          this.gameMenuMain.addMenuElement(this.multiplayerMenus.getMainMenuEntry())
+        }
         this.gameMenuMain?.addMenuElement(this.taskOptions)
         this.gameMenuMain?.addMenuElement(this.taskHelp)
         this.gameMenuMain?.addMenuElement(this.taskAbout)
@@ -414,9 +432,19 @@ export class MenuManager implements IMenuManager {
         this.gameMenuHelp?.addMenuElement(this.unlockingItem)
         this.gameMenuOptionsHighscoreDescription = new GameMenu('Highscore', this.micro, this.gameMenuHelp)
         this.taskHighscore = new TimerOrMotoPartOrMenuElem('Highscore', this.gameMenuOptionsHighscoreDescription, this)
-        this.addTextRender(this.gameMenuOptionsHighscoreDescription, 'The three best times on every track are saved for each league. When beating a time on a track you will be asked to enter your name. The highscores can be viewed from the Play Menu. By pressing left and right in the highscore view you can view the highscore for a specific league. The highscore can be cleared from the options menu.')
+        this.addTextRender(this.gameMenuOptionsHighscoreDescription, 'The three best times on every track are saved for each league. When beating a time on a track you will be asked to enter your name. The highscores can be viewed from the Singleplayer menu. By pressing left and right in the highscore view you can view the highscore for a specific league. The highscore can be cleared from the options menu.')
         this.gameMenuOptionsHighscoreDescription.addMenuElement(this.settingStringBack!)
         this.gameMenuHelp?.addMenuElement(this.taskHighscore)
+        {
+          const mpHelp = new GameMenu('Multiplayer', this.micro, this.gameMenuHelp)
+          this.addTextRender(mpHelp, 'Group time attack on your local network. Every track has a time limit (2:00 by default). Retry as often as you like until it runs out: the fastest finish wins, and if nobody finishes, the rider who got furthest wins. Results show for 10 seconds, then the next track starts in career order.')
+          mpHelp.addMenuElement(this.spacerTextRender)
+          this.addTextRender(mpHelp, 'Other riders are tinted ghosts; there are no collisions. Backspace or Retry restarts your run, and pausing voids it. Hosting can add bots.')
+          mpHelp.addMenuElement(this.spacerTextRender)
+          this.addTextRender(mpHelp, 'LAN play needs the desktop launcher (run.sh / run.ps1) on every machine. It does not work on the static web build.')
+          mpHelp.addMenuElement(this.settingStringBack!)
+          this.gameMenuHelp?.addMenuElement(new TimerOrMotoPartOrMenuElem('Multiplayer', mpHelp, this))
+        }
         return
       case 7:
         this.gameMenuOptions2 = new GameMenu('Options', this.micro, this.gameMenuHelp)
@@ -591,6 +619,12 @@ export class MenuManager implements IMenuManager {
         this.micro.gamePhysics?.enableGenerateInputAI()
         break
       case 1:
+        if (this.mpSession?.isActive() && this.multiplayerMenus !== null) {
+          this.restartRequested = false
+          this.openMenu(this.multiplayerMenus.getPauseMenu(), false)
+          this.mpSession.onPauseOpened()
+          break
+        }
         if (this.settingStringLevel !== null && this.settingsStringTrack !== null && this.restartTrackAction !== null && this.micro.levelLoader !== null) {
           this.resumeLevelIndex = this.settingStringLevel.getCurrentOptionPos()
           this.resumeTrackIndex = this.settingsStringTrack.getCurrentOptionPos()
@@ -722,7 +756,94 @@ export class MenuManager implements IMenuManager {
       return
     }
 
+    if (this.multiplayerMenus?.isPauseMenu(this.currentGameMenu)) {
+      this.multiplayerMenus.resumeFromPause()
+      return
+    }
+
     this.openMenu(this.currentGameMenu.getParentMenu(), true)
+  }
+
+  // ---------------------------------------------------------------------------
+  // Multiplayer integration (multi.md §7.11)
+  // ---------------------------------------------------------------------------
+
+  setMultiplayerSession(session: MpSession | null): void {
+    this.mpSession = session
+  }
+
+  getMultiplayerMenus(): MultiplayerMenus | null {
+    return this.multiplayerMenus
+  }
+
+  captureSpState(): SpState {
+    const bytes = this.micro.levelLoader?.getPackBytes() ?? new Uint8Array(0)
+    return {
+      packBytes: bytes.slice(),
+      packHash: LevelLoader.hashPack(bytes),
+      level: this.getCurrentLevel(),
+      track: this.getCurrentTrack(),
+      league: this.getSelectedLeague(),
+    }
+  }
+
+  restoreSpState(s: SpState): void {
+    const loader = this.micro.levelLoader
+    if (loader === null) {
+      return
+    }
+    if (LevelLoader.hashPack(loader.getPackBytes()) !== s.packHash && s.packBytes.length > 0) {
+      try {
+        loader.loadFromBuffer(s.packBytes.slice().buffer as ArrayBuffer)
+      } catch (error) {
+        console.warn('Could not restore the single-player level pack', error)
+      }
+    }
+    loader.loadLevel(s.level, s.track)
+    this.micro.gamePhysics?.setMotoLeague(s.league)
+  }
+
+  isTextEntryActive(): boolean {
+    return this.currentGameMenu instanceof TextEntryMenu
+  }
+
+  /** Routes printable characters, Backspace and Delete to the active text entry. */
+  processTextKey(key: string): boolean {
+    const menu = this.currentGameMenu
+    if (!(menu instanceof TextEntryMenu)) {
+      return false
+    }
+    if (key === 'Backspace') {
+      menu.backspace()
+      return true
+    }
+    if (key === 'Delete') {
+      menu.del()
+      return true
+    }
+    if (key.length === 1) {
+      menu.insertText(key)
+      return true
+    }
+    return false
+  }
+
+  closeMenusForMultiplayer(): void {
+    this.isOpeningPauseMenu = false
+    this.restartRequested = false
+    this.micro.gamePhysics?.disableGenerateInputAI()
+  }
+
+  /** After leaving a game: back to the Multiplayer menu with the demo rider behind it. */
+  openMultiplayerMenuAfterLeave(): void {
+    const target = this.multiplayerMenus?.getMpMenu() ?? this.gameMenuMain
+    this.openMenu(target, false)
+    this.micro.gamePhysics?.enableGenerateInputAI()
+    if (this.micro.gameCanvas !== null) {
+      this.micro.gameCanvas.isDrawingTime = false
+    }
+    this.micro.gamePhysics?.syncRenderStateFromSimulation()
+    this.micro.gameToMenu()
   }
 
   getCurrentMenu(): GameMenu | null {
@@ -730,6 +851,7 @@ export class MenuManager implements IMenuManager {
   }
 
   openMenu(gm: GameMenu | null, preserveSelection: boolean): void {
+    this.multiplayerMenus?.onMenuOpened(gm, preserveSelection)
     this.micro.gameCanvas?.hideBackButton()
     if (gm !== this.gameMenuMain && gm !== this.gameMenuFinished && gm !== null) {
       this.micro.gameCanvas?.showBackButton()
