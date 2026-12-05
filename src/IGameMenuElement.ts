@@ -5,4 +5,5 @@ export interface IGameMenuElement {
   render(graphics: Graphics, y: number, x: number): void
   isNotTextRender(): boolean
   menuElemMethod(var1: number): void
+  getWidth?(graphics: Graphics, x: number): number
 }

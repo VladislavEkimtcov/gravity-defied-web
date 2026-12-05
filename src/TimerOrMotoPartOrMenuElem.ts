@@ -83,4 +83,8 @@ export class TimerOrMotoPartOrMenuElem implements IGameMenuElement {
   render(graphics: Graphics, y: number, x: number): void {
     graphics.drawString(this.text, x, y, Graphics.LEFT | Graphics.TOP)
   }
+
+  getWidth(graphics: Graphics): number {
+    return graphics.getFont().stringWidth(this.text)
+  }
 }

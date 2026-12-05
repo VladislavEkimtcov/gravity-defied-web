@@ -423,6 +423,10 @@ export class GameMenu {
     return this.selectedIndex
   }
 
+  getElements(): readonly IGameMenuElement[] {
+    return this.vector
+  }
+
   clearVector(): void {
     this.vector.length = 0
     this.firstVisibleIndex = 0

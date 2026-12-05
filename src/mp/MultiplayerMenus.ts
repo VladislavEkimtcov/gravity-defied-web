@@ -16,6 +16,7 @@ import { getHostPrefs, getPlayerName, getServerName, setHostPrefs, setPlayerName
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { MpSession } from './MpSession.ts'
 import { LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, type DiscoveredServer, type HostConfig } from './protocol.ts'
+import { DividerRow } from './DividerRow.ts'
 import { SpinnerRow } from './SpinnerRow.ts'
 import { TextEntryMenu } from './TextEntryMenu.ts'
 import { TextFieldItem } from './TextFieldItem.ts'
@@ -64,6 +65,7 @@ export class MultiplayerMenus implements IMenuManager {
   private startItem: SettingsStringRender | null = null
   private rejoinItem: SettingsStringRender | null = null
   private stopItem: SettingsStringRender | null = null
+  private hostDivider: DividerRow | null = null
   private levelSetting: SettingsStringRender | null = null
   private trackSetting: SettingsStringRender | null = null
   private leagueSetting: SettingsStringRender | null = null
@@ -311,6 +313,7 @@ export class MultiplayerMenus implements IMenuManager {
     this.startItem = new SettingsStringRender('Start server>', 0, this, [], false, micro, host, true)
     this.rejoinItem = new SettingsStringRender('Rejoin server>', 0, this, [], false, micro, host, true)
     this.stopItem = new SettingsStringRender('Stop server>', 0, this, [], false, micro, host, true)
+    this.hostDivider = new DividerRow(micro, host)
     this.levelSetting = new SettingsStringRender('Level', prefs.level, this, [...LEVEL_NAMES], false, micro, host, false)
     this.trackSetting = new SettingsStringRender('Track', track, this, levelNames[prefs.level] ?? [], false, micro, host, false)
     this.leagueSetting = new SettingsStringRender('League', prefs.league, this, [...LEAGUE_NAMES], false, micro, host, false)
@@ -333,7 +336,7 @@ export class MultiplayerMenus implements IMenuManager {
     const items: Array<IGameMenuElement | null> = [this.hostServerField, this.hostNameField, this.timeSetting, this.botsSetting]
     if (this.agent.hosting !== null) items.push(this.rejoinItem, this.stopItem)
     else items.push(this.startItem)
-    items.push(this.levelSetting, this.trackSetting, this.leagueSetting, this.loadLevelsItem, this.back)
+    items.push(this.hostDivider, this.levelSetting, this.trackSetting, this.leagueSetting, this.loadLevelsItem, this.back)
     for (const addr of this.lanAddrs) items.push(new TextRender(`Join at ${addr}`, this.micro))
     for (const it of items) if (it !== null) host.addMenuElement(it)
     this.selectNear(host, prev, preserve)

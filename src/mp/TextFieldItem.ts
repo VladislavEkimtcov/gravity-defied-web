@@ -36,4 +36,11 @@ export class TextFieldItem implements IGameMenuElement {
     }
     g.drawString(text, x, y, Graphics.LEFT | Graphics.TOP)
   }
+
+  getWidth(g: Graphics, x: number): number {
+    const font = g.getFont()
+    const maxW = (this.micro.gameCanvas?.getWidth() ?? 1000) - x - 4
+    const text = `${this.label}: ${this.getValue()}`
+    return Math.min(font.stringWidth(text), maxW)
+  }
 }

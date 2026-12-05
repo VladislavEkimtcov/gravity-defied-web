@@ -231,6 +231,31 @@ export class SettingsStringRender implements IGameMenuElement, IMenuManager {
     graphics.drawString(this.selectedOptionName, shiftedX, y, Graphics.LEFT | Graphics.TOP)
   }
 
+  getWidth(graphics: Graphics): number {
+    const font = graphics.getFont()
+    if (this.useColon) {
+      if (this.trackBadge !== 'none') {
+        return Math.max(GameCanvas.spriteSizeX[5], 7) + 3 + font.stringWidth(this.text)
+      }
+      if (!this.hasSprite) {
+        return font.stringWidth(this.text)
+      }
+      return GameCanvas.spriteSizeX[8] + 3 + font.stringWidth(this.text)
+    }
+
+    let width = font.stringWidth(this.text)
+    const activeBadge =
+      !this.isToggleSetting && this.currentOptionPos >= 0 && this.currentOptionPos < this.trackBadges.length
+        ? this.trackBadges[this.currentOptionPos]
+        : 'none'
+    if (activeBadge !== 'none') {
+      width += Math.max(GameCanvas.spriteSizeX[5], 7) + 2
+    } else if (this.currentOptionPos > this.maxAvailableOption && !this.isToggleSetting && this.micro.gameCanvas !== null) {
+      width += GameCanvas.spriteSizeX[9] + 1
+    }
+    return width + 2 + font.stringWidth(this.selectedOptionName)
+  }
+
   setAvailableOptions(maxAvailableOption: number): void {
     this.maxAvailableOption = maxAvailableOption
     if (maxAvailableOption > this.optionsList.length - 1) {
