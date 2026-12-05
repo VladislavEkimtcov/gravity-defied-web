@@ -65,6 +65,7 @@ export class MpSession {
   /** Input bits of the current run not yet sent (one hex digit per physics step). */
   private pendingInputs = ''
   private unsubscribers: Array<() => void> = []
+  private readonly standingsListeners = new Set<() => void>()
 
   constructor(deps: MpSessionDeps) {
     this.deps = deps
@@ -101,8 +102,20 @@ export class MpSession {
     return this.server
   }
 
+  getServerEndpoint(): string | null {
+    const ep = this.client?.getEndpoint()
+    if (ep == null) return null
+    const host = ep.address.includes(':') && !ep.address.startsWith('[') ? `[${ep.address}]` : ep.address
+    return `${host}:${ep.port}`
+  }
+
   getStandings(): Standings {
     return this.standings
+  }
+
+  onStandings(cb: () => void): () => void {
+    this.standingsListeners.add(cb)
+    return () => this.standingsListeners.delete(cb)
   }
 
   getRoster(): RosterEntry[] {
@@ -182,6 +195,7 @@ export class MpSession {
       client.on('roster', (m) => this.setRoster(m.roster)),
       client.on('standings', (m) => {
         this.standings = m.standings
+        for (const cb of this.standingsListeners) cb()
       }),
       client.on('ghosts', (m) => {
         for (const g of m.g) this.ghosts.push(g.id, g.runId, g.at, g.s)
@@ -216,6 +230,7 @@ export class MpSession {
     this.hostFlag = w.isHost
     this.server = w.server
     this.standings = w.standings
+    for (const cb of this.standingsListeners) cb()
     this.setRoster(w.roster)
     gameCanvas.setMultiplayerRenderer(this.renderer)
     this.applyMap(w.map)
@@ -235,6 +250,7 @@ export class MpSession {
     this.hostFlag = w.isHost
     this.server = w.server
     this.standings = w.standings
+    for (const cb of this.standingsListeners) cb()
     this.setRoster(w.roster)
     if (this.map === null || this.map.mapSeq !== w.map.mapSeq) {
       this.applyMap(w.map)

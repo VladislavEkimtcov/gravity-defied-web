@@ -30,6 +30,7 @@ export class MpConnectError extends Error {
 export class MpClient {
   private ws: WebSocket | null = null
   private url = ''
+  private endpoint: { address: string; port: number } | null = null
   private hello: HelloInfo | null = null
   private readonly listeners = new Map<EventName, Set<(ev: never) => void>>()
   private pingTimer: ReturnType<typeof setInterval> | null = null
@@ -48,6 +49,10 @@ export class MpClient {
 
   isReconnecting(): boolean {
     return this.reconnecting
+  }
+
+  getEndpoint(): { address: string; port: number } | null {
+    return this.endpoint
   }
 
   on<K extends EventName>(type: K, cb: (ev: Events[K]) => void): () => void {
@@ -70,6 +75,7 @@ export class MpClient {
     // The launcher reports its own server as 127.0.0.1; a page opened from another device reaches it via the page's host.
     if (isLoopbackHost(address) && !isLoopbackHost(location.hostname)) address = location.hostname
     const host = address.includes(':') && !address.startsWith('[') ? `[${address}]` : address
+    this.endpoint = { address, port }
     this.url = `ws://${host}:${port}/`
     this.hello = hello
     this.closedByUs = false

@@ -1,5 +1,6 @@
 // Multiplayer menu tree (multi.md §7.10, §8.1). Its elements report to this object, so their
 // selections never reach MenuManager.handleMenuSelection.
+import { GameCanvas } from '../GameCanvas.ts'
 import type { GameMenu } from '../GameMenu.ts'
 import { GameMenu as GameMenuClass } from '../GameMenu.ts'
 import type { IGameMenuElement } from '../IGameMenuElement.ts'
@@ -12,7 +13,7 @@ import { TextRender } from '../TextRender.ts'
 import { TimerOrMotoPartOrMenuElem } from '../TimerOrMotoPartOrMenuElem.ts'
 import type { AgentClient } from './AgentClient.ts'
 import { getHostPrefs, getPlayerName, getServerName, setHostPrefs, setPlayerName, setServerName } from './Cookies.ts'
-import { formatClock } from './format.ts'
+import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { MpSession } from './MpSession.ts'
 import { LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, type DiscoveredServer, type HostConfig } from './protocol.ts'
 import { SpinnerRow } from './SpinnerRow.ts'
@@ -126,6 +127,9 @@ export class MultiplayerMenus implements IMenuManager {
     })
     agent.onHostingChange(() => {
       if (this.menuManager.getCurrentMenu() === this.hostMenu) this.rebuildHostMenu(true)
+    })
+    session.onStandings(() => {
+      if (this.menuManager.getCurrentMenu() === this.pauseMenu) this.rebuildPauseMenu(true)
     })
     this.rebuildJoinMenu(false)
   }
@@ -386,13 +390,45 @@ export class MultiplayerMenus implements IMenuManager {
   // --- pause ---------------------------------------------------------------------
 
   getPauseMenu(): GameMenu {
+    this.rebuildPauseMenu(false)
+    return this.pauseMenu
+  }
+
+  private rebuildPauseMenu(preserve: boolean): void {
     const m = this.pauseMenu
+    const prev = m.getSelectedIndex()
     m.clearVector()
     m.addMenuElement(this.continueItem)
     m.addMenuElement(this.retryItem)
     m.addMenuElement(this.leaveItem)
     if (this.session.isHost()) m.addMenuElement(this.pauseStopItem)
-    return m
+
+    const server = this.session.getServer()
+    const endpoint = this.session.getServerEndpoint()
+    if (server !== null || endpoint !== null) {
+      m.addMenuElement(new TextRender('', this.micro))
+      if (server !== null) m.addMenuElement(new TextRender(`Server: ${server.name}`, this.micro))
+      if (endpoint !== null) m.addMenuElement(new TextRender(`Address: ${endpoint}`, this.micro))
+    }
+
+    m.addMenuElement(new TextRender('', this.micro))
+    m.addMenuElement(new TextRender('Leaderboard:', this.micro))
+    const rows = this.session.getStandings().rows
+    if (rows.length === 0) {
+      m.addMenuElement(new TextRender('No times yet', this.micro))
+    } else {
+      const dx = GameCanvas.spriteSizeX[5] + 1
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i]
+        const score = r.bestTimeCs !== null ? formatRunTime(r.bestTimeCs) : formatPercent(r.bestProgressF16)
+        const row = new TextRender(`${i + 1}. ${r.name}  ${score}`, this.micro)
+        row.setDx(dx)
+        if (i < 3) row.setDrawSprite(true, 5 + i)
+        m.addMenuElement(row)
+      }
+    }
+
+    this.selectNear(m, prev, preserve)
   }
 
   isPauseMenu(menu: GameMenu | null): boolean {
