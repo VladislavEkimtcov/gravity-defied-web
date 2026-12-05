@@ -7,6 +7,7 @@ import type { IMenuManager } from '../IMenuManager.ts'
 import type { MenuManager } from '../MenuManager.ts'
 import type { Micro } from '../Micro.ts'
 import { SettingsStringRender } from '../SettingsStringRender.ts'
+import { loadSharingView } from '../Sharing.ts'
 import { TextRender } from '../TextRender.ts'
 import { TimerOrMotoPartOrMenuElem } from '../TimerOrMotoPartOrMenuElem.ts'
 import type { AgentClient } from './AgentClient.ts'
@@ -52,6 +53,7 @@ export class MultiplayerMenus implements IMenuManager {
   private joinOpenedAt = 0
   private agentAvailable = true
   private busy = false
+  private lanAddrs: string[] = []
 
   // host menu items (built lazily on first open)
   private hostServerField: TextFieldItem | null = null
@@ -217,6 +219,13 @@ export class MultiplayerMenus implements IMenuManager {
         this.agentAvailable = ok
         if (this.menuManager.getCurrentMenu() === this.hostMenu) this.rebuildHostMenu(true)
       })
+      void loadSharingView().then((view) => {
+        const addrs = view.lan.map(formatHostPort)
+        if (addrs.length !== this.lanAddrs.length || addrs.some((a, i) => a !== this.lanAddrs[i])) {
+          this.lanAddrs = addrs
+          if (this.menuManager.getCurrentMenu() === this.hostMenu) this.rebuildHostMenu(true)
+        }
+      })
     }
   }
 
@@ -321,6 +330,7 @@ export class MultiplayerMenus implements IMenuManager {
     if (this.agent.hosting !== null) items.push(this.rejoinItem, this.stopItem)
     else items.push(this.startItem)
     items.push(this.levelSetting, this.trackSetting, this.leagueSetting, this.loadLevelsItem, this.back)
+    for (const addr of this.lanAddrs) items.push(new TextRender(`Join at ${addr}`, this.micro))
     for (const it of items) if (it !== null) host.addMenuElement(it)
     this.selectNear(host, prev, preserve)
   }
@@ -398,5 +408,13 @@ export class MultiplayerMenus implements IMenuManager {
   getMpMenu(): GameMenu {
     this.mpMenu.setParentMenu(this.mainMenu)
     return this.mpMenu
+  }
+}
+
+function formatHostPort(url: string): string {
+  try {
+    return new URL(url).host
+  } catch {
+    return url.replace(/^https?:\/\//, '').replace(/\/+$/, '')
   }
 }
