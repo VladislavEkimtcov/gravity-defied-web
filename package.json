@@ -25,7 +25,10 @@
     "server": "node server/dedicated.ts",
     "test": "node --test \"server/**/*.test.ts\"",
     "bots:ladder": "node scripts/bot_ladder.mjs",
-    "bots:mimic": "node scripts/bot_mimic.mjs"
+    "bots:eval": "node scripts/neural_eval.mjs",
+    "bots:mimic": "node scripts/bot_mimic.mjs",
+    "ane:build": "node scripts/ane_build.mjs",
+    "bots:train": "node scripts/ane_build.mjs --all && native/build/ane_trainer_cpp"
   },
   "dependencies": {
     "ws": "^8.23.1"

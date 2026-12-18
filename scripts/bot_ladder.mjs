@@ -13,14 +13,24 @@ import { TICK_MS } from '../src/mp/protocol.ts'
 import { RiderSim } from '../server/RiderSim.ts'
 import { Match } from '../server/Match.ts'
 import { BotDriver, BotScheduler } from '../server/bots/BotDriver.ts'
+import { AneInferenceClient } from '../server/bots/AneClient.ts'
 import { HeuristicController } from '../server/bots/HeuristicPolicy.ts'
 import { policyFor } from '../server/bots/skill.ts'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const { values } = parseArgs({ options: { minutes: { type: 'string', default: '2' }, league: { type: 'string', default: '2' }, skills: { type: 'string' } } })
+const { values } = parseArgs({
+  options: {
+    minutes: { type: 'string', default: '2' },
+    league: { type: 'string', default: '2' },
+    skills: { type: 'string' },
+    neural: { type: 'boolean', default: false },
+  },
+})
 const MINUTES = Number(values.minutes)
 const LEAGUE = Number(values.league)
+const NEURAL = values.neural
 const SKILLS = values.skills ? values.skills.split(',').map(Number) : [0, 0.25, 0.5, 0.75, 1.0]
+const aneClient = NEURAL ? new AneInferenceClient() : null
 const PACKS = [
   ['original', 'src/assets/levels.mrg'],
   ['alt100', 'src/assets/alt-career.mrg'],
@@ -54,7 +64,7 @@ function runLadderCell(loader, level, track, skill, seed) {
   sim.physics.setMode(1)
   sim.physics.setMotoLeague(LEAGUE)
   const scheduler = new BotScheduler()
-  const policy = policyFor(skill, scheduler, mulberry32(seed))
+  const policy = policyFor(skill, scheduler, mulberry32(seed), null, aneClient)
   let now = 0
   const ticks = Math.round((MINUTES * 60000) / TICK_MS)
   let finishes = 0
@@ -137,7 +147,7 @@ const median = (xs) => {
   return s.length === 0 ? 0 : s.length % 2 ? s[(s.length - 1) >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2
 }
 
-console.log(`Bot ladder: ${MINUTES} simulated min per cell, league ${['100cc', '175cc', '220cc', '325cc'][LEAGUE]}\n`)
+console.log(`Bot ladder (${NEURAL ? 'ANE neural' : 'classic'}): ${MINUTES} simulated min per cell, league ${['100cc', '175cc', '220cc', '325cc'][LEAGUE]}\n`)
 const header = ['track'.padEnd(26), ...SKILLS.map((s) => `s=${s.toFixed(2)}`.padEnd(24)), 'verify']
 console.log(header.join(' '))
 const perSkill = new Map(SKILLS.map((s) => [s, { progress: [], finishedTracks: 0, cpu: [] }]))
@@ -174,9 +184,10 @@ for (const s of SKILLS) {
   console.log(`  s=${s.toFixed(2)}  ${String(a.finishedTracks).padStart(2)}/6  ${pct(m)}  ${(a.cpu.reduce((x, y) => x + y, 0) / a.cpu.length).toFixed(2)}`)
 }
 
-// 7 bots through the real BotDriver + scheduler.
+// 7 bots through the real BotDriver + scheduler (close standalone ANE client first so only one ANE session owns the model).
+aneClient?.close()
 const loader = openLoader(PACKS[1][1])
-const config = { serverName: 'ladder', timeLimitS: 120, bots: 7, level: 1, track: 2, league: LEAGUE }
+const config = { serverName: 'ladder', timeLimitS: 120, bots: 7, level: 1, track: 2, league: LEAGUE, ...(NEURAL ? { botMode: 'neural' } : {}) }
 const match = new Match(config, loader.levelNames, 0)
 const driver = new BotDriver(loader, match, config, [0.1, 0.3, 0.45, 0.6, 0.75, 0.9, 1.0])
 driver.onMap(match.getMap())
@@ -186,6 +197,7 @@ for (let now = match.getMap().startsAt; now < match.getMap().startsAt + 60000; n
   driver.tick(now)
   tickMs.push(performance.now() - t0)
 }
+driver.dispose()
 const mean = tickMs.reduce((a, b) => a + b, 0) / tickMs.length
 const p95 = [...tickMs].sort((a, b) => a - b)[Math.floor(tickMs.length * 0.95)]
 console.log(`\n7 bots (skills .1-1.0) via BotDriver: mean ${mean.toFixed(2)} ms/tick, p95 ${p95.toFixed(2)} ms, max ${Math.max(...tickMs).toFixed(2)} ms`)

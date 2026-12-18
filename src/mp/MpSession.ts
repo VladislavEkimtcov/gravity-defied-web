@@ -9,20 +9,28 @@ import { getClientId, getPlayerName } from './Cookies.ts'
 import { GhostStore } from './GhostStore.ts'
 import { MpClient, MpConnectError } from './MpClient.ts'
 import { MpRenderer } from './MpRenderer.ts'
+import { StuntTracker } from './StuntTracker.ts'
 import {
+  CHAT_HISTORY_LIMIT,
   COUNTDOWN_MS,
   MAX_INPUT_CHUNK,
   SNAPSHOT_INTERVAL_MS,
   base64ToBytes,
   bytesToBase64,
+  sanitizeChatText,
+  type ChatMessage,
   type HostConfig,
   type MapInfo,
   type ResultsMsg,
   type RosterEntry,
   type ServerInfo,
+  type StuntRow,
+  type StuntWinner,
   type Standings,
   type Welcome,
 } from './protocol.ts'
+
+export type ChatEntry = ChatMessage & { receivedAt: number }
 
 export type SessionState = 'idle' | 'connecting' | 'countdown' | 'racing' | 'results'
 export type LeaveReason = 'user' | 'stopped' | 'idle' | 'lost' | 'unload'
@@ -36,7 +44,7 @@ export type MpSessionDeps = {
   restart(showName: boolean): void
 }
 
-export type ResultsView = { winner: ResultsMsg['winner']; rows: ResultsMsg['rows']; nextAt: number }
+export type ResultsView = { winner: ResultsMsg['winner']; rows: ResultsMsg['rows']; nextAt: number; stuntWinner: StuntWinner }
 
 const LEAVE_ALERTS: Partial<Record<LeaveReason, string>> = {
   stopped: 'Server closed',
@@ -58,14 +66,20 @@ export class MpSession {
   private standings: Standings = { leader: null, rows: [] }
   private roster: RosterEntry[] = []
   private results: ResultsView | null = null
+  private chatMessages: ChatEntry[] = []
   private spState: SpState | null = null
   private runId = 0
   private lastStateSentAt = 0
   private runVoided = false
   /** Input bits of the current run not yet sent (one hex digit per physics step). */
   private pendingInputs = ''
+  /** Local stunt detection for the current run. */
+  private stunts: StuntTracker | null = null
+  /** Stunt points this map, most first. */
+  private stuntRows: StuntRow[] = []
   private unsubscribers: Array<() => void> = []
   private readonly standingsListeners = new Set<() => void>()
+  private readonly chatListeners = new Set<() => void>()
 
   constructor(deps: MpSessionDeps) {
     this.deps = deps
@@ -118,8 +132,30 @@ export class MpSession {
     return () => this.standingsListeners.delete(cb)
   }
 
+  getChatMessages(): readonly ChatEntry[] {
+    return this.chatMessages
+  }
+
+  onChat(cb: () => void): () => void {
+    this.chatListeners.add(cb)
+    return () => this.chatListeners.delete(cb)
+  }
+
+  sendChat(raw: string): boolean {
+    if (!this.isActive() || this.client === null) return false
+    const text = sanitizeChatText(raw)
+    if (text === null) return false
+    this.client.send({ t: 'chat', text })
+    return true
+  }
+
   getRoster(): RosterEntry[] {
     return this.roster
+  }
+
+  /** Stunt points this map, most first. */
+  getStuntRows(): StuntRow[] {
+    return this.stuntRows
   }
 
   getResults(): ResultsView | null {
@@ -200,16 +236,27 @@ export class MpSession {
       client.on('ghosts', (m) => {
         for (const g of m.g) this.ghosts.push(g.id, g.runId, g.at, g.s)
       }),
+      client.on('stunts', (m) => {
+        this.stuntRows = m.stunts
+      }),
+      client.on('stunt', (m) => {
+        this.pushChat({ id: m.stunt.id, name: m.stunt.name, hue: this.hueOf(m.stunt.playerId), text: m.stunt.text, at: m.stunt.at })
+      }),
       client.on('results', (m) => {
         if (this.map !== null && m.mapSeq === this.map.mapSeq) {
-          this.results = { winner: m.winner, rows: m.rows, nextAt: m.nextAt }
+          this.results = { winner: m.winner, rows: m.rows, nextAt: m.nextAt, stuntWinner: m.stuntWinner }
           this.state = 'results'
         }
       }),
+      client.on('chat', (m) => this.pushChat(m.msg)),
       client.on('closed', (m) => this.leave(m.reason === 'idle' ? 'idle' : m.reason === 'stopped' ? 'stopped' : 'lost')),
       client.on('lost', () => this.leave('lost')),
       client.on('reconnected', (w) => this.onReconnected(w)),
     ]
+  }
+
+  private hueOf(id: string): number {
+    return this.roster.find((r) => r.id === id)?.hue ?? 200
   }
 
   private setRoster(roster: RosterEntry[]): void {
@@ -232,11 +279,13 @@ export class MpSession {
     this.standings = w.standings
     for (const cb of this.standingsListeners) cb()
     this.setRoster(w.roster)
+    this.setChatHistory(w.chat)
+    this.stuntRows = w.stunts ?? []
     gameCanvas.setMultiplayerRenderer(this.renderer)
     this.applyMap(w.map)
     if (this.serverNow() >= w.map.endsAt) {
       this.state = 'results'
-      this.results = { winner: w.standings.leader, rows: w.standings.rows, nextAt: w.map.resultsUntil }
+      this.results = { winner: w.standings.leader, rows: w.standings.rows, nextAt: w.map.resultsUntil, stuntWinner: this.stuntWinnerOf() }
     }
   }
 
@@ -252,6 +301,8 @@ export class MpSession {
     this.standings = w.standings
     for (const cb of this.standingsListeners) cb()
     this.setRoster(w.roster)
+    if (w.stunts !== undefined) this.stuntRows = w.stunts
+    if (w.chat !== undefined) this.setChatHistory(w.chat)
     if (this.map === null || this.map.mapSeq !== w.map.mapSeq) {
       this.applyMap(w.map)
     } else if (this.state === 'racing') {
@@ -263,8 +314,10 @@ export class MpSession {
     const { levelLoader, gamePhysics, gameCanvas } = this.deps
     this.map = map
     this.results = null
+    this.stuntRows = []
     levelLoader.loadLevel(map.level, map.track)
     gamePhysics.setMotoLeague(map.league)
+    this.stunts = new StuntTracker(gamePhysics)
     this.deps.restart(false)
     gameCanvas.scheduleGameTimerTask(map.trackName, COUNTDOWN_MS)
     this.state = 'countdown'
@@ -287,8 +340,14 @@ export class MpSession {
     } else if (this.state === 'racing' && sn >= this.map.endsAt) {
       // Freeze the local run; the authoritative winner arrives in the results message.
       this.state = 'results'
-      if (this.results === null) this.results = { winner: this.standings.leader, rows: this.standings.rows, nextAt: this.map.resultsUntil }
+      if (this.results === null) this.results = { winner: this.standings.leader, rows: this.standings.rows, nextAt: this.map.resultsUntil, stuntWinner: this.stuntWinnerOf() }
     }
+  }
+
+  /** Current stunt points leader, or null; used until the authoritative results arrive. */
+  private stuntWinnerOf(): StuntWinner {
+    const top = this.stuntRows[0]
+    return top === undefined ? null : { id: top.id, name: top.name, points: top.points }
   }
 
   private startLocalRun(): void {
@@ -301,6 +360,7 @@ export class MpSession {
     this.runVoided = false
     this.lastStateSentAt = 0
     this.pendingInputs = ''
+    this.stunts?.reset()
     this.client?.send({ t: 'runStart', runId: this.runId, persp: LevelLoader.isEnabledPerspective ? 1 : 0 })
   }
 
@@ -308,6 +368,17 @@ export class MpSession {
   recordInput(bits: number): void {
     if (this.state !== 'racing' || this.runVoided) return
     this.pendingInputs += bits.toString(16)
+  }
+
+  /** One physics step of the local run finished: detect stunts and report them. */
+  afterPhysicsStep(): void {
+    if (this.state !== 'racing' || this.runVoided) return
+    const stunts = this.stunts
+    if (stunts === null) return
+    stunts.step()
+    for (const s of stunts.takeReports()) {
+      this.client?.send({ t: 'stunt', runId: this.runId, s })
+    }
   }
 
   private takeInputs(): { in?: string } {
@@ -388,6 +459,9 @@ export class MpSession {
     this.ghosts.clear()
     this.map = null
     this.results = null
+    this.stuntRows = []
+    this.chatMessages = []
+    this.notifyChat()
     this.hostFlag = false
     const { gameCanvas, menuManager } = this.deps
     gameCanvas.setMultiplayerRenderer(null)
@@ -398,6 +472,24 @@ export class MpSession {
     menuManager.openMultiplayerMenuAfterLeave()
     const alert = LEAVE_ALERTS[reason]
     if (alert !== undefined) menuManager.showAlert(alert, alert, null)
+  }
+
+  private setChatHistory(history?: ChatMessage[]): void {
+    const now = performance.now()
+    this.chatMessages = (history ?? []).slice(-CHAT_HISTORY_LIMIT).map((m) => ({ ...m, receivedAt: now - 8000 }))
+    this.notifyChat()
+  }
+
+  private pushChat(msg: ChatMessage): void {
+    this.chatMessages.push({ ...msg, receivedAt: performance.now() })
+    if (this.chatMessages.length > CHAT_HISTORY_LIMIT) {
+      this.chatMessages.splice(0, this.chatMessages.length - CHAT_HISTORY_LIMIT)
+    }
+    this.notifyChat()
+  }
+
+  private notifyChat(): void {
+    for (const cb of this.chatListeners) cb()
   }
 
   stopServer(): void {

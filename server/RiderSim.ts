@@ -7,6 +7,12 @@ export interface BotPolicy {
   reset(): void
   onSpawn(p: GamePhysics): void
   apply(p: GamePhysics): void
+  /**
+   * Optional batched-inference hook, called before apply() when the caller steps several riders
+   * in lockstep (RiderSim.tickSteps with batched = true). Returning true means the policy queued
+   * work that the caller must complete (e.g. NeuralBatcher.flush) before resuming the step.
+   */
+  prepare?(p: GamePhysics): boolean
 }
 
 export type RiderEvent =
@@ -47,6 +53,15 @@ export class RiderSim {
   }
 
   tick(now: number, policy: BotPolicy): RiderEvent[] {
+    const steps = this.tickSteps(now, policy, false)
+    for (;;) {
+      const r = steps.next()
+      if (r.done) return r.value
+    }
+  }
+
+  /** tick() as a generator that, when batched, yields before each apply() whose policy queued work in prepare(). */
+  *tickSteps(now: number, policy: BotPolicy, batched: boolean): Generator<void, RiderEvent[], void> {
     const events: RiderEvent[] = []
     if (this.state === 'waiting') {
       return events
@@ -69,6 +84,7 @@ export class RiderSim {
     }
 
     for (let i = 0; i < PHYSICS_STEPS_PER_TICK; i++) {
+      if (batched && policy.prepare?.(this.physics)) yield
       policy.apply(this.physics)
       if (this.timerRunning) this.runMs += RUN_MS_PER_STEP
       const res = this.physics.updatePhysics()

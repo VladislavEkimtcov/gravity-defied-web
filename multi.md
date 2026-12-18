@@ -86,7 +86,7 @@ Single-player behaviour must stay **bit-identical**. Engine refactors are gated 
 | `SNAPSHOT_INTERVAL_MS` | `50` (20 Hz up and down) |
 | `GHOST_INTERP_DELAY_MS` / `GHOST_STALE_MS` | `100` / `2000` |
 | `COUNTDOWN_MS` / `RESULTS_MS` | `3000` / `10000` |
-| `TIME_LIMIT_OPTIONS_S` | `[60, 120, 180, 240, 300, 420, 600]`, default index `1` (2:00) |
+| `TIME_LIMIT_OPTIONS_S` | `[5, 10, 15, 30, 45, 60, 120, 180, 240, 300, 420, 600]`, default index `6` (2:00) |
 | `MAX_HUMANS` / `MAX_BOTS` | `8` / `7` |
 | `PLAYER_NAME_MAX` / `SERVER_NAME_MAX` | `12` / `20` |
 | `FINISH_GRACE_MS` | `250` |

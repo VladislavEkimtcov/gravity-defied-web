@@ -186,7 +186,9 @@ export class MpRenderer implements MpRenderHooks {
     const medium = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_MEDIUM)
     const small = FontStorage.getFont(Font.STYLE_PLAIN, Font.SIZE_SMALL)
     const rows = (res?.rows ?? []).slice(0, 8)
-    const blockH = large.getHeight() + 6 + medium.getHeight() * 2 + 10 + rows.length * (small.getHeight() + 3) + 8 + small.getHeight()
+    const sw = res?.stuntWinner ?? null
+    const stuntLine = sw === null ? '' : `Stunt king: ${sw.name} (${sw.points} pts)`
+    const blockH = large.getHeight() + 6 + medium.getHeight() * 2 + 10 + rows.length * (small.getHeight() + 3) + 8 + (stuntLine.length > 0 ? small.getHeight() + 6 : 0) + small.getHeight()
     const cx = c.width >> 1
     let y = Math.max(4, (c.height2 - blockH) >> 1)
     this.fg(g)
@@ -219,6 +221,13 @@ export class MpRenderer implements MpRenderHooks {
       y += small.getHeight() + 3
     }
     y += 8
+
+    if (stuntLine.length > 0) {
+      this.fg(g)
+      g.setFont(small)
+      g.drawString(stuntLine, cx, y, Graphics.HCENTER | Graphics.TOP)
+      y += small.getHeight() + 6
+    }
 
     if (map !== null) {
       const counts = this.levelLoader.levelNames.map((n) => n.length)

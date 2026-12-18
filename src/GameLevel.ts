@@ -213,7 +213,9 @@ export class GameLevel {
     let var8 = 0
     let lineNo = 0
 
-    for (lineNo = 0; lineNo < this.pointsCount - 1 && this.pointPositions[lineNo][0] <= this.minX; ++lineNo) {}
+    for (lineNo = 0; lineNo < this.pointsCount - 1 && this.pointPositions[lineNo][0] <= this.minX; ++lineNo) {
+      /* advance */
+    }
 
     if (lineNo > 0) {
       --lineNo
@@ -297,7 +299,9 @@ export class GameLevel {
   renderTrackNearestGreenLine(gameCanvas: GameCanvas): void {
     let pointNo = 0
 
-    for (pointNo = 0; pointNo < this.pointsCount - 1 && this.pointPositions[pointNo][0] <= this.minX; ++pointNo) {}
+    for (pointNo = 0; pointNo < this.pointsCount - 1 && this.pointPositions[pointNo][0] <= this.minX; ++pointNo) {
+      /* advance */
+    }
 
     if (pointNo > 0) {
       --pointNo

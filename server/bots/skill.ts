@@ -1,8 +1,10 @@
 // Bot skill spectrum (multi.md §10.2): demo AI (0) → heuristic → physics-model planner (1).
 import type { BotPolicy } from '../RiderSim.ts'
+import type { AneInferenceClient } from './AneClient.ts'
 import type { BotScheduler } from './BotDriver.ts'
 import { HeuristicPolicy, PROFILES, type BotProfile } from './HeuristicPolicy.ts'
 import type { Mimic } from './Mimic.ts'
+import { NeuralPolicy, type NeuralBatcher } from './NeuralPolicy.ts'
 import { PlannerPolicy, type PlannerBudget } from './PlannerPolicy.ts'
 import { SimplePolicy } from './SimplePolicy.ts'
 
@@ -37,7 +39,15 @@ export function plannerBudget(s: number): PlannerBudget {
   return { N: Math.round(lerp(4, 16, t)), D: s < 0.8 ? 4 : 6, K: 6 }
 }
 
-export function policyFor(skill: number, scheduler: BotScheduler | null, rand: () => number = Math.random, mimic: Mimic | null = null): BotPolicy {
+export function policyFor(
+  skill: number,
+  scheduler: BotScheduler | null,
+  rand: () => number = Math.random,
+  mimic: Mimic | null = null,
+  ane: AneInferenceClient | null = null,
+  batcher: NeuralBatcher | null = null,
+): BotPolicy {
+  if (ane !== null) return new NeuralPolicy(skill, ane, scheduler, rand, batcher)
   if (skill < 0.2) return new SimplePolicy(mimic)
   if (skill < 0.65) {
     const t = (skill - 0.2) / 0.45

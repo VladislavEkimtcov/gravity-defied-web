@@ -1,10 +1,11 @@
-// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--pack file.mrg]
+// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--pack file.mrg]
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { clampHostConfig } from '../src/mp/protocol.ts'
 import { HostedServer, loaderFromPack } from './GameServer.ts'
+import { probeAne } from './bots/AneClient.ts'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -16,6 +17,7 @@ const { values } = parseArgs({
     league: { type: 'string', default: '1' },
     time: { type: 'string', default: '120' },
     bots: { type: 'string', default: '0' },
+    neural: { type: 'boolean', default: false },
     pack: { type: 'string' },
   },
 })
@@ -30,6 +32,14 @@ try {
   process.exit(1)
 }
 
+if (values.neural) {
+  const probe = probeAne()
+  if (!probe.available) {
+    console.error(`[gdmp] --neural requires Apple Neural Engine: ${probe.reason ?? 'unavailable'}`)
+    process.exit(1)
+  }
+}
+
 const config = clampHostConfig(
   {
     serverName: values.name,
@@ -38,6 +48,7 @@ const config = clampHostConfig(
     league: Number(values.league),
     timeLimitS: Number(values.time),
     bots: Number(values.bots),
+    ...(values.neural ? { botMode: 'neural' } : {}),
   },
   trackCounts,
 )

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { assignHue, uniqueName } from './names.ts'
+import { assignHue, hueForSkill, uniqueName } from './names.ts'
 import { formatClock, formatPercent, formatRunTime } from '../src/mp/format.ts'
 
 test('uniqueName appends a counter', () => {
@@ -8,6 +8,13 @@ test('uniqueName appends a counter', () => {
   assert.equal(uniqueName('Vlad', ['Vlad']), 'Vlad 2')
   assert.equal(uniqueName('Vlad', ['Vlad', 'Vlad 2']), 'Vlad 3')
   assert.equal(uniqueName('ABCDEFGHIJKL', ['ABCDEFGHIJKL']).length <= 12, true)
+})
+
+test('hueForSkill shifts toward red as skill increases', () => {
+  assert.ok(hueForSkill(0) > hueForSkill(0.5))
+  assert.ok(hueForSkill(0.5) > hueForSkill(1))
+  assert.equal(hueForSkill(1), 0)
+  assert.ok(hueForSkill(0) >= 180 && hueForSkill(0) <= 220)
 })
 
 test('assignHue spreads hues apart', () => {
@@ -25,6 +32,8 @@ test('formatRunTime matches drawTime m:ss.cc', () => {
   assert.equal(formatRunTime(6205), '1:02.05')
   assert.equal(formatClock(120000), '2:00')
   assert.equal(formatClock(59001), '1:00')
+  assert.equal(formatClock(45000), '0:45')
+  assert.equal(formatClock(5000), '0:05')
   assert.equal(formatClock(0), '0:00')
   assert.equal(formatPercent(57017), '87%')
 })

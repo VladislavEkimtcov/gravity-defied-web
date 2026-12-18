@@ -15,7 +15,7 @@ export class RecordStore {
     this.records = records
   }
 
-  static setRecordStoreDir(_progName: string): void {}
+  static setRecordStoreDir(): void {}
 
   static openRecordStore(name: string, createIfNecessary: boolean): RecordStore {
     const existing = RecordStore.opened.get(name)
@@ -59,7 +59,8 @@ export class RecordStore {
     return result
   }
 
-  enumerateRecords(_filter: unknown, _comparator: unknown, _keepUpdated: boolean): RecordEnumeration {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- J2ME RecordStore API parity
+  enumerateRecords(_filter?: unknown, _comparator?: unknown, _keepUpdated?: boolean): RecordEnumeration {
     return this.records
   }
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { PROTOCOL_VERSION, clampHostConfig, parseB2A, parseBeacon, parseC2S, parseS2C, sanitizeName, bytesToBase64, base64ToBytes } from '../src/mp/protocol.ts'
+import { DEFAULT_TIME_LIMIT_INDEX, PROTOCOL_VERSION, TIME_LIMIT_OPTIONS_S, clampHostConfig, parseB2A, parseBeacon, parseC2S, parseS2C, sanitizeChatText, sanitizeName, timeLimitIndexOf, bytesToBase64, base64ToBytes } from '../src/mp/protocol.ts'
 
 const snap = { p: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], w: [5, 6], r: 32768, c: 0 }
 const j = (o: unknown) => JSON.stringify(o)
@@ -15,12 +15,23 @@ test('parseC2S accepts good frames', () => {
   assert.deepEqual(parseC2S(j({ t: 'finish', runId: 1, timeCs: 4200 })), { t: 'finish', runId: 1, timeCs: 4200 })
   assert.deepEqual(parseC2S(j({ t: 'runStart', runId: 4, persp: 0 })), { t: 'runStart', runId: 4, persp: 0 })
   assert.deepEqual(parseC2S(j({ t: 'finish', runId: 1, timeCs: 4200, in: '19a0' })), { t: 'finish', runId: 1, timeCs: 4200, in: '19a0' })
+  assert.deepEqual(parseC2S(j({ t: 'stunt', runId: 1, s: { kind: 'flip', count: 2, airMs: 1800 } })), { t: 'stunt', runId: 1, s: { kind: 'flip', count: 2, airMs: 1800 } })
+  assert.deepEqual(parseC2S(j({ t: 'stunt', runId: 1, s: { kind: 'wheelie', count: 1500, airMs: 0 } })), { t: 'stunt', runId: 1, s: { kind: 'wheelie', count: 1500, airMs: 0 } })
   assert.equal(parseC2S(j({ t: 'state', runId: 1, runCs: 120, progressF16: 5, s: snap, in: '0f' }))?.t, 'state')
   assert.equal(parseC2S(j({ t: 'crash', runId: 1, progressF16: 9, in: 'xyz' })), null)
   assert.equal(parseC2S(j({ t: 'runStart', runId: 4, persp: 2 })), null)
   assert.equal(parseC2S(j({ t: 'finish', runId: 1, timeCs: 1, in: '0'.repeat(5000) })), null)
   assert.deepEqual(parseC2S(j({ t: 'admin', op: 'stop' })), { t: 'admin', op: 'stop' })
+  assert.deepEqual(parseC2S(j({ t: 'chat', text: '  Привет 🏍️\n日本語 مرحبا  ' })), { t: 'chat', text: 'Привет 🏍️ 日本語 مرحبا' })
   assert.deepEqual(parseC2S(j({ t: 'bye' })), { t: 'bye' })
+})
+
+test('chat sanitization preserves Unicode graphemes and rejects empty/control-only input', () => {
+  assert.equal(sanitizeChatText('   \n\t\u0000  '), null)
+  assert.equal(sanitizeChatText('café 👨‍👩‍👧‍👦 こんにちは'), 'café 👨‍👩‍👧‍👦 こんにちは')
+  const zwjRepeat = '👨‍👩‍👧‍👦'.repeat(5)
+  assert.equal(sanitizeChatText(zwjRepeat, 3), '👨‍👩‍👧‍👦'.repeat(3))
+  assert.equal(parseC2S(j({ t: 'chat', text: '   ' })), null)
 })
 
 test('parseC2S rejects malformed, out-of-range, unknown and oversized frames', () => {
@@ -39,6 +50,10 @@ test('parseC2S rejects malformed, out-of-range, unknown and oversized frames', (
     j({ t: 'state', runId: 1, runCs: 1, progressF16: 1, s: { ...snap, c: 2 } }),
     j({ t: 'state', runId: 1, runCs: 1, progressF16: 1, s: { ...snap, p: [...snap.p.slice(0, 11), 2 ** 40] } }),
     j({ t: 'finish', runId: 1, timeCs: -5 }),
+    j({ t: 'stunt', runId: 1, s: { kind: 'flip', count: 11, airMs: 0 } }),
+    j({ t: 'stunt', runId: 1, s: { kind: 'wheelie', count: -100, airMs: 0 } }),
+    j({ t: 'stunt', runId: 1, s: { kind: 'endo', count: 100, airMs: 0 } }),
+    j({ t: 'stunt', runId: 1, s: { kind: 'flip' } }),
     j({ t: 'admin', op: 'shutdown' }),
     j({ t: 'bye', pad: 'x'.repeat(70000) }),
   ]) {
@@ -76,7 +91,20 @@ test('parseS2C validates server frames', () => {
   assert.equal(parseS2C(j({ t: 'ghosts', serverNow: 1, g: [{ id: 'b2', runId: 1, at: 1, s: snap }] }))?.t, 'ghosts')
   assert.equal(parseS2C(j({ t: 'standings', standings: { leader: null, rows: [] } }))?.t, 'standings')
   assert.equal(parseS2C(j({ t: 'standings', standings: { leader: { kind: 'speed' }, rows: [] } })), null)
-  assert.equal(parseS2C(j({ t: 'results', mapSeq: 1, winner: null, rows: [], nextAt: 5 }))?.t, 'results')
+  assert.equal(parseS2C(j({ t: 'results', mapSeq: 1, winner: null, rows: [], nextAt: 5, stuntWinner: null }))?.t, 'results')
+  assert.equal(parseS2C(j({ t: 'results', mapSeq: 1, winner: null, rows: [], nextAt: 5 })), null, 'stuntWinner is required')
+  assert.equal(parseS2C(j({ t: 'results', mapSeq: 1, winner: null, rows: [], nextAt: 5, stuntWinner: { id: 'p1', name: 'A', points: 40 } }))?.t, 'results')
+  const stuntMsg = { id: 's1', playerId: 'p1', name: 'A', kind: 'flip', points: 40, count: 2, airMs: 1800, at: 5, text: 'A landed a double flip! +60 pts' }
+  assert.ok(parseS2C(j({ t: 'stunt', stunt: stuntMsg }))?.t === 'stunt')
+  assert.equal(parseS2C(j({ t: 'stunt', stunt: { ...stuntMsg, kind: 'nollie' } })), null)
+  assert.equal(parseS2C(j({ t: 'stunt', stunt: { ...stuntMsg, points: 0 } })), null)
+  assert.equal(parseS2C(j({ t: 'stunt', stunt: { ...stuntMsg, airMs: -1 } })), null)
+  assert.ok(parseS2C(j({ t: 'stunts', stunts: [{ id: 'p1', name: 'A', isBot: false, points: 60 }] }))?.t === 'stunts')
+  assert.equal(parseS2C(j({ ...welcome, stunts: [{ id: 'p1', name: 'A', isBot: false, points: 60 }] }))?.t, 'welcome')
+  const chatMsg = { id: 'p1', name: 'A', hue: 10, text: 'GG! 🏁', at: 123 }
+  assert.deepEqual(parseS2C(j({ t: 'chat', msg: chatMsg })), { t: 'chat', msg: chatMsg })
+  assert.equal(parseS2C(j({ ...welcome, chat: [chatMsg] }))?.t, 'welcome')
+  assert.equal(parseS2C(j({ t: 'chat', msg: { ...chatMsg, text: '   ' } })), null)
   assert.equal(parseS2C(j({ t: 'closed', reason: 'idle' }))?.t, 'closed')
   assert.equal(parseS2C(j({ t: 'closed', reason: 'bored' })), null)
   assert.equal(parseS2C(j({ t: 'error', code: 'full', message: 'Server full' }))?.t, 'error')
@@ -103,6 +131,14 @@ test('clampHostConfig clamps to valid options', () => {
   })
   assert.equal(clampHostConfig({ level: 1, track: 9 }, [5, 2, 5]).track, 0)
   assert.equal(clampHostConfig({ timeLimitS: 600, bots: 7 }, [1, 1, 1]).timeLimitS, 600)
+  assert.equal(TIME_LIMIT_OPTIONS_S[DEFAULT_TIME_LIMIT_INDEX], 120)
+  for (const s of [5, 10, 15, 30, 45]) {
+    assert.equal(clampHostConfig({ timeLimitS: s }, [1, 1, 1]).timeLimitS, s)
+  }
+  assert.equal(timeLimitIndexOf(5), 0)
+  assert.equal(timeLimitIndexOf(45), 4)
+  assert.equal(timeLimitIndexOf(120), DEFAULT_TIME_LIMIT_INDEX)
+  assert.equal(timeLimitIndexOf(99), DEFAULT_TIME_LIMIT_INDEX)
 })
 
 test('base64 round trip', () => {

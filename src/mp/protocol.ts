@@ -38,12 +38,14 @@ export const GHOST_INTERP_DELAY_MS = 100
 export const GHOST_STALE_MS = 2000
 export const COUNTDOWN_MS = 3000
 export const RESULTS_MS = 10000
-export const TIME_LIMIT_OPTIONS_S = [60, 120, 180, 240, 300, 420, 600] as const
-export const DEFAULT_TIME_LIMIT_INDEX = 1
+export const TIME_LIMIT_OPTIONS_S = [5, 10, 15, 30, 45, 60, 120, 180, 240, 300, 420, 600] as const
+export const DEFAULT_TIME_LIMIT_INDEX = 6
 export const MAX_HUMANS = 8
 export const MAX_BOTS = 7
 export const PLAYER_NAME_MAX = 12
 export const SERVER_NAME_MAX = 20
+export const CHAT_MESSAGE_MAX = 160
+export const CHAT_HISTORY_LIMIT = 20
 export const FINISH_GRACE_MS = 250
 export const IDLE_SHUTDOWN_MS = 600000
 export const RECONNECT_HOLD_MS = 60000
@@ -72,8 +74,9 @@ export type MapInfo = { mapSeq: number; level: number; track: number; trackName:
 export type StandingRow = { id: string; name: string; isBot: boolean; bestTimeCs: number | null; bestProgressF16: number; achievedAt: number }
 export type Leader = { kind: 'time'; id: string; name: string; timeCs: number } | { kind: 'distance'; id: string; name: string; progressF16: number }
 export type Standings = { leader: Leader | null; rows: StandingRow[] }
-export type ServerInfo = { serverId: string; name: string; timeLimitS: number; maxHumans: number; bots: number }
-export type HostConfig = { serverName: string; timeLimitS: number; bots: number; level: number; track: number; league: number }
+export type BotMode = 'classic' | 'neural'
+export type ServerInfo = { serverId: string; name: string; timeLimitS: number; maxHumans: number; bots: number; botMode?: BotMode }
+export type HostConfig = { serverName: string; timeLimitS: number; bots: number; level: number; track: number; league: number; botMode?: BotMode }
 export type Beacon = {
   proto: 'gdmp'
   v: 1
@@ -82,6 +85,7 @@ export type Beacon = {
   port: number
   humans: number
   bots: number
+  botMode?: BotMode
   maxHumans: number
   trackName: string
   level: number
@@ -90,6 +94,110 @@ export type Beacon = {
 }
 export type DiscoveredServer = Beacon & { address: string; firstSeenAt: number; lastSeenAt: number; isLocal: boolean }
 export type PackPayload = { hash: string; b64: string }
+export type ChatMessage = { id: string; name: string; hue: number; text: string; at: number }
+
+// ---------------------------------------------------------------------------
+// Stunts: detected by each client while riding, tallied by the server, announced in chat
+// ---------------------------------------------------------------------------
+
+export type StuntKind = 'flip' | 'wheelie' | 'stoppy' | 'air'
+
+/** A completed stunt, reported by the rider that performed it. */
+export type StuntReport = {
+  kind: StuntKind
+  /** Flips: whole turns landed. Others: duration in ms. */
+  count: number
+  /** Flip airtime in ms; 0 for the others. */
+  airMs: number
+}
+
+/** Server tally of one player's stunt points on the current map. */
+export type StuntRow = { id: string; name: string; isBot: boolean; points: number }
+
+/** A broadcast stunt award. `text` is the chat announcement. */
+export type StuntEvent = {
+  id: string
+  playerId: string
+  name: string
+  kind: StuntKind
+  points: number
+  /** Whole turns (flip) or duration in ms (the others). */
+  count: number
+  airMs: number
+  at: number
+  text: string
+}
+
+/** The map's most-stunt-points winner, shown with the results. */
+export type StuntWinner = { id: string; name: string; points: number } | null
+
+/** Points for a stunt at its minimum qualifying value, before bonuses. */
+export const STUNT_BASE_POINTS: Record<StuntKind, number> = {
+  flip: 40,
+  wheelie: 10,
+  stoppy: 15,
+  air: 10,
+}
+
+/** Minimum value for a stunt to count. Flip: whole turns; the others: ms. */
+export const STUNT_MIN: Record<StuntKind, number> = {
+  flip: 1,
+  wheelie: 400,
+  stoppy: 300,
+  air: 1000,
+}
+
+/** Bonus points per full extra second past the minimum. */
+export const STUNT_PER_SECOND_POINTS: Record<StuntKind, number> = {
+  flip: 0,
+  wheelie: 2,
+  stoppy: 3,
+  air: 1,
+}
+
+/** Bonus points per flip beyond the first. */
+export const STUNT_FLIP_EXTRA = 20
+
+export function isStuntKind(x: unknown): x is StuntKind {
+  return x === 'flip' || x === 'wheelie' || x === 'stoppy' || x === 'air'
+}
+
+/** `1.2s` (whole seconds without decimals). */
+export function formatStuntMs(ms: number): string {
+  const s = Math.max(0, ms) / 1000
+  return Number.isInteger(s) ? `${s}s` : `${s.toFixed(1)}s`
+}
+
+/** "full", "double", "triple", "quad", "5"... */
+export function flipWord(count: number): string {
+  const n = Math.max(1, Math.trunc(count))
+  if (n === 1) return 'full'
+  if (n === 2) return 'double'
+  if (n === 3) return 'triple'
+  if (n === 4) return 'quad'
+  return String(n)
+}
+
+/** Stunt points for a report, including duration and flip-count bonuses. */
+export function stuntPoints(kind: StuntKind, count: number): number {
+  if (kind === 'flip') return STUNT_BASE_POINTS.flip + (Math.max(1, Math.trunc(count)) - 1) * STUNT_FLIP_EXTRA
+  return STUNT_BASE_POINTS[kind] + Math.floor(Math.max(0, Math.trunc(count) - STUNT_MIN[kind]) / 1000) * STUNT_PER_SECOND_POINTS[kind]
+}
+
+/** English chat announcement for a stunt. */
+export function stuntText(name: string, kind: StuntKind, count: number, points: number): string {
+  const pts = `+${points} pts`
+  switch (kind) {
+    case 'flip':
+      return `${name} landed a ${flipWord(count)} flip! ${pts}`
+    case 'wheelie':
+      return `${name} pulled a wheelie for ${formatStuntMs(count)}! ${pts}`
+    case 'stoppy':
+      return `${name} held a stoppy for ${formatStuntMs(count)}! ${pts}`
+    case 'air':
+      return `${name} flew for ${formatStuntMs(count)}! ${pts}`
+  }
+}
 
 export type C2S =
   | { t: 'hello'; v: number; name: string; clientId: string; hostToken?: string }
@@ -100,6 +208,8 @@ export type C2S =
   | { t: 'state'; runId: number; runCs: number; progressF16: number; s: GhostSnap; in?: string }
   | { t: 'crash'; runId: number; progressF16: number; in?: string }
   | { t: 'finish'; runId: number; timeCs: number; in?: string }
+  | { t: 'stunt'; runId: number; s: StuntReport }
+  | { t: 'chat'; text: string }
   | { t: 'admin'; op: 'stop' }
   | { t: 'bye' }
 
@@ -117,9 +227,20 @@ export type Welcome = {
   roster: RosterEntry[]
   map: MapInfo
   standings: Standings
+  /** Stunt points this map, per player (sorted, most first). */
+  stunts?: StuntRow[]
+  chat?: ChatMessage[]
   serverNow: number
 }
-export type ResultsMsg = { t: 'results'; mapSeq: number; winner: Leader | null; rows: StandingRow[]; nextAt: number }
+export type ResultsMsg = {
+  t: 'results'
+  mapSeq: number
+  winner: Leader | null
+  rows: StandingRow[]
+  nextAt: number
+  /** Most stunt points on this map (null when nobody scored). */
+  stuntWinner: StuntWinner
+}
 
 export type S2C =
   | Welcome
@@ -128,7 +249,10 @@ export type S2C =
   | { t: 'map'; map: MapInfo }
   | { t: 'ghosts'; serverNow: number; g: GhostFrame[] }
   | { t: 'standings'; standings: Standings }
+  | { t: 'stunt'; stunt: StuntEvent }
+  | { t: 'stunts'; stunts: StuntRow[] }
   | ResultsMsg
+  | { t: 'chat'; msg: ChatMessage }
   | { t: 'closed'; reason: ClosedReason }
   | { t: 'error'; code: ErrorCode; message: string }
 
@@ -139,7 +263,7 @@ export type B2A = { t: 'discover'; on: boolean } | { t: 'host'; config: HostConf
 
 /** Local agent → browser. */
 export type A2B =
-  | { t: 'agent'; v: number; hosting: HostingInfo | null }
+  | { t: 'agent'; v: number; hosting: HostingInfo | null; ane?: boolean }
   | { t: 'servers'; list: DiscoveredServer[] }
   | { t: 'hosted'; serverId: string; port: number; hostToken: string }
   | { t: 'hostError'; message: string }
@@ -157,6 +281,36 @@ export function sanitizeName(raw: unknown, max: number, fallback: string): strin
   const cleaned = raw.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, '').trim()
   const cut = Array.from(cleaned).slice(0, max).join('').trim()
   return cut.length > 0 ? cut : fallback
+}
+
+const graphemeSegmenter = typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null
+
+/**
+ * Sanitizes a Unicode chat message: replaces lone surrogates, normalizes line breaks/tabs to spaces,
+ * strips remaining control characters, and truncates safely by grapheme cluster without splitting emoji.
+ */
+export function sanitizeChatText(raw: unknown, max = CHAT_MESSAGE_MAX): string | null {
+  if (typeof raw !== 'string') return null
+  const wellFormed = raw.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '\uFFFD')
+  const cleaned = wellFormed
+    .replace(/[\r\n\t\u2028\u2029]+/g, ' ')
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u001f\u007f-\u009f]/g, '')
+    .trim()
+  if (cleaned.length === 0) return null
+  let out = ''
+  if (graphemeSegmenter !== null) {
+    let count = 0
+    for (const seg of graphemeSegmenter.segment(cleaned)) {
+      if (count >= max || out.length + seg.segment.length > max * 12) break
+      out += seg.segment
+      count++
+    }
+  } else {
+    out = Array.from(cleaned).slice(0, max).join('')
+  }
+  out = out.trim()
+  return out.length > 0 ? out : null
 }
 
 /** Career order (multi.md §0): next track in the level, then next level's first, wrapping Pro → Easy. */
@@ -189,6 +343,7 @@ export function clampHostConfig(raw: unknown, trackCounts: readonly number[], fa
     level,
     track,
     league: isInt(o.league, 0, 3) ? (o.league as number) : 0,
+    ...(o.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
   }
 }
 
@@ -256,6 +411,16 @@ export function parseGhostSnap(x: unknown): GhostSnap | null {
 
 const TIME_CS_MAX = 100 * 60 * 60 * 24
 const RUN_ID_MAX = 1e9
+/** Flip turns per stunt report (sanity bound). */
+const STUNT_TURNS_MAX = 10
+const STUNT_MS_MAX = 1000 * 60 * 10
+
+export function parseStuntReport(x: unknown): StuntReport | null {
+  if (!isObj(x) || !isStuntKind(x.kind) || !isInt(x.count, 0, x.kind === 'flip' ? STUNT_TURNS_MAX : STUNT_MS_MAX) || !isInt(x.airMs, 0, STUNT_MS_MAX)) {
+    return null
+  }
+  return { kind: x.kind, count: x.count, airMs: x.airMs }
+}
 
 /** Input chunks: hex digits, bounded so a frame stays well inside MAX_C2S_BYTES. */
 export const MAX_INPUT_CHUNK = 4096
@@ -299,6 +464,17 @@ export function parseC2S(raw: string): C2S | null {
     case 'finish':
       if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.timeCs, 0, TIME_CS_MAX) || !isInputs(o.in)) return null
       return { t: 'finish', runId: o.runId, timeCs: o.timeCs, ...inputsField(o.in) }
+    case 'stunt': {
+      if (!isInt(o.runId, 0, RUN_ID_MAX)) return null
+      const s = parseStuntReport(o.s)
+      if (s === null) return null
+      return { t: 'stunt', runId: o.runId, s }
+    }
+    case 'chat': {
+      if (!isStr(o.text, CHAT_MESSAGE_MAX * 12)) return null
+      const text = sanitizeChatText(o.text)
+      return text === null ? null : { t: 'chat', text }
+    }
     case 'admin':
       return o.op === 'stop' ? { t: 'admin', op: 'stop' } : null
     case 'bye':
@@ -382,7 +558,15 @@ function parseStandings(x: unknown): Standings | null {
 
 function parseServerInfo(x: unknown): ServerInfo | null {
   if (!isObj(x) || !isId(x.serverId) || !isStr(x.name, 64) || !isInt(x.timeLimitS, 1, 3600) || !isInt(x.maxHumans, 1, 64) || !isInt(x.bots, 0, MAX_BOTS)) return null
-  return { serverId: x.serverId, name: sanitizeName(x.name, SERVER_NAME_MAX, 'LAN game'), timeLimitS: x.timeLimitS, maxHumans: x.maxHumans, bots: x.bots }
+  if (x.botMode !== undefined && x.botMode !== 'classic' && x.botMode !== 'neural') return null
+  return {
+    serverId: x.serverId,
+    name: sanitizeName(x.name, SERVER_NAME_MAX, 'LAN game'),
+    timeLimitS: x.timeLimitS,
+    maxHumans: x.maxHumans,
+    bots: x.bots,
+    ...(x.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
+  }
 }
 
 function parsePack(x: unknown): PackPayload | null {
@@ -397,6 +581,54 @@ function parseGhostFrame(x: unknown): GhostFrame | null {
   return s === null ? null : { id: x.id, runId: x.runId, at: x.at, s }
 }
 
+function parseChatMessage(x: unknown): ChatMessage | null {
+  if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64) || !isInt(x.hue, 0, 359) || !isStr(x.text, CHAT_MESSAGE_MAX * 12) || !isNum(x.at)) return null
+  const text = sanitizeChatText(x.text)
+  if (text === null) return null
+  return { id: x.id, name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'), hue: x.hue, text, at: x.at }
+}
+
+function parseStuntRow(x: unknown): StuntRow | null {
+  if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64) || !isBool(x.isBot) || !isInt(x.points, 0, 1e7)) return null
+  return { id: x.id, name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'), isBot: x.isBot, points: x.points }
+}
+
+function parseStuntEvent(x: unknown): StuntEvent | null {
+  if (
+    !isObj(x) ||
+    !isId(x.id) ||
+    !isId(x.playerId) ||
+    !isStr(x.name, 64) ||
+    !isStuntKind(x.kind) ||
+    !isInt(x.points, 1, 1e7) ||
+    !isInt(x.count, 0, x.kind === 'flip' ? STUNT_TURNS_MAX : STUNT_MS_MAX) ||
+    !isInt(x.airMs, 0, STUNT_MS_MAX) ||
+    !isNum(x.at) ||
+    !isStr(x.text, CHAT_MESSAGE_MAX * 12)
+  ) {
+    return null
+  }
+  const text = sanitizeChatText(x.text)
+  if (text === null) return null
+  return {
+    id: x.id,
+    playerId: x.playerId,
+    name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'),
+    kind: x.kind,
+    points: x.points,
+    count: x.count,
+    airMs: x.airMs,
+    at: x.at,
+    text,
+  }
+}
+
+function parseStuntWinner(x: unknown): StuntWinner | null | undefined {
+  if (x === null) return null
+  if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64) || !isInt(x.points, 1, 1e7)) return undefined
+  return { id: x.id, name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'), points: x.points }
+}
+
 export function parseS2C(raw: string): S2C | null {
   const o = parseJson(raw, MAX_S2C_BYTES)
   if (o === null) return null
@@ -407,10 +639,37 @@ export function parseS2C(raw: string): S2C | null {
       const roster = parseList(o.roster, MAX_ROSTER, parseRosterEntry)
       const map = parseMapInfo(o.map)
       const standings = parseStandings(o.standings)
-      if (!isInt(o.v, 0, 1e6) || !isId(o.playerId) || !isBool(o.isHost) || !isNum(o.serverNow) || server === null || pack === null || roster === null || map === null || standings === null) {
+      const stunts = o.stunts === undefined ? undefined : parseList(o.stunts, MAX_ROSTER, parseStuntRow)
+      const chat = o.chat === undefined ? undefined : parseList(o.chat, CHAT_HISTORY_LIMIT, parseChatMessage)
+      if (
+        !isInt(o.v, 0, 1e6) ||
+        !isId(o.playerId) ||
+        !isBool(o.isHost) ||
+        !isNum(o.serverNow) ||
+        server === null ||
+        pack === null ||
+        roster === null ||
+        map === null ||
+        standings === null ||
+        stunts === null ||
+        chat === null
+      ) {
         return null
       }
-      return { t: 'welcome', v: o.v, playerId: o.playerId, isHost: o.isHost, server, pack, roster, map, standings, serverNow: o.serverNow }
+      return {
+        t: 'welcome',
+        v: o.v,
+        playerId: o.playerId,
+        isHost: o.isHost,
+        server,
+        pack,
+        roster,
+        map,
+        standings,
+        ...(stunts !== undefined ? { stunts } : {}),
+        ...(chat !== undefined ? { chat } : {}),
+        serverNow: o.serverNow,
+      }
     }
     case 'pong':
       if (!isInt(o.id, 0, 1e9) || !isNum(o.clientSentAt) || !isNum(o.serverNow)) return null
@@ -431,11 +690,24 @@ export function parseS2C(raw: string): S2C | null {
       const standings = parseStandings(o.standings)
       return standings === null ? null : { t: 'standings', standings }
     }
+    case 'stunt': {
+      const stunt = parseStuntEvent(o.stunt)
+      return stunt === null ? null : { t: 'stunt', stunt }
+    }
+    case 'stunts': {
+      const stunts = parseList(o.stunts, MAX_ROSTER, parseStuntRow)
+      return stunts === null ? null : { t: 'stunts', stunts }
+    }
     case 'results': {
       const winner = parseLeader(o.winner)
       const rows = parseList(o.rows, MAX_ROSTER, parseStandingRow)
-      if (winner === undefined || rows === null || !isInt(o.mapSeq, 0, 1e9) || !isNum(o.nextAt)) return null
-      return { t: 'results', mapSeq: o.mapSeq, winner, rows, nextAt: o.nextAt }
+      const stuntWinner = parseStuntWinner(o.stuntWinner)
+      if (winner === undefined || rows === null || stuntWinner === undefined || !isInt(o.mapSeq, 0, 1e9) || !isNum(o.nextAt)) return null
+      return { t: 'results', mapSeq: o.mapSeq, winner, rows, nextAt: o.nextAt, stuntWinner }
+    }
+    case 'chat': {
+      const msg = parseChatMessage(o.msg)
+      return msg === null ? null : { t: 'chat', msg }
     }
     case 'closed':
       return o.reason === 'stopped' || o.reason === 'idle' || o.reason === 'error' ? { t: 'closed', reason: o.reason } : null
@@ -461,7 +733,8 @@ export function parseBeacon(x: unknown): Beacon | null {
     !isStr(x.trackName, 64) ||
     !isInt(x.level, 0, 2) ||
     !isInt(x.league, 0, 3) ||
-    !isInt(x.timeLimitS, 1, 3600)
+    !isInt(x.timeLimitS, 1, 3600) ||
+    (x.botMode !== undefined && x.botMode !== 'classic' && x.botMode !== 'neural')
   ) {
     return null
   }
@@ -473,6 +746,7 @@ export function parseBeacon(x: unknown): Beacon | null {
     port: x.port,
     humans: x.humans,
     bots: x.bots,
+    ...(x.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
     maxHumans: x.maxHumans,
     trackName: sanitizeName(x.trackName, 40, '---'),
     level: x.level,
@@ -512,10 +786,12 @@ export function parseA2B(raw: string): A2B | null {
   switch (o.t) {
     case 'agent': {
       if (!isInt(o.v, 0, 1e6)) return null
-      if (o.hosting === null) return { t: 'agent', v: o.v, hosting: null }
+      if (o.ane !== undefined && !isBool(o.ane)) return null
+      const aneField = o.ane !== undefined ? { ane: o.ane } : {}
+      if (o.hosting === null) return { t: 'agent', v: o.v, hosting: null, ...aneField }
       const h = o.hosting
       if (!isObj(h) || !isId(h.serverId) || !isInt(h.port, 1, 65535) || !isId(h.hostToken) || !isStr(h.name, 64)) return null
-      return { t: 'agent', v: o.v, hosting: { serverId: h.serverId, port: h.port, hostToken: h.hostToken, name: h.name } }
+      return { t: 'agent', v: o.v, hosting: { serverId: h.serverId, port: h.port, hostToken: h.hostToken, name: h.name }, ...aneField }
     }
     case 'servers': {
       const list = parseList(o.list, 256, parseDiscovered)

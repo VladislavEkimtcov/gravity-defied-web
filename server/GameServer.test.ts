@@ -86,6 +86,20 @@ test('hosted server end to end', { timeout: 30000 }, async () => {
     const pong = await a.next('pong')
     assert.ok(pong.t === 'pong' && pong.clientSentAt === 42)
 
+    // Unicode chat broadcasts to all clients and persists in welcome history.
+    const chatText = 'Привет! 🏍️ 日本語 مرحبا'
+    a.send({ t: 'chat', text: chatText })
+    const chatA = await a.next('chat')
+    const chatB = await b.next('chat')
+    assert.ok(chatA.t === 'chat' && chatA.msg.text === chatText && chatA.msg.name === 'Alice')
+    assert.ok(chatB.t === 'chat' && chatB.msg.text === chatText && chatB.msg.id === w.playerId)
+
+    const c = await connect(server.port)
+    c.send({ t: 'hello', v: PROTOCOL_VERSION, name: 'Bob', clientId: 'tabC' })
+    const wc = await c.next('welcome')
+    assert.ok(wc.t === 'welcome' && wc.chat?.length === 1 && wc.chat[0].text === chatText)
+    c.ws.close()
+
     // Bots start riding at startsAt; their ghosts reach both clients.
     const ghosts = await a.next('ghosts', 8000)
     assert.ok(ghosts.t === 'ghosts' && ghosts.g.length > 0 && ghosts.g.every((g) => g.id !== w.playerId))
@@ -99,6 +113,20 @@ test('hosted server end to end', { timeout: 30000 }, async () => {
       leaderOk = s.t === 'standings' && s.standings.leader?.kind === 'time' && s.standings.leader.id === w.playerId
     }
     assert.ok(leaderOk, 'standings show Alice leading by time')
+
+    // A scored stunt is tallied, broadcast and announced in chat to everyone.
+    a.send({ t: 'runStart', runId: 7 })
+    a.send({ t: 'stunt', runId: 7, s: { kind: 'flip', count: 2, airMs: 1900 } })
+    const stuntA = await a.next('stunt')
+    assert.ok(stuntA.t === 'stunt' && stuntA.stunt.playerId === w.playerId && stuntA.stunt.points === 60)
+    const stuntsB = await b.next('stunts')
+    assert.ok(stuntsB.t === 'stunts' && stuntsB.stunts.some((r) => r.id === w.playerId && r.points === 60))
+    let announced = false
+    for (let i = 0; i < 5 && !announced; i++) {
+      const m = await b.next('chat')
+      announced = m.t === 'chat' && m.msg.text.includes('double flip')
+    }
+    assert.ok(announced, 'stunt announcement reached the other client')
 
     // Only the host can stop the server.
     b.send({ t: 'admin', op: 'stop' })

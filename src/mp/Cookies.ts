@@ -1,5 +1,5 @@
 // Small cookie helpers for multiplayer preferences (multi.md §7.1).
-import { MAX_BOTS, PLAYER_NAME_MAX, SERVER_NAME_MAX, DEFAULT_TIME_LIMIT_INDEX, TIME_LIMIT_OPTIONS_S, sanitizeName } from './protocol.ts'
+import { MAX_BOTS, PLAYER_NAME_MAX, SERVER_NAME_MAX, DEFAULT_TIME_LIMIT_INDEX, TIME_LIMIT_OPTIONS_S, sanitizeName, type BotMode } from './protocol.ts'
 
 export const COOKIE_NAME = 'gd_mp_name'
 export const COOKIE_SERVER = 'gd_mp_server'
@@ -48,10 +48,10 @@ export function setServerName(name: string): void {
   setCookie(COOKIE_SERVER, sanitizeName(name, SERVER_NAME_MAX, 'LAN game'))
 }
 
-export type HostPrefs = { timeIdx: number; bots: number; level: number; track: number; league: number }
+export type HostPrefs = { timeIdx: number; bots: number; level: number; track: number; league: number; botMode?: BotMode }
 
 export function getHostPrefs(): HostPrefs {
-  const def: HostPrefs = { timeIdx: DEFAULT_TIME_LIMIT_INDEX, bots: 0, level: 0, track: 0, league: 0 }
+  const def: HostPrefs = { timeIdx: DEFAULT_TIME_LIMIT_INDEX, bots: 0, level: 0, track: 0, league: 0, botMode: 'classic' }
   const raw = getCookie(COOKIE_HOST)
   if (raw === null) return def
   try {
@@ -63,6 +63,7 @@ export function getHostPrefs(): HostPrefs {
       level: int(o.level, 0, 2, 0),
       track: int(o.track, 0, 10000, 0),
       league: int(o.league, 0, 3, 0),
+      botMode: o.botMode === 'neural' ? 'neural' : 'classic',
     }
   } catch {
     return def
