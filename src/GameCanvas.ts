@@ -330,8 +330,8 @@ export class GameCanvas {
     const spriteNo = this.calcSpriteNo(angleFP16, 0, 205887, 16, false)
 
     if (this.bodyPartsImages[bodyPartNo] !== null) {
-      let drawX = x - Math.trunc(this.bodyPartsSpriteWidth[bodyPartNo] / 2)
-      let drawY = y - Math.trunc(this.bodyPartsSpriteHeight[bodyPartNo] / 2)
+      const drawX = x - Math.trunc(this.bodyPartsSpriteWidth[bodyPartNo] / 2)
+      const drawY = y - Math.trunc(this.bodyPartsSpriteHeight[bodyPartNo] / 2)
       this.graphics.setClip(drawX, drawY, this.bodyPartsSpriteWidth[bodyPartNo], this.bodyPartsSpriteHeight[bodyPartNo])
       this.graphics.drawImage(
         this.bodyPartsImages[bodyPartNo] as Image,
@@ -340,8 +340,6 @@ export class GameCanvas {
         Graphics.LEFT | Graphics.TOP,
       )
       this.graphics.setClip(0, 0, this.width, this.getHeight())
-      drawX = drawX
-      drawY = drawY
     }
   }
 
@@ -546,7 +544,9 @@ export class GameCanvas {
   }
 
   calcSpriteNo(angleF16: number, var2: number, var3: number, var4: number, var5: boolean): number {
-    for (angleF16 += var2; angleF16 < 0; angleF16 += var3) {}
+    for (angleF16 += var2; angleF16 < 0; angleF16 += var3) {
+      /* normalize */
+    }
 
     while (angleF16 >= var3) {
       angleF16 -= var3

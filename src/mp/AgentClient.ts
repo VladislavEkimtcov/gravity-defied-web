@@ -6,6 +6,7 @@ const HOST_TIMEOUT_MS = 15000
 
 export class AgentClient {
   hosting: HostingInfo | null = null
+  aneAvailable = false
   private ws: WebSocket | null = null
   private connecting: Promise<boolean> | null = null
   private subscribed = false
@@ -48,6 +49,7 @@ export class AgentClient {
         switch (msg.t) {
           case 'agent':
             this.hosting = msg.hosting
+            this.aneAvailable = msg.ane === true
             for (const cb of this.hostingListeners) cb(this.hosting)
             clearTimeout(timer)
             this.ws = ws

@@ -18,6 +18,7 @@ import {
 } from '../src/mp/protocol.ts'
 import { DiscoveryListener } from './discovery.ts'
 import { HostedServer, loaderFromPack } from './GameServer.ts'
+import { probeAne, probeAneWithAutoBuild } from './bots/AneClient.ts'
 
 const DISCOVERY_RELEASE_MS = 30000
 const PUSH_INTERVAL_MS = 250
@@ -60,6 +61,7 @@ export function createAgent(): Agent {
   let lastPushAt = 0
   /** Our own beacons can still be in flight (or cached) right after a stop. */
   const recentlyStopped = new Map<string, number>()
+  let aneAvailable = probeAne().available
 
   const send = (ws: WebSocket, msg: A2B) => {
     if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg))
@@ -114,10 +116,24 @@ export function createAgent(): Agent {
     }, DISCOVERY_RELEASE_MS)
   }
 
-  const helloFor = (ws: WebSocket): A2B => ({ t: 'agent', v: PROTOCOL_VERSION, hosting: localBrowsers.has(ws) ? hostingInfo() : null })
+  const helloFor = (ws: WebSocket): A2B => ({
+    t: 'agent',
+    v: PROTOCOL_VERSION,
+    hosting: localBrowsers.has(ws) ? hostingInfo() : null,
+    ...(localBrowsers.has(ws) && aneAvailable ? { ane: true } : {}),
+  })
 
   const broadcastAgentHello = () => {
     for (const ws of browsers) send(ws, helloFor(ws))
+  }
+
+  if (!aneAvailable) {
+    void probeAneWithAutoBuild().then((res) => {
+      if (res.available && !aneAvailable) {
+        aneAvailable = true
+        broadcastAgentHello()
+      }
+    })
   }
 
   // Subscribers also see the local server's player count change.
@@ -155,6 +171,7 @@ export function createAgent(): Agent {
       return
     }
     const config = clampHostConfig(msg.config, trackCounts)
+    if (config.botMode === 'neural' && !aneAvailable) delete config.botMode
     hostPending = HostedServer.start(config, bytes, {
       onStopped: () => {
         if (hosted !== null) recentlyStopped.set(hosted.serverId, Date.now())

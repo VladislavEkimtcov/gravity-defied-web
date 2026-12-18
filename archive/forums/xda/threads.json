@@ -1,0 +1,66 @@
+[
+  {
+    "forum": "xdaforums.com",
+    "topicId": "1622285",
+    "title": "[Game-MoD] Gravity DefieD",
+    "url": "https://xdaforums.com/t/game-mod-gravity-defied.1622285/",
+    "pagesFetched": 1,
+    "postCount": 3,
+    "dateRange": [
+      "2012-04-27T12:55:05+0100",
+      "2012-05-11T20:16:21+0100"
+    ],
+    "posts": [
+      {
+        "postId": "post-25378215",
+        "author": "Mr.Arty",
+        "postedAt": "2012-04-27T12:55:05+0100",
+        "text": "Arty MoD\n\nAbout MoD:\n\nTracks: 40.\n10 of them are easy, others more complex.\nUnverified tracks: Track 28, 30.\n\nScreenshots:\n \n\nIf you find bugs, please write, I'll fix\n\nIf prior to installing my mod you have the original Gravity, it must be removed.\n\nIf You like this mod, You can support the me. Even $1 will be well. WebMoney: Z377262935686",
+        "attachments": [
+          {
+            "name": "https://xdaforums.com/attachments/gd_arty_mod-apk.1027266/",
+            "href": "https://xdaforums.com/attachments/gd_arty_mod-apk.1027266/"
+          },
+          {
+            "name": "https://xdaforums.com/attachments/icon_48_e-png.1027267/",
+            "href": "https://xdaforums.com/attachments/icon_48_e-png.1027267/"
+          },
+          {
+            "name": "https://xdaforums.com/attachments/i-png.1027279/",
+            "href": "https://xdaforums.com/attachments/i-png.1027279/"
+          }
+        ],
+        "links": [
+          {
+            "text": "",
+            "href": "https://xdaforums.com/attachments/gd_arty_mod-apk.1027266/"
+          },
+          {
+            "text": "",
+            "href": "https://xdaforums.com/attachments/icon_48_e-png.1027267/"
+          },
+          {
+            "text": "",
+            "href": "https://xdaforums.com/attachments/i-png.1027279/"
+          }
+        ]
+      },
+      {
+        "postId": "post-25381224",
+        "author": "Vipitus",
+        "postedAt": "2012-04-27T14:40:49+0100",
+        "text": "This mod is amazing!\nThanks mate \n\nGalaxy S - Tapatalk",
+        "attachments": [],
+        "links": []
+      },
+      {
+        "postId": "post-25978076",
+        "author": "setn",
+        "postedAt": "2012-05-11T20:16:21+0100",
+        "text": "Adding maps\n\nNice maps!\n\nYou can add maps to the original game though instead of creating a new APK. Just place the level files in /sdcard/gd/ and they will be added as custom maps.\n\nCheck out the developers website for more info.",
+        "attachments": [],
+        "links": []
+      }
+    ]
+  }
+]

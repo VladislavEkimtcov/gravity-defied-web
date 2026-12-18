@@ -1,0 +1,601 @@
+{
+  "project": "Gravity Defied (2004–2010s) Academic Fan Forum & Level Pack Archive",
+  "generatedAtUtc": "2026-12-18T05:53:18Z",
+  "totals": {
+    "forums": 8,
+    "topics": 31,
+    "posts": 4185,
+    "gdtrNetMods": 996,
+    "gdmodRuLevelPacks": 1049,
+    "gdmodRuSkins": 399,
+    "wikiGdArticles": 117,
+    "mrgVerification": {
+      "totalMrgFilesChecked": 2371,
+      "uniqueShaAll": 1096,
+      "uniqueShaValid": 1057,
+      "uniqueValidTotalTracks": 67171,
+      "sources": {
+        "gdtr_net": {
+          "total": 996,
+          "valid": 963,
+          "invalid": 33,
+          "uniqueSha": 956,
+          "totalTracks": 57191,
+          "sampleErrors": [
+            {
+              "file": "200.mrg",
+              "error": "track (2,63) \"3.4\" pointsCount=0 < 2"
+            },
+            {
+              "file": "205.mrg",
+              "error": "EOF at 5122"
+            },
+            {
+              "file": "211.mrg",
+              "error": "EOF at 3032"
+            },
+            {
+              "file": "270.mrg",
+              "error": "EOF at 12741"
+            },
+            {
+              "file": "350.mrg",
+              "error": "track (2,23) \"Sega\" pointsCount=-3291 < 2"
+            },
+            {
+              "file": "432.mrg",
+              "error": "track (2,6) \"gore\" pointsCount=1 < 2"
+            },
+            {
+              "file": "488.mrg",
+              "error": "track (2,9) \"PL 10\" pointsCount=1 < 2"
+            },
+            {
+              "file": "491.mrg",
+              "error": "EOF at 2793"
+            },
+            {
+              "file": "546.mrg",
+              "error": "EOF at 3649"
+            },
+            {
+              "file": "57.mrg",
+              "error": "track (2,3) \"3.4\" pointsCount=0 < 2"
+            }
+          ]
+        },
+        "gdmod_ru": {
+          "total": 1045,
+          "valid": 1012,
+          "invalid": 33,
+          "uniqueSha": 1043,
+          "totalTracks": 62457,
+          "sampleErrors": [
+            {
+              "file": "1108.mrg",
+              "error": "EOF at 7310"
+            },
+            {
+              "file": "1138.mrg",
+              "error": "track (1,3) \"1X4\" pointsCount=1 < 2"
+            },
+            {
+              "file": "203.mrg",
+              "error": "track (2,63) \"3.4\" pointsCount=0 < 2"
+            },
+            {
+              "file": "208.mrg",
+              "error": "EOF at 5122"
+            },
+            {
+              "file": "214.mrg",
+              "error": "EOF at 3032"
+            },
+            {
+              "file": "273.mrg",
+              "error": "EOF at 12741"
+            },
+            {
+              "file": "356.mrg",
+              "error": "track (2,23) \"Sega\" pointsCount=-3291 < 2"
+            },
+            {
+              "file": "442.mrg",
+              "error": "track (2,6) \"gore\" pointsCount=1 < 2"
+            },
+            {
+              "file": "498.mrg",
+              "error": "track (2,9) \"PL 10\" pointsCount=1 < 2"
+            },
+            {
+              "file": "559.mrg",
+              "error": "EOF at 3649"
+            }
+          ]
+        },
+        "motofan": {
+          "total": 330,
+          "valid": 314,
+          "invalid": 16,
+          "uniqueSha": 110,
+          "totalTracks": 24903,
+          "sampleErrors": [
+            {
+              "file": "175883_GRAVITY_DEFIED_COLLECTION__GDTEX_NewKrendel_1191756404__levels.mrg",
+              "error": "track (2,3) \"3.4\" pointsCount=0 < 2"
+            },
+            {
+              "file": "175883_GRAVITY_DEFIED_COLLECTION__GDTEX_NewKrendel_1191756765__levels.mrg",
+              "error": "track (2,63) \"3.4\" pointsCount=0 < 2"
+            },
+            {
+              "file": "175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Zdorovyak_007_1191756731__levels.mrg",
+              "error": "track (0,6) \"Everes†\" pointsCount=0 < 2"
+            },
+            {
+              "file": "185921_______meds__levels.mrg",
+              "error": "track (0,571) \"Everes†\" pointsCount=0 < 2"
+            },
+            {
+              "file": "187047_________part1__GDTEX__levels.mrg",
+              "error": "track (2,63) \"3.4\" pointsCount=0 < 2"
+            },
+            {
+              "file": "187450_________part2__GDTEX_NewKrendel_1191756765__levels.mrg",
+              "error": "track (2,63) \"3.4\" pointsCount=0 < 2"
+            },
+            {
+              "file": "187450_________part2__GDTEX_Zdorovyak_007_1191756731__levels.mrg",
+              "error": "track (0,6) \"Everes†\" pointsCount=0 < 2"
+            },
+            {
+              "file": "187450_________part2__Hottabych_Gravity__rop.mrg",
+              "error": "league 1 invalid trackCount=0"
+            },
+            {
+              "file": "193121_PeDaKTOP___levels.mrg",
+              "error": "league 1 invalid trackCount=0"
+            },
+            {
+              "file": "193121_PeDaKTOP___levels.new.mrg",
+              "error": "league 1 invalid trackCount=0"
+            }
+          ]
+        }
+      }
+    },
+    "crossSourceUniqueSha256": {
+      "gdtr_net": 956,
+      "gdmod_ru": 1043,
+      "motofan": 110,
+      "gdtr_and_gdmod_overlap": 939,
+      "gdtr_only": 15,
+      "gdmod_only": 104,
+      "motofan_not_in_gdtr_or_gdmod": 36,
+      "union_all_sources": 1096
+    },
+    "videoLinksIndexed": 25
+  },
+  "forums": {
+    "esato": {
+      "topicCount": 6,
+      "postCount": 348,
+      "topics": [
+        {
+          "topicId": "67744",
+          "title": "Gravity Defied - Trial Racing",
+          "url": "https://www.esato.com/board/viewtopic.php?topic=67744",
+          "pagesFetched": 4,
+          "postCount": 49,
+          "dateRange": [
+            "2004-08-29 23:19",
+            "2004-09-14 12:57"
+          ],
+          "markdownPath": "forums/esato/67744.md"
+        },
+        {
+          "topicId": "89452",
+          "title": "GDTR Best mobile game ever but driving me mental",
+          "url": "https://www.esato.com/board/viewtopic.php?topic=89452",
+          "pagesFetched": 4,
+          "postCount": 58,
+          "dateRange": [
+            "2005-04-14 11:30",
+            "2005-12-17 22:19"
+          ],
+          "markdownPath": "forums/esato/89452.md"
+        },
+        {
+          "topicId": "109258",
+          "title": "GDTR - Gravity Defied - Unique Record! (or so i think)",
+          "url": "https://www.esato.com/board/viewtopic.php?topic=109258",
+          "pagesFetched": 1,
+          "postCount": 15,
+          "dateRange": [
+            "2005-11-20 18:08",
+            "2011-10-14 12:45"
+          ],
+          "markdownPath": "forums/esato/109258.md"
+        },
+        {
+          "topicId": "115903",
+          "title": "Best times in Gravity Defied.",
+          "url": "https://www.esato.com/board/viewtopic.php?topic=115903",
+          "pagesFetched": 5,
+          "postCount": 70,
+          "dateRange": [
+            "2006-02-17 22:32",
+            "2012-12-13 15:50"
+          ],
+          "markdownPath": "forums/esato/115903.md"
+        },
+        {
+          "topicId": "118113",
+          "title": "Best Games For k750i/w800",
+          "url": "https://www.esato.com/board/viewtopic.php?topic=118113",
+          "pagesFetched": 1,
+          "postCount": 10,
+          "dateRange": [
+            "2006-03-22 17:59",
+            "2006-03-25 10:44"
+          ],
+          "markdownPath": "forums/esato/118113.md"
+        },
+        {
+          "topicId": "182677",
+          "title": "whats ur favourite mobile game?",
+          "url": "https://www.esato.com/board/viewtopic.php?topic=182677",
+          "pagesFetched": 20,
+          "postCount": 146,
+          "dateRange": [
+            "2009-03-06 01:09",
+            "2011-03-08 10:06"
+          ],
+          "markdownPath": "forums/esato/182677.md"
+        }
+      ]
+    },
+    "motofan": {
+      "topicCount": 4,
+      "postCount": 236,
+      "topics": [
+        {
+          "topicId": "47682",
+          "title": "Gravity Defied (V635 / E398)",
+          "url": "https://forum.motofan.ru/index.php?showtopic=47682",
+          "pagesFetched": 1,
+          "postCount": 7,
+          "dateRange": [
+            "11.2.2006, 4:32",
+            "14.2.2006, 21:03"
+          ],
+          "markdownPath": "forums/motofan/47682.md"
+        },
+        {
+          "topicId": "139850",
+          "title": "Gravity Defied - супергонка. Единая тема",
+          "url": "https://forum.motofan.ru/index.php?showtopic=139850",
+          "pagesFetched": 6,
+          "postCount": 226,
+          "dateRange": [
+            "19.7.2005, 3:00",
+            "21.10.2010, 19:13"
+          ],
+          "markdownPath": "forums/motofan/139850.md"
+        },
+        {
+          "topicId": "158713",
+          "title": "Редактор карт для Gravity",
+          "url": "https://forum.motofan.ru/index.php?showtopic=158713",
+          "pagesFetched": 1,
+          "postCount": 1,
+          "dateRange": [
+            "31.1.2009, 6:06",
+            "31.1.2009, 6:06"
+          ],
+          "markdownPath": "forums/motofan/158713.md"
+        },
+        {
+          "topicId": "171448",
+          "title": "Треки для Gravity Defied своими руками..",
+          "url": "https://forum.motofan.ru/index.php?showtopic=171448",
+          "pagesFetched": 1,
+          "postCount": 2,
+          "dateRange": [
+            "7.2.2010, 7:09",
+            "7.2.2010, 7:24"
+          ],
+          "markdownPath": "forums/motofan/171448.md"
+        }
+      ]
+    },
+    "seclub": {
+      "topicCount": 5,
+      "postCount": 2532,
+      "topics": [
+        {
+          "topicId": "5920",
+          "title": "Gravity Defied...",
+          "url": "https://seclub.org/forum/posts/5920/",
+          "pagesFetched": 89,
+          "postCount": 1059,
+          "dateRange": [
+            "6 апр 2006 в 10:54",
+            "14 ноя 2008 в 13:55"
+          ],
+          "markdownPath": "forums/seclub/5920.md"
+        },
+        {
+          "topicId": "26338",
+          "title": "Gravity Defied X (Все моды здесь)...",
+          "url": "https://seclub.org/forum/posts/26338/",
+          "pagesFetched": 105,
+          "postCount": 1257,
+          "dateRange": [
+            "20 мар 2007 в 20:38",
+            "17 мар 2012 в 06:40"
+          ],
+          "markdownPath": "forums/seclub/26338.md"
+        },
+        {
+          "topicId": "32755",
+          "title": "Редактор Gravity defied",
+          "url": "https://seclub.org/forum/posts/32755/",
+          "pagesFetched": 13,
+          "postCount": 148,
+          "dateRange": [
+            "4 июн 2007 в 16:25",
+            "24 мая 2010 в 19:39"
+          ],
+          "markdownPath": "forums/seclub/32755.md"
+        },
+        {
+          "topicId": "36229",
+          "title": "Прога для редактирования треков в Gravity Defied",
+          "url": "https://seclub.org/forum/posts/36229/",
+          "pagesFetched": 6,
+          "postCount": 66,
+          "dateRange": [
+            "30 июл 2007 в 13:34",
+            "15 апр 2010 в 07:50"
+          ],
+          "markdownPath": "forums/seclub/36229.md"
+        },
+        {
+          "topicId": "394784",
+          "title": "Gravity Defied Classic",
+          "url": "https://seclub.org/forum/posts/394784/",
+          "pagesFetched": 1,
+          "postCount": 2,
+          "dateRange": [
+            "14 июн 2014 в 02:24",
+            "14 июн 2014 в 07:02"
+          ],
+          "markdownPath": "forums/seclub/394784.md"
+        }
+      ]
+    },
+    "4pda": {
+      "topicCount": 10,
+      "postCount": 990,
+      "topics": [
+        {
+          "topicId": "59760",
+          "title": "Gravity Defied",
+          "url": "https://4pda.to/forum/index.php?showtopic=59760",
+          "pagesFetched": 2,
+          "postCount": 35,
+          "dateRange": [
+            "17.11.07, 00:57",
+            "14.04.26, 14:59"
+          ],
+          "markdownPath": "forums/4pda/59760.md"
+        },
+        {
+          "topicId": "76364",
+          "title": "Коллекция GravityDefead для кпк",
+          "url": "https://4pda.to/forum/index.php?showtopic=76364",
+          "pagesFetched": 1,
+          "postCount": 8,
+          "dateRange": [
+            "15.04.08, 21:03",
+            "13.11.10, 17:48"
+          ],
+          "markdownPath": "forums/4pda/76364.md"
+        },
+        {
+          "topicId": "160968",
+          "title": "Gravity Defied[Сборник]",
+          "url": "https://4pda.to/forum/index.php?showtopic=160968",
+          "pagesFetched": 1,
+          "postCount": 7,
+          "dateRange": [
+            "15.03.10, 15:07",
+            "20.07.14, 11:20"
+          ],
+          "markdownPath": "forums/4pda/160968.md"
+        },
+        {
+          "topicId": "270009",
+          "title": "Gravity Defied (1040 tracks)",
+          "url": "https://4pda.to/forum/index.php?showtopic=270009",
+          "pagesFetched": 1,
+          "postCount": 4,
+          "dateRange": [
+            "25.09.11, 20:08",
+            "04.03.12, 18:59"
+          ],
+          "markdownPath": "forums/4pda/270009.md"
+        },
+        {
+          "topicId": "322844",
+          "title": "Gravity Defied",
+          "url": "https://4pda.to/forum/index.php?showtopic=322844",
+          "pagesFetched": 20,
+          "postCount": 390,
+          "dateRange": [
+            "23.03.12, 19:50",
+            "21.04.23, 18:51"
+          ],
+          "markdownPath": "forums/4pda/322844.md"
+        },
+        {
+          "topicId": "372958",
+          "title": "Gravity Defied Editor",
+          "url": "https://4pda.to/forum/index.php?showtopic=372958",
+          "pagesFetched": 1,
+          "postCount": 15,
+          "dateRange": [
+            "27.08.12, 15:25",
+            "21.09.16, 15:45"
+          ],
+          "markdownPath": "forums/4pda/372958.md"
+        },
+        {
+          "topicId": "443711",
+          "title": "Gravity Defied 2: Reprise",
+          "url": "https://4pda.to/forum/index.php?showtopic=443711",
+          "pagesFetched": 1,
+          "postCount": 7,
+          "dateRange": [
+            "20.03.13, 00:22",
+            "31.07.25, 18:11"
+          ],
+          "markdownPath": "forums/4pda/443711.md"
+        },
+        {
+          "topicId": "579989",
+          "title": "Gravity Defied Classic",
+          "url": "https://4pda.to/forum/index.php?showtopic=579989",
+          "pagesFetched": 23,
+          "postCount": 454,
+          "dateRange": [
+            "13.06.14, 21:25",
+            "14.12.26, 01:36"
+          ],
+          "markdownPath": "forums/4pda/579989.md"
+        },
+        {
+          "topicId": "771444",
+          "title": "Gravity Defied Classic",
+          "url": "https://4pda.to/forum/index.php?showtopic=771444",
+          "pagesFetched": 2,
+          "postCount": 30,
+          "dateRange": [
+            "15.09.16, 09:15",
+            "23.09.24, 23:26"
+          ],
+          "markdownPath": "forums/4pda/771444.md"
+        },
+        {
+          "topicId": "332312",
+          "title": "GDM Creator",
+          "url": "https://4pda.to/forum/index.php?showtopic=332312",
+          "pagesFetched": 2,
+          "postCount": 40,
+          "dateRange": [
+            "17.11.11, 13:56",
+            "28.08.13, 11:34"
+          ],
+          "markdownPath": "forums/4pda/332312.md"
+        }
+      ]
+    },
+    "annimon": {
+      "topicCount": 2,
+      "postCount": 48,
+      "topics": [
+        {
+          "topicId": "113235",
+          "title": "Игра \"Gravity Defied\"...",
+          "url": "https://annimon.com/forum/id113235",
+          "pagesFetched": 4,
+          "postCount": 40,
+          "dateRange": [
+            "7.11.2011 / 06:25",
+            "14.09.2018 / 13:17"
+          ],
+          "markdownPath": "forums/annimon/113235.md"
+        },
+        {
+          "topicId": "365845",
+          "title": "Gravity Defied (Android)",
+          "url": "https://annimon.com/forum/id365845",
+          "pagesFetched": 1,
+          "postCount": 8,
+          "dateRange": [
+            "2.09.2014 / 22:28",
+            "2.09.2014 / 22:49"
+          ],
+          "markdownPath": "forums/annimon/365845.md"
+        }
+      ]
+    },
+    "xda": {
+      "topicCount": 1,
+      "postCount": 3,
+      "topics": [
+        {
+          "topicId": "1622285",
+          "title": "[Game-MoD] Gravity DefieD",
+          "url": "https://xdaforums.com/t/game-mod-gravity-defied.1622285/",
+          "pagesFetched": 1,
+          "postCount": 3,
+          "dateRange": [
+            "2012-04-27T12:55:05+0100",
+            "2012-05-11T20:16:21+0100"
+          ],
+          "markdownPath": "forums/xda/1622285.md"
+        }
+      ]
+    },
+    "reddit": {
+      "topicCount": 2,
+      "postCount": 17,
+      "topics": [
+        {
+          "topicId": "285775",
+          "title": "Original Gravity Defied ported to Android!",
+          "url": "https://www.reddit.com/r/AndroidGaming/comments/285775/original_gravity_defied_ported_to_android/",
+          "pagesFetched": 1,
+          "postCount": 10,
+          "dateRange": [
+            "2014-06-14 17:46 UTC",
+            "2025-03-06 01:25 UTC"
+          ],
+          "markdownPath": "forums/reddit/285775.md"
+        },
+        {
+          "topicId": "17vudsf",
+          "title": "Gravity Defied was one of my favourites java-game",
+          "url": "https://www.reddit.com/r/J2MEgaming/comments/17vudsf/gravity_defied_was_one_of_my_favourites_javagame/",
+          "pagesFetched": 1,
+          "postCount": 7,
+          "dateRange": [
+            "2023-11-15 14:07 UTC",
+            "2024-02-20 08:12 UTC"
+          ],
+          "markdownPath": "forums/reddit/17vudsf.md"
+        }
+      ]
+    },
+    "dimonvideo": {
+      "topicCount": 1,
+      "postCount": 11,
+      "topics": [
+        {
+          "topicId": "388949",
+          "title": "Gravity Defied v.0.923 (Android port & comments)",
+          "url": "https://dimonvideo.ru/uploader/388949",
+          "pagesFetched": 2,
+          "postCount": 11,
+          "dateRange": [
+            "25 марта 2012",
+            "20 августа 2012"
+          ],
+          "markdownPath": "forums/dimonvideo/388949.md"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "apkEntry": "assets/CREDITS",
+    "savedAs": "assets_CREDITS",
+    "size": 136,
+    "sha256": "1788d2cc35af98054c993c9e3a836054e270dd6661c68c3db56132ae3abbe1cb"
+  },
+  {
+    "apkEntry": "assets/EULA",
+    "savedAs": "assets_EULA",
+    "size": 5853,
+    "sha256": "5a6d1103eda8f2edb613872d56dfc8c7414629536ed14f4711efdb6ea61d0918"
+  },
+  {
+    "apkEntry": "assets/levels/E1.json",
+    "savedAs": "assets_levels_E1.json",
+    "size": 764,
+    "sha256": "6bdbc3352f497fe8dc9ca470028b9f5a36c158bbd8cd7835f63e97ddeff3f0fe"
+  },
+  {
+    "apkEntry": "assets/levels/E10.json",
+    "savedAs": "assets_levels_E10.json",
+    "size": 1467,
+    "sha256": "af942e5372a5ec108b85c7bf2aa38e1db618232ed291dbe3ae67336c2ad58cfa"
+  },
+  {
+    "apkEntry": "assets/levels/E2.json",
+    "savedAs": "assets_levels_E2.json",
+    "size": 852,
+    "sha256": "676393a9c44efbac471e4bf71ee792ec5b7343fdc3a3376047f6e8446751c595"
+  },
+  {
+    "apkEntry": "assets/levels/E3.json",
+    "savedAs": "assets_levels_E3.json",
+    "size": 660,
+    "sha256": "dbf0033fc21d27444d4c553e861dd7d41cfb23f9077aab2798b1987d973f860e"
+  },
+  {
+    "apkEntry": "assets/levels/E4.json",
+    "savedAs": "assets_levels_E4.json",
+    "size": 910,
+    "sha256": "2e4ef8939e2d2147a5ac893c0ebd578c596b73dd500365b8bee2eeac21685f00"
+  },
+  {
+    "apkEntry": "assets/levels/E5.json",
+    "savedAs": "assets_levels_E5.json",
+    "size": 808,
+    "sha256": "c61c35e8f004c75963698bd96f2e42e2787b959e3020e208dc38d08d889f94ce"
+  },
+  {
+    "apkEntry": "assets/levels/E6.json",
+    "savedAs": "assets_levels_E6.json",
+    "size": 1617,
+    "sha256": "5e44ad3fbf7da3cb7b3533915575450e4e75fa023cda04b634387403c9a7fb2b"
+  },
+  {
+    "apkEntry": "assets/levels/E7.json",
+    "savedAs": "assets_levels_E7.json",
+    "size": 1143,
+    "sha256": "1730c5d772c762a3b751ad25f7e444c0f4ffcb7ce1c9303342ab1b41f13ae375"
+  },
+  {
+    "apkEntry": "assets/levels/E8.json",
+    "savedAs": "assets_levels_E8.json",
+    "size": 1165,
+    "sha256": "986a1e214d6c759a20c95e71f3d204ee7b168dac76286ea1ec8cb47533622884"
+  },
+  {
+    "apkEntry": "assets/levels/E9.json",
+    "savedAs": "assets_levels_E9.json",
+    "size": 938,
+    "sha256": "09cd0c55e59dec3634dfbf5e7ca54a88e98d5ed2663bd4891cd2730f37fee362"
+  },
+  {
+    "apkEntry": "assets/levels/T0.json",
+    "savedAs": "assets_levels_T0.json",
+    "size": 552,
+    "sha256": "b6e46c4379f174d05d66c07ee01e6faf6230f9a09725460216694ff759d7aa02"
+  },
+  {
+    "apkEntry": "assets/levels/T1.json",
+    "savedAs": "assets_levels_T1.json",
+    "size": 532,
+    "sha256": "f2fce3ef7b42dd87e1f5b0d9cbaf1eff83278eaca470b0440f77fc33014dd890"
+  },
+  {
+    "apkEntry": "assets/levels/T10.json",
+    "savedAs": "assets_levels_T10.json",
+    "size": 960,
+    "sha256": "2b6aa51d6ba52918e2956d6c4e2dae29ae608a51d6e68673bdb8f79cfd26a70e"
+  },
+  {
+    "apkEntry": "assets/levels/T11.json",
+    "savedAs": "assets_levels_T11.json",
+    "size": 838,
+    "sha256": "52eea52dd1bb29097aba03eca7286ee56edf0994074354c71396f3d8ef522b15"
+  },
+  {
+    "apkEntry": "assets/levels/T12.json",
+    "savedAs": "assets_levels_T12.json",
+    "size": 898,
+    "sha256": "1c26fe703079d0b4c545b1f5a28b81d27216a9d0494caa9815ba471dc3c4d2b9"
+  },
+  {
+    "apkEntry": "assets/levels/T13.json",
+    "savedAs": "assets_levels_T13.json",
+    "size": 808,
+    "sha256": "063eb67f5c465752ca4074f86c10c527df49eeb658661eaf187823107e4f51c5"
+  },
+  {
+    "apkEntry": "assets/levels/T14.json",
+    "savedAs": "assets_levels_T14.json",
+    "size": 966,
+    "sha256": "2853019c7f16980ace0bb4b07d1738bb079b42b3cadf297a1a6ba849913045ee"
+  },
+  {
+    "apkEntry": "assets/levels/T15.json",
+    "savedAs": "assets_levels_T15.json",
+    "size": 902,
+    "sha256": "0662a8cf163eb1ac757f8beb429814eda417456ab5213b44aab1e513e249960a"
+  },
+  {
+    "apkEntry": "assets/levels/T16.json",
+    "savedAs": "assets_levels_T16.json",
+    "size": 892,
+    "sha256": "fdfb7266bc6b83474cb9604084c07406b2625c525660f21360eb896ff7a1c9ef"
+  },
+  {
+    "apkEntry": "assets/levels/T17.json",
+    "savedAs": "assets_levels_T17.json",
+    "size": 733,
+    "sha256": "fb16c143433baae366d94b45016f3515d1401372bdf40911052958a2fe97e70d"
+  },
+  {
+    "apkEntry": "assets/levels/T18.json",
+    "savedAs": "assets_levels_T18.json",
+    "size": 732,
+    "sha256": "e863853f4373c239e22ff46f15107822b2668ce3d7d901cba43d59716ed5cfc6"
+  },
+  {
+    "apkEntry": "assets/levels/T19.json",
+    "savedAs": "assets_levels_T19.json",
+    "size": 530,
+    "sha256": "c5381dffed08c43cf6ac106bd63fc707e3a5d0d1bf34ecfb37417b85716fd5b2"
+  },
+  {
+    "apkEntry": "assets/levels/T2.json",
+    "savedAs": "assets_levels_T2.json",
+    "size": 677,
+    "sha256": "b236f9b223c0dc171aca5c516a67097df085af38207d1f1fbe9ff8571b448448"
+  },
+  {
+    "apkEntry": "assets/levels/T20.json",
+    "savedAs": "assets_levels_T20.json",
+    "size": 522,
+    "sha256": "de2fc212cc62c6e31714ab2eb3c2dde54d8fddc60a0e75a45ed1e5a075dbd894"
+  },
+  {
+    "apkEntry": "assets/levels/T21.json",
+    "savedAs": "assets_levels_T21.json",
+    "size": 1100,
+    "sha256": "6318f9d082712d573ae27681258cb612d03baed238eb67e7a36594ecfbd854d3"
+  },
+  {
+    "apkEntry": "assets/levels/T22.json",
+    "savedAs": "assets_levels_T22.json",
+    "size": 705,
+    "sha256": "3ea47d1d67946c920877acabc3dbdbd0b52610c9bcd61c4d8a8755ab1de246dd"
+  },
+  {
+    "apkEntry": "assets/levels/T23.json",
+    "savedAs": "assets_levels_T23.json",
+    "size": 1456,
+    "sha256": "43ecefd5f284d1cccae6c58aa7bfbcc2b080c61ad703a34b39fd8aaa651af9ee"
+  },
+  {
+    "apkEntry": "assets/levels/T24.json",
+    "savedAs": "assets_levels_T24.json",
+    "size": 799,
+    "sha256": "94a7a5194c31dfe576230fe3dc117c84c16dc70a21f171861efbe21f1f68357e"
+  },
+  {
+    "apkEntry": "assets/levels/T25.json",
+    "savedAs": "assets_levels_T25.json",
+    "size": 979,
+    "sha256": "1af98648157fefb5e04804726f06dc6efe0ae2dbcb149a670d2457dedb3a2430"
+  },
+  {
+    "apkEntry": "assets/levels/T26.json",
+    "savedAs": "assets_levels_T26.json",
+    "size": 959,
+    "sha256": "b5f6cf779b875e41550bc00312c74e23551564a50bf1d3fc14a5d8051eacca7d"
+  },
+  {
+    "apkEntry": "assets/levels/T27.json",
+    "savedAs": "assets_levels_T27.json",
+    "size": 758,
+    "sha256": "77289ed9fe723229ab74f4d9742f53eef959fb75dfc0003c60096d9ade0ca0c6"
+  },
+  {
+    "apkEntry": "assets/levels/T28.json",
+    "savedAs": "assets_levels_T28.json",
+    "size": 913,
+    "sha256": "74e405421e46f7eb04f2d673cdeb62ff8551978fd6747675edf4a09280af8c21"
+  },
+  {
+    "apkEntry": "assets/levels/T29.json",
+    "savedAs": "assets_levels_T29.json",
+    "size": 1234,
+    "sha256": "76bfd0d80136effed512b76847552bf2bc0e9bc82a3b2fdebbf64e847c1680a4"
+  },
+  {
+    "apkEntry": "assets/levels/T3.json",
+    "savedAs": "assets_levels_T3.json",
+    "size": 694,
+    "sha256": "3151b354efa8a8aa63c7ceda75872898ddda8be5fd21d55b9d575332b9fe4f19"
+  },
+  {
+    "apkEntry": "assets/levels/T4.json",
+    "savedAs": "assets_levels_T4.json",
+    "size": 474,
+    "sha256": "ab90dccbb6dbcd44e71b626d83e7db152899bff4d5d29692d159a7dad836baf3"
+  },
+  {
+    "apkEntry": "assets/levels/T5.json",
+    "savedAs": "assets_levels_T5.json",
+    "size": 776,
+    "sha256": "11f9d6a29208b82d421ee7345992d655776be96bb89dfb61bc5772efbb2b4989"
+  },
+  {
+    "apkEntry": "assets/levels/T6.json",
+    "savedAs": "assets_levels_T6.json",
+    "size": 1205,
+    "sha256": "3b6c11fbb6c1f6fd594fdd72e553c14e91c958b338ff74eeb0b68bff93cf4892"
+  },
+  {
+    "apkEntry": "assets/levels/T7.json",
+    "savedAs": "assets_levels_T7.json",
+    "size": 928,
+    "sha256": "e72aae6c3e6c8ef89456c9dbe52340390895ca32fe1a1b763b30db5ed0aa2bb5"
+  },
+  {
+    "apkEntry": "assets/levels/T8.json",
+    "savedAs": "assets_levels_T8.json",
+    "size": 690,
+    "sha256": "a5db9665d32a0abf54dd3fea30481ee9fdeb040a0c22f9ca3b8de37a938fee92"
+  },
+  {
+    "apkEntry": "assets/levels/T9.json",
+    "savedAs": "assets_levels_T9.json",
+    "size": 518,
+    "sha256": "1009b9489ad2edea590363c17209d8d35f43b36d2c76d754362bb97c34594a86"
+  }
+]

@@ -45,7 +45,7 @@ export class TextRender implements IGameMenuElement {
     return false
   }
 
-  menuElemMethod(_var1: number): void {}
+  menuElemMethod(): void {}
 
   render(graphics: Graphics, y: number, x: number): void {
     const preservedFont = graphics.getFont()

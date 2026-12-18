@@ -945,7 +945,9 @@ export class MenuManager implements IMenuManager {
       try {
         this.recordStore?.closeRecordStore()
         this.isRecordStoreOpened = false
-      } catch {}
+      } catch {
+        /* ignore */
+      }
     }
 
     this.currentGameMenu = null
@@ -979,11 +981,15 @@ export class MenuManager implements IMenuManager {
     if (this.recordStoreRecordId === -1) {
       try {
         this.recordStoreRecordId = this.recordStore.addRecord(this.persistedStateBuffer, 0, 19)
-      } catch {}
+      } catch {
+        /* ignore */
+      }
     } else {
       try {
         this.recordStore.setRecord(this.recordStoreRecordId, this.persistedStateBuffer, 0, 19)
-      } catch {}
+      } catch {
+        /* ignore */
+      }
     }
 
     this.saveCareerState()

@@ -13,4 +13,8 @@ if [ ! -d node_modules ]; then
   npm install
 fi
 
+if [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ] && [ ! -x native/build/ane_bot_worker ]; then
+  node scripts/ane_build.mjs || true
+fi
+
 exec npm run dev -- --open "$@"

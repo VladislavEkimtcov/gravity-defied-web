@@ -187,3 +187,81 @@ test('a new map clears every player bests', () => {
   assert.equal(row.bestTimeCs, null)
   assert.equal(row.bestProgressF16, 0)
 })
+
+// --- stunts -------------------------------------------------------------------
+
+test('stunts: points tally, sort, and the stunt winner', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const a = m.addHuman({ clientId: 'a', name: 'A', hue: 1 })
+  const b = m.addHuman({ clientId: 'b', name: 'B', hue: 2 })
+  assert.equal(m.stuntWinner(), null)
+  assert.deepEqual(m.stuntRows(), [])
+  const ev = m.reportStunt(a.id, 0, { kind: 'flip', count: 2, airMs: 1800 }, s + 100)
+  assert.ok(ev)
+  assert.equal(ev.points, 60)
+  assert.equal(ev.text, 'A landed a double flip! +60 pts')
+  m.reportStunt(b.id, 0, { kind: 'wheelie', count: 1500, airMs: 0 }, s + 200)
+  m.reportStunt(b.id, 0, { kind: 'stoppy', count: 700, airMs: 0 }, s + 300)
+  m.reportStunt(a.id, 0, { kind: 'air', count: 2600, airMs: 2600 }, s + 400)
+  const rows = m.stuntRows()
+  assert.deepEqual(
+    rows.map((r) => [r.name, r.points]),
+    [
+      ['A', 71],
+      ['B', 27],
+    ],
+  )
+  assert.deepEqual(m.stuntWinner(), { id: a.id, name: 'A', points: 71 })
+})
+
+test('stunts: minimum thresholds, stale runs and outside racing are rejected', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const p = m.addHuman({ clientId: 'x', name: 'X', hue: 1 })
+  assert.equal(m.reportStunt(p.id, 0, { kind: 'wheelie', count: 399, airMs: 0 }, s + 10), null)
+  assert.equal(m.reportStunt(p.id, 0, { kind: 'flip', count: 0, airMs: 1000 }, s + 10), null)
+  m.reportRunStart(p.id, 5)
+  assert.equal(m.reportStunt(p.id, 4, { kind: 'air', count: 5000, airMs: 5000 }, s + 20), null, 'stale runId')
+  assert.ok(m.reportStunt(p.id, 5, { kind: 'air', count: 5000, airMs: 5000 }, s + 20))
+  assert.equal(m.reportStunt(p.id, 5, { kind: 'air', count: 5000, airMs: 5000 }, 10), null, 'outside racing')
+  assert.equal(m.stuntRows()[0].points, 14)
+})
+
+test('stunts: the results event carries the stunt winner; a new map resets the tally', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const p = m.addHuman({ clientId: 'x', name: 'X', hue: 1 })
+  m.reportStunt(p.id, 0, { kind: 'flip', count: 1, airMs: 900 }, s + 10)
+  const ev = m.update(m.getMap().endsAt + FINISH_GRACE_MS).find((e) => e.type === 'results')
+  assert.ok(ev && ev.type === 'results')
+  assert.deepEqual(ev.stuntWinner, { id: p.id, name: 'X', points: 40 })
+  m.update(m.getMap().resultsUntil)
+  assert.deepEqual(m.stuntRows(), [])
+  assert.equal(m.stuntWinner(), null)
+})
+
+test('a new all-time best finish is announced as a track record (time only)', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const p = m.addHuman({ clientId: 'x', name: 'X', hue: 1 })
+  const q = m.addHuman({ clientId: 'y', name: 'Y', hue: 2 })
+  m.reportFinish(p.id, 0, 500, s + 10)
+  let rec = m.update(s + 20).find((e) => e.type === 'record')
+  assert.ok(rec && rec.type === 'record')
+  assert.equal(rec.text, 'X set the first track record: 0:05.00!')
+  // Not a record: slower.
+  m.reportFinish(q.id, 0, 600, s + 30)
+  assert.equal(m.update(s + 40).find((e) => e.type === 'record'), undefined)
+  // New record: faster, announced again; distance progress never is.
+  m.reportFinish(q.id, 1, 450, s + 50)
+  rec = m.update(s + 60).find((e) => e.type === 'record')
+  assert.ok(rec && rec.type === 'record')
+  assert.equal(rec.text, 'Y set a new track record: 0:04.50!')
+  // A different track (E2 after rotation) has its own record.
+  m.update(m.getMap().resultsUntil)
+  m.reportFinish(p.id, 0, 400, m.getMap().startsAt + 10)
+  rec = m.update(m.getMap().startsAt + 20).find((e) => e.type === 'record')
+  assert.ok(rec && rec.type === 'record')
+  assert.equal(rec.text, 'X set the first track record: 0:04.00!')
+})

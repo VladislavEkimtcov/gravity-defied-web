@@ -5,6 +5,7 @@ import { WebSocket, WebSocketServer, type RawData } from 'ws'
 import { LevelLoader } from '../src/LevelLoader.ts'
 import { FileStream } from '../src/utils/FileStream.ts'
 import {
+  CHAT_HISTORY_LIMIT,
   GAME_PORT_RANGE,
   GHOST_STALE_MS,
   IDLE_SHUTDOWN_MS,
@@ -17,12 +18,14 @@ import {
   parseC2S,
   type Beacon as BeaconPayload,
   type C2S,
+  type ChatMessage,
   type ClosedReason,
   type GhostFrame,
   type HostConfig,
   type PackPayload,
   type S2C,
   type ServerInfo,
+  type StuntEvent,
 } from '../src/mp/protocol.ts'
 import { Beacon } from './beacon.ts'
 import { Match, type MatchEvent } from './Match.ts'
@@ -37,6 +40,8 @@ const WS_PING_MS = 5000
 const WS_DEAD_MS = 15000
 const STANDINGS_MIN_INTERVAL_MS = 250
 const MAX_CATCHUP_TICKS = 5
+const CHAT_WINDOW_MS = 4000
+const CHAT_MAX_PER_WINDOW = 5
 
 type Conn = {
   ws: WebSocket
@@ -44,6 +49,7 @@ type Conn = {
   isHost: boolean
   windowStart: number
   windowCount: number
+  chatSentAt: number[]
   lastPongAt: number
   helloTimer: NodeJS.Timeout | null
 }
@@ -100,6 +106,7 @@ export class HostedServer {
   private readonly beacon = new Beacon()
   private readonly conns = new Set<Conn>()
   private readonly byPlayer = new Map<string, Conn>()
+  private readonly chatHistory: ChatMessage[] = []
   private readonly opts: HostedServerOptions
   private tickTimer: NodeJS.Timeout | null = null
   private pingTimer: NodeJS.Timeout | null = null
@@ -136,6 +143,7 @@ export class HostedServer {
       res.end('Gravity Defied LAN game server (WebSocket only)\n')
     })
     this.wss = new WebSocketServer({ server: this.http, maxPayload: 65536 })
+    this.wss.on('error', () => {})
     this.wss.on('connection', (ws) => this.onConnection(ws))
   }
 
@@ -146,7 +154,7 @@ export class HostedServer {
     s.lastTickPerf = performance.now()
     s.tickTimer = setInterval(() => s.safeTick(), TICK_MS)
     s.pingTimer = setInterval(() => s.pingAll(), WS_PING_MS)
-    s.log(`hosting "${s.name}" on port ${s.port} (${config.bots} bots, ${config.timeLimitS}s per map)`)
+    s.log(`hosting "${s.name}" on port ${s.port} (${config.bots}${config.botMode === 'neural' ? ' ANE neural' : ''} bots, ${config.timeLimitS}s per map)`)
     s.logMap()
     return s
   }
@@ -174,6 +182,7 @@ export class HostedServer {
       port: this.port,
       humans: this.humans(),
       bots: this.config.bots,
+      ...(this.config.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
       maxHumans: MAX_HUMANS,
       trackName: m.trackName,
       level: m.level,
@@ -183,7 +192,14 @@ export class HostedServer {
   }
 
   private serverInfo(): ServerInfo {
-    return { serverId: this.serverId, name: this.name, timeLimitS: this.config.timeLimitS, maxHumans: MAX_HUMANS, bots: this.config.bots }
+    return {
+      serverId: this.serverId,
+      name: this.name,
+      timeLimitS: this.config.timeLimitS,
+      maxHumans: MAX_HUMANS,
+      bots: this.config.bots,
+      ...(this.config.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
+    }
   }
 
   // --- tick loop ---------------------------------------------------------------
@@ -236,13 +252,34 @@ export class HostedServer {
     if (ev.type === 'results') {
       const w = ev.winner
       this.log(`results map ${ev.mapSeq}: ${w === null ? 'no winner' : w.kind === 'time' ? `${w.name} (${w.timeCs} cs)` : `${w.name} (${Math.floor((w.progressF16 * 100) / 65536)}%)`}`)
-      this.broadcast({ t: 'results', mapSeq: ev.mapSeq, winner: ev.winner, rows: ev.rows, nextAt: ev.nextAt })
+      if (ev.stuntWinner !== null) this.log(`stunt winner: ${ev.stuntWinner.name} (${ev.stuntWinner.points} pts)`)
+      this.broadcast({ t: 'results', mapSeq: ev.mapSeq, winner: ev.winner, rows: ev.rows, nextAt: ev.nextAt, stuntWinner: ev.stuntWinner })
+    } else if (ev.type === 'stunt') {
+      this.pushStunt(ev.stunt)
+    } else if (ev.type === 'stunts') {
+      this.broadcast({ t: 'stunts', stunts: ev.stunts })
+    } else if (ev.type === 'record') {
+      this.pushChatMessage({ id: ev.id, name: ev.name, hue: ev.hue, text: ev.text, at: ev.at })
     } else {
       this.logMap()
       this.bots?.onMap(ev.map)
       this.broadcast({ t: 'map', map: ev.map })
       this.standingsDirty = true
     }
+  }
+
+  /** Broadcasts a scored stunt and announces it in chat to the whole server. */
+  private pushStunt(stunt: StuntEvent): void {
+    this.log(`[stunt] ${stunt.text}`)
+    this.broadcast({ t: 'stunt', stunt })
+    this.pushChatMessage({ id: stunt.id, name: stunt.name, hue: this.match.get(stunt.playerId)?.hue ?? 200, text: stunt.text, at: stunt.at })
+  }
+
+  /** Stores and broadcasts a chat message (server announcements reuse the chat history). */
+  private pushChatMessage(entry: ChatMessage): void {
+    this.chatHistory.push(entry)
+    if (this.chatHistory.length > CHAT_HISTORY_LIMIT) this.chatHistory.shift()
+    this.broadcast({ t: 'chat', msg: entry })
   }
 
   private broadcastGhosts(now: number): void {
@@ -265,7 +302,7 @@ export class HostedServer {
   // --- connections -------------------------------------------------------------
 
   private onConnection(ws: WebSocket): void {
-    const conn: Conn = { ws, playerId: null, isHost: false, windowStart: Date.now(), windowCount: 0, lastPongAt: Date.now(), helloTimer: null }
+    const conn: Conn = { ws, playerId: null, isHost: false, windowStart: Date.now(), windowCount: 0, chatSentAt: [], lastPongAt: Date.now(), helloTimer: null }
     this.conns.add(conn)
     conn.helloTimer = setTimeout(() => {
       if (conn.playerId === null) {
@@ -365,6 +402,8 @@ export class HostedServer {
       roster: this.match.rosterEntries(),
       map: this.match.getMap(),
       standings: this.match.standings(),
+      ...(this.match.stuntRows().length > 0 ? { stunts: this.match.stuntRows() } : {}),
+      ...(this.chatHistory.length > 0 ? { chat: this.chatHistory } : {}),
       serverNow: now,
     })
     this.broadcastRoster()
@@ -391,6 +430,12 @@ export class HostedServer {
         if (this.match.reportFinish(id, msg.runId, msg.timeCs, now)) this.bots?.observeFinish(id, msg.runId, msg.timeCs, msg.in)
         else this.bots?.observeCrash(id, msg.runId, msg.in)
         return
+      case 'stunt':
+        this.match.reportStunt(id, msg.runId, msg.s, now)
+        return
+      case 'chat':
+        this.onChat(conn, id, msg.text, now)
+        return
       case 'admin':
         if (conn.isHost && msg.op === 'stop') this.stop('stopped')
         return
@@ -400,6 +445,21 @@ export class HostedServer {
       case 'hello':
         return
     }
+  }
+
+  private onChat(conn: Conn, id: string, text: string, now: number): void {
+    while (conn.chatSentAt.length > 0 && now - conn.chatSentAt[0] >= CHAT_WINDOW_MS) {
+      conn.chatSentAt.shift()
+    }
+    if (conn.chatSentAt.length >= CHAT_MAX_PER_WINDOW) return
+    conn.chatSentAt.push(now)
+    const rec = this.match.get(id)
+    if (rec === undefined) return
+    const entry: ChatMessage = { id: rec.id, name: rec.name, hue: rec.hue, text, at: now }
+    this.chatHistory.push(entry)
+    if (this.chatHistory.length > CHAT_HISTORY_LIMIT) this.chatHistory.shift()
+    this.log(`[chat] ${rec.name}: ${text}`)
+    this.broadcast({ t: 'chat', msg: entry })
   }
 
   private playerName(id: string): string {
@@ -468,6 +528,7 @@ export class HostedServer {
     }
     if (this.tickTimer !== null) clearInterval(this.tickTimer)
     if (this.pingTimer !== null) clearInterval(this.pingTimer)
+    this.bots?.dispose()
     this.beacon.stop()
     // Give the close frames a moment to flush before tearing the sockets down.
     setTimeout(() => {

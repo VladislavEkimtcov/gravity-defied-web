@@ -14,6 +14,12 @@ function circularDistance(a: number, b: number): number {
   return d > 180 ? 360 - d : d
 }
 
+/** Maps bot skill in [0, 1] to a ghost hue: cool blue/green (0) → yellow/orange → red (1). */
+export function hueForSkill(skill: number): number {
+  const s = Math.max(0, Math.min(1, skill))
+  return Math.round(205 * (1 - s))
+}
+
 /** Picks the hue (of 12 golden-angle candidates) farthest from every existing hue. */
 export function assignHue(existing: readonly number[], seed = Math.floor(Math.random() * 360)): number {
   let best = Math.round(seed) % 360

@@ -4,12 +4,19 @@ import {
   FINISH_GRACE_MS,
   RECONNECT_HOLD_MS,
   RESULTS_MS,
+  STUNT_MIN,
   nextTrack,
+  stuntPoints,
+  stuntText,
   type GhostSnap,
   type HostConfig,
   type Leader,
   type MapInfo,
   type RosterEntry,
+  type StuntEvent,
+  type StuntReport,
+  type StuntRow,
+  type StuntWinner,
   type StandingRow,
   type Standings,
 } from '../src/mp/protocol.ts'
@@ -33,11 +40,18 @@ export type PlayerRecord = {
   lastSnap: GhostSnap | null
   lastSnapAt: number
   lastSnapRunId: number
+  /** Stunt points this map. */
+  stuntPoints: number
 }
 
 export type MatchEvent =
   | { type: 'map'; map: MapInfo }
-  | { type: 'results'; mapSeq: number; winner: Leader | null; rows: StandingRow[]; nextAt: number }
+  | { type: 'results'; mapSeq: number; winner: Leader | null; rows: StandingRow[]; nextAt: number; stuntWinner: StuntWinner }
+  | { type: 'stunt'; stunt: StuntEvent }
+  /** A stunt changed the tallies: broadcast the new stunt rows. */
+  | { type: 'stunts'; stunts: StuntRow[] }
+  /** A new track time record was set; text is the chat announcement. */
+  | { type: 'record'; id: string; name: string; hue: number; text: string; at: number }
 
 export class Match {
   readonly config: HostConfig
@@ -48,6 +62,9 @@ export class Match {
   private resultsEmittedFor = -1
   private dirty = false
   private pendingEvents: MatchEvent[] = []
+  /** Best finish time seen per track (level+track) this server session. */
+  private trackRecords = new Map<string, number>()
+  private stuntSeq = 0
 
   constructor(config: HostConfig, trackNames: string[][], now: number) {
     this.config = config
@@ -87,6 +104,7 @@ export class Match {
       p.lastSnap = null
       p.lastSnapAt = 0
       p.finishedRunId = -1
+      p.stuntPoints = 0
     }
     this.dirty = true
     this.pendingEvents.push({ type: 'map', map: this.map })
@@ -104,7 +122,7 @@ export class Match {
     if (now >= this.map.endsAt + FINISH_GRACE_MS && this.resultsEmittedFor !== this.map.mapSeq) {
       this.resultsEmittedFor = this.map.mapSeq
       const s = this.standings()
-      this.pendingEvents.push({ type: 'results', mapSeq: this.map.mapSeq, winner: s.leader, rows: s.rows, nextAt: this.map.resultsUntil })
+      this.pendingEvents.push({ type: 'results', mapSeq: this.map.mapSeq, winner: s.leader, rows: s.rows, nextAt: this.map.resultsUntil, stuntWinner: this.stuntWinner() })
     }
     if (now >= this.map.resultsUntil) {
       const next = nextTrack(this.map.level, this.map.track, this.trackCounts())
@@ -143,6 +161,7 @@ export class Match {
       lastSnap: null,
       lastSnapAt: 0,
       lastSnapRunId: -1,
+      stuntPoints: 0,
     }
     this.players.set(id, rec)
     this.dirty = true
@@ -267,14 +286,76 @@ export class Match {
       p.bestTimeCs = t
       p.bestTimeAt = now
     }
+    this.noteTrackRecord(p, t, now)
     this.dirty = true
     return true
+  }
+
+  /** Announces a new all-time track time record (time only; distance is visible on screen). */
+  private noteTrackRecord(p: PlayerRecord, timeCs: number, now: number): void {
+    const key = `${this.map.level}/${this.map.track}`
+    const prev = this.trackRecords.get(key)
+    if (prev !== undefined && prev <= timeCs) return
+    this.trackRecords.set(key, timeCs)
+    this.pendingEvents.push({
+      type: 'record',
+      id: p.id,
+      name: p.name,
+      hue: p.hue,
+      text: `${p.name} set ${prev === undefined ? 'the first' : 'a new'} track record: ${stuntTimeText(timeCs)}!`,
+      at: now,
+    })
   }
 
   consumeDirty(): boolean {
     const d = this.dirty
     this.dirty = false
     return d
+  }
+
+  // --- stunts ------------------------------------------------------------------
+
+  /**
+   * Scores a reported stunt, adds it to the player's tally and queues the broadcast events.
+   * Reports outside racing, with a stale run id, or below the minimum are ignored.
+   */
+  reportStunt(id: string, runId: number, report: StuntReport, now: number): StuntEvent | null {
+    const p = this.players.get(id)
+    if (p === undefined || this.phase(now) !== 'racing' || !this.acceptRun(p, runId)) return null
+    if (report.count < STUNT_MIN[report.kind]) return null
+    const points = stuntPoints(report.kind, report.count)
+    p.stuntPoints += points
+    const ev: StuntEvent = {
+      id: `s${++this.stuntSeq}`,
+      playerId: p.id,
+      name: p.name,
+      kind: report.kind,
+      points,
+      count: report.count,
+      airMs: report.airMs,
+      at: now,
+      text: stuntText(p.name, report.kind, report.count, points),
+    }
+    this.pendingEvents.push({ type: 'stunt', stunt: ev })
+    this.pendingEvents.push({ type: 'stunts', stunts: this.stuntRows() })
+    return ev
+  }
+
+  /** Stunt points this map, most first; empty rows are omitted. */
+  stuntRows(): StuntRow[] {
+    const rows = this.all()
+      .filter((p) => p.stuntPoints > 0)
+      .map((p) => ({ id: p.id, name: p.name, isBot: p.isBot, points: p.stuntPoints }))
+    rows.sort((a, b) => b.points - a.points || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    return rows
+  }
+
+  /** The player with the most stunt points this map, or null when nobody scored. */
+  stuntWinner(): StuntWinner {
+    const rows = this.stuntRows()
+    const top = rows[0]
+    if (top === undefined) return null
+    return { id: top.id, name: top.name, points: top.points }
   }
 
   // --- standings -------------------------------------------------------------
@@ -316,4 +397,13 @@ export function leaderOf(rows: StandingRow[]): Leader | null {
   if (top.bestTimeCs !== null) return { kind: 'time', id: top.id, name: top.name, timeCs: top.bestTimeCs }
   if (top.bestProgressF16 > 0) return { kind: 'distance', id: top.id, name: top.name, progressF16: top.bestProgressF16 }
   return null
+}
+
+/** `m:ss.cc` of a centisecond time, for the record announcement. */
+function stuntTimeText(cs: number): string {
+  const total = Math.max(0, Math.trunc(cs))
+  const seconds = Math.trunc(total / 100)
+  const centis = total % 100
+  const ss = seconds % 60
+  return `${Math.trunc(seconds / 60)}:${ss < 10 ? '0' : ''}${ss}.${centis < 10 ? '0' : ''}${centis}`
 }

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "obsDim": 64,
+  "actDim": 9,
+  "trainedAt": "2026-12-18T00:41:56.837Z",
+  "aneChip": "h13g",
+  "note": "phase1-100%",
+  "tiers": [
+    {
+      "tier": 0,
+      "name": "Rookie",
+      "arch": [
+        64,
+        32,
+        9
+      ],
+      "params": 2377,
+      "evalFins": 0,
+      "evalTotal": 1,
+      "evalProg": 0.478424072265625,
+      "evalSteps": 0
+    },
+    {
+      "tier": 1,
+      "name": "Club",
+      "arch": [
+        64,
+        64,
+        64,
+        9
+      ],
+      "params": 8905,
+      "evalFins": 0,
+      "evalTotal": 1,
+      "evalProg": 0.092620849609375,
+      "evalSteps": 0
+    },
+    {
+      "tier": 2,
+      "name": "Pro",
+      "arch": [
+        64,
+        128,
+        128,
+        9
+      ],
+      "params": 25993,
+      "evalFins": 0,
+      "evalTotal": 1,
+      "evalProg": 0.1959075927734375,
+      "evalSteps": 0
+    },
+    {
+      "tier": 3,
+      "name": "Apex",
+      "arch": [
+        64,
+        192,
+        192,
+        10
+      ],
+      "params": 51466,
+      "evalFins": 0,
+      "evalTotal": 1,
+      "evalProg": 0.3769683837890625,
+      "evalSteps": 0
+    }
+  ]
+}

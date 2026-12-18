@@ -5,6 +5,7 @@ import { MenuManager } from './MenuManager.ts'
 import { Micro } from './Micro.ts'
 import { themeManager } from './ThemeManager.ts'
 import { TouchControls } from './TouchControls.ts'
+import { ChatOverlay } from './mp/ChatOverlay.ts'
 import { MpSession } from './mp/MpSession.ts'
 import LEVELS_MRG_URL from './assets/levels.mrg?url'
 
@@ -95,9 +96,18 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
     },
   })
 
+  const chatOverlay = new ChatOverlay(root, {
+    getMessages: () => mpSession.getChatMessages(),
+    onSend: (text) => mpSession.sendChat(text),
+    onBeforeOpen: () => gameCanvas.resetInputState(),
+  })
+  mpSession.onChat(() => chatOverlay.renderMessages())
+  canvasElement.addEventListener('pointerdown', () => chatOverlay.close())
+
   function render(): void {
     gameCanvas.paint(gameCanvas.getGraphics())
     touchControls.update(Micro.isInGameMenu, isBackAvailable())
+    chatOverlay.setVisible(mpSession.isActive() && !Micro.isInGameMenu)
   }
 
   function isBackAvailable(): boolean {
@@ -198,6 +208,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
 
       mpSession.recordInput(gamePhysics.getInputBits())
       const var5 = gamePhysics.updatePhysics()
+      mpSession.afterPhysicsStep()
       if (var5 === 3 && micro.crashRestartDeadlineMs === 0) {
         mpSession.onLocalCrash()
         micro.crashRestartDeadlineMs = Date.now() + 3000
@@ -401,17 +412,29 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   window.visualViewport?.addEventListener('resize', handleResize)
 
   window.addEventListener('keydown', (event) => {
+    if (chatOverlay.isOpen() || chatOverlay.containsTarget(event.target)) {
+      return
+    }
+
     if (Micro.isInGameMenu && menuManager.isTextEntryActive() && !event.ctrlKey && !event.metaKey && !event.altKey && menuManager.processTextKey(event.key)) {
       event.preventDefault()
       render()
       return
     }
 
-    if (mpSession.isActive() && !Micro.isInGameMenu && event.code === 'Backspace') {
-      event.preventDefault()
-      mpSession.retryNow()
-      render()
-      return
+    if (mpSession.isActive() && !Micro.isInGameMenu) {
+      if (!event.ctrlKey && !event.metaKey && !event.altKey && !event.repeat && (event.code === 'KeyT' || event.key.toLowerCase() === 't' || event.code === 'Enter' || event.code === 'NumpadEnter')) {
+        event.preventDefault()
+        gameCanvas.resetInputState()
+        chatOverlay.open()
+        return
+      }
+      if (event.code === 'Backspace') {
+        event.preventDefault()
+        mpSession.retryNow()
+        render()
+        return
+      }
     }
 
     let handled = false
@@ -433,6 +456,9 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   })
 
   window.addEventListener('keyup', (event) => {
+    if (chatOverlay.isOpen() || chatOverlay.containsTarget(event.target)) {
+      return
+    }
     const keyCode = browserKeyCodeToGameKeyCode(event.code)
     if (keyCode !== null) {
       gameCanvas.keyReleased(keyCode)

@@ -15,7 +15,7 @@ import type { AgentClient } from './AgentClient.ts'
 import { getHostPrefs, getPlayerName, getServerName, setHostPrefs, setPlayerName, setServerName } from './Cookies.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { MpSession } from './MpSession.ts'
-import { LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, type DiscoveredServer, type HostConfig } from './protocol.ts'
+import { DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, type DiscoveredServer, type HostConfig } from './protocol.ts'
 import { DividerRow } from './DividerRow.ts'
 import { SpinnerRow } from './SpinnerRow.ts'
 import { TextEntryMenu } from './TextEntryMenu.ts'
@@ -62,6 +62,7 @@ export class MultiplayerMenus implements IMenuManager {
   private hostNameField: TextFieldItem | null = null
   private timeSetting: SettingsStringRender | null = null
   private botsSetting: SettingsStringRender | null = null
+  private botAiSetting: SettingsStringRender | null = null
   private startItem: SettingsStringRender | null = null
   private rejoinItem: SettingsStringRender | null = null
   private stopItem: SettingsStringRender | null = null
@@ -263,7 +264,7 @@ export class MultiplayerMenus implements IMenuManager {
       this.spinner.setText('Searching LAN…')
       menu.addMenuElement(this.spinner)
       for (const s of this.servers) {
-        const bots = s.bots > 0 ? ` +${s.bots} bots` : ''
+        const bots = s.bots > 0 ? ` +${s.bots}${s.botMode === 'neural' ? ' ANE' : ''} bots` : ''
         const row = new SettingsStringRender(`${s.name} · ${s.trackName} · ${s.humans}/${s.maxHumans}${bots}`, 0, this, [], false, this.micro, this.joinMenu, true)
         this.serverRows.set(row, s)
         menu.addMenuElement(row)
@@ -310,6 +311,7 @@ export class MultiplayerMenus implements IMenuManager {
     this.hostNameField = new TextFieldItem('Name', () => this.playerName, () => this.openEntry(this.nameEntry, this.playerName), micro)
     this.timeSetting = new SettingsStringRender('Time limit', prefs.timeIdx, this, TIME_LIMIT_OPTIONS_S.map((s) => formatClock(s * 1000)), false, micro, host, false)
     this.botsSetting = new SettingsStringRender('Bots', prefs.bots, this, Array.from({ length: MAX_BOTS + 1 }, (_, i) => String(i)), false, micro, host, false)
+    this.botAiSetting = new SettingsStringRender('Bot AI', prefs.botMode === 'neural' ? 1 : 0, this, ['Classic', 'Neural (ANE)'], false, micro, host, false)
     this.startItem = new SettingsStringRender('Start server>', 0, this, [], false, micro, host, true)
     this.rejoinItem = new SettingsStringRender('Rejoin server>', 0, this, [], false, micro, host, true)
     this.stopItem = new SettingsStringRender('Stop server>', 0, this, [], false, micro, host, true)
@@ -334,6 +336,7 @@ export class MultiplayerMenus implements IMenuManager {
     const prev = host.getSelectedIndex()
     host.clearVector()
     const items: Array<IGameMenuElement | null> = [this.hostServerField, this.hostNameField, this.timeSetting, this.botsSetting]
+    if (this.agent.aneAvailable) items.push(this.botAiSetting)
     if (this.agent.hosting !== null) items.push(this.rejoinItem, this.stopItem)
     else items.push(this.startItem)
     items.push(this.hostDivider, this.levelSetting, this.trackSetting, this.leagueSetting, this.loadLevelsItem, this.back)
@@ -358,22 +361,24 @@ export class MultiplayerMenus implements IMenuManager {
 
   private saveHostPrefs(): void {
     setHostPrefs({
-      timeIdx: this.timeSetting?.getCurrentOptionPos() ?? 1,
+      timeIdx: this.timeSetting?.getCurrentOptionPos() ?? DEFAULT_TIME_LIMIT_INDEX,
       bots: this.botsSetting?.getCurrentOptionPos() ?? 0,
       level: this.levelSetting?.getCurrentOptionPos() ?? 0,
       track: this.trackSetting?.getCurrentOptionPos() ?? 0,
       league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
+      botMode: this.botAiSetting?.getCurrentOptionPos() === 1 ? 'neural' : 'classic',
     })
   }
 
   readHostConfig(): HostConfig {
     return {
       serverName: this.serverName,
-      timeLimitS: TIME_LIMIT_OPTIONS_S[this.timeSetting?.getCurrentOptionPos() ?? 1] ?? 120,
+      timeLimitS: TIME_LIMIT_OPTIONS_S[this.timeSetting?.getCurrentOptionPos() ?? DEFAULT_TIME_LIMIT_INDEX] ?? TIME_LIMIT_OPTIONS_S[DEFAULT_TIME_LIMIT_INDEX],
       bots: this.botsSetting?.getCurrentOptionPos() ?? 0,
       level: this.levelSetting?.getCurrentOptionPos() ?? 0,
       track: this.trackSetting?.getCurrentOptionPos() ?? 0,
       league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
+      ...(this.agent.aneAvailable && this.botAiSetting?.getCurrentOptionPos() === 1 ? { botMode: 'neural' as const } : {}),
     }
   }
 
@@ -417,6 +422,7 @@ export class MultiplayerMenus implements IMenuManager {
     m.addMenuElement(new TextRender('', this.micro))
     m.addMenuElement(new TextRender('Leaderboard:', this.micro))
     const rows = this.session.getStandings().rows
+    const stuntRows = this.session.getStuntRows()
     if (rows.length === 0) {
       m.addMenuElement(new TextRender('No times yet', this.micro))
     } else {
@@ -428,6 +434,12 @@ export class MultiplayerMenus implements IMenuManager {
         row.setDx(dx)
         if (i < 3) row.setDrawSprite(true, 5 + i)
         m.addMenuElement(row)
+      }
+    }
+    if (stuntRows.length > 0) {
+      m.addMenuElement(new TextRender('Stunt points:', this.micro))
+      for (const s of stuntRows.slice(0, 4)) {
+        m.addMenuElement(new TextRender(`${s.name}  ${s.points}`, this.micro))
       }
     }
 

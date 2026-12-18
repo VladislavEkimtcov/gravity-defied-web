@@ -35,6 +35,13 @@
   --touch-pressed-bg-light: rgba(225, 194, 110, 0.75);
   --touch-pressed-bg-dark: rgba(78, 90, 110, 0.82);
 
+  --chat-bg-light: rgba(255, 255, 255, 0.84);
+  --chat-bg-dark: rgba(18, 21, 26, 0.82);
+  --chat-border-light: rgba(15, 14, 9, 0.24);
+  --chat-border-dark: rgba(235, 240, 246, 0.24);
+  --chat-input-bg-light: rgba(255, 255, 255, 0.96);
+  --chat-input-bg-dark: rgba(24, 28, 36, 0.96);
+
   --page-text: var(--page-text-light);
   --page-bg-stop-1: var(--page-bg-stop-1-light);
   --page-bg-stop-2: var(--page-bg-stop-2-light);
@@ -49,6 +56,9 @@
   --touch-color: var(--touch-color-light);
   --touch-bg: var(--touch-bg-light);
   --touch-pressed-bg: var(--touch-pressed-bg-light);
+  --chat-bg: var(--chat-bg-light);
+  --chat-border: var(--chat-border-light);
+  --chat-input-bg: var(--chat-input-bg-light);
 
   @media (prefers-color-scheme: dark) {
     --page-text: var(--page-text-dark);
@@ -65,6 +75,9 @@
     --touch-color: var(--touch-color-dark);
     --touch-bg: var(--touch-bg-dark);
     --touch-pressed-bg: var(--touch-pressed-bg-dark);
+    --chat-bg: var(--chat-bg-dark);
+    --chat-border: var(--chat-border-dark);
+    --chat-input-bg: var(--chat-input-bg-dark);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -82,6 +95,9 @@
     --touch-color: light-dark(var(--touch-color-light), var(--touch-color-dark));
     --touch-bg: light-dark(var(--touch-bg-light), var(--touch-bg-dark));
     --touch-pressed-bg: light-dark(var(--touch-pressed-bg-light), var(--touch-pressed-bg-dark));
+    --chat-bg: light-dark(var(--chat-bg-light), var(--chat-bg-dark));
+    --chat-border: light-dark(var(--chat-border-light), var(--chat-border-dark));
+    --chat-input-bg: light-dark(var(--chat-input-bg-light), var(--chat-input-bg-dark));
   }
 
   color: var(--page-text);
@@ -270,4 +286,165 @@ body {
 
 .in-menu .touch-back::before {
   content: "Back";
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mp-chat {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(10px + env(safe-area-inset-left));
+  z-index: 20;
+  width: min(360px, calc(100vw - 104px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.mp-chat[hidden],
+.mp-chat-toggle[hidden],
+.mp-chat-form[hidden],
+.mp-chat-messages[hidden] {
+  display: none;
+}
+
+.mp-chat-toggle {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--chat-border);
+  border-radius: 6px;
+  background: var(--chat-bg);
+  color: var(--page-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.72;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.mp-chat-toggle:hover,
+.mp-chat-toggle:focus-visible {
+  opacity: 1;
+}
+
+.mp-chat-key {
+  display: inline-block;
+  padding: 0 4px;
+  border: 1px solid var(--chat-border);
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 15px;
+  opacity: 0.85;
+}
+
+@media (pointer: coarse) {
+  .mp-chat-key {
+    display: none;
+  }
+}
+
+.mp-chat-form {
+  pointer-events: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mp-chat-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 4px 9px;
+  border: 1px solid var(--chat-border);
+  border-radius: 6px;
+  background: var(--chat-input-bg);
+  color: var(--page-text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.mp-chat-input:focus {
+  border-color: var(--page-text);
+}
+
+.mp-chat-send {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--chat-border);
+  border-radius: 6px;
+  background: var(--chat-input-bg);
+  color: var(--page-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mp-chat-messages {
+  margin: 0;
+  padding: 6px 8px;
+  list-style: none;
+  max-width: 100%;
+  max-height: 180px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid var(--chat-border);
+  border-radius: 6px;
+  background: var(--chat-bg);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.mp-chat.open .mp-chat-messages {
+  pointer-events: auto;
+  width: 100%;
+}
+
+.mp-chat-item {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--page-text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.mp-chat-author {
+  font-weight: 700;
+  color: hsl(var(--chat-hue, 200) 85% 36%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .mp-chat-author {
+    color: hsl(var(--chat-hue, 200) 85% 68%);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  .mp-chat-author {
+    color: light-dark(hsl(var(--chat-hue, 200) 85% 36%), hsl(var(--chat-hue, 200) 85% 68%));
+  }
 }

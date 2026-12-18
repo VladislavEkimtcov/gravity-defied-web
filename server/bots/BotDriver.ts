@@ -3,8 +3,10 @@ import type { GamePhysics } from '../../src/GamePhysics.ts'
 import { LevelLoader } from '../../src/LevelLoader.ts'
 import type { GhostSnap, HostConfig, MapInfo } from '../../src/mp/protocol.ts'
 import type { Match, PlayerRecord } from '../Match.ts'
-import { assignHue } from '../names.ts'
+import { hueForSkill } from '../names.ts'
 import { RiderSim, type BotPolicy, type RiderEvent } from '../RiderSim.ts'
+import { AneInferenceClient } from './AneClient.ts'
+import { NeuralBatcher } from './NeuralPolicy.ts'
 import { readPose } from './HeuristicPolicy.ts'
 import { Mimic, TeacherBoard, type TeacherRun } from './Mimic.ts'
 import { photoFinishJob, withPerspective, type PhotoFinish, type PhotoFinishOutcome, type ReplayPlan } from './PhotoFinish.ts'
@@ -49,6 +51,10 @@ export class ReplayGate implements BotPolicy {
       p.isGenerateInputAI = false
       this.replays++
     }
+  }
+
+  prepare(p: GamePhysics): boolean {
+    return this.plan === null && this.inner.prepare !== undefined && this.inner.prepare(p)
   }
 
   apply(p: GamePhysics): void {
@@ -119,22 +125,45 @@ export class BotDriver {
   onPhotoFinish: ((t: TeacherRun, o: PhotoFinishOutcome) => void) | null = null
   private league = 0
   private rr = 0
+  private ane: AneInferenceClient | null = null
+  private batcher: NeuralBatcher | null = null
 
   constructor(loader: LevelLoader, match: Match, config: HostConfig, skills = assignSkills(config.bots)) {
     this.loader = loader
     this.match = match
-    const hues = match.all().map((p) => p.hue)
-    for (let i = 0; i < skills.length; i++) {
-      const hue = assignHue(hues)
-      hues.push(hue)
-      const rec = match.addBot({ name: `Bot ${BOT_NAMES[i % BOT_NAMES.length]}`, hue })
-      const sim = new RiderSim(loader)
-      sim.physics.setMode(1)
-      const mimic = new Mimic(this.board)
-      const index = i
-      const policy = new ReplayGate(policyFor(skills[i], this.scheduler, Math.random, mimic), () => this.planFor(index, mimic))
-      this.bots.push({ rec, skill: skills[i], sim, policy, index, runBestProgress: 0, lastImproveAt: 0, mimic, runMaxX: -Infinity, judgedRunId: 0 })
+    const neural = config.botMode === 'neural'
+    if (neural && skills.length > 0) {
+      this.ane = new AneInferenceClient()
+      this.batcher = new NeuralBatcher(this.ane, this.scheduler)
     }
+    try {
+      for (let i = 0; i < skills.length; i++) {
+        const hue = hueForSkill(skills[i])
+        const rec = match.addBot({ name: `Bot ${BOT_NAMES[i % BOT_NAMES.length]}`, hue })
+        const sim = new RiderSim(loader)
+        sim.physics.setMode(1)
+        const mimic = new Mimic(this.board)
+        if (neural) mimic.forcedW = 0
+        const index = i
+        const policy = new ReplayGate(policyFor(skills[i], this.scheduler, Math.random, mimic, this.ane, this.batcher), () => this.planFor(index, mimic))
+        this.bots.push({ rec, skill: skills[i], sim, policy, index, runBestProgress: 0, lastImproveAt: 0, mimic, runMaxX: -Infinity, judgedRunId: 0 })
+      }
+    } catch (err) {
+      this.ane?.close()
+      this.ane = null
+      this.batcher = null
+      throw err
+    }
+  }
+
+  isNeural(): boolean {
+    return this.ane !== null
+  }
+
+  dispose(): void {
+    this.ane?.close()
+    this.ane = null
+    this.batcher = null
   }
 
   getBots(): ReadonlyArray<{ id: string; skill: number; copying: number; failures: number; replays: number }> {
@@ -235,23 +264,43 @@ export class BotDriver {
     this.rr = (this.rr + 1) % Math.max(1, n)
     const basePersp = LevelLoader.isEnabledPerspective
     try {
-      for (let k = 0; k < n; k++) this.tickBot(this.bots[(this.rr + k) % n], now, basePersp)
+      // Bots step in lockstep: each round advances every bot to its next neural inference (or the
+      // end of its tick), then one batched ANE call answers them all.
+      let live: Generator<void, void, void>[] = []
+      for (let k = 0; k < n; k++) live.push(this.tickBot(this.bots[(this.rr + k) % n], now, basePersp))
+      while (live.length > 0) {
+        const next: Generator<void, void, void>[] = []
+        for (const g of live) if (!g.next().done) next.push(g)
+        this.batcher?.flush()
+        live = next
+      }
     } finally {
       LevelLoader.isEnabledPerspective = basePersp
     }
     this.runPhotoJob(Math.min(PHOTO_JOB_MS, Math.max(0.5, BOT_CPU_BUDGET_MS - this.scheduler.spent())))
   }
 
-  private tickBot(b: Bot, now: number, basePersp: boolean): void {
+  private *tickBot(b: Bot, now: number, basePersp: boolean): Generator<void, void, void> {
     const events: RiderEvent[] = []
     if (b.sim.state === 'waiting') {
       b.sim.spawn(now, b.policy, events)
       b.runBestProgress = 0
       b.lastImproveAt = now
     }
-    // A replayed run uses its teacher's perspective setting, which the collision depends on.
-    LevelLoader.isEnabledPerspective = b.policy.perspective(basePersp)
-    for (const ev of b.sim.tick(now, b.policy)) {
+    const steps = b.sim.tickSteps(now, b.policy, this.batcher !== null)
+    let simEvents: RiderEvent[]
+    for (;;) {
+      // A replayed run uses its teacher's perspective setting, which the collision depends on;
+      // it is a global, so set it again whenever this bot resumes.
+      LevelLoader.isEnabledPerspective = b.policy.perspective(basePersp)
+      const r = steps.next()
+      if (r.done) {
+        simEvents = r.value
+        break
+      }
+      yield
+    }
+    for (const ev of simEvents) {
       // A crash is judged before a same-tick respawn resets the run's frontier.
       if (ev.type === 'crash') this.judgeFail(b, ev.runId)
       else if (ev.type === 'finish') {
