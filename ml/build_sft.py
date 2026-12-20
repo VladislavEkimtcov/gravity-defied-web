@@ -16,10 +16,12 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from chatfmt import messages, random_event  # noqa: E402
+from chatfmt import EVENT_TEXT, MAP_NAMES, messages, random_event  # noqa: E402
 from prep_corpus import fake_handle  # noqa: E402
 
 DATA = Path(__file__).resolve().parent / "data"
+SYNTH = Path(__file__).resolve().parent / "synthetic"
+SYNTH_REPEAT = 2  # hand-written lines are few; repeat them so they pull their weight
 EVENT_MAP = {"flip": ["flip"], "wheelie": ["wheelie"], "stoppy": ["stoppy"], "air": ["air"],
              "crash": ["crash"], "finish": ["finish", "record"], "track": ["map"]}
 
@@ -82,6 +84,36 @@ def main() -> None:
                     "persona": ln["persona"], "lang": lang, "kind": kind, "src": ln["id"],
                 }
                 (valid if is_valid(ln["post"]) else train).append(sample)
+
+    # Hand-written synthetic lines (ml/synthetic/*_<lang>.jsonl): {persona, text, events?, chat?}
+    for f in sorted(SYNTH.glob("*.jsonl")):
+        lang = f.stem.rsplit("_", 1)[-1]
+        for n, l in enumerate(f.open(encoding="utf-8")):
+            r = json.loads(l)
+            src = f"synthetic/{f.stem}/{n}"
+            for rep in range(SYNTH_REPEAT):
+                me = fake_handle(rng)
+                who = fake_handle(rng)
+                mp = rng.choice(MAP_NAMES)
+                events, chat, kind = [], [], "idle"
+                for e in r.get("events", []):
+                    ev = random_event(e, who, rng)
+                    if e == "map":
+                        ev = EVENT_TEXT["map"].format(map=mp)
+                    events.append(ev)
+                    kind = "event"
+                if "chat" in r:
+                    chat.append((who, r["chat"]))
+                    kind = "reply"
+                reply = r["text"].replace("{who}", who).replace("{map}", mp)
+                reply = fill_names(reply, rng, [who])
+                sample = {"messages": messages(me, lang, events, chat, reply), "persona": r["persona"],
+                          "lang": lang, "kind": kind, "src": src}
+                if is_valid(src):
+                    if rep == 0:
+                        valid.append(sample)
+                else:
+                    train.append(sample)
 
     rng.shuffle(train)
     for name, rows in (("sft_train", train), ("sft_valid", valid)):
