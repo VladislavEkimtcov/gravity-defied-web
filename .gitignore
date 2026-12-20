@@ -26,3 +26,4 @@ native/build-dev
 *.sln
 *.sw?
 runs
+tracks/

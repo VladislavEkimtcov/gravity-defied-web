@@ -318,14 +318,36 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   gameCanvas.requestRepaint(0)
   restart(false)
 
-  // Restore the previously active career pack (and last level/track) from localStorage.
-  const careerSave = MenuManager.loadCareerSave()
-  if (careerSave !== null) {
-    await menuManager.restoreCareerFromSave(careerSave)
-    restart(false)
+  // Track editor test ride (editor.html embeds the game with ?editor-test): the editor posts the pack to ride.
+  const editorTest = new URLSearchParams(window.location.search).has('editor-test')
+  if (editorTest) {
+    MenuManager.persistenceDisabled = true
+    window.addEventListener('message', (event: MessageEvent) => {
+      if (event.origin !== window.location.origin || event.source !== window.parent) {
+        return
+      }
+      const data = event.data as { type?: unknown; pack?: unknown; league?: unknown }
+      if (data.type !== 'gd-editor-test' || !(data.pack instanceof ArrayBuffer)) {
+        return
+      }
+      const error = menuManager.startEditorTest(data.pack, typeof data.league === 'number' ? data.league : 0)
+      window.parent.postMessage({ type: 'gd-editor-test-result', error }, window.location.origin)
+      canvasElement.focus()
+      render()
+    })
+  } else {
+    // Restore the previously active career pack (and last level/track) from localStorage.
+    const careerSave = MenuManager.loadCareerSave()
+    if (careerSave !== null) {
+      await menuManager.restoreCareerFromSave(careerSave)
+      restart(false)
+    }
   }
 
   menuManager.showMenuScreen(0)
+  if (editorTest) {
+    window.parent.postMessage({ type: 'gd-editor-ready' }, window.location.origin)
+  }
 
   function loop(now: number): void {
     mpSession.update(now)

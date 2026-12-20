@@ -49,6 +49,8 @@ type OpenFilePickerFn = (options?: {
 
 export class MenuManager implements IMenuManager {
   private static readonly CAREER_SAVE_KEY = 'gravity_defied_career'
+  /** Set for a track editor test ride (editor.html): the test pack must not replace the player's saved career or settings. */
+  static persistenceDisabled = false
   private readonly persistedStateBuffer = new Int8Array(19)
   private readonly micro: Micro
   private recordManager: RecordManager | null = null
@@ -970,6 +972,9 @@ export class MenuManager implements IMenuManager {
   }
 
   persistState(): void {
+    if (MenuManager.persistenceDisabled) {
+      return
+    }
     this.copyThreeBytesFromArr(16, this.playerNameBytes)
 
     this.setValue(0, this.perspectiveSetting?.getCurrentOptionPos() ?? 0)
@@ -1030,6 +1035,9 @@ export class MenuManager implements IMenuManager {
 
   /** Writes the career session JSON to localStorage. */
   saveCareerState(): void {
+    if (MenuManager.persistenceDisabled) {
+      return
+    }
     const save: CareerSave = {
       packId: this.getActivePackId(),
       resumeLevel: this.resumeLevelIndex,
@@ -1641,6 +1649,35 @@ export class MenuManager implements IMenuManager {
       this.showAlert('Reload failed', message, null)
       this.repaint()
     }
+  }
+
+  /**
+   * Track editor test ride: loads `buffer` (a pack whose first Easy track is the one under test) and
+   * starts riding it at once on the given bike (league 0-3). Returns an error message, or null.
+   */
+  startEditorTest(buffer: ArrayBuffer, league: number): string | null {
+    const loader = this.micro.levelLoader
+    if (loader === null) {
+      return 'The game is not ready'
+    }
+    try {
+      loader.loadFromBuffer(buffer.slice(0))
+    } catch (error) {
+      return error instanceof Error ? error.message : String(error)
+    }
+    this.activePackLabel = ''
+    this.applyLoadedLevelPack(buffer, 'Editor test', 'editortest_', null)
+    if (this.activePackLabel !== 'Editor test') {
+      return 'The game refused the test pack'
+    }
+    this.settingStringLevel?.setCurrentOptionPos(0)
+    this.settingsStringTrack?.setCurrentOptionPos(0)
+    this.micro.gamePhysics?.disableGenerateInputAI()
+    loader.loadLevel(0, 0)
+    this.micro.gamePhysics?.setMotoLeague(Math.max(0, Math.min(3, league)))
+    this.restartRequested = true
+    this.micro.menuToGame()
+    return null
   }
 
   private async loadBuiltInLevelPack(url: string, label: string, packPrefix: string): Promise<void> {
