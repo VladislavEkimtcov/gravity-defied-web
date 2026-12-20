@@ -1,0 +1,2468 @@
+[
+ {
+  "id": "101",
+  "title": "Gravity Defied - Black Market Moto",
+  "author": "z-kzn-z",
+  "date": "20.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-101",
+  "midlet": "BlackMarketMoto",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "101__101_7_GravityDefied.jar"
+ },
+ {
+  "id": "109",
+  "title": "gr0vka 4.0",
+  "author": "isaevdimon-x96",
+  "date": "28.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-109",
+  "midlet": "gr0vka",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "109__109_Gr0vka4.0.jar"
+ },
+ {
+  "id": "110",
+  "title": "Gravity by Archi",
+  "author": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-110",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "110__110_6_GravityDefied.jar"
+ },
+ {
+  "id": "113",
+  "title": "Gravity kitay",
+  "author": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-113",
+  "midlet": "kitaiskaya gravity",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "113__113_gd_kitai.jar"
+ },
+ {
+  "id": "114",
+  "title": "Gravity GAL",
+  "author": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-114",
+  "midlet": "Gravity Defied MX-5",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "114__114_GDGal.jar"
+ },
+ {
+  "id": "116",
+  "title": "Gravity by Max Payne",
+  "author": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-116",
+  "midlet": "GD by Max Payne",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "116__116_gravity_by_-Max.jar"
+ },
+ {
+  "id": "117",
+  "title": "Gravity Rodriges",
+  "author": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-117",
+  "midlet": "Rodriguez vs Codebrew",
+  "custom_parts": [
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "117__117_rodriguez_vs_co.jar"
+ },
+ {
+  "id": "121",
+  "title": "Цветная грава!",
+  "author": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-121",
+  "midlet": "GravityDefied 3",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "121__121_GDTR_CM.jar"
+ },
+ {
+  "id": "130",
+  "title": "Gravity Defied Rostov + God Mod",
+  "author": "Gravity Rostov",
+  "date": "11.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-130",
+  "midlet": "Gravity Rostov + GOD MOD",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "130__130_GRAVITY_ROSTOV.jar"
+ },
+ {
+  "id": "134",
+  "title": "Gravity Defied Борщиха",
+  "author": "BlackRacer",
+  "date": "16.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-134",
+  "midlet": "GD Borshiha",
+  "custom_parts": [
+   "bluebody.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "134__134_GravityDefiedbo.jar"
+ },
+ {
+  "id": "135",
+  "title": "Gravity Defied - Борщиха 2",
+  "author": "BlackRacer",
+  "date": "16.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-135",
+  "midlet": "GD Borshiha 2",
+  "custom_parts": [
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "135__135_borschikha.jar"
+ },
+ {
+  "id": "137",
+  "title": "GD_M!STER",
+  "author": "MisteR",
+  "date": "16.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-137",
+  "midlet": "GD_M!steR",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "137__137_GD_MsteR.jar"
+ },
+ {
+  "id": "140",
+  "title": "GDBF 2",
+  "author": "Fantomazz",
+  "date": "21.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-140",
+  "midlet": "GDBF2",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png"
+  ],
+  "jar": "140__140_GDBF20.jar"
+ },
+ {
+  "id": "141",
+  "title": "GDBF 3",
+  "author": "Fantomazz",
+  "date": "21.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-141",
+  "midlet": "GDBF 3.0",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png"
+  ],
+  "jar": "141__141_GDBF30.jar"
+ },
+ {
+  "id": "163",
+  "title": "gravity defied уровни ада",
+  "author": "demon",
+  "date": "12.11.2008",
+  "page": "https://dinedi.ru/load/2-1-0-163",
+  "midlet": "GravityFun",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "163__163_Gravity-defied.jar"
+ },
+ {
+  "id": "168",
+  "title": "gravity defied - vj haker",
+  "author": "VJ HAKER",
+  "date": "23.11.2008",
+  "page": "https://dinedi.ru/load/2-1-0-168",
+  "midlet": "Gravity Defied - VJHAKER",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "168__168_gravity_defiedv.jar"
+ },
+ {
+  "id": "170",
+  "title": "Gravity Defied BlackRacer Edition",
+  "author": "BlackRacer",
+  "date": "24.11.2008",
+  "page": "https://dinedi.ru/load/2-1-0-170",
+  "midlet": "Gravity Defied BR Edition",
+  "custom_parts": [
+   "bluebody.png"
+  ],
+  "jar": "170__170_GravityDefiedBl.rar!GDBE v1.0 RUS (Lite version).jar"
+ },
+ {
+  "id": "175",
+  "title": "Gravity Defied 1514",
+  "author": "ilya-qwe",
+  "date": "03.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-175",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "175__175_1514.jar"
+ },
+ {
+  "id": "183",
+  "title": "GD FAST DEATH",
+  "author": "GANTEAM (STALKER)",
+  "date": "07.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-183",
+  "midlet": "GD FAST DEATH",
+  "custom_parts": [
+   "sprites.png",
+   "wheel.png"
+  ],
+  "jar": "183__183_GD_FAST_DEATH.jar"
+ },
+ {
+  "id": "199",
+  "title": "Gravity defied - Dj PeeX",
+  "author": "Dj PeeX",
+  "date": "25.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-199",
+  "midlet": "Gravity Defied - Dj PeeX",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "199__199_gravity_defied-.jar"
+ },
+ {
+  "id": "201",
+  "title": "grafa",
+  "author": "жекан",
+  "date": "29.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-201",
+  "midlet": "Gravity Defied",
+  "custom_parts": [
+   "bluearm.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "201__201_Grafa.jar"
+ },
+ {
+  "id": "202",
+  "title": "емо Gravity",
+  "author": "антон макаров",
+  "date": "30.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-202",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "202__202_GravityDefiedEm.jar"
+ },
+ {
+  "id": "203",
+  "title": "Gravity Defied МОТИК БЕЗ ЧЕЛА",
+  "author": "Игорь",
+  "date": "01.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-203",
+  "midlet": "Micro",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "203__203_Gravity_Defied_.jar"
+ },
+ {
+  "id": "207",
+  "title": "Grava Апокалиптическая, Хамеро графическая!",
+  "author": "apakalipsis",
+  "date": "10.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-207",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "207__207__p_k_JIp_i_.jar"
+ },
+ {
+  "id": "210",
+  "title": "Gravity Defied dy slava studio",
+  "author": "Gaz",
+  "date": "13.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-210",
+  "midlet": "GravityDefied by slava studio",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "210__210_Gr.jar"
+ },
+ {
+  "id": "212",
+  "title": "Gravity Defied \"Moto\"",
+  "author": "raus-a",
+  "date": "14.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-212",
+  "midlet": "GravityDefied Moto",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "212__212_GravityDefiedMo.jar"
+ },
+ {
+  "id": "213",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gr. D. 3 Belarusian Drift",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gravitydefied-belarusskijj-drift.jar"
+ },
+ {
+  "id": "213-2",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "GDTEX_noname_fc0b38",
+  "custom_parts": [
+   "bluearm.png",
+   "blueleg.png",
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX2.jar"
+ },
+ {
+  "id": "213-3",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity Defied D)ngo edition 1.1",
+  "custom_parts": [
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gdde1.1.jar"
+ },
+ {
+  "id": "213-4",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Grava Dofa 12",
+  "custom_parts": [
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity_ot_bikcha.jar"
+ },
+ {
+  "id": "213-5",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "GDTEX_D_S_ca958b",
+  "custom_parts": [
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_D_S_1200577921.jar"
+ },
+ {
+  "id": "213-6",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity Defied 5",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity_Defied_5.jar"
+ },
+ {
+  "id": "213-7",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity Defied D)ngo edition 3.0",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gdde3.0.jar"
+ },
+ {
+  "id": "213-8",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity Defied RUS NEW LEVELS",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied New.jar"
+ },
+ {
+  "id": "213-9",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity Defied D)ngo edition 4",
+  "custom_parts": [
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gdde4.0.jar"
+ },
+ {
+  "id": "213-10",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity Defight Aleksmetall",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied Alexmetall2 x45.jar"
+ },
+ {
+  "id": "213-11",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "GDTEX_NewKrendel_13beeb",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX.jar"
+ },
+ {
+  "id": "213-12",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Grava Dofa 12",
+  "custom_parts": [
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Graviti_Neo_Edition.jar"
+ },
+ {
+  "id": "213-13",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity Defied D)ngo Edition 2.0",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gdde2.0.jar"
+ },
+ {
+  "id": "213-14",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity defied PRO",
+  "custom_parts": [
+   "helmet.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied Pro.jar"
+ },
+ {
+  "id": "213-15",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity Defight",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied Alexmetall1 PrikolMod x45.jar"
+ },
+ {
+  "id": "213-16",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Grava_Danfau",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GRAVA DANFAU.jar"
+ },
+ {
+  "id": "213-17",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity defied 3 - championship",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/28_2_GDchampionshi.jar"
+ },
+ {
+  "id": "213-18",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity Defied Reload",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied Reload.jar"
+ },
+ {
+  "id": "213-19",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "}{ott@Bb)4 Gravity",
+  "custom_parts": [
+   "helmet.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Hottabych Gravity.jar"
+ },
+ {
+  "id": "213-20",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "GDTR_Remix1",
+  "custom_parts": [
+   "engine.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTR_Remix.jar"
+ },
+ {
+  "id": "213-21",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "Gravity Defied 3x",
+  "custom_parts": [
+   "helmet.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity_Defied_3x.jar"
+ },
+ {
+  "id": "213-22",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GravityDefiedrusmas.jar"
+ },
+ {
+  "id": "213-23",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "midlet": "GD Apokalipsis",
+  "custom_parts": [
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied APOKALIPSIS.jar"
+ },
+ {
+  "id": "215",
+  "title": "Gravity Parkour",
+  "author": "FAST_ST",
+  "date": "18.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-215",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "215__215__6c.jar"
+ },
+ {
+  "id": "216",
+  "title": "Gravity- strike",
+  "author": "FAST_ST",
+  "date": "18.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-216",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "helmet.png",
+   "sprites.png",
+   "wheel.png"
+  ],
+  "jar": "216__216_Gravity-strike.jar"
+ },
+ {
+  "id": "217",
+  "title": "Gravity Defied от Street Team",
+  "author": "FAST_ST",
+  "date": "18.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-217",
+  "midlet": "GDTEX_sergash_bf6bab",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "217__217_G-STREETTEAM.jar"
+ },
+ {
+  "id": "218",
+  "title": "Gravity Defied_Easy",
+  "author": "Zloy>>",
+  "date": "19.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-218",
+  "midlet": "GravityDefied_Easy",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "218__218_GravityDefiedEA.jar"
+ },
+ {
+  "id": "220",
+  "title": "GD MATRIX 4 Судьба NEO на мотике",
+  "author": "matarix GDTR",
+  "date": "25.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-220",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluebody.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "220__220_GdMATRIX4.jar"
+ },
+ {
+  "id": "222",
+  "title": "GD by STRELOK",
+  "author": "STRELOK",
+  "date": "27.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-222",
+  "midlet": "Gravity-DefilD by STRELOK",
+  "custom_parts": [
+   "wheel.png"
+  ],
+  "jar": "222__222_GDbySTRELOK.jar"
+ },
+ {
+  "id": "228",
+  "title": "Gravity by Jack",
+  "author": "Я!!!",
+  "date": "06.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-228",
+  "midlet": "GDTEX_DEN_c826c7",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "228__228_gravity_defide_.jar"
+ },
+ {
+  "id": "237",
+  "title": "Gravity Defited Mersinaries",
+  "author": "RicccosEph",
+  "date": "19.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-237",
+  "midlet": "Gravity Defited Mersinaries",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "237__237_GravityDefitedM.jar"
+ },
+ {
+  "id": "238",
+  "title": "Gravity Defied Tournament",
+  "author": "RicccosEph",
+  "date": "19.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-238",
+  "midlet": "Gravity Defied Tournament 606 tracks",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "238__238_GDT.jar"
+ },
+ {
+  "id": "239",
+  "title": "Gravity Defied Dirt Bike",
+  "author": "RicccosEph",
+  "date": "20.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-239",
+  "midlet": "GravityDefied Dirt Bike",
+  "custom_parts": [
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "239__239_GravDefDirtBike.jar"
+ },
+ {
+  "id": "241",
+  "title": "Gravity Defied Tournament 2",
+  "author": "RicccosEp",
+  "date": "23.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-241",
+  "midlet": "Gravity Defied Tournament 2",
+  "custom_parts": [
+   "bluearm.png",
+   "blueleg.png"
+  ],
+  "jar": "241__241_GDT2.jar"
+ },
+ {
+  "id": "245",
+  "title": "Gravity Defied One Thousand 1000 Tracks!!!",
+  "author": "Zombie and Slaker",
+  "date": "27.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-245",
+  "midlet": "Gravity Defied",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "245__245_Gravity_Defied_.jar"
+ },
+ {
+  "id": "246",
+  "title": "Grava DoFa",
+  "author": "NIKIS",
+  "date": "27.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-246",
+  "midlet": "Grava Dofa 19 RUS",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "246__246_GravaDofa19RUS.jar"
+ },
+ {
+  "id": "249",
+  "title": "GD - Crazy alien(remix)",
+  "author": "amidamaru",
+  "date": "01.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-249",
+  "midlet": "Gravity Defied Remix",
+  "custom_parts": [
+   "engine.png",
+   "sprites.png"
+  ],
+  "jar": "249__249_GD-Crazyalienre.zip!Gravity_Defied_bmx 4.jar"
+ },
+ {
+  "id": "264",
+  "title": "GD Atem Racing",
+  "author": "Atem",
+  "date": "18.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-264",
+  "midlet": "GD Atem Racing 2.0",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "264__264_243_GD-ATEMRaci.jar"
+ },
+ {
+  "id": "265",
+  "title": "GD SpawN Mix",
+  "author": "Spawn",
+  "date": "18.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-265",
+  "midlet": "GD SpawN Mix",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "265__265_242_GDSpawNMix.jar"
+ },
+ {
+  "id": "267",
+  "title": "Gravity Defied WoW",
+  "author": "JesireX",
+  "date": "19.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-267",
+  "midlet": "Gravity WoW",
+  "custom_parts": [
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "267__267_236_Graviti_Def.jar"
+ },
+ {
+  "id": "268",
+  "title": "GD Danman",
+  "author": "Danman",
+  "date": "19.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-268",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png"
+  ],
+  "jar": "268__268_226_gravitydefi.jar"
+ },
+ {
+  "id": "272",
+  "title": "Gravity Defied Coca Cola",
+  "author": "Неизвестен",
+  "date": "21.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-272",
+  "midlet": "GDM-2:Mission Impossible",
+  "custom_parts": [
+   "bluearm.png",
+   "blueleg.png",
+   "sprites.png"
+  ],
+  "jar": "272__272_gravity_defied_.jar"
+ },
+ {
+  "id": "275",
+  "title": "Gravity Defied OT FoZI",
+  "author": "Papenko Anatoliy",
+  "date": "23.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-275",
+  "midlet": "Gravity Defied OT FoZI Papenka Anatoliya for all telephone",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "275__275_224_FoZI.jar"
+ },
+ {
+  "id": "276",
+  "title": "GravityDefied EW version",
+  "author": "Enrique Williams",
+  "date": "23.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-276",
+  "midlet": "GravityDefied EW version",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "sprites.png"
+  ],
+  "jar": "276__276_223_Gravity_Def.jar"
+ },
+ {
+  "id": "277",
+  "title": "Tom Clansy's: Gravity Defied Splinter Cell",
+  "author": "FastMax",
+  "date": "23.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-277",
+  "midlet": "Gravity Defied Mini Edit",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "277__277_222_Gravity_Spl.jar"
+ },
+ {
+  "id": "279",
+  "title": "GD BFEH VELO",
+  "author": "hx",
+  "date": "24.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-279",
+  "midlet": "Gravity Defied BFEH VELO",
+  "custom_parts": [
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "279__279_GravityDefiedBF.jar"
+ },
+ {
+  "id": "281",
+  "title": "Vista Gravity",
+  "author": "hx",
+  "date": "24.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-281",
+  "midlet": "Vista Gravity",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "281__281_VistaGravity.jar"
+ },
+ {
+  "id": "2822",
+  "title": "GD BMX",
+  "author": "prof",
+  "date": "23.04.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2822",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2822__2822_vUbuF_maserati-.jar"
+ },
+ {
+  "id": "2824",
+  "title": "GD Гарри Поттер!!!",
+  "author": "=МН=",
+  "date": "03.05.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2824",
+  "midlet": "Gravity Defied",
+  "custom_parts": [
+   "bluebody.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2824__2824_Harry_Potter.jar"
+ },
+ {
+  "id": "2829",
+  "title": "gravity MEGA WLAN V1.1",
+  "author": "ROMAn",
+  "date": "05.06.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2829",
+  "midlet": "Gravity MEGA WLAN",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2829__2829_429_GravityDefi.jar"
+ },
+ {
+  "id": "282",
+  "title": "GD Russia",
+  "author": "Benderovich",
+  "date": "24.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-282",
+  "midlet": "GD by Bender by Russia",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "282__282_gravabybenderby.jar"
+ },
+ {
+  "id": "2830",
+  "title": "гравити NBA",
+  "author": "ROMAn",
+  "date": "09.06.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2830",
+  "midlet": "������� NBA",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "2830__2830_429_GravityDefi.jar"
+ },
+ {
+  "id": "2831",
+  "title": "Gravity Defied Barash",
+  "author": "Бараш",
+  "date": "20.06.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2831",
+  "midlet": "Gravity Defied Barash",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2831__2831_Gravity_Defied_.jar"
+ },
+ {
+  "id": "2832",
+  "title": "Gravity Bars",
+  "author": "Barsik",
+  "date": "21.06.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2832",
+  "midlet": "Gravity Barsik",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "helmet.png",
+   "sprites.png",
+   "wheel.png"
+  ],
+  "jar": "2832__2832_gravity_by_Bars.jar"
+ },
+ {
+  "id": "2833",
+  "title": "Gravity Defied Peace Death 2011 by networtsckeed / Гравити Мир Смерти 2011 от networtsckeed",
+  "author": "networtsckeed",
+  "date": "06.08.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2833",
+  "midlet": "Gravity Defied Peace Death 2011 by networtsckeed",
+  "custom_parts": [
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2833__2833_GRav-Def.moy.su.jar"
+ },
+ {
+  "id": "2834",
+  "title": "Gravity Defied Armageddon",
+  "author": "NGen32",
+  "date": "17.10.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2834",
+  "midlet": "Gravity Defied Armageddon",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "2834__2834_2834_gd_armaged.jar"
+ },
+ {
+  "id": "2835",
+  "title": "Graviti-Super Mario Mod!",
+  "author": "неизвестно",
+  "date": "22.10.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2835",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2835__2835_gravity_super_m.jar"
+ },
+ {
+  "id": "2836",
+  "title": "gravity defied vell v1.",
+  "author": "darkjura",
+  "date": "27.12.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2836",
+  "midlet": "Gravity Defied",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "2836__2836_8bm.jar"
+ },
+ {
+  "id": "283",
+  "title": "GD Bee Line",
+  "author": "Benderovich",
+  "date": "24.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-283",
+  "midlet": "GD by Bender beeline V 1.8",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "283__283_grava-by-bender.jar"
+ },
+ {
+  "id": "2840",
+  "title": "Gravity defied vell v.2.0",
+  "author": "Darkjura",
+  "date": "04.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2840",
+  "midlet": "Gravity Defied",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "2840__2840_Gravity_defied_.jar"
+ },
+ {
+  "id": "2844",
+  "title": "Gd-Mod Hard lvl_-By Ghost_-",
+  "author": "Ghost",
+  "date": "18.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2844",
+  "midlet": "Gravity Defied Hard",
+  "custom_parts": [
+   "bluearm.png",
+   "engine.png",
+   "helmet.png",
+   "sprites.png",
+   "wheel.png"
+  ],
+  "jar": "2844__2844_Gd-mod_hard_lvl.jar"
+ },
+ {
+  "id": "2848",
+  "title": "Gd:3 Mod:Fire",
+  "author": "Ghost",
+  "date": "25.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2848",
+  "midlet": "Gravity Defied Dingo Edition - Constructor Version",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2848__2848_gd_by_ghost.jar"
+ },
+ {
+  "id": "2850",
+  "title": "Gravity Demon235",
+  "author": "Patron (Влад)",
+  "date": "18.04.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2850",
+  "midlet": "Gravity",
+  "custom_parts": [
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2850__2850_Gravity.jar"
+ },
+ {
+  "id": "2860",
+  "title": "Гравити для специолистов",
+  "author": "AsGraviti and Face",
+  "date": "27.11.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2860",
+  "midlet": "GDTEX_Graviti_30trekov_(GRAVITIMAN)_1353838741",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2860__2860_9vo.zip"
+ },
+ {
+  "id": "2861",
+  "title": "Gravity Defied 3X",
+  "author": "mcLenin",
+  "date": "27.12.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2861",
+  "midlet": "Gravity Defied 3x",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "2861__2861_Gravity_Defied_.jar"
+ },
+ {
+  "id": "2864",
+  "title": "Gravity Need For Speed: Pro Street",
+  "author": "EA",
+  "date": "10.02.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2864",
+  "midlet": "Gravity Need For Speed: ProStreet",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2864__2864_Gravity_Need_Fo.zip!Gravity NFS Pro Street.jar"
+ },
+ {
+  "id": "2880",
+  "title": "Gravity zm mod CSS",
+  "author": "As-Graviti",
+  "date": "16.06.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2880",
+  "midlet": "GravityDefied 3",
+  "custom_parts": [
+   "bluebody.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2880__2880_Gravity_Defied_.jar"
+ },
+ {
+  "id": "2881",
+  "title": "Гравити в Горах (Эксклюзив версия)",
+  "author": "EA-Qwerty99",
+  "date": "25.07.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2881",
+  "midlet": "Гравити В Горах",
+  "custom_parts": [
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2881__2881___.jar"
+ },
+ {
+  "id": "2889",
+  "title": "Gravity Defied Franklin's Live",
+  "author": "Oklick198",
+  "date": "16.12.2014",
+  "page": "https://dinedi.ru/load/2-1-0-2889",
+  "midlet": "Gravity Defied - Franklin's Live",
+  "custom_parts": [
+   "blueleg.png",
+   "engine.png"
+  ],
+  "jar": "2889__2889_Gravity_Defied-.jar"
+ },
+ {
+  "id": "2891",
+  "title": "Gravity Defied: The Evil Within",
+  "author": "As-Graviti",
+  "date": "07.07.2015",
+  "page": "https://dinedi.ru/load/2-1-0-2891",
+  "midlet": "Gravity Defied Hard 2014",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2891__2891_Gravity_Defied_.jar"
+ },
+ {
+  "id": "2892",
+  "title": "Gravity Defied 300 Tracks by Oklick198 & EA-Qwerty",
+  "author": "EA-Qwerty,Oklick198",
+  "date": "14.08.2015",
+  "page": "https://dinedi.ru/load/2-1-0-2892",
+  "midlet": "GD 300 Tracks",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "2892__2892_Gravity_Defied_.jar"
+ },
+ {
+  "id": "290",
+  "title": "Gravity Defied - 1ый мои мод)",
+  "author": "Sailans",
+  "date": "25.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-290",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png"
+  ],
+  "jar": "290__290_2_W.jar"
+ },
+ {
+  "id": "304",
+  "title": "GD kl",
+  "author": "25",
+  "date": "11.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-304",
+  "midlet": "Gravity klass perviy",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "304__304_163_Gravity-def.jar"
+ },
+ {
+  "id": "306",
+  "title": "Gravity армагедон",
+  "author": "димон",
+  "date": "14.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-306",
+  "midlet": "GrDe Armagedon",
+  "custom_parts": [
+   "engine.png",
+   "fender.png",
+   "helmet.png"
+  ],
+  "jar": "306__306_gdarmagedon.jar"
+ },
+ {
+  "id": "317",
+  "title": "-=GDNar2=-",
+  "author": "Не знаю",
+  "date": "15.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-317",
+  "midlet": "GDTEX_Faraon_65beeb",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "317__317_-GDNar2-1.noext"
+ },
+ {
+  "id": "322",
+  "title": "GD 100 LEVELS OF FROZT",
+  "author": "FROZT",
+  "date": "20.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-322",
+  "midlet": "GDTEX_Gravity_Defied__100_TRACK_OF_FROZT___[FROZT]_b9f4c9",
+  "custom_parts": [
+   "bluebody.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "322__322_Gravity_Defied_.jar"
+ },
+ {
+  "id": "324",
+  "title": "GD GTA",
+  "author": "санёк",
+  "date": "22.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-324",
+  "midlet": "Gravity Defied GTA",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "324__324_gdgta.jar"
+ },
+ {
+  "id": "326",
+  "title": "New Vladya2 Bezsmertie",
+  "author": "Vladya",
+  "date": "25.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-326",
+  "midlet": "Micro",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "326__326_NewVladya2Bezsm.jar"
+ },
+ {
+  "id": "341",
+  "title": "MLP-by Tr!be (171)",
+  "author": "Tr!be",
+  "date": "19.06.2009",
+  "page": "https://dinedi.ru/load/2-1-0-341",
+  "midlet": "Micro",
+  "custom_parts": [
+   "engine.png"
+  ],
+  "jar": "341__341_34_Gravity_Defi.jar"
+ },
+ {
+  "id": "348",
+  "title": "Somoha Def New Life",
+  "author": "Somoha Defied",
+  "date": "01.07.2009",
+  "page": "https://dinedi.ru/load/2-1-0-348",
+  "midlet": "Somoha Def New Life",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png"
+  ],
+  "jar": "348__348_SomohaDefNewLif.jar"
+ },
+ {
+  "id": "350",
+  "title": "GD 5.1",
+  "author": "XXXXXX",
+  "date": "20.07.2009",
+  "page": "https://dinedi.ru/load/2-1-0-350",
+  "midlet": "pro300",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "350__350_pro300.8.jar"
+ },
+ {
+  "id": "351",
+  "title": "Gravity defied ANK mod",
+  "author": "ANK",
+  "date": "26.07.2009",
+  "page": "https://dinedi.ru/load/2-1-0-351",
+  "midlet": "gravity defied",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "351__351_Gravitidefied.jar"
+ },
+ {
+  "id": "360",
+  "title": "GDEX beta test",
+  "author": "[Gun$lingeR]",
+  "date": "10.08.2009",
+  "page": "https://dinedi.ru/load/2-1-0-360",
+  "midlet": "Grava Dofa EX",
+  "custom_parts": [
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "360__360_Grava_Dofa_EX.jar"
+ },
+ {
+  "id": "363",
+  "title": "Gravity Defied-Super-MINI ANK mod",
+  "author": "ANK",
+  "date": "12.08.2009",
+  "page": "https://dinedi.ru/load/2-1-0-363",
+  "midlet": "gd-M",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "363__363_Gravitidefied-M.jar"
+ },
+ {
+  "id": "366",
+  "title": "Black Gravity",
+  "author": "Nokia",
+  "date": "17.08.2009",
+  "page": "https://dinedi.ru/load/2-1-0-366",
+  "midlet": "Black mod edition",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "366__366_blackmod.jar"
+ },
+ {
+  "id": "367",
+  "title": "Gravity Defied Hyper Cube 2",
+  "author": "Artiom",
+  "date": "17.08.2009",
+  "page": "https://dinedi.ru/load/2-1-0-367",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "367__367_HyperCube2103.jar"
+ },
+ {
+  "id": "373",
+  "title": "GD-Bomzh by Polovets",
+  "author": "Ice-Man (Половець Ярослав)",
+  "date": "14.09.2009",
+  "page": "https://dinedi.ru/load/2-1-0-373",
+  "midlet": "GD-Bomzh by Polovets",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "373__373_GD-BomzhbyPolov.jar"
+ },
+ {
+  "id": "375",
+  "title": "Super gravity",
+  "author": "Ilya",
+  "date": "18.09.2009",
+  "page": "https://dinedi.ru/load/2-1-0-375",
+  "midlet": "Gravity for ilya",
+  "custom_parts": [
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "375__375_gravity---.jar"
+ },
+ {
+  "id": "382",
+  "title": "Gravity_2009",
+  "author": "KrotoVDimaN",
+  "date": "04.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-382",
+  "midlet": "Gravity_2009 v1.0",
+  "custom_parts": [
+   "helmet.png",
+   "sprites.png",
+   "wheel.png"
+  ],
+  "jar": "382__382_Gravity_2009v1..jar"
+ },
+ {
+  "id": "400",
+  "title": "GD Smales by RoMZeS",
+  "author": "Масинев Роман (RoMZeS)",
+  "date": "13.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-400",
+  "midlet": "GD_bestwap",
+  "custom_parts": [
+   "engine.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "400__400_Gravity_Defiedb.jar"
+ },
+ {
+  "id": "404",
+  "title": "kile",
+  "author": "kile",
+  "date": "19.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-404",
+  "midlet": "Gravity Defied on Exsmart.net  Killray",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "404__404_kile.jar"
+ },
+ {
+  "id": "407",
+  "title": "GD DOKER EDITION",
+  "author": "Doker1996",
+  "date": "07.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-407",
+  "midlet": "GD DOKER EDITION",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "407__407_GDTRDOKEREDITIO.jar"
+ },
+ {
+  "id": "408",
+  "title": "GD TTAPKTP",
+  "author": "Латыш Олег",
+  "date": "13.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-408",
+  "midlet": "GD TTAPKYP",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "408__408_007.jar"
+ },
+ {
+  "id": "409",
+  "title": "GD Reprise RoMZeS 2in1",
+  "author": "Масинёв Роман(RoMZeS)",
+  "date": "13.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-409",
+  "midlet": "GDTR 2: Reprise",
+  "custom_parts": [
+   "sprites.png",
+   "wheel.png"
+  ],
+  "jar": "409__409_GD2RbyRoMZeS2in.jar"
+ },
+ {
+  "id": "410",
+  "title": "Gravity Defeat by Dambamer",
+  "author": "Dambamer",
+  "date": "13.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-410",
+  "midlet": "Gravity Defied by Dambamer",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "fender.png"
+  ],
+  "jar": "410__410_Gravity_Defied_.jar"
+ },
+ {
+  "id": "412",
+  "title": "Somoha RMX 3",
+  "author": "Somoha Defied (Овчинников Тимофей)",
+  "date": "14.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-412",
+  "midlet": "Somoha RMX 3",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "412__412_SomohaRMX3.jar"
+ },
+ {
+  "id": "413",
+  "title": "Somoha Def Pila (Saw)",
+  "author": "Somoha Defied (Овчинников Тимофей)",
+  "date": "14.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-413",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "blueleg.png",
+   "engine.png",
+   "helmet.png"
+  ],
+  "jar": "413__413_SomohaDefPila.jar"
+ },
+ {
+  "id": "415",
+  "title": "Somoha Def 5.0 beta",
+  "author": "Somoha Defied (Тимофей Овчинников)",
+  "date": "14.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-415",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "415__415_SOMOHA-5.jar"
+ },
+ {
+  "id": "416",
+  "title": "Somoha RemiX 2",
+  "author": "Somoha Defied (Тимофей Овчинников)",
+  "date": "14.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-416",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "416__416_GD-SOMOHAREMIX2.jar"
+ },
+ {
+  "id": "421",
+  "title": "GD Easy Edition",
+  "author": "RomaK",
+  "date": "17.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-421",
+  "midlet": "Gravity Fishbone",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "sprites.png"
+  ],
+  "jar": "421__421_Gravity_Easy.jar"
+ },
+ {
+  "id": "424",
+  "title": "Yalstyle Gravity Defied Demo",
+  "author": "Yalskilla",
+  "date": "20.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-424",
+  "midlet": "Gravity Defied Yalstyle Edition 2.0",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "424__424_YSGD.jar"
+ },
+ {
+  "id": "426",
+  "title": "Gravity defied скелет.",
+  "author": "Darkgrava",
+  "date": "21.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-426",
+  "midlet": "GravityDefied scelet na chempionate.",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "426__426_GravityDefied__.jar"
+ },
+ {
+  "id": "428",
+  "title": "Gravity Defied 3",
+  "author": "GoloVareZ",
+  "date": "22.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-428",
+  "midlet": "Gravity Defied 3 Color Mod",
+  "custom_parts": [
+   "sprites.png",
+   "wheel.png"
+  ],
+  "jar": "428__428_GD_3_Color_Mod.jar"
+ },
+ {
+  "id": "431",
+  "title": "Gravity Defied DiskotekA",
+  "author": "Семёнов Андрей",
+  "date": "24.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-431",
+  "midlet": "Gravity_defied_DiskotekA",
+  "custom_parts": [
+   "engine.png",
+   "helmet.png"
+  ],
+  "jar": "431__431_Gravity_Defied_.jar"
+ },
+ {
+  "id": "435",
+  "title": "Новогодняя Gravity Defied",
+  "author": "Darkgrava",
+  "date": "01.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-435",
+  "midlet": "Novogodniaia GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "435__435__GravityDefied.jar"
+ },
+ {
+  "id": "436",
+  "title": "GD by TESTAMENT",
+  "author": "Я",
+  "date": "01.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-436",
+  "midlet": "GD by TESTAMENT v.1.2",
+  "custom_parts": [
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "436__436_GDbyTES_1.2.jar"
+ },
+ {
+  "id": "437",
+  "title": "GD General Mod",
+  "author": "Mishany,Andriy Rudyk,wariker...",
+  "date": "02.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-437",
+  "midlet": "GD General mod",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "437__437_GD_General_Mod.jar"
+ },
+ {
+  "id": "438",
+  "title": "GD 100Tracks by Mishany",
+  "author": "Mishany",
+  "date": "02.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-438",
+  "midlet": "GD 100",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "438__438_100.jar"
+ },
+ {
+  "id": "443",
+  "title": "GD-Planet",
+  "author": "Вася Матико -==MATIKO Bas==-",
+  "date": "06.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-443",
+  "midlet": "GD-Planet",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "443__443_GD-Planet.jar"
+ },
+ {
+  "id": "445",
+  "title": "FIFA Defied",
+  "author": "-===MATIKO Bas==- & TURYANIN",
+  "date": "07.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-445",
+  "midlet": "FIFA Defied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "445__445_GD-FIFA_240_320.jar"
+ },
+ {
+  "id": "447",
+  "title": "GD-3 Leages",
+  "author": "Вася Матико -==MATIKO Bas==-",
+  "date": "08.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-447",
+  "midlet": "GD-3 Leage",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "447__447_GD-3_Leage.jar"
+ },
+ {
+  "id": "448",
+  "title": "Gravity Defied-18 Tracks для НАЧИНАЮЩИХ",
+  "author": "Вася Матико -==MATIKO Bas==-",
+  "date": "09.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-448",
+  "midlet": "GD-18 Tracks v.2.0",
+  "custom_parts": [
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png",
+   "wheel.png"
+  ],
+  "jar": "448__448_GD-18_Tracks_v..jar"
+ },
+ {
+  "id": "449",
+  "title": "GD-Super EDITION",
+  "author": "MATIKO Bas",
+  "date": "12.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-449",
+  "midlet": "GD-Super EDITION",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "449__449_GD-Super_EDITIO.jar"
+ },
+ {
+  "id": "450",
+  "title": "GD ВОСТАНИЕ МАШИН",
+  "author": "Латыш Олег",
+  "date": "15.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-450",
+  "midlet": "GDM",
+  "custom_parts": [
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "450__450_122.jar"
+ },
+ {
+  "id": "451",
+  "title": "GD-100%",
+  "author": "MATIKO Bas",
+  "date": "19.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-451",
+  "midlet": "Gravity Defied-100% by MATIKO Bas",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "451__451_Gravity_Defied-.jar"
+ },
+ {
+  "id": "452",
+  "title": "GD-Fuck You",
+  "author": "MATIKO Bas , BlackONE ,Three-M",
+  "date": "19.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-452",
+  "midlet": "GD-Fuck You",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "452__452_GD-Fuck_You.jar"
+ },
+ {
+  "id": "453",
+  "title": "Gravity Defied klass",
+  "author": "Ковач Василь",
+  "date": "20.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-453",
+  "midlet": "GD klass ",
+  "custom_parts": [
+   "bluearm.png"
+  ],
+  "jar": "453__453_Gravity_Defied_.jar"
+ },
+ {
+  "id": "457",
+  "title": "GD-Klass",
+  "author": "KOVACH",
+  "date": "21.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-457",
+  "midlet": "GD klass ",
+  "custom_parts": [
+   "bluearm.png"
+  ],
+  "jar": "457__457_Gravity_klass.jar"
+ },
+ {
+  "id": "464",
+  "title": "Gravity Defieded By_RomaН4iG  ^__^ ^__^",
+  "author": "RomaН4iG",
+  "date": "17.02.2010",
+  "page": "https://dinedi.ru/load/2-1-0-464",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "engine.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "464__464_Gravity_Defiede.jar"
+ },
+ {
+  "id": "470",
+  "title": "Gd vadim",
+  "author": "Vadim",
+  "date": "26.03.2010",
+  "page": "https://dinedi.ru/load/2-1-0-470",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "sprites.png"
+  ],
+  "jar": "470__470_GD_newlevels_by.jar"
+ },
+ {
+  "id": "474",
+  "title": "GDBF Subaru 1.0",
+  "author": "Fantomazz",
+  "date": "31.03.2010",
+  "page": "https://dinedi.ru/load/2-1-0-474",
+  "midlet": "GDBF Subaru 1.0",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "474__474_GBDF_Subaru_1.0.jar"
+ },
+ {
+  "id": "477",
+  "title": "GD - Night",
+  "author": "MatikoBas",
+  "date": "06.04.2010",
+  "page": "https://dinedi.ru/load/2-1-0-477",
+  "midlet": "GD-Night",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "477__477_GD-Night.jar"
+ },
+ {
+  "id": "478",
+  "title": "GD - MatikoBas vs Codebrew Software",
+  "author": "MatikoBas",
+  "date": "06.04.2010",
+  "page": "https://dinedi.ru/load/2-1-0-478",
+  "midlet": "GD-MatikoBas vs Codebrew Software",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "478__478_GD-MatikoBas_vs.jar"
+ },
+ {
+  "id": "480",
+  "title": "GravityDefied part.2",
+  "author": "Antoz",
+  "date": "09.04.2010",
+  "page": "https://dinedi.ru/load/2-1-0-480",
+  "midlet": "GDbyAntoz.p.2",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "sprites.png"
+  ],
+  "jar": "480__480_pt2.jar"
+ },
+ {
+  "id": "481",
+  "title": "GravityDefied part.1",
+  "author": "Antoz",
+  "date": "09.04.2010",
+  "page": "https://dinedi.ru/load/2-1-0-481",
+  "midlet": "GD by Antoz 10",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "engine.png",
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "481__481_part1.jar"
+ },
+ {
+  "id": "497",
+  "title": "Scary Grava",
+  "author": "NoFeAR",
+  "date": "08.05.2010",
+  "page": "https://dinedi.ru/load/2-1-0-497",
+  "midlet": "Scary Grava",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png"
+  ],
+  "jar": "497__497_ScaryGrava.jar"
+ },
+ {
+  "id": "499",
+  "title": "Gravity Defied Nokia Battle",
+  "author": "men43",
+  "date": "08.05.2010",
+  "page": "https://dinedi.ru/load/2-1-0-499",
+  "midlet": "Gravity Defied Men43 GOLD EDITION",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "sprites.png"
+  ],
+  "jar": "499__499_GravityDefiedNo.jar"
+ },
+ {
+  "id": "509",
+  "title": "GD PRO Extrime 2",
+  "author": "мода------------Васяня",
+  "date": "06.07.2010",
+  "page": "https://dinedi.ru/load/2-1-0-509",
+  "midlet": "GD PRO Extrime 2",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "509__509_226_GD_PRO_Extr.jar"
+ },
+ {
+  "id": "510",
+  "title": "Hell Mountains",
+  "author": "Васяня",
+  "date": "13.07.2010",
+  "page": "https://dinedi.ru/load/2-1-0-510",
+  "midlet": "GDTEX_on_7_tracks_(DiMoN)_1275685136",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "510__510_213_Hell_Mounta.jar"
+ },
+ {
+  "id": "511",
+  "title": "GD PRO Extrime",
+  "author": "-- vasya1994",
+  "date": "13.07.2010",
+  "page": "https://dinedi.ru/load/2-1-0-511",
+  "midlet": "Grava",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "511__511_179_GD_PRO_Extr.jar"
+ },
+ {
+  "id": "512",
+  "title": "Гравити Дефиед 3 - Level Pack 4",
+  "author": "Васяня",
+  "date": "13.07.2010",
+  "page": "https://dinedi.ru/load/2-1-0-512",
+  "midlet": "GDTEX_Graviti_Defied_3_(vasya1994)_1271408219",
+  "custom_parts": [
+   "engine.png",
+   "fender.png",
+   "sprites.png"
+  ],
+  "jar": "512__512_195_3-Level_Pac.jar"
+ },
+ {
+  "id": "513",
+  "title": "Gravity Defied STALKER",
+  "author": "TeN",
+  "date": "13.07.2010",
+  "page": "https://dinedi.ru/load/2-1-0-513",
+  "midlet": "GDTEX_TEN_c826c7",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "513__513_GrAViTY_DeFiED_.jar"
+ },
+ {
+  "id": "515",
+  "title": "GD_WLBNG",
+  "author": "StProZ",
+  "date": "11.09.2010",
+  "page": "https://dinedi.ru/load/2-1-0-515",
+  "midlet": "GravityDefiedWLBNG",
+  "custom_parts": [
+   "engine.png",
+   "sprites.png"
+  ],
+  "jar": "515__515_GD_WLBNG.jar"
+ },
+ {
+  "id": "519",
+  "title": "Gravity Defied S.T.A.L.K.E.R.",
+  "author": "Doker1996",
+  "date": "29.12.2010",
+  "page": "https://dinedi.ru/load/2-1-0-519",
+  "midlet": "GD S.T.A.L.K.E.R.",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "519__519_GDS.T.A.L.K.E.R.jar"
+ },
+ {
+  "id": "520",
+  "title": "Гравити на машине!",
+  "author": "я",
+  "date": "25.01.2011",
+  "page": "https://dinedi.ru/load/2-1-0-520",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "engine.png",
+   "sprites.png"
+  ],
+  "jar": "520__520_vUbuF_Aston_Mar.jar"
+ },
+ {
+  "id": "523",
+  "title": "Gravity Defied Home mod 1",
+  "author": "Mishany",
+  "date": "20.03.2011",
+  "page": "https://dinedi.ru/load/2-1-0-523",
+  "midlet": "Gravity Defied Home mod 1",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "engine.png",
+   "fender.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "523__523_Gravity_Defied_.jar"
+ },
+ {
+  "id": "99",
+  "title": "GDMod BMX",
+  "author": "dark@omen",
+  "date": "20.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-99",
+  "midlet": "GravityDefied",
+  "custom_parts": [
+   "bluearm.png",
+   "bluebody.png",
+   "blueleg.png",
+   "helmet.png",
+   "sprites.png"
+  ],
+  "jar": "99__99_gdbmx.jar"
+ }
+]

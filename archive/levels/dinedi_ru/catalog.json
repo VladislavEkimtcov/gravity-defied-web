@@ -1,0 +1,3744 @@
+[
+ {
+  "file": "mrg/101.mrg",
+  "sha256": "c83bb060b612787d376d08ea4c2e35d8e34c9e40086bc6115008e5b398b5a58c",
+  "size": 63829,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied - Black Market Moto",
+  "author": "z-kzn-z",
+  "uploader": "Admin",
+  "date": "20.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-101",
+  "download": "https://dinedi.ru/load/0-0-0-101-20",
+  "description": "Наверное самый лучший мод от z-kzn-z. 127/127/127",
+  "found_in": [
+   "101__101_7_GravityDefied.jar"
+  ],
+  "midlet": "BlackMarketMoto"
+ },
+ {
+  "file": "mrg/103.mrg",
+  "sha256": "ae0c82958fe51edeff30cb4fd397c5c31228502ce916d1fff61121de632e19f0",
+  "size": 758,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied MAX (GDTR_Max)",
+  "author": "halfcab, СroSSFire",
+  "uploader": "Admin",
+  "date": "20.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-103",
+  "download": "https://dinedi.ru/load/0-0-0-103-20",
+  "description": "Уникальный мод GD, позволяющий запускать файлы levels.mrg из фс (Поддержка Siemens, jsr-75, Symbian + Symbian 7). Просто сохраните файлы levels.mrg в отдельную папку в ФС телефона, и запускайте!",
+  "found_in": [
+   "103__103_GDTR_Max.jar"
+  ],
+  "midlet": "GDTR_Max"
+ },
+ {
+  "file": "mrg/106.mrg",
+  "sha256": "261b789256f88ca61bf1308477272ee785132685f708e163ffe50148d6fe6c99",
+  "size": 824422,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Meds",
+  "author": "z-kzn-z",
+  "uploader": "Admin",
+  "date": "20.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-106",
+  "download": "https://dinedi.ru/load/0-0-0-106-20",
+  "description": "Самая крупная модификация Gravity Defied!!! 5203 трека!!! Даже не верится, что z-kzn-z слепил его в одиночку!",
+  "found_in": [
+   "106__106_106_meds.jar",
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/meds.jar"
+  ],
+  "midlet": "GravityDefied Meds - 5203 tracks"
+ },
+ {
+  "file": "mrg/107.mrg",
+  "sha256": "857f1c63745734e0112c63dc7b2b2c5ab7307c4b884e80a79c51b153ee6e084a",
+  "size": 396558,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Premiere",
+  "author": "kzn, halfcab",
+  "uploader": "Admin",
+  "date": "20.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-107",
+  "download": "https://dinedi.ru/load/0-0-0-107-20",
+  "description": "Gravity Defied с 1966 треками!",
+  "found_in": [
+   "107__107_279_1966.jar",
+   "gs17__17_graviti.jar"
+  ],
+  "midlet": "GravityDefied Premiere 1966 Tracks"
+ },
+ {
+  "file": "mrg/111.mrg",
+  "sha256": "f4459244e44ff8f15bae54da05dca9cd6e8aaed24474d57b104065f5f3c29b2e",
+  "size": 4158,
+  "source": "dinedi.ru",
+  "title": "Gravity trekhgorniy",
+  "author": "qwertyo",
+  "uploader": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-111",
+  "download": "https://dinedi.ru/load/0-0-0-111-20",
+  "description": "В ней [6/6/7] треков",
+  "found_in": [
+   "111__111_trekhgorniy.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/114.mrg",
+  "sha256": "cbaba0337ce487af59dbba1a94345524352d61c58433d4baafd9411fcdb76585",
+  "size": 15151,
+  "source": "dinedi.ru",
+  "title": "Gravity GAL",
+  "author": "qwertyo",
+  "uploader": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-114",
+  "download": "https://dinedi.ru/load/0-0-0-114-20",
+  "description": "В ней [4/13/78] треков",
+  "found_in": [
+   "114__114_GDGal.jar"
+  ],
+  "midlet": "Gravity Defied MX-5"
+ },
+ {
+  "file": "mrg/115.mrg",
+  "sha256": "6789b613ee95397dcaadc5575a17f3e5360ba5a2d1531976c9644d3075f05cc2",
+  "size": 3516,
+  "source": "dinedi.ru",
+  "title": "Gravity Moto Trial 5",
+  "author": "qwertyo",
+  "uploader": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-115",
+  "download": "https://dinedi.ru/load/0-0-0-115-20",
+  "description": "В ней [10/10/5] треков",
+  "found_in": [
+   "115__115_GravityDefiedMO.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/117.mrg",
+  "sha256": "28684516579fe37e22de1a5df34c0b55035a78cc0f84b261b5133ce6a81a1774",
+  "size": 10686,
+  "source": "dinedi.ru",
+  "title": "Gravity Rodriges",
+  "author": "qwertyo",
+  "uploader": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-117",
+  "download": "https://dinedi.ru/load/0-0-0-117-20",
+  "description": "В ней [10/10/10] треков",
+  "found_in": [
+   "117__117_rodriguez_vs_co.jar"
+  ],
+  "midlet": "Rodriguez vs Codebrew"
+ },
+ {
+  "file": "mrg/118.mrg",
+  "sha256": "9019188aac49c2a664b55fbdb33ea8c8202c8c00d7141e6c8688ddb52d90f574",
+  "size": 6529,
+  "source": "dinedi.ru",
+  "title": "Gravity Spase",
+  "author": "qwertyo",
+  "uploader": "qwertyo",
+  "date": "29.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-118",
+  "download": "https://dinedi.ru/load/0-0-0-118-20",
+  "description": "В ней [7/7/11] треков",
+  "found_in": [
+   "118__118_Space.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/128.mrg",
+  "sha256": "0266750d517c9dce0bae6cfcc38535bfe109759c9df9f0916522f9d94c7cf5af",
+  "size": 126972,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied 601 tracks",
+  "author": "unknown",
+  "uploader": "Admin",
+  "date": "11.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-128",
+  "download": "https://dinedi.ru/load/0-0-0-128-20",
+  "description": "",
+  "found_in": [
+   "128__128_GravityDefied26.jar"
+  ],
+  "midlet": "Graviti def 601"
+ },
+ {
+  "file": "mrg/130.mrg",
+  "sha256": "239087657ce26fd57d6def2127386824e4db51fed022509dc7403e889389636b",
+  "size": 7641,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Rostov + God Mod",
+  "author": "Gravity Rostov",
+  "uploader": "",
+  "date": "11.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-130",
+  "download": "https://dinedi.ru/load/0-0-0-130-20",
+  "description": "Это супер мод, сделаный God производителем, отредактированый Гравити Ростова и добавлены новые Crazy уровни, обновлены всё в игре, оставлено только бессмертие, уровни и текст, у нас скоро откроется сайт \n[ссылка удалена]",
+  "found_in": [
+   "130__130_GRAVITY_ROSTOV.jar"
+  ],
+  "midlet": "Gravity Rostov + GOD MOD"
+ },
+ {
+  "file": "mrg/131.mrg",
+  "sha256": "d78c0d08a88f5f59d1721cf6565306a4a863d0260817b0c40a658e38ff36cf44",
+  "size": 6907,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied by TRIBEL",
+  "author": "TRIBEL",
+  "uploader": "",
+  "date": "13.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-131",
+  "download": "https://dinedi.ru/load/0-0-0-131-20",
+  "description": "мой первый мод для гравити",
+  "found_in": [
+   "131__131_GravityUkrainef.jar",
+   "269__269_GravityUkrainef.jar"
+  ],
+  "midlet": "Gravity Defied Ukraine Football by TRIBEL"
+ },
+ {
+  "file": "mrg/134.mrg",
+  "sha256": "7e286820228506e1cb062e5252b46b8333b4a6113fd200f39b6687c27bada501",
+  "size": 6766,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Борщиха",
+  "author": "BlackRacer",
+  "uploader": "Nazik",
+  "date": "16.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-134",
+  "download": "https://dinedi.ru/load/0-0-0-134-20",
+  "description": "Просто прикольный мод",
+  "found_in": [
+   "134__134_GravityDefiedbo.jar"
+  ],
+  "midlet": "GD Borshiha"
+ },
+ {
+  "file": "mrg/135.mrg",
+  "sha256": "c2de2486a682e2890183601dbbb8f717738e172ea3d3d35597eff65948ebcb58",
+  "size": 5727,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied - Борщиха 2",
+  "author": "BlackRacer",
+  "uploader": "Nazik",
+  "date": "16.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-135",
+  "download": "https://dinedi.ru/load/0-0-0-135-20",
+  "description": "просто прикольная грава",
+  "found_in": [
+   "135__135_borschikha.jar"
+  ],
+  "midlet": "GD Borshiha 2"
+ },
+ {
+  "file": "mrg/137.mrg",
+  "sha256": "1a0711117347e7025fa2e6fc1aea79cf8622979d38e9c816b7f9b8dffd1b52f7",
+  "size": 8697,
+  "source": "dinedi.ru",
+  "title": "GD_M!STER",
+  "author": "MisteR",
+  "uploader": "MisteR",
+  "date": "16.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-137",
+  "download": "https://dinedi.ru/load/0-0-0-137-20",
+  "description": "Ну сам сделал",
+  "found_in": [
+   "137__137_GD_MsteR.jar"
+  ],
+  "midlet": "GD_M!steR"
+ },
+ {
+  "file": "mrg/140.mrg",
+  "sha256": "05175bceb7129fd141bab73a5f00601a02053076c119d9d95aef44dbe3514d63",
+  "size": 8048,
+  "source": "dinedi.ru",
+  "title": "GDBF 2",
+  "author": "Fantomazz",
+  "uploader": "",
+  "date": "21.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-140",
+  "download": "https://dinedi.ru/load/0-0-0-140-20",
+  "description": "Второй мод от фантомаза",
+  "found_in": [
+   "140__140_GDBF20.jar",
+   "145__145_GDBF20.jar"
+  ],
+  "midlet": "GDBF2"
+ },
+ {
+  "file": "mrg/142.mrg",
+  "sha256": "10e384b0c4d2598c88bfc44a7086c356ae3f29d12c4864912077ec6fa2eac3da",
+  "size": 6907,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Ukraine foatball",
+  "author": "TRIBEL",
+  "uploader": "",
+  "date": "24.10.2008",
+  "page": "https://dinedi.ru/load/2-1-0-142",
+  "download": "https://dinedi.ru/load/0-0-0-142-20",
+  "description": "Мой первый мод Gravity о Украинском футболе.В игре 30 треков.",
+  "found_in": [
+   "142__142_GravityUkrainef.jar"
+  ],
+  "midlet": "Gravity Defied Ukraine Football by TRIBEL"
+ },
+ {
+  "file": "mrg/163.mrg",
+  "sha256": "691b32bf331ca8372acf8b21913979a8606bbddd8f9c5a4670772b25d2287e45",
+  "size": 6669,
+  "source": "dinedi.ru",
+  "title": "gravity defied уровни ада",
+  "author": "demon",
+  "uploader": "",
+  "date": "12.11.2008",
+  "page": "https://dinedi.ru/load/2-1-0-163",
+  "download": "https://dinedi.ru/load/0-0-0-163-20",
+  "description": "очень сложно",
+  "found_in": [
+   "163__163_Gravity-defied.jar"
+  ],
+  "midlet": "GravityFun"
+ },
+ {
+  "file": "mrg/168.mrg",
+  "sha256": "888648517ef85e8d4423614582a176316a61d44b121c8a2c5911a989115a7dd2",
+  "size": 13027,
+  "source": "dinedi.ru",
+  "title": "gravity defied - vj haker",
+  "author": "VJ HAKER",
+  "uploader": "",
+  "date": "23.11.2008",
+  "page": "https://dinedi.ru/load/2-1-0-168",
+  "download": "https://dinedi.ru/load/0-0-0-168-20",
+  "description": "60 новых треков от vj hakera",
+  "found_in": [
+   "168__168_gravity_defiedv.jar"
+  ],
+  "midlet": "Gravity Defied - VJHAKER"
+ },
+ {
+  "file": "mrg/170.mrg",
+  "sha256": "ca7a86572d7412b5d5764500855ac05fb997d9335ccf3022f1157038d9ead6ad",
+  "size": 7144,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied BlackRacer Edition",
+  "author": "BlackRacer",
+  "uploader": "Nazik",
+  "date": "24.11.2008",
+  "page": "https://dinedi.ru/load/2-1-0-170",
+  "download": "https://dinedi.ru/load/0-0-0-170-20",
+  "description": "na vse razmeri",
+  "found_in": [
+   "170__170_GravityDefiedBl.rar!GDBE v1.0 ENG (Full version).jar",
+   "170__170_GravityDefiedBl.rar!GDBE v1.0 ENG (Lite version).jar",
+   "170__170_GravityDefiedBl.rar!GDBE v1.0 RUS (Lite version).jar"
+  ],
+  "midlet": "Gravity Defied BR Edition"
+ },
+ {
+  "file": "mrg/175.mrg",
+  "sha256": "3e6eb12e591d53abf2d73ae0eaabd57c08fdd2511fbcaaeb0087a7a36a2a7f99",
+  "size": 5981,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied 1514",
+  "author": "ilya-qwe",
+  "uploader": "",
+  "date": "03.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-175",
+  "download": "https://dinedi.ru/load/0-0-0-175-20",
+  "description": "грава в честь гимназии 1514 6-1кл",
+  "found_in": [
+   "175__175_1514.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/178.mrg",
+  "sha256": "09127b847d2275e50ae338994eb4f27bec74103eaf1d3d881121d43558007241",
+  "size": 24008,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied BlackRacer Edition",
+  "author": "BlackRacer",
+  "uploader": "Nazik",
+  "date": "06.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-178",
+  "download": "https://dinedi.ru/load/0-0-0-178-20",
+  "description": "",
+  "found_in": [
+   "178__178_GDBEv1.1NewEdit.jar"
+  ],
+  "midlet": "Gravity Defied BR Edition"
+ },
+ {
+  "file": "mrg/183.mrg",
+  "sha256": "8ab86c2baeabbf201b0e85a5a7410684722afa3fc74cc2402a579fe0c07de7da",
+  "size": 4683,
+  "source": "dinedi.ru",
+  "title": "GD FAST DEATH",
+  "author": "GANTEAM (STALKER)",
+  "uploader": "",
+  "date": "07.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-183",
+  "download": "https://dinedi.ru/load/0-0-0-183-20",
+  "description": "Свершилось! Префинальная версия новейшего мода для Gravity Defied готова. FAST DEATH основан на gd2: reprise limit. \n 0. Новые, очень сложные карты. \n 1. Возможность изменять цвет трасс. \n 2. Возможность изменять цвет фона. \n 3. Возможность выбора заполненного трека (похоже на 3D) \n 4. Вкл/выкл музыки. \n 5. Настройка позиции камеры в игре. \n 6. Настройка задержки игры. \n 7. Загрузка уровней из интернета, база постоянно обновляется, скачивание происходит с gdmod.ru. \n 8. Открытие *.mrg файлов из файловой системы (JSR-75 и Siemens). \n 9. Возможность выбора скорости игры, стандартная скорость или увеличенная, основанная на GD Speed Plus mod. \n 10. Поддержка кириллицы в названиях треков. \n 11. 3-й логотип при загрузке игры. \n 12. Управление сейвами игры, для каждого *.mrg файла - отдельно (то есть для каждого мода свои настройки цветов, скорости и так далее). \n 13. Выбор скина. \n 14. Возможность включения / выключения фоновой картинки. \n 15. Режим бога. \n 16. Новые колёса и фон(космос!) \n 17. Подправлены надписи.(Теперь почти все надписи будут влазить в экран(проверенно на 240х320(Например: SE S500i), на других экранах неизвестно.)) \n -------------------------------------------------------------------- \n В FINALьной версии будут добавлены: \n 1. Ещё треки(пока их 20. В финальной версии треков станет 30 или больше.) \n 2. Возможно добавится кол-во скинов мотоциклов. \n 3. Мелкие дороботки. \n --------------------------------------------------------------------- \n На 01.12.08 \n Все* карты 100% проходимы без использования режима \"Бога\" и \"Супер скорости\". \n Дополнение: \n *Исключение составляет \"Dve_steni\". Карта проходима при использовании режима \"Бога\". \n -------------------------------------------------------------------------------------------------- \n Смотрите обновления на http://ganteam.at.ua",
+  "found_in": [
+   "183__183_GD_FAST_DEATH.jar"
+  ],
+  "midlet": "GD FAST DEATH"
+ },
+ {
+  "file": "mrg/184.mrg",
+  "sha256": "fa822294540b8e3c3721a4e5b887410c9f7de8f8823203d1dda5428b043ac646",
+  "size": 30352,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied BlackRacer Edition 1.2",
+  "author": "BlackRacer",
+  "uploader": "Nazik",
+  "date": "07.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-184",
+  "download": "https://dinedi.ru/load/0-0-0-184-20",
+  "description": "",
+  "found_in": [
+   "184__184_GDBE1.2.jar"
+  ],
+  "midlet": "Gravity Defied BR Edition 1.2"
+ },
+ {
+  "file": "mrg/185.mrg",
+  "sha256": "4a918eb2441c3736e2a997b862238d23a01229945e595a59fa5926201d718c00",
+  "size": 2608,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied By Arqun for school №7 (Azerbaijan)",
+  "author": "Arqun",
+  "uploader": "",
+  "date": "07.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-185",
+  "download": "https://dinedi.ru/load/0-0-0-185-20",
+  "description": "",
+  "found_in": [
+   "185__185_GravityDefiedBy.jar"
+  ],
+  "midlet": "GravityDefied Meds - 5203 tracks"
+ },
+ {
+  "file": "mrg/193.mrg",
+  "sha256": "010e342614d98af5e5646dfbce286a71e271bcb42cec5906a049f38f70d84c69",
+  "size": 1315,
+  "source": "dinedi.ru",
+  "title": "Гравити Пенумбра",
+  "author": "Михан",
+  "uploader": "",
+  "date": "20.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-193",
+  "download": "https://dinedi.ru/load/0-0-0-193-20",
+  "description": "Гравити Пенумбра",
+  "found_in": [
+   "193__193_GravityPenumbra.jar"
+  ],
+  "midlet": "Gravity Defied - top 30"
+ },
+ {
+  "file": "mrg/197.mrg",
+  "sha256": "78c522d817d8eab97c9dc9a923ef824b62fffaf1175ffb407529ea0a88699e3f",
+  "size": 553,
+  "source": "dinedi.ru",
+  "title": "GD вокзал",
+  "author": "YDarNICK",
+  "uploader": "",
+  "date": "24.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-197",
+  "download": "https://dinedi.ru/load/0-0-0-197-20",
+  "description": "",
+  "found_in": [
+   "197__197_GD_2.jar"
+  ],
+  "midlet": "gd_xp"
+ },
+ {
+  "file": "mrg/199.mrg",
+  "sha256": "88b5b63241240cddbbd3acc88f3fab606c55aa24f535dfd793a414725f9ca53e",
+  "size": 4894,
+  "source": "dinedi.ru",
+  "title": "Gravity defied - Dj PeeX",
+  "author": "Dj PeeX",
+  "uploader": "",
+  "date": "25.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-199",
+  "download": "https://dinedi.ru/load/0-0-0-199-20",
+  "description": "",
+  "found_in": [
+   "199__199_gravity_defied-.jar"
+  ],
+  "midlet": "Gravity Defied - Dj PeeX"
+ },
+ {
+  "file": "mrg/201.mrg",
+  "sha256": "e1ab24f7f9239cd5a32c96da7f7bd86ef0b17c53aed87df73e39ffa482af1f56",
+  "size": 3870,
+  "source": "dinedi.ru",
+  "title": "grafa",
+  "author": "жекан",
+  "uploader": "",
+  "date": "29.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-201",
+  "download": "https://dinedi.ru/load/0-0-0-201-20",
+  "description": "ускоренное время",
+  "found_in": [
+   "201__201_Grafa.jar"
+  ],
+  "midlet": "Gravity Defied"
+ },
+ {
+  "file": "mrg/202.mrg",
+  "sha256": "9508884a61346377b7b219d6c6f470f0345bd0ffd3f12aaf146009de396fecc5",
+  "size": 5043,
+  "source": "dinedi.ru",
+  "title": "емо Gravity",
+  "author": "антон макаров",
+  "uploader": "",
+  "date": "30.12.2008",
+  "page": "https://dinedi.ru/load/2-1-0-202",
+  "download": "https://dinedi.ru/load/0-0-0-202-20",
+  "description": "",
+  "found_in": [
+   "202__202_GravityDefiedEm.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/203.mrg",
+  "sha256": "6d921b879b08121387dacd3aa10b8d2d11df7a76b870e373aa8cf12fe51228ae",
+  "size": 40657,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied МОТИК БЕЗ ЧЕЛА",
+  "author": "Игорь",
+  "uploader": "Walkman",
+  "date": "01.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-203",
+  "download": "https://dinedi.ru/load/0-0-0-203-20",
+  "description": "хороший мод) \n треков не оч много \n как проходить написано в \"Помощь\"",
+  "found_in": [
+   "203__203_Gravity_Defied_.jar"
+  ],
+  "midlet": "Micro"
+ },
+ {
+  "file": "mrg/210.mrg",
+  "sha256": "e32ebe1e1fa470468d922ba6e874ace7a88ed8e4adbd71156ba7ab91f536b3ec",
+  "size": 8969,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied dy slava studio",
+  "author": "Gaz",
+  "uploader": "",
+  "date": "13.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-210",
+  "download": "https://dinedi.ru/load/0-0-0-210-20",
+  "description": "",
+  "found_in": [
+   "210__210_Gr.jar"
+  ],
+  "midlet": "GravityDefied by slava studio"
+ },
+ {
+  "file": "mrg/213.mrg",
+  "sha256": "24e1fb5b4008ca7b69ef6f5ba6fc49d088883dcae38f0437a47af296a115696d",
+  "size": 14595,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/28_2_GDchampionshi.jar",
+   "270__270_2_GDchampionshi.jar"
+  ],
+  "midlet": "Gravity defied 3 - championship"
+ },
+ {
+  "file": "mrg/213-2.mrg",
+  "sha256": "f410e492853b44d818a17d5e94827940b5c9624276bc2765d72c3ffd58727b9b",
+  "size": 5114,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Dravity Defied Gpitaly beta bt giangio 1986.jar"
+  ],
+  "midlet": "GravityDefied Gp Italy by giangio1986"
+ },
+ {
+  "file": "mrg/213-3.mrg",
+  "sha256": "e4fb940dbac9bac915cbb59dc37af42003e49cda8411e4b659cf5f9d115c0378",
+  "size": 24712,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_-=RASUS=-_1191754461.jar"
+  ],
+  "midlet": "GDTEX_-=RASUS=-_47fc6a"
+ },
+ {
+  "file": "mrg/213-4.mrg",
+  "sha256": "98566c4e2e2a28defa94d3f65c847289878e0a592a29e5a7c941d7cdb2c537a3",
+  "size": 1764,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_Anonim_1218807123.jar"
+  ],
+  "midlet": "GDTEX_Anonim_5385a5"
+ },
+ {
+  "file": "mrg/213-5.mrg",
+  "sha256": "740a082b95f442c8b368e12ec2af53662cbb39e1196f1ce6e11cf359a04421d6",
+  "size": 4660,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_Denis_Safronenko_1191754509.jar"
+  ],
+  "midlet": "GDTEX_Denis_Safronenko_2bfd6a"
+ },
+ {
+  "file": "mrg/213-6.mrg",
+  "sha256": "37c246ec9a6c710c209396577ff7a94c270aa855fbe84bdcc465281a98ae27bf",
+  "size": 10943,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_Pioner SG_1191755889.jar"
+  ],
+  "midlet": "GDTEX_Pioner SG_9f3e6c"
+ },
+ {
+  "file": "mrg/213-7.mrg",
+  "sha256": "0322945f5a597ffbba089618804429e37858c157a13e4ee6dc4efa123c1057af",
+  "size": 7035,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_Pioner SG_1191755904.jar"
+  ],
+  "midlet": "GDTEX_Pioner SG_ca3e6c"
+ },
+ {
+  "file": "mrg/213-8.mrg",
+  "sha256": "42dc5bc8c9c429a9cac8345896c314cb13181408d1d52ef25e9e8d29c90d9d4c",
+  "size": 1371,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_SkyZ_1191754701.jar"
+  ],
+  "midlet": "GDTEX_SkyZ_84006b"
+ },
+ {
+  "file": "mrg/213-9.mrg",
+  "sha256": "bf149277054ff497e0ed354d2cd5aa4563dd98fe89ce0eb9a38250d6f45cc5d3",
+  "size": 1284,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_VirusKiller_1191754764.jar"
+  ],
+  "midlet": "GDTEX_VirusKiller_153e6c"
+ },
+ {
+  "file": "mrg/213-10.mrg",
+  "sha256": "d0f999457bf984f402e62f60a57a2822de862c9cd204b024d03c27a5019c7071",
+  "size": 7911,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_[1nd]_Ru_1191756383.jar"
+  ],
+  "midlet": "GDTEX_[1nd]_Ru_9c199d"
+ },
+ {
+  "file": "mrg/213-11.mrg",
+  "sha256": "2770f78364dea3c85f6986119b8c4cd3c98e2532ac7ddfc1db86dec7b8004ff8",
+  "size": 6896,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_[1nd]_Ru_1191756432.jar"
+  ],
+  "midlet": "GDTEX_[1nd]_Ru_5d01a1"
+ },
+ {
+  "file": "mrg/213-12.mrg",
+  "sha256": "812c4e4638a78d3d52668ae547b36152aa63fd30c6227524cf65af381530d3a3",
+  "size": 4447,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GDTEX_meinhold_1191754561.jar"
+  ],
+  "midlet": "GDTEX_meinhold_d8fd6a"
+ },
+ {
+  "file": "mrg/213-13.mrg",
+  "sha256": "301becf16b259c1fe1e020b44b7fb4dd7ca255968a1195c20bbded044081c3df",
+  "size": 4670,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/GRAVA DANFAU.jar"
+  ],
+  "midlet": "Grava_Danfau"
+ },
+ {
+  "file": "mrg/213-14.mrg",
+  "sha256": "a0861a00c5156fbe00e018f023ddeb5589ea2bc20ed28cfaaef2e7f2831d895c",
+  "size": 220970,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied 101 Tracks.jar",
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied Zver mod 1015.jar"
+  ],
+  "midlet": "1_ROMA_GDTR"
+ },
+ {
+  "file": "mrg/213-15.mrg",
+  "sha256": "0a36dd9a98d31942db9e62fb1cba11e226ad9e766c3795baa72ef2c6dfcc0b1a",
+  "size": 30846,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied 2 GT x100.jar"
+  ],
+  "midlet": "Gravity Defied 2 GT"
+ },
+ {
+  "file": "mrg/213-16.mrg",
+  "sha256": "f0c83abf3d7e1ffdfc0c3b9074eebf8e525cff039a0245cbbb8890401f59e23f",
+  "size": 601,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied 2X VIRYS Fullscreen.jar"
+  ],
+  "midlet": "Gravity Defied 2X"
+ },
+ {
+  "file": "mrg/213-17.mrg",
+  "sha256": "df31572004adadf5298cc743c804f4c2c1fdc338ac8f919c4f7767b8783abcd0",
+  "size": 3689,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied APOKALIPSIS.jar"
+  ],
+  "midlet": "GD Apokalipsis"
+ },
+ {
+  "file": "mrg/213-18.mrg",
+  "sha256": "611fe1770d415cf6194a5dd613ffe0e2d054513cd08f37485c0e4b3248920a2b",
+  "size": 5987,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied Alexmetall1 PrikolMod x45.jar"
+  ],
+  "midlet": "Gravity Defight"
+ },
+ {
+  "file": "mrg/213-19.mrg",
+  "sha256": "1c6e2aa1ad77aaeda3e482f5be56ab02b63695b5d8b986c91c06e95efde66455",
+  "size": 7048,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied Alexmetall2 x45.jar"
+  ],
+  "midlet": "Gravity Defight Aleksmetall"
+ },
+ {
+  "file": "mrg/213-20.mrg",
+  "sha256": "67ebf078c211c2ef706d9ecbddc084d5339aebc265c373943deb7a1835a1646c",
+  "size": 126578,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied New.jar",
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Preved new levels.jar!Gravity Preved new levels/levels.mrg",
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity_Defied_601_Tracks.jar"
+  ],
+  "midlet": "Gravity Defied RUS NEW LEVELS"
+ },
+ {
+  "file": "mrg/213-21.mrg",
+  "sha256": "c29ae09c7ada1efd860d04f202f1b35f89e528a4b83e4b9a3013160730630c1f",
+  "size": 4019,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied Reload.jar"
+  ],
+  "midlet": "Gravity Defied Reload"
+ },
+ {
+  "file": "mrg/213-22.mrg",
+  "sha256": "bab665de534c8d03e22c87b338353d299b7516a313277b5fb9c25946b2be1e04",
+  "size": 5545,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity Defied X.jar"
+  ],
+  "midlet": "Gravity Defied 2X"
+ },
+ {
+  "file": "mrg/213-23.mrg",
+  "sha256": "ce26e2300dbfdf60bd2d31d0f6097f9c2ee10642648c69043c737dd0dfd9d5ef",
+  "size": 16904,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Hottabych Gravity 3.jar"
+  ],
+  "midlet": "GD mod \"4\""
+ },
+ {
+  "file": "mrg/213-24.mrg",
+  "sha256": "c18360cb8b19e35147d01278e6637be2f3486db30ec0e0609b54c53e7919d700",
+  "size": 12870,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Hottabych Gravity 4.jar"
+  ],
+  "midlet": "}{ott@Bb)4 Gravity 3"
+ },
+ {
+  "file": "mrg/213-25.mrg",
+  "sha256": "2c4f605834b1f26175859be4ca8c8ff0400c5c2cfef605d5a8458f750f73a172",
+  "size": 11172,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Hottabych Gravity.jar"
+  ],
+  "midlet": "}{ott@Bb)4 Gravity"
+ },
+ {
+  "file": "mrg/213-26.mrg",
+  "sha256": "93cdbff0df7ab1e0990cdeb91339e734e52433791d1278146f25263663798498",
+  "size": 9952,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Fwank_Defied.jar",
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Fwank_Defied1.jar",
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/fwankdefied.jar"
+  ],
+  "midlet": "FwankDefied"
+ },
+ {
+  "file": "mrg/213-27.mrg",
+  "sha256": "4ba25a0a7b3e9218d0d99fe24b229f3a06be8afe2b4620e1840141e1c08d26d9",
+  "size": 43192,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity_defied_171.jar",
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/Gravity_defied_1714.jar",
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gd_171.jar"
+  ],
+  "midlet": "Gravity defied JUMP!!!"
+ },
+ {
+  "file": "mrg/213-28.mrg",
+  "sha256": "a2f2064e35e57aaefaeaa92c68cdbebc1aeaf3c9ebe6b68de1349a6657c9884e",
+  "size": 31369,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gdde1.1.jar"
+  ],
+  "midlet": "Gravity Defied D)ngo edition 1.1"
+ },
+ {
+  "file": "mrg/213-29.mrg",
+  "sha256": "09ae31e1db34d17b0d2a551e9cfe5fe7793e6ed95f3c0518e4f5a51d69d86bb2",
+  "size": 25133,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gdde2.0.jar"
+  ],
+  "midlet": "Gravity Defied D)ngo Edition 2.0"
+ },
+ {
+  "file": "mrg/213-30.mrg",
+  "sha256": "7adf40a40498d8582f145a091263fae6fda697d54060c442b63ee4f82ad0fcbb",
+  "size": 62749,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gdde3.0.jar"
+  ],
+  "midlet": "Gravity Defied D)ngo edition 3.0"
+ },
+ {
+  "file": "mrg/213-31.mrg",
+  "sha256": "138d078cf84673165cd166efecf68938487a460a1566f7ea881216687d687e1f",
+  "size": 24160,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gdde4.0.jar"
+  ],
+  "midlet": "Gravity Defied D)ngo edition 4"
+ },
+ {
+  "file": "mrg/213-32.mrg",
+  "sha256": "df4f8fb51882ef9092be785cd36a1a29467cdf5adc94fbee468733171678763a",
+  "size": 105409,
+  "source": "dinedi.ru",
+  "title": "Megapack Gravity Defied by Dingo",
+  "author": "Dingo",
+  "uploader": "Admin",
+  "date": "17.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-213",
+  "download": "https://dinedi.ru/load/0-0-0-213-20",
+  "description": "Новый мегапак игр Gravity Defied, созданный админом этого сайта. В наличии имеется 145 известных ( и не очень) модов.",
+  "found_in": [
+   "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gdde5hs128x160.jar"
+  ],
+  "midlet": "GDDE5-HS! 128x160"
+ },
+ {
+  "file": "mrg/216.mrg",
+  "sha256": "125c03398866624b3f9530fc857d07e9ba6c97aa781a137c7cf22fe705ed1928",
+  "size": 17935,
+  "source": "dinedi.ru",
+  "title": "Gravity- strike",
+  "author": "FAST_ST",
+  "uploader": "Fast",
+  "date": "18.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-216",
+  "download": "https://dinedi.ru/load/0-0-0-216-20",
+  "description": "Мой совместный мод с TRIBEL'ом, полность создан под самую популярную сетевую игру CS, скин сделан под террориста, вам предстоит окунуться в мир CS и GD одновременно!",
+  "found_in": [
+   "216__216_Gravity-strike.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/217.mrg",
+  "sha256": "6df3141298cb33f11202e2f4f0cebfec9ee3d38f387ff99fce9df1376105cc17",
+  "size": 70068,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied от Street Team",
+  "author": "FAST_ST",
+  "uploader": "Fast",
+  "date": "18.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-217",
+  "download": "https://dinedi.ru/load/0-0-0-217-20",
+  "description": "B Gravity Street team более 300 треков, новый скин, и очень интересное меню!",
+  "found_in": [
+   "217__217_G-STREETTEAM.jar"
+  ],
+  "midlet": "GDTEX_sergash_bf6bab"
+ },
+ {
+  "file": "mrg/218.mrg",
+  "sha256": "965189ca5e0662662ec0d50c68eda2ea1d0d1a45a9ffbe04f0b376e223eb52ae",
+  "size": 11165,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied_Easy",
+  "author": "Zloy>>",
+  "uploader": "",
+  "date": "19.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-218",
+  "download": "https://dinedi.ru/load/0-0-0-218-20",
+  "description": "Советую.",
+  "found_in": [
+   "218__218_GravityDefiedEA.jar"
+  ],
+  "midlet": "GravityDefied_Easy"
+ },
+ {
+  "file": "mrg/219.mrg",
+  "sha256": "b98e81a1bf2b65eac92cda3328e397f3644bcf04a38d2ccab5c55fba4da98a4b",
+  "size": 7156,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Moto Trial",
+  "author": "Roma",
+  "uploader": "",
+  "date": "21.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-219",
+  "download": "https://dinedi.ru/load/0-0-0-219-20",
+  "description": "рхив содержит все мои работы,всего около 600 трасс.",
+  "found_in": [
+   "219__219_GravityDefiedFu.rar!Gravity Defied МОТО ТРИАЛ 2/Gravity Defied МОТО ТРИАЛ 2 Ep 2.jar"
+  ],
+  "midlet": "Gravity Defied"
+ },
+ {
+  "file": "mrg/221.mrg",
+  "sha256": "cdea93535afae0b8aec415cd72d08127691c07aeefb95ccdd2d4c6adb2971228",
+  "size": 5543,
+  "source": "dinedi.ru",
+  "title": "South Park Gravity Defied",
+  "author": "-=M@$9 P@YNE=-",
+  "uploader": "",
+  "date": "25.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-221",
+  "download": "https://dinedi.ru/load/0-0-0-221-20",
+  "description": "Игра Gravity Defied Версия South Park",
+  "found_in": [
+   "221__221_SouthParkGDrus.rar!South Park Gravity Defied.jar"
+  ],
+  "midlet": "GDTR 2: Reprise"
+ },
+ {
+  "file": "mrg/222.mrg",
+  "sha256": "8063e8c4ef9b412a469db776c5a02065df612d950078822a3e1ff84ae617fc25",
+  "size": 5046,
+  "source": "dinedi.ru",
+  "title": "GD by STRELOK",
+  "author": "STRELOK",
+  "uploader": "",
+  "date": "27.01.2009",
+  "page": "https://dinedi.ru/load/2-1-0-222",
+  "download": "https://dinedi.ru/load/0-0-0-222-20",
+  "description": "Без понятия",
+  "found_in": [
+   "222__222_GDbySTRELOK.jar"
+  ],
+  "midlet": "Gravity-DefilD by STRELOK"
+ },
+ {
+  "file": "mrg/224.mrg",
+  "sha256": "853163b820a77450b1051a466f48811e0c188e851524407c72927452f0e7ce11",
+  "size": 12913,
+  "source": "dinedi.ru",
+  "title": "GD auto mod",
+  "author": "FAST_ST",
+  "uploader": "Fast",
+  "date": "04.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-224",
+  "download": "https://dinedi.ru/load/0-0-0-224-20",
+  "description": "Mod GD от клана нашего сайта! \n это наш первый мод, посвящен автомобилям, в нем мало треков, но это так... пробный мод! короче там, около 50-ти треков! \nСкачать",
+  "found_in": [
+   "224__224_GDAUTOMOD.jar",
+   "365__365_AUTOMOD.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/227.mrg",
+  "sha256": "0fd59a9cfffffd6e396f08229d3af055bf833ba332daf6c009b6790ac07809ae",
+  "size": 1886,
+  "source": "dinedi.ru",
+  "title": "Graviti Defied_VORON_DEMOv.1",
+  "author": "VORON_D&B",
+  "uploader": "",
+  "date": "05.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-227",
+  "download": "https://dinedi.ru/load/0-0-0-227-20",
+  "description": "",
+  "found_in": [
+   "227__227_GravitiDefied_V.jar"
+  ],
+  "midlet": "Graviti def 601"
+ },
+ {
+  "file": "mrg/228.mrg",
+  "sha256": "22eb43f51dc41a1b67f771c76e44d0857ea1ae0cec1c192f1f5e3c86b5791d97",
+  "size": 2695,
+  "source": "dinedi.ru",
+  "title": "Gravity by Jack",
+  "author": "Я!!!",
+  "uploader": "",
+  "date": "06.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-228",
+  "download": "https://dinedi.ru/load/0-0-0-228-20",
+  "description": "Это первая созданая сной гравити(сильно не пинать)",
+  "found_in": [
+   "228__228_gravity_defide_.jar"
+  ],
+  "midlet": "GDTEX_DEN_c826c7"
+ },
+ {
+  "file": "mrg/231.mrg",
+  "sha256": "3e2a4eb3e040344edb31a4687523dc7248e70adb9e7e1e8f98a30333e4032bcb",
+  "size": 12624,
+  "source": "dinedi.ru",
+  "title": "Grava 100 pc games",
+  "author": "Тушканов Геннадий aka Scorpion",
+  "uploader": "",
+  "date": "11.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-231",
+  "download": "https://dinedi.ru/load/0-0-0-231-20",
+  "description": "Сделал заново. Качать всем!",
+  "found_in": [
+   "231__231_Gravitydefied10.jar!Gravity defied 100 games/levels.mrg"
+  ],
+  "midlet": null
+ },
+ {
+  "file": "mrg/237.mrg",
+  "sha256": "4cd044756d4e95afeff9fbbc5648c43d9c9246750dbbb55ac9ccfdcfd73626a1",
+  "size": 20685,
+  "source": "dinedi.ru",
+  "title": "Gravity Defited Mersinaries",
+  "author": "RicccosEph",
+  "uploader": "",
+  "date": "19.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-237",
+  "download": "https://dinedi.ru/load/0-0-0-237-20",
+  "description": "",
+  "found_in": [
+   "237__237_GravityDefitedM.jar"
+  ],
+  "midlet": "Gravity Defited Mersinaries"
+ },
+ {
+  "file": "mrg/238.mrg",
+  "sha256": "fb37969d6a34e9bb1159f02df8afb4c2e4a34ae9931549e41e02ccd2a9b6b68c",
+  "size": 119976,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Tournament",
+  "author": "RicccosEph",
+  "uploader": "",
+  "date": "19.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-238",
+  "download": "https://dinedi.ru/load/0-0-0-238-20",
+  "description": "",
+  "found_in": [
+   "238__238_GDT.jar"
+  ],
+  "midlet": "Gravity Defied Tournament 606 tracks"
+ },
+ {
+  "file": "mrg/239.mrg",
+  "sha256": "5c0540e73f20861765de12eede276e85f1f5efb23e71d588d6cae268a2b43ba8",
+  "size": 5204,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Dirt Bike",
+  "author": "RicccosEph",
+  "uploader": "",
+  "date": "20.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-239",
+  "download": "https://dinedi.ru/load/0-0-0-239-20",
+  "description": "",
+  "found_in": [
+   "239__239_GravDefDirtBike.jar"
+  ],
+  "midlet": "GravityDefied Dirt Bike"
+ },
+ {
+  "file": "mrg/241.mrg",
+  "sha256": "331584385abd4b1e4d8c4daa1568219a5dfdce511ddfa71328a1be0911199d84",
+  "size": 136145,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Tournament 2",
+  "author": "RicccosEp",
+  "uploader": "",
+  "date": "23.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-241",
+  "download": "https://dinedi.ru/load/0-0-0-241-20",
+  "description": "",
+  "found_in": [
+   "241__241_GDT2.jar"
+  ],
+  "midlet": "Gravity Defied Tournament 2"
+ },
+ {
+  "file": "mrg/245.mrg",
+  "sha256": "af164ac7cc9f853d08d0fcea2b6c4c946819d52740ff05b0e0ae0c55c9c964b0",
+  "size": 199537,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied One Thousand 1000 Tracks!!!",
+  "author": "Zombie and Slaker",
+  "uploader": "",
+  "date": "27.02.2009",
+  "page": "https://dinedi.ru/load/2-1-0-245",
+  "download": "https://dinedi.ru/load/0-0-0-245-20",
+  "description": "",
+  "found_in": [
+   "245__245_Gravity_Defied_.jar"
+  ],
+  "midlet": "Gravity Defied"
+ },
+ {
+  "file": "mrg/249.mrg",
+  "sha256": "d22240e6798c2ab7b6200f9d7929972b4ec19eaf925b8517956f3ace510b2e64",
+  "size": 11332,
+  "source": "dinedi.ru",
+  "title": "GD - Crazy alien(remix)",
+  "author": "amidamaru",
+  "uploader": "Amidamaru",
+  "date": "01.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-249",
+  "download": "https://dinedi.ru/load/0-0-0-249-20",
+  "description": "Моя мода с аццкой скоростью и ориджинал треками) \n почувствуйте себя богом мототриала!!!! \n не обращаем внимание на имя bmx 4/// \n кстати гейма подписана, моно инсталлить через JAD)",
+  "found_in": [
+   "249__249_GD-Crazyalienre.zip!Gravity_Defied_bmx 4.jar"
+  ],
+  "midlet": "Gravity Defied Remix"
+ },
+ {
+  "file": "mrg/251.mrg",
+  "sha256": "9f4b66d3c88d2d0fc8514c63ce02877c559556dc95dacdc9620074009b04a709",
+  "size": 22191,
+  "source": "dinedi.ru",
+  "title": "Tallin Gravity Defied",
+  "author": "Tallin",
+  "uploader": "Admin",
+  "date": "05.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-251",
+  "download": "https://dinedi.ru/load/0-0-0-251-20",
+  "description": "",
+  "found_in": [
+   "251__251_TallinGravityDe.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/264.mrg",
+  "sha256": "0a251610e15af5dcac454f60887344b1fffdf32aa63b7be20f620a36ba91851c",
+  "size": 7439,
+  "source": "dinedi.ru",
+  "title": "GD Atem Racing",
+  "author": "Atem",
+  "uploader": "6ам",
+  "date": "18.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-264",
+  "download": "https://dinedi.ru/load/0-0-0-264-20",
+  "description": "Автор: Atem \n Уровни: 10/10/10",
+  "found_in": [
+   "264__264_243_GD-ATEMRaci.jar"
+  ],
+  "midlet": "GD Atem Racing 2.0"
+ },
+ {
+  "file": "mrg/265.mrg",
+  "sha256": "6f3e341029f1e70675592ae8aeb323e6f3b4b8460e15e28c70b6d8d7f9e024cd",
+  "size": 33313,
+  "source": "dinedi.ru",
+  "title": "GD SpawN Mix",
+  "author": "Spawn",
+  "uploader": "6ам",
+  "date": "18.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-265",
+  "download": "https://dinedi.ru/load/0-0-0-265-20",
+  "description": "Автор: Spawn \n Уровни: 54/56/22",
+  "found_in": [
+   "265__265_242_GDSpawNMix.jar"
+  ],
+  "midlet": "GD SpawN Mix"
+ },
+ {
+  "file": "mrg/266.mrg",
+  "sha256": "d9607a1a11ce609da6d1154c4fa3608e885fc24e399190de9644d779e0b5032a",
+  "size": 6811,
+  "source": "dinedi.ru",
+  "title": "GD MaximuZ",
+  "author": "MaximuZ",
+  "uploader": "6ам",
+  "date": "19.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-266",
+  "download": "https://dinedi.ru/load/0-0-0-266-20",
+  "description": "Автор: MaximuZ \n Уровни: 12/9/30",
+  "found_in": [
+   "266__266_225_MaximuZ.jar",
+   "274__274_225_MaximuZ.jar"
+  ],
+  "midlet": "Gopnik"
+ },
+ {
+  "file": "mrg/267.mrg",
+  "sha256": "b02af8c09c1c8fb857641f0d6e44435c115c525d3dfc50dcc3531c74bc837912",
+  "size": 4455,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied WoW",
+  "author": "JesireX",
+  "uploader": "6ам",
+  "date": "19.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-267",
+  "download": "https://dinedi.ru/load/0-0-0-267-20",
+  "description": "Автор: JesireX \n Уровни: 9/10/7",
+  "found_in": [
+   "267__267_236_Graviti_Def.jar"
+  ],
+  "midlet": "Gravity WoW"
+ },
+ {
+  "file": "mrg/272.mrg",
+  "sha256": "9f82ca18052f1c4e1d9f199202701ad1ddfc6317fb89296c2180f38dc0a26af0",
+  "size": 17104,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Coca Cola",
+  "author": "Неизвестен",
+  "uploader": "TosH_72",
+  "date": "21.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-272",
+  "download": "https://dinedi.ru/load/0-0-0-272-20",
+  "description": "",
+  "found_in": [
+   "272__272_gravity_defied_.jar",
+   "397__397_gravity_defied_.jar"
+  ],
+  "midlet": "GDM-2:Mission Impossible"
+ },
+ {
+  "file": "mrg/273.mrg",
+  "sha256": "da1c4dd59e16f475c090116ae007cd0d7211bc65e9c1403b4b0a256d7ccb31a8",
+  "size": 5541,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Unforgettable travell",
+  "author": "Неизвестен",
+  "uploader": "TosH_72",
+  "date": "21.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-273",
+  "download": "https://dinedi.ru/load/0-0-0-273-20",
+  "description": "",
+  "found_in": [
+   "273__273_gd_6_unforgetta.jar"
+  ],
+  "midlet": "Gravity Defied Yu-Key v6.0: Unforgettable travel"
+ },
+ {
+  "file": "mrg/275.mrg",
+  "sha256": "c83addfd1eef95c48cdd7c60f5ef111559d637b0c55345a9da92076fd566d4f0",
+  "size": 125676,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied OT FoZI",
+  "author": "Papenko Anatoliy",
+  "uploader": "rap41k",
+  "date": "23.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-275",
+  "download": "https://dinedi.ru/load/0-0-0-275-20",
+  "description": "Автор: Papenko Anatoliy \n Уровни: 63/53/495",
+  "found_in": [
+   "275__275_224_FoZI.jar"
+  ],
+  "midlet": "Gravity Defied OT FoZI Papenka Anatoliya for all telephone"
+ },
+ {
+  "file": "mrg/276.mrg",
+  "sha256": "82858e62e3c2dba673a27fb48f9d2cfded02de45311f253fcd561541c650591f",
+  "size": 4814,
+  "source": "dinedi.ru",
+  "title": "GravityDefied EW version",
+  "author": "Enrique Williams",
+  "uploader": "rap41k",
+  "date": "23.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-276",
+  "download": "https://dinedi.ru/load/0-0-0-276-20",
+  "description": "Автор: Enrique Williams \n Уровни: 11/8/9",
+  "found_in": [
+   "276__276_223_Gravity_Def.jar"
+  ],
+  "midlet": "GravityDefied EW version"
+ },
+ {
+  "file": "mrg/277.mrg",
+  "sha256": "b78c196be31c7c2e32d8968e55611886ec5e342be61de5f2074bc941322af7e9",
+  "size": 11711,
+  "source": "dinedi.ru",
+  "title": "Tom Clansy's: Gravity Defied Splinter Cell",
+  "author": "FastMax",
+  "uploader": "rap41k",
+  "date": "23.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-277",
+  "download": "https://dinedi.ru/load/0-0-0-277-20",
+  "description": "Автор: FastMax \n Уровни: 35/22/8",
+  "found_in": [
+   "277__277_222_Gravity_Spl.jar"
+  ],
+  "midlet": "Gravity Defied Mini Edit"
+ },
+ {
+  "file": "mrg/278.mrg",
+  "sha256": "9811956d5fd2806d93ee0446c64912824dc5839063315bf53aed07ffe6a1ec2f",
+  "size": 59869,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied 6",
+  "author": "NIKIB, VIRUS, STASNOKIA",
+  "uploader": "rap41k",
+  "date": "23.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-278",
+  "download": "https://dinedi.ru/load/0-0-0-278-20",
+  "description": "Автор: NIKIB, VIRUS, STASNOKIA \n Уровни: 52/112/83",
+  "found_in": [
+   "278__278_221_gravity_def.jar"
+  ],
+  "midlet": "Gravity Defied"
+ },
+ {
+  "file": "mrg/279.mrg",
+  "sha256": "c2023ff8b07cc2d9656da87e643ccbd04d288cd1eba179bc46a994e959c8b3a9",
+  "size": 2808,
+  "source": "dinedi.ru",
+  "title": "GD BFEH VELO",
+  "author": "hx",
+  "uploader": "hx",
+  "date": "24.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-279",
+  "download": "https://dinedi.ru/load/0-0-0-279-20",
+  "description": "Грава на велике!\nВ этой игре вас ждёт несколько несложных трасс, которых надо проходить на 3 моделях велосипедов!",
+  "found_in": [
+   "279__279_GravityDefiedBF.jar"
+  ],
+  "midlet": "Gravity Defied BFEH VELO"
+ },
+ {
+  "file": "mrg/281.mrg",
+  "sha256": "6a76359d35da3d5a63dd4df7a68919a22d491f7466691a45c9044048fc7074b2",
+  "size": 3213,
+  "source": "dinedi.ru",
+  "title": "Vista Gravity",
+  "author": "hx",
+  "uploader": "hx",
+  "date": "24.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-281",
+  "download": "https://dinedi.ru/load/0-0-0-281-20",
+  "description": "Один из самых красивых модов GD в стиле Vista.\nВ нём вас ждут 30 несложных трэков.\nРекомендуемые разрешения экрана: 132x176, 176x208 и 176x220.",
+  "found_in": [
+   "281__281_VistaGravity.jar"
+  ],
+  "midlet": "Vista Gravity"
+ },
+ {
+  "file": "mrg/2822.mrg",
+  "sha256": "3622779c6763151c9c3943999f7867c336ab3896bbbc4b607c49d6319d572d68",
+  "size": 16922,
+  "source": "dinedi.ru",
+  "title": "GD BMX",
+  "author": "prof",
+  "uploader": "Prof",
+  "date": "23.04.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2822",
+  "download": "https://dinedi.ru/load/0-0-0-2822-20",
+  "description": "Это мой новый мод.Особенности: \n -Синий фон \n -черный цвет трасс \n -велик \n -новые трэки \n Цель:добратся до финиша и не сломать телефон",
+  "found_in": [
+   "2822__2822_vUbuF_maserati-.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/2827.mrg",
+  "sha256": "f4175e362edf24ccd0fdb928195b36be95b4034ec5df20a1a796177a7b1344cc",
+  "size": 1703,
+  "source": "dinedi.ru",
+  "title": "gravity ne chistoe nebo v1.5",
+  "author": "ROMAn",
+  "uploader": "ROMAn",
+  "date": "04.06.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2827",
+  "download": "https://dinedi.ru/load/0-0-0-2827-20",
+  "description": "",
+  "found_in": [
+   "2827__2827_429_Gravity_ne_.jar"
+  ],
+  "midlet": "GravityDefied Rus"
+ },
+ {
+  "file": "mrg/2828.mrg",
+  "sha256": "068ad374739ee1d3247fe8c200e07d9505ae7d9144702359e904aabeb89e2dd3",
+  "size": 1103,
+  "source": "dinedi.ru",
+  "title": "GRAVITY NE CHISTOE NEBO V2.0",
+  "author": "ROMAn",
+  "uploader": "ROMAn",
+  "date": "04.06.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2828",
+  "download": "https://dinedi.ru/load/0-0-0-2828-20",
+  "description": "НУ КАК V2.0?",
+  "found_in": [
+   "2828__2828_429_GravityDefi.jar"
+  ],
+  "midlet": "GravityDefied Rus"
+ },
+ {
+  "file": "mrg/2829.mrg",
+  "sha256": "bc927876e294f1f16d6b4b6edd7c749ef3649086348872ebef9bc9aa56a4fc89",
+  "size": 2995,
+  "source": "dinedi.ru",
+  "title": "gravity MEGA WLAN V1.1",
+  "author": "ROMAn",
+  "uploader": "ROMAn",
+  "date": "05.06.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2829",
+  "download": "https://dinedi.ru/load/0-0-0-2829-20",
+  "description": "",
+  "found_in": [
+   "2829__2829_429_GravityDefi.jar"
+  ],
+  "midlet": "Gravity MEGA WLAN"
+ },
+ {
+  "file": "mrg/282.mrg",
+  "sha256": "8f1fe29b2e43395452d596c707bef8c4a3ead953e03a6a1019ec427a13c2ff3e",
+  "size": 7633,
+  "source": "dinedi.ru",
+  "title": "GD Russia",
+  "author": "Benderovich",
+  "uploader": "hx",
+  "date": "24.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-282",
+  "download": "https://dinedi.ru/load/0-0-0-282-20",
+  "description": "Хорошая графика под любой экран, треки среднего уровня и прикольный перевод ждут вас в этом отличном моде в стиле России!",
+  "found_in": [
+   "282__282_gravabybenderby.jar"
+  ],
+  "midlet": "GD by Bender by Russia"
+ },
+ {
+  "file": "mrg/2830.mrg",
+  "sha256": "e4ca2e9f1aaa2673c9908f6bebb839c2a82ca66ce0cff2a1787478d03b093b55",
+  "size": 1480,
+  "source": "dinedi.ru",
+  "title": "гравити NBA",
+  "author": "ROMAn",
+  "uploader": "ROMAn",
+  "date": "09.06.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2830",
+  "download": "https://dinedi.ru/load/0-0-0-2830-20",
+  "description": "",
+  "found_in": [
+   "2830__2830_429_GravityDefi.jar"
+  ],
+  "midlet": "������� NBA"
+ },
+ {
+  "file": "mrg/2832.mrg",
+  "sha256": "1c02fc2a6732c7d72094e0fc19a6bb88bf53b658facf6d0045ef3d01541012be",
+  "size": 4743,
+  "source": "dinedi.ru",
+  "title": "Gravity Bars",
+  "author": "Barsik",
+  "uploader": "XsonikX",
+  "date": "21.06.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2832",
+  "download": "https://dinedi.ru/load/0-0-0-2832-20",
+  "description": "несложная Gravity 20 уровней новый байк и текст",
+  "found_in": [
+   "2832__2832_gravity_by_Bars.jar"
+  ],
+  "midlet": "Gravity Barsik"
+ },
+ {
+  "file": "mrg/2833.mrg",
+  "sha256": "f12a4bb60074be167b6407ed27a2bb3a7b7f06f5dadcb155c5862ecfe55d96f3",
+  "size": 105397,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Peace Death 2011 by networtsckeed / Гравити Мир Смерти 2011 от networtsckeed",
+  "author": "networtsckeed",
+  "uploader": "networtsckeed",
+  "date": "06.08.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2833",
+  "download": "https://dinedi.ru/load/0-0-0-2833-20",
+  "description": "Gravity Defied Peace Death\n - это первая модификация Gravity Defied от автора networtsckeed. \n В моде доступно 300 абсолютно новых треков, каждый из которых по своему тяжелый! Также в моде изменено меню, введены новые названия. Добавлен эффект \"Motion Blur (Размытие в движении)\", параметры которого можно выставить в опциях мода. Новая заставка при запуске. Новые скины мотоцикла, флажков и остальной мелочи. И все это Вы сможете увидеть скачав этот мод. Удовольствие гарантировано! И еще: не разбейте свой телефон \nТреков в моде:\n 100/100/100 \nМодификация тестировалась на таких телефонах как:\n Nokia C5, Nokia E51, Nokia X3-00, Nokia 6300, Sony Ericsson K750 \nИгра подходит для множества мобильных телефонов с различными размерами экрана!\nОфициальный сайт мода: Gravity Defied by networtsckeed\nWap-версия сайта",
+  "found_in": [
+   "2833__2833_GRav-Def.moy.su.jar"
+  ],
+  "midlet": "Gravity Defied Peace Death 2011 by networtsckeed"
+ },
+ {
+  "file": "mrg/2834.mrg",
+  "sha256": "662984d303909d1c3eca053e926de995d3be20c579316edeb1195aa45cf1efc4",
+  "size": 79285,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Armageddon",
+  "author": "NGen32",
+  "uploader": "NGen32",
+  "date": "17.10.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2834",
+  "download": "https://dinedi.ru/load/0-0-0-2834-20",
+  "description": "В этом моде доступны: \n 1. Музыка \n 2. вкл/выкл музыки",
+  "found_in": [
+   "2834__2834_2834_gd_armaged.jar"
+  ],
+  "midlet": "Gravity Defied Armageddon"
+ },
+ {
+  "file": "mrg/2835.mrg",
+  "sha256": "45913c129123419a6243c00f07ef980b5e81d335d3888c302e205bb31c72803e",
+  "size": 15219,
+  "source": "dinedi.ru",
+  "title": "Graviti-Super Mario Mod!",
+  "author": "неизвестно",
+  "uploader": "Arhangel_ZyEL",
+  "date": "22.10.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2835",
+  "download": "https://dinedi.ru/load/0-0-0-2835-20",
+  "description": "В этой гравити вы найдёте новые лиги (160-235-350-460сс!!!) \n 100 новых трасс(ровно!)!!! \n Скин марио,красные трассы и новые колёсики!!! \n А также кучу удовольствия! \n Мод расчитан на среднего игрока! Удачи.",
+  "found_in": [
+   "2835__2835_gravity_super_m.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/2836.mrg",
+  "sha256": "e8ba811a1412830aa95ba96d589add562e56a90c8128fd0afe9e562ef196e13b",
+  "size": 10144,
+  "source": "dinedi.ru",
+  "title": "gravity defied vell v1.",
+  "author": "darkjura",
+  "uploader": "darkjura",
+  "date": "27.12.2011",
+  "page": "https://dinedi.ru/load/2-1-0-2836",
+  "download": "https://dinedi.ru/load/0-0-0-2836-20",
+  "description": "моя первая модификация на легкого игрока \n в моде треков 16/20/22/ не сулдите строго я новичек в строительстве гравити",
+  "found_in": [
+   "2836__2836_8bm.jar",
+   "2837__2837_bMN.jar"
+  ],
+  "midlet": "Gravity Defied"
+ },
+ {
+  "file": "mrg/2838.mrg",
+  "sha256": "d78a44f0979c610bcb81b4c28e9f355331a10a684f9422e3b833676ba5e5850c",
+  "size": 5660,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Standart Mod by Наклс2",
+  "author": "Наклс2",
+  "uploader": "Наклс2",
+  "date": "03.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2838",
+  "download": "https://dinedi.ru/load/0-0-0-2838-20",
+  "description": "Кто бы ни делал простой режим как тренировку?Так вот:этот мод с стандартным мотоциклистом,но ручной сборки! \n Инфо:На второй карте простого режима я закрыл финиш(по случайности...Думал что мотоциклист допрыгнет)!Так что передалаете если что! \nВскоре переделаю сам,+ загружу в конструктор для создания!",
+  "found_in": [
+   "2838__2838_gd__.jar"
+  ],
+  "midlet": "Gravity Defied Dingo Edition - Constructor Version"
+ },
+ {
+  "file": "mrg/283.mrg",
+  "sha256": "c793d5a0761d6f7c495b8e95f853ee078853d6465c36161c1ea6ff80510b2a1d",
+  "size": 15551,
+  "source": "dinedi.ru",
+  "title": "GD Bee Line",
+  "author": "Benderovich",
+  "uploader": "hx",
+  "date": "24.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-283",
+  "download": "https://dinedi.ru/load/0-0-0-283-20",
+  "description": "В игре вы пытаетесь совершить звонок, доехав до финиша, однако разбившись оказывается, что абонент недоступен.\nВы можете сменить звонок, сменив трэк и выбрать тариф, выбрав мотоцикл. :)\nОтличная графика под любой экран, не очень сложные трэки и прикольный перевод ждут вас в этом Bee Line - моде!",
+  "found_in": [
+   "283__283_grava-by-bender.jar"
+  ],
+  "midlet": "GD by Bender beeline V 1.8"
+ },
+ {
+  "file": "mrg/2840.mrg",
+  "sha256": "8780a89805b5366670bb167dbf02a66c10d0b2b2b34d65ce0793bef3f32fd2dd",
+  "size": 7052,
+  "source": "dinedi.ru",
+  "title": "Gravity defied vell v.2.0",
+  "author": "Darkjura",
+  "uploader": "darkjura",
+  "date": "04.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2840",
+  "download": "https://dinedi.ru/load/0-0-0-2840-20",
+  "description": "Треков в игре8/11/11.Моцик практически не измененЮно колеса чуть чуть поправлены.Я сам граву не тестировал.Так если что не так пишите в комменты.Я все подработаю!",
+  "found_in": [
+   "2840__2840_Gravity_defied_.jar"
+  ],
+  "midlet": "Gravity Defied"
+ },
+ {
+  "file": "mrg/2841.mrg",
+  "sha256": "49a612339453fd00bc2330666b372e53980d1523cce71469a75a9c579b25c523",
+  "size": 7686,
+  "source": "dinedi.ru",
+  "title": "Gravity Gd Mod Dusty By Ghost",
+  "author": "Ghost",
+  "uploader": "Ghost",
+  "date": "16.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2841",
+  "download": "https://dinedi.ru/load/0-0-0-2841-20",
+  "description": "",
+  "found_in": [
+   "2841__2841_Gravity-mod_Dus.jar"
+  ],
+  "midlet": "Gravity Defied Armageddon"
+ },
+ {
+  "file": "mrg/2843.mrg",
+  "sha256": "3399a94085a375792ed5ff12d00543032a8f7ad397a8180382633ebc67487167",
+  "size": 1748,
+  "source": "dinedi.ru",
+  "title": "Gravity EGOREK",
+  "author": "EGOREK",
+  "uploader": "EGOREK",
+  "date": "16.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2843",
+  "download": "https://dinedi.ru/load/0-0-0-2843-20",
+  "description": "Название мода: EGOREK gravity \n Описание: Ну там наркоман на велике с квадратными колесами проходит эпичные треки:) \n Версия: (на данный момент актуальна beta 1.3) \n И изменено практически все кроме цвета трассы!!! \n Более 10 треков))))",
+  "found_in": [
+   "2843__2843_HISTORY_of_grav.rar!HISTORY of gravity EGOREK!/Beta 1.0/1_graviti_601.jar"
+  ],
+  "midlet": "Graviti def 601"
+ },
+ {
+  "file": "mrg/2843-2.mrg",
+  "sha256": "58154016cbcad6d7a315ea1f599d23fcb110d562ef32335f26de5f636303c84c",
+  "size": 2071,
+  "source": "dinedi.ru",
+  "title": "Gravity EGOREK",
+  "author": "EGOREK",
+  "uploader": "EGOREK",
+  "date": "16.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2843",
+  "download": "https://dinedi.ru/load/0-0-0-2843-20",
+  "description": "Название мода: EGOREK gravity \n Описание: Ну там наркоман на велике с квадратными колесами проходит эпичные треки:) \n Версия: (на данный момент актуальна beta 1.3) \n И изменено практически все кроме цвета трассы!!! \n Более 10 треков))))",
+  "found_in": [
+   "2843__2843_HISTORY_of_grav.rar!HISTORY of gravity EGOREK!/Beta 1.1/1_graviti_601.jar",
+   "2843__2843_HISTORY_of_grav.rar!HISTORY of gravity EGOREK!/Beta 1.2/1_graviti_601.jar"
+  ],
+  "midlet": "Graviti def 601"
+ },
+ {
+  "file": "mrg/2843-3.mrg",
+  "sha256": "e24764f4875c080566524b139ced64d64c44339a48e51486e81d9fb4afa4db7e",
+  "size": 2071,
+  "source": "dinedi.ru",
+  "title": "Gravity EGOREK",
+  "author": "EGOREK",
+  "uploader": "EGOREK",
+  "date": "16.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2843",
+  "download": "https://dinedi.ru/load/0-0-0-2843-20",
+  "description": "Название мода: EGOREK gravity \n Описание: Ну там наркоман на велике с квадратными колесами проходит эпичные треки:) \n Версия: (на данный момент актуальна beta 1.3) \n И изменено практически все кроме цвета трассы!!! \n Более 10 треков))))",
+  "found_in": [
+   "2843__2843_HISTORY_of_grav.rar!HISTORY of gravity EGOREK!/Beta 1.3/1_graviti_601.jar"
+  ],
+  "midlet": "Graviti def 601"
+ },
+ {
+  "file": "mrg/2844.mrg",
+  "sha256": "7011463d4ddccb4e74cccaff676c900d39e13ed383a120f47fb0ea5a6db6cc30",
+  "size": 5944,
+  "source": "dinedi.ru",
+  "title": "Gd-Mod Hard lvl_-By Ghost_-",
+  "author": "Ghost",
+  "uploader": "Ghost",
+  "date": "18.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2844",
+  "download": "https://dinedi.ru/load/0-0-0-2844-20",
+  "description": "•10/10/10 Трэков \n •Цвет трэков Оранжевый \n •Новые скорости мотика \n •И многое другое. \n Качайте, Коментируйте.",
+  "found_in": [
+   "2844__2844_Gd-mod_hard_lvl.jar"
+  ],
+  "midlet": "Gravity Defied Hard"
+ },
+ {
+  "file": "mrg/2848.mrg",
+  "sha256": "9b57e2afaf46d20ac6b80209226f452e116a8dc91936dfb5e1fb4eac2c933068",
+  "size": 1992,
+  "source": "dinedi.ru",
+  "title": "Gd:3 Mod:Fire",
+  "author": "Ghost",
+  "uploader": "Ghost",
+  "date": "25.03.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2848",
+  "download": "https://dinedi.ru/load/0-0-0-2848-20",
+  "description": "Это мой третий мод \n Gd:3 Mod:Fire \n Новый треки \n 5\\5\\5 \n цвет треков:Синий \n Скорость байка 160\\220\\310\\510 \n Качаем!",
+  "found_in": [
+   "2848__2848_gd_by_ghost.jar"
+  ],
+  "midlet": "Gravity Defied Dingo Edition - Constructor Version"
+ },
+ {
+  "file": "mrg/284.mrg",
+  "sha256": "049eee88936338a9579b67e7c3cc78656c5572d515dc0214e893317ef4dc16a5",
+  "size": 3529,
+  "source": "dinedi.ru",
+  "title": "Gravity XP 2",
+  "author": "hx",
+  "uploader": "hx",
+  "date": "24.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-284",
+  "download": "https://dinedi.ru/load/0-0-0-284-20",
+  "description": "Мод знаменитой игры в стиле XP.\nПод экран 132x176.",
+  "found_in": [
+   "284__284_GravityXP2.jar"
+  ],
+  "midlet": "Gravity XP 2"
+ },
+ {
+  "file": "mrg/2850.mrg",
+  "sha256": "2bc6b3aca368d259c6dd5c635bccbb21cbd06789a765e4531feae12febc66c5d",
+  "size": 22196,
+  "source": "dinedi.ru",
+  "title": "Gravity Demon235",
+  "author": "Patron (Влад)",
+  "uploader": "Flin",
+  "date": "18.04.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2850",
+  "download": "https://dinedi.ru/load/0-0-0-2850-20",
+  "description": "И так Gravity Demon235 \nПодробней:\n 1) Нарисован маленький сюжет \n 2) Перевод чуть другой \n 3) Граф. Отображение новое \n 4) Трассы новые само собой \n 5) Надеюсь тебе понравится... \nВсе уровни проходимы, я сам лично все проходил.",
+  "found_in": [
+   "2850__2850_Gravity.jar"
+  ],
+  "midlet": "Gravity"
+ },
+ {
+  "file": "mrg/2853.mrg",
+  "sha256": "f7ddc9dfc93c83ad045b8b677510edfce541fe9858d169bdbcdfd6b75500abea",
+  "size": 9812,
+  "source": "dinedi.ru",
+  "title": "GD God's Levels by wwwtwdd123 Chinese",
+  "author": "wwwtwdd123",
+  "uploader": "10042121",
+  "date": "21.06.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2853",
+  "download": "https://dinedi.ru/load/0-0-0-2853-20",
+  "description": "",
+  "found_in": [
+   "2853__2853_God-s_Levels_by.jar"
+  ],
+  "midlet": "God's Levels"
+ },
+ {
+  "file": "mrg/2860.mrg",
+  "sha256": "1be99c8a9ad3afb833ca6bb79baed60eaf0bdc259cfa255e4b306c7f623b5e3e",
+  "size": 1242,
+  "source": "dinedi.ru",
+  "title": "Гравити для специолистов",
+  "author": "AsGraviti and Face",
+  "uploader": "крем_от_морщин",
+  "date": "27.11.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2860",
+  "download": "https://dinedi.ru/load/0-0-0-2860-20",
+  "description": "Грава супер 1-1-1 треков! Но зато каких !!! Адское месиво!!!",
+  "found_in": [
+   "2860__2860_9vo.zip"
+  ],
+  "midlet": "GDTEX_Graviti_30trekov_(GRAVITIMAN)_1353838741"
+ },
+ {
+  "file": "mrg/2861.mrg",
+  "sha256": "3d75f58265f7c6907a71805a87f61201502f92e8f7a288f16bb334167eb72510",
+  "size": 3522,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied 3X",
+  "author": "mcLenin",
+  "uploader": "mcLenin",
+  "date": "27.12.2012",
+  "page": "https://dinedi.ru/load/2-1-0-2861",
+  "download": "https://dinedi.ru/load/0-0-0-2861-20",
+  "description": "Довольно необычная модификация (25/09/12) \n Чем смогу порадовать: \n - в игре \nТРИ ТРЕКА\n. количество компенсировала длина треков! \n - новый скин мотоцикла выполненный в серых тонах \n - полностью заменена графика (лого, фон, иконка, сплэш, анимированные флажки на старте) \n Да! Не забудьте про fullscreen (Dingo Edition 240x320), и множество других изменений =) \n Надеюсь сама идея игры вам понравится, не забывайте оставлять комментарии ниже =)",
+  "found_in": [
+   "2861__2861_Gravity_Defied_.jar"
+  ],
+  "midlet": "Gravity Defied 3x"
+ },
+ {
+  "file": "mrg/2862.mrg",
+  "sha256": "7f7cd5eaa43da312e8f18c98fb1a59fc18a0fbeb68c82250771eef02ff0061f1",
+  "size": 4164,
+  "source": "dinedi.ru",
+  "title": "Гравити 9х9 разминка",
+  "author": "GRAVITIMAN",
+  "uploader": "крем_от_морщин",
+  "date": "27.01.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2862",
+  "download": "https://dinedi.ru/load/0-0-0-2862-20",
+  "description": "Очень сложный! Ток для спецев!",
+  "found_in": [
+   "2862__2862_GDTEX_Adskie_tr.jar"
+  ],
+  "midlet": "GDTEX_Adskie_treki!_9x9(Razminka_pered__10x10!)BEZ_GLYUKOV!!!_(GRAVITIMAN)_1359307251"
+ },
+ {
+  "file": "mrg/2863.mrg",
+  "sha256": "46cc6c3fc1f7e27323588b037340e98b03cfdcb08ca4fd66ce9f0c0e88191d4d",
+  "size": 687,
+  "source": "dinedi.ru",
+  "title": "Миссия выполнима: пройти за 5 минут",
+  "author": "As-Gravity",
+  "uploader": "крем_от_морщин",
+  "date": "27.01.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2863",
+  "download": "https://dinedi.ru/load/0-0-0-2863-20",
+  "description": "Среднии треки в новой версии игры! \n Музыка, залитый трек ,музыка! Бесмертие и супер скорость! Треки мои! Скин от -=EON=- . Кстати всю игру можно пройти за 5 мин!",
+  "found_in": [
+   "2863__2863_GDTE2_Missiya_v.jar"
+  ],
+  "midlet": "GDTE2_Missiya_vipolnima__Proyti_za_5_minut___[AsGraviti]_3d0100"
+ },
+ {
+  "file": "mrg/2864.mrg",
+  "sha256": "b75a888abf671df7cfd4600ec11d84b537bc6743db4ca423fd9871aff13ee918",
+  "size": 12147,
+  "source": "dinedi.ru",
+  "title": "Gravity Need For Speed: Pro Street",
+  "author": "EA",
+  "uploader": "EA-Qwerty99",
+  "date": "10.02.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2864",
+  "download": "https://dinedi.ru/load/0-0-0-2864-20",
+  "description": "Моя Гравити о гонках Need For Speed: ProStreet, этот мод сделан так чтобы было интересно играть. Количество треков в этом моду 20/30/10, проходимость мода среднячок.",
+  "found_in": [
+   "2864__2864_Gravity_Need_Fo.zip!Gravity NFS Pro Street.jar"
+  ],
+  "midlet": "Gravity Need For Speed: ProStreet"
+ },
+ {
+  "file": "mrg/2865.mrg",
+  "sha256": "59e8bb05696cf0531290a38192837381bccf89f1cb4afef8d0b115aaccd67985",
+  "size": 980,
+  "source": "dinedi.ru",
+  "title": "Гравити Ё}I{Иk",
+  "author": "As-Graviti",
+  "uploader": "Face",
+  "date": "09.03.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2865",
+  "download": "https://dinedi.ru/load/0-0-0-2865-20",
+  "description": "Супер грава делал я! Крутые треки! Багов нет! Всего 10 треков в игре скин орегинал ,но игра супер ,сочитание сложных ,разминочных и просто \"непроходимых\" треков делает из мода БОМБУ!!! Качайте ,пишите комены!",
+  "found_in": [
+   "2865__2865_GDTEX_Gravitim_.jar"
+  ],
+  "midlet": "GDTEX_Gravitim_E}I{Ik_(AsGraviti)_1362837537"
+ },
+ {
+  "file": "mrg/2867.mrg",
+  "sha256": "fe03ad16124345b827c2efdbb0a27a665a296472a835afe5b2c63348e4e54ba1",
+  "size": 9683,
+  "source": "dinedi.ru",
+  "title": "Grava",
+  "author": "asterix",
+  "uploader": "asterix",
+  "date": "15.03.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2867",
+  "download": "https://dinedi.ru/load/0-0-0-2867-20",
+  "description": "",
+  "found_in": [
+   "2867__2867_Grava_Dofa.jar"
+  ],
+  "midlet": "GDTEX_Grava_Dofa_1_by_asterix_(asterix)_1361242808"
+ },
+ {
+  "file": "mrg/2868.mrg",
+  "sha256": "3a3228d418da6b6e7cdc0398227ec54234740653cb3ed0d87e6f80575de06f6a",
+  "size": 62121,
+  "source": "dinedi.ru",
+  "title": "Gravity Crazy Jump 2",
+  "author": "asterix",
+  "uploader": "asterix",
+  "date": "15.03.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2868",
+  "download": "https://dinedi.ru/load/0-0-0-2868-20",
+  "description": "",
+  "found_in": [
+   "2868__2868_Gravity_Crazy_J.jar"
+  ],
+  "midlet": "GDTEX_crazy_jump_2_(remake)_(asterix)_1361242708"
+ },
+ {
+  "file": "mrg/2869.mrg",
+  "sha256": "b7de5355b3e1966b026c570968ba360ea5dd431ab4e4bc7e0574e808d41aab27",
+  "size": 6521,
+  "source": "dinedi.ru",
+  "title": "Gravity Levels",
+  "author": "asterix",
+  "uploader": "asterix",
+  "date": "15.03.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2869",
+  "download": "https://dinedi.ru/load/0-0-0-2869-20",
+  "description": "",
+  "found_in": [
+   "2869__2869_Gravity_Levels.jar"
+  ],
+  "midlet": "GDTEX_levels_(asterix)_1361242892"
+ },
+ {
+  "file": "mrg/2870.mrg",
+  "sha256": "e92d5cb6697fabcf57e0544deed4c60de721cec5011c310502d97d67c218c3b6",
+  "size": 56090,
+  "source": "dinedi.ru",
+  "title": "Gravity My Best Tracks",
+  "author": "asterix",
+  "uploader": "asterix",
+  "date": "15.03.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2870",
+  "download": "https://dinedi.ru/load/0-0-0-2870-20",
+  "description": "",
+  "found_in": [
+   "2870__2870_Gravity_My_Best.jar"
+  ],
+  "midlet": "GDTEX_Moi_luchshie_treki_(asterix)_1361242656"
+ },
+ {
+  "file": "mrg/2874.mrg",
+  "sha256": "d4e34f1fa6088e4282f7c392438c3a631173205b38ffcfc0bba7a28aae7ee6c3",
+  "size": 15117,
+  "source": "dinedi.ru",
+  "title": "Gravity SE",
+  "author": "asterix",
+  "uploader": "asterix",
+  "date": "15.03.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2874",
+  "download": "https://dinedi.ru/load/0-0-0-2874-20",
+  "description": "",
+  "found_in": [
+   "2874__2874_Gravity_Special.jar"
+  ],
+  "midlet": "GDTEX_SE_(peredelannaya)_(asterix)_1361242737"
+ },
+ {
+  "file": "mrg/2875.mrg",
+  "sha256": "b3e413dba96e8dfadfafb57806806285aad9504d72d38001f8ce01e510cf81ae",
+  "size": 8363,
+  "source": "dinedi.ru",
+  "title": "Gravity For Authors",
+  "author": "asterix",
+  "uploader": "asterix",
+  "date": "15.03.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2875",
+  "download": "https://dinedi.ru/load/0-0-0-2875-20",
+  "description": "",
+  "found_in": [
+   "2875__2875_Gravity__.jar"
+  ],
+  "midlet": "GDTEX_Gravity_Dlya_Avtorov_by_asterix_(asterix)_1362389229"
+ },
+ {
+  "file": "mrg/2877.mrg",
+  "sha256": "9467c21a375ffd09b220b9fd42d04e1252daf0fc5441a8abc279a5e30f6bec71",
+  "size": 4939,
+  "source": "dinedi.ru",
+  "title": "Гравити во имя CS by As-Gravity",
+  "author": "As-Graviti",
+  "uploader": "крем_от_морщин",
+  "date": "10.04.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2877",
+  "download": "https://dinedi.ru/load/0-0-0-2877-20",
+  "description": "Прикольна грава средней сложности качайте! Пищите комены! \n Скин с квадратными колесами!",
+  "found_in": [
+   "2877__2877_GDTEX_Vo_imya_C.jar"
+  ],
+  "midlet": "GDTEX_Vo_imya_CS[AsGraviti]_0d1a58"
+ },
+ {
+  "file": "mrg/2880.mrg",
+  "sha256": "c1bf8e9a1bf31c8a96f543f61751f7494340d316c7ad8a3c73583595995f238b",
+  "size": 5289,
+  "source": "dinedi.ru",
+  "title": "Gravity zm mod CSS",
+  "author": "As-Graviti",
+  "uploader": "крем_от_морщин",
+  "date": "16.06.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2880",
+  "download": "https://dinedi.ru/load/0-0-0-2880-20",
+  "description": "Крутая грава ,на ее создания меня вдохновил зомби-сервер в ксс34",
+  "found_in": [
+   "2880__2880_Gravity_Defied_.jar"
+  ],
+  "midlet": "GravityDefied 3"
+ },
+ {
+  "file": "mrg/2881.mrg",
+  "sha256": "805892a62fd9b9979b945f4b63cb89886ac7815d30515091292da96b738e1eed",
+  "size": 6193,
+  "source": "dinedi.ru",
+  "title": "Гравити в Горах (Эксклюзив версия)",
+  "author": "EA-Qwerty99",
+  "uploader": "EA-Qwerty99",
+  "date": "25.07.2013",
+  "page": "https://dinedi.ru/load/2-1-0-2881",
+  "download": "https://dinedi.ru/load/0-0-0-2881-20",
+  "description": "Моя эксклюзивная версия мода Гравити В Горах. Исправления: \n - Исправлен последний трек в сложном. \n Нововведения: \n - Добавлен фон гор и солнца. \n - Изменён цвет трека на коричневый. \n - Изменён скин на джип. \n - Прикольный перевод. \n Что хотел я ещё сделать: \n 1) Залитый трек, но не получилось \n 2) Сделать джой для сенсора, ну я не знаю как?",
+  "found_in": [
+   "2881__2881___.jar"
+  ],
+  "midlet": "Гравити В Горах"
+ },
+ {
+  "file": "mrg/2887.mrg",
+  "sha256": "b9c459e1fa55d45027914bd33cb816f77c8a9fd6807b24b5c847e13043d9deb2",
+  "size": 9416,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Hard 2014",
+  "author": "As-Gravity;EA;DiMoN.",
+  "uploader": "крем_от_морщин",
+  "date": "11.05.2014",
+  "page": "https://dinedi.ru/load/2-1-0-2887",
+  "download": "https://dinedi.ru/load/0-0-0-2887-20",
+  "description": "Gravity Defied Hard 2014 - должна быть самый сложный и проходимы мод 2014 года. Делали примерно 2-а месяца. Приятное глазу оформление. Цвет треков и фона и т.п. менять не стали, ибо лишнее. Скин - стандарт. \n Над модом работали: \n As-Gravity (Перевод, треки (легкий/средний), оформление) [profile] \n EA (программирование (фон, 3-и лого, (музыка в версии 3.0)) https://vk.com/ea_qwerty99 \n DiMoN (треки (сложный)) https://vk.com/dementr06 \n Subaru (скин) http://vk.com/????",
+  "found_in": [
+   "2887__2887_GravityDefied.jar"
+  ],
+  "midlet": "Gravity Moei Shkolotyyy (predislovie)"
+ },
+ {
+  "file": "mrg/2889.mrg",
+  "sha256": "324664818c144c0fc4710eeeb7b9f18fd4a598455b8a21b3b5363ee3e34b404a",
+  "size": 12674,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Franklin's Live",
+  "author": "Oklick198",
+  "uploader": "Oklick198",
+  "date": "16.12.2014",
+  "page": "https://dinedi.ru/load/2-1-0-2889",
+  "download": "https://dinedi.ru/load/0-0-0-2889-20",
+  "description": "",
+  "found_in": [
+   "2889__2889_Gravity_Defied-.jar"
+  ],
+  "midlet": "Gravity Defied - Franklin's Live"
+ },
+ {
+  "file": "mrg/2892.mrg",
+  "sha256": "0db831f8becb9c1c5bc875946a03cfe2a1c6204dcd5b7e3068559a65080ba3f8",
+  "size": 98526,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied 300 Tracks by Oklick198 & EA-Qwerty",
+  "author": "EA-Qwerty,Oklick198",
+  "uploader": "Oklick198",
+  "date": "14.08.2015",
+  "page": "https://dinedi.ru/load/2-1-0-2892",
+  "download": "https://dinedi.ru/load/0-0-0-2892-20",
+  "description": "Игра создана совместно с EA-Qwerty и Oklick198. Игра обещает быть сложной в прохождении. За основу игры была взята GD Master Pro v3.2. \n Что в модификации изменено и добавлено: \n - Изменен фон во время игры. \n - Прозрачное меню. \n - Новые сложные треки:100/100/100 \n - Изменён шрифт в меню игры. \n - Немного изменен перевод игры. \n Остались прежними: \n - Байкер \n - Заливка трека(основа GD Master Pro v3.2)",
+  "found_in": [
+   "2892__2892_Gravity_Defied_.jar"
+  ],
+  "midlet": "GD 300 Tracks"
+ },
+ {
+  "file": "mrg/291.mrg",
+  "sha256": "05a5253de356c213c18a7357fb1a0189e4b47fa14f43110eb72fb50589d6ff7a",
+  "size": 7196,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied - New Mod )",
+  "author": "Sailans",
+  "uploader": "Sailans",
+  "date": "25.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-291",
+  "download": "https://dinedi.ru/load/0-0-0-291-20",
+  "description": "Mod by $ailans )",
+  "found_in": [
+   "291__291_ShV.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/292.mrg",
+  "sha256": "0ed7dc866e9337cef6fa875e51916ee6376b3dc219035f2aa929c5ef999fb102",
+  "size": 3266,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied - Krazy Krazy",
+  "author": "GDmod",
+  "uploader": "Sailans",
+  "date": "25.03.2009",
+  "page": "https://dinedi.ru/load/2-1-0-292",
+  "download": "https://dinedi.ru/load/0-0-0-292-20",
+  "description": "Классный мод )",
+  "found_in": [
+   "292__292_285_3383_KrazyK.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/302.mrg",
+  "sha256": "fdabe6992f42e64bada7cb8636e6435e0455444e41432c4307503d1b446f0ea6",
+  "size": 5317,
+  "source": "dinedi.ru",
+  "title": "GD Travel Mod",
+  "author": "TePMuT",
+  "uploader": "TePMuHATOP",
+  "date": "03.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-302",
+  "download": "https://dinedi.ru/load/0-0-0-302-20",
+  "description": "Travel Mod v1.2\nBy TePMuT\n[email]\n 12/10/10 трэков... \nи это всего лишь начало!",
+  "found_in": [
+   "302__302_GravityDefied.jar"
+  ],
+  "midlet": "GDTR 2: Reprise"
+ },
+ {
+  "file": "mrg/304.mrg",
+  "sha256": "8af2d4a72445b54682e203e08dd3f1bd88da973206f24ef220f8eecec3aa855b",
+  "size": 6231,
+  "source": "dinedi.ru",
+  "title": "GD kl",
+  "author": "25",
+  "uploader": "25",
+  "date": "11.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-304",
+  "download": "https://dinedi.ru/load/0-0-0-304-20",
+  "description": "",
+  "found_in": [
+   "304__304_163_Gravity-def.jar"
+  ],
+  "midlet": "Gravity klass perviy"
+ },
+ {
+  "file": "mrg/306.mrg",
+  "sha256": "2fb55c3aaaab46b06440a6a2701d36190a4cbd5448152902dd54f55e84f9f721",
+  "size": 5465,
+  "source": "dinedi.ru",
+  "title": "Gravity армагедон",
+  "author": "димон",
+  "uploader": "Maxim_Makushkin",
+  "date": "14.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-306",
+  "download": "https://dinedi.ru/load/0-0-0-306-20",
+  "description": "",
+  "found_in": [
+   "306__306_gdarmagedon.jar"
+  ],
+  "midlet": "GrDe Armagedon"
+ },
+ {
+  "file": "mrg/322.mrg",
+  "sha256": "569a9dcc401fbbbc5f392bb182e92983932ba021a2e6905b741cff7791db5a77",
+  "size": 15878,
+  "source": "dinedi.ru",
+  "title": "GD 100 LEVELS OF FROZT",
+  "author": "FROZT",
+  "uploader": "FROZT",
+  "date": "20.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-322",
+  "download": "https://dinedi.ru/load/0-0-0-322-20",
+  "description": "GD 100 LEVELS OF FROZT GD 100 LEVELS OF FROZT GD 100 LEVELS OF FROZT GD 100 LEVELS OF FROZT GD 100 LEVELS OF FROZT",
+  "found_in": [
+   "322__322_Gravity_Defied_.jar"
+  ],
+  "midlet": "GDTEX_Gravity_Defied__100_TRACK_OF_FROZT___[FROZT]_b9f4c9"
+ },
+ {
+  "file": "mrg/326.mrg",
+  "sha256": "040f1e44e2bfea422c31aac75d1f5ce2fbee4dd3df01a9ce47f3dbd2ad0089f4",
+  "size": 5772,
+  "source": "dinedi.ru",
+  "title": "New Vladya2 Bezsmertie",
+  "author": "Vladya",
+  "uploader": "",
+  "date": "25.04.2009",
+  "page": "https://dinedi.ru/load/2-1-0-326",
+  "download": "https://dinedi.ru/load/0-0-0-326-20",
+  "description": "",
+  "found_in": [
+   "326__326_NewVladya2Bezsm.jar"
+  ],
+  "midlet": "Micro"
+ },
+ {
+  "file": "mrg/341.mrg",
+  "sha256": "acb7989215273d232a2cb66c84d7f808860bc330da1691eb5f93f5167929d218",
+  "size": 34693,
+  "source": "dinedi.ru",
+  "title": "MLP-by Tr!be (171)",
+  "author": "Tr!be",
+  "uploader": "",
+  "date": "19.06.2009",
+  "page": "https://dinedi.ru/load/2-1-0-341",
+  "download": "https://dinedi.ru/load/0-0-0-341-20",
+  "description": "",
+  "found_in": [
+   "341__341_34_Gravity_Defi.jar"
+  ],
+  "midlet": "Micro"
+ },
+ {
+  "file": "mrg/348.mrg",
+  "sha256": "1b022c01b11706f49a76aabdafe2b77e9152ee612cbc8f5b7c3feaea2dbf3a20",
+  "size": 11255,
+  "source": "dinedi.ru",
+  "title": "Somoha Def New Life",
+  "author": "Somoha Defied",
+  "uploader": "",
+  "date": "01.07.2009",
+  "page": "https://dinedi.ru/load/2-1-0-348",
+  "download": "https://dinedi.ru/load/0-0-0-348-20",
+  "description": "",
+  "found_in": [
+   "348__348_SomohaDefNewLif.jar"
+  ],
+  "midlet": "Somoha Def New Life"
+ },
+ {
+  "file": "mrg/350.mrg",
+  "sha256": "4dbf52c775d7b8dc6c22247c40f04dbe3b880448168da93b9d3ae1bfe61ea9bd",
+  "size": 10992,
+  "source": "dinedi.ru",
+  "title": "GD 5.1",
+  "author": "XXXXXX",
+  "uploader": "xxxxxx",
+  "date": "20.07.2009",
+  "page": "https://dinedi.ru/load/2-1-0-350",
+  "download": "https://dinedi.ru/load/0-0-0-350-20",
+  "description": "",
+  "found_in": [
+   "350__350_pro300.8.jar"
+  ],
+  "midlet": "pro300"
+ },
+ {
+  "file": "mrg/351.mrg",
+  "sha256": "6522a751ddc5e56bfb1c413c840c7b232ff89da46ac915fdf837b58c73f8c57a",
+  "size": 9040,
+  "source": "dinedi.ru",
+  "title": "Gravity defied ANK mod",
+  "author": "ANK",
+  "uploader": "Ank",
+  "date": "26.07.2009",
+  "page": "https://dinedi.ru/load/2-1-0-351",
+  "download": "https://dinedi.ru/load/0-0-0-351-20",
+  "description": "Это самая первая моя Gravity defied.В ней 13/13/13 трэков.",
+  "found_in": [
+   "351__351_Gravitidefied.jar"
+  ],
+  "midlet": "gravity defied"
+ },
+ {
+  "file": "mrg/360.mrg",
+  "sha256": "2353b61da0f2fe306e5b8468d4b5866713fdcad11c32fecb09a716df8443115f",
+  "size": 2490,
+  "source": "dinedi.ru",
+  "title": "GDEX beta test",
+  "author": "[Gun$lingeR]",
+  "uploader": "Darkscape",
+  "date": "10.08.2009",
+  "page": "https://dinedi.ru/load/2-1-0-360",
+  "download": "https://dinedi.ru/load/0-0-0-360-20",
+  "description": "Gravity Defied EX. Версия 1.9.6. \n Нововведения: \n 1. Новый скин байка \n 2. 13 новых треков \n 3. Добавлен пункт меню \"Мод\" (вроде репрайс) \n 4. Пара мелких изменений \n Скоро выйдет версия 2.0. Подробнее http://dinedi.ru/forum/6-631-1",
+  "found_in": [
+   "360__360_Grava_Dofa_EX.jar"
+  ],
+  "midlet": "Grava Dofa EX"
+ },
+ {
+  "file": "mrg/363.mrg",
+  "sha256": "9f5bd6e93273fdcffd005cd8880894df2eb481c6245f0841fa07806acc173d1a",
+  "size": 6088,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied-Super-MINI ANK mod",
+  "author": "ANK",
+  "uploader": "Ank",
+  "date": "12.08.2009",
+  "page": "https://dinedi.ru/load/2-1-0-363",
+  "download": "https://dinedi.ru/load/0-0-0-363-20",
+  "description": "Моя вторя версия GD со сложненькими треками.Конечно треков всего 15 но они достаточно сложные.",
+  "found_in": [
+   "363__363_Gravitidefied-M.jar"
+  ],
+  "midlet": "gd-M"
+ },
+ {
+  "file": "mrg/367.mrg",
+  "sha256": "7507d6536db5fab794593350426eaca314c3b48117621e2d07e1b1fa83472c21",
+  "size": 23029,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Hyper Cube 2",
+  "author": "Artiom",
+  "uploader": "",
+  "date": "17.08.2009",
+  "page": "https://dinedi.ru/load/2-1-0-367",
+  "download": "https://dinedi.ru/load/0-0-0-367-20",
+  "description": "",
+  "found_in": [
+   "367__367_HyperCube2103.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/371.mrg",
+  "sha256": "766520cc1fa5b9009f74d759592c0a7f693dc18d5b2860fd396a37686ba74f10",
+  "size": 222088,
+  "source": "dinedi.ru",
+  "title": "GD 1000 Tracks by Rodriguez",
+  "author": "Rodriguez",
+  "uploader": "Admin",
+  "date": "13.09.2009",
+  "page": "https://dinedi.ru/load/2-1-0-371",
+  "download": "https://dinedi.ru/load/0-0-0-371-20",
+  "description": "",
+  "found_in": [
+   "371__371_GDTEX_GD_1000_T.jar"
+  ],
+  "midlet": "GDTEX_GD_1000_Tracks_by_Rodriguez_(Rodriguez)_1252791624"
+ },
+ {
+  "file": "mrg/373.mrg",
+  "sha256": "57febf98ace787d81766a570d952b37335257d463e1847c9c1d7235ffeca8d76",
+  "size": 91538,
+  "source": "dinedi.ru",
+  "title": "GD-Bomzh by Polovets",
+  "author": "Ice-Man (Половець Ярослав)",
+  "uploader": "",
+  "date": "14.09.2009",
+  "page": "https://dinedi.ru/load/2-1-0-373",
+  "download": "https://dinedi.ru/load/0-0-0-373-20",
+  "description": "",
+  "found_in": [
+   "373__373_GD-BomzhbyPolov.jar"
+  ],
+  "midlet": "GD-Bomzh by Polovets"
+ },
+ {
+  "file": "mrg/375.mrg",
+  "sha256": "fcacbf1dc6533d524b7f5642f316efa285dc182e6016171559ec975d8a152278",
+  "size": 60252,
+  "source": "dinedi.ru",
+  "title": "Super gravity",
+  "author": "Ilya",
+  "uploader": "",
+  "date": "18.09.2009",
+  "page": "https://dinedi.ru/load/2-1-0-375",
+  "download": "https://dinedi.ru/load/0-0-0-375-20",
+  "description": "",
+  "found_in": [
+   "375__375_gravity---.jar"
+  ],
+  "midlet": "Gravity for ilya"
+ },
+ {
+  "file": "mrg/379.mrg",
+  "sha256": "11e49ad1a96dd5288aea7cfdbcfda63539861ebe4c9155a0334c158d6e804f87",
+  "size": 7693,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Lite Edition ver 1.1",
+  "author": "RomaK",
+  "uploader": "",
+  "date": "11.10.2009",
+  "page": "https://dinedi.ru/load/2-1-0-379",
+  "download": "https://dinedi.ru/load/0-0-0-379-20",
+  "description": "Очень клёвый мод, несложные уровни.",
+  "found_in": [
+   "379__379_GravityDefiedLi.jar"
+  ],
+  "midlet": "GDTEX_NewKrendel_13beeb"
+ },
+ {
+  "file": "mrg/382.mrg",
+  "sha256": "9c3ea2d4a554c946a6f121da40b84b6b7beabdf7c51d90014502a9787dfc04a1",
+  "size": 4828,
+  "source": "dinedi.ru",
+  "title": "Gravity_2009",
+  "author": "KrotoVDimaN",
+  "uploader": "KrotoVDimaN",
+  "date": "04.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-382",
+  "download": "https://dinedi.ru/load/0-0-0-382-20",
+  "description": "Самая новая гравити в которой вы катите на \n машине по горам и оврагам !!!!!!!!!!!!!!!!!!! \n Дата выпуска 27мая 2009года \n Автор: KrotoVDimaN \n КАЧАТЬ ВСЕМ !!!!!!!!!!!!!!!!!!!!!!!!!! \n Прохождение 100%",
+  "found_in": [
+   "382__382_Gravity_2009v1..jar"
+  ],
+  "midlet": "Gravity_2009 v1.0"
+ },
+ {
+  "file": "mrg/390.mrg",
+  "sha256": "1427c189d1c80ffa1041b5e17a66988e8dbe10a56e765c5297125f51753e4442",
+  "size": 1294,
+  "source": "dinedi.ru",
+  "title": "GRAVITY DEFIED-NARUTO EDITION",
+  "author": "SUBAKU ON GAARA",
+  "uploader": "",
+  "date": "05.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-390",
+  "download": "https://dinedi.ru/load/0-0-0-390-20",
+  "description": "",
+  "found_in": [
+   "390__390_grava1.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/392.mrg",
+  "sha256": "d68ce1b7297ff26a8e8e5b15584fe77ff3c10eb798675934c4a6f1cb4223feea",
+  "size": 22485,
+  "source": "dinedi.ru",
+  "title": "Gravity RollingWheels - 124 трека !!!",
+  "author": "KrotoVDimaN",
+  "uploader": "KrotoVDimaN",
+  "date": "06.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-392",
+  "download": "https://dinedi.ru/load/0-0-0-392-20",
+  "description": "Крутая ГРАВА. Содержит 124 НОВЫХ ТРЕКОВ ! ! ! \n Качественные МОТОЦИКЛЫ И ПЕРЕВОД. \n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! КАЧАТЬ ВСЕМ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+  "found_in": [
+   "392__392_GravityRollingW.jar"
+  ],
+  "midlet": "GravityRollingWheels (mod) v1.0"
+ },
+ {
+  "file": "mrg/393.mrg",
+  "sha256": "07e35a331d264168415276a35e3614393b8da712842ee31d61e9f99491a5e808",
+  "size": 7533,
+  "source": "dinedi.ru",
+  "title": "Gravity MedvedRulit(mod)",
+  "author": "- KrotoVDimaN",
+  "uploader": "KrotoVDimaN",
+  "date": "06.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-393",
+  "download": "https://dinedi.ru/load/0-0-0-393-20",
+  "description": "Видели медведя на велосепеде ??? \n В этой гравити я видел на мотоцикле !!! \n Ух ты !!!!!!!!!!!!!!!!!!!!!!!!! \n Качать всем >>>>>>>>>>>>>>>>>>> \n ----------------------------------------------------------------------------------------- \n В этой гравити: \n 1. Увеличена скорость \n 2. Чёрный трэк \n 3. Качественный перевод \n 4. Главный герой МЕДВЕД !!!!!! \n 5. И много чего НОВОГО !!!!!!!!! \n ---------------------------------------------------------------------------------------- \n Автор - KrotoVDimaN \n Благодарность - Кузнецов Роман \n Хабаров Иван \n ============================================================== \n 03.11.2009",
+  "found_in": [
+   "393__393_GravityMedvedRu.jar"
+  ],
+  "midlet": "GravityMedvedRulit>>>(mod) KrotoVDimaN"
+ },
+ {
+  "file": "mrg/398.mrg",
+  "sha256": "df21d530070d8c42105ba0317ce0a65515efec57b388c4b891658cf12736a16a",
+  "size": 6371,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied SEXXX by RoMZeS",
+  "author": "Масинев Роман (RoMZeS)",
+  "uploader": "",
+  "date": "08.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-398",
+  "download": "https://dinedi.ru/load/0-0-0-398-20",
+  "description": "Gravity Defied в эротичном стиле от RoMZeS.С голыми телками.",
+  "found_in": [
+   "398__398_Gravity_Defied_.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/400.mrg",
+  "sha256": "88baa704071c1945c1b23bb9c6de40e212804355694b14256ceeb448593f6813",
+  "size": 3173,
+  "source": "dinedi.ru",
+  "title": "GD Smales by RoMZeS",
+  "author": "Масинев Роман (RoMZeS)",
+  "uploader": "RoMZeS",
+  "date": "13.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-400",
+  "download": "https://dinedi.ru/load/0-0-0-400-20",
+  "description": "Gravity Defied cо смайликами:-) от RoMZeS`а.Вставлена фоновая картинка со смайликами,название уровней смайликами и.т.п.",
+  "found_in": [
+   "400__400_Gravity_Defiedb.jar"
+  ],
+  "midlet": "GD_bestwap"
+ },
+ {
+  "file": "mrg/402.mrg",
+  "sha256": "9903d5189d340701b70586af9ee090b79fcdd7a777b3932db09042631815b1ce",
+  "size": 1935,
+  "source": "dinedi.ru",
+  "title": "GD MOD  для малышей",
+  "author": "hom152",
+  "uploader": "",
+  "date": "17.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-402",
+  "download": "https://dinedi.ru/load/0-0-0-402-20",
+  "description": "",
+  "found_in": [
+   "402__402_GDTEX_GD_dlya_m.jar"
+  ],
+  "midlet": "GDTEX_GD_dlya_malishey_1_chast_(hom152)_1258458183"
+ },
+ {
+  "file": "mrg/405.mrg",
+  "sha256": "6d9fecca0ba79a3820f8605be7bf90841691bbdbfbc7814e6f117ccb3b3e57d2",
+  "size": 7189,
+  "source": "dinedi.ru",
+  "title": "Gravity Death Race",
+  "author": "RAZER",
+  "uploader": "RAZER",
+  "date": "20.11.2009",
+  "page": "https://dinedi.ru/load/2-1-0-405",
+  "download": "https://dinedi.ru/load/0-0-0-405-20",
+  "description": "Гравити смертельные гонки,первая версия и часть, \n Погрузитесь в мир смертельных гонок,только сначало доважите,что вы настоящий гонщик! \n Не слишком сложная все треки были пройдены мной спокойно. \n Не судите строго пожалуйста я новичек,это только мой второй мод для гравити)))",
+  "found_in": [
+   "405__405_GDDR.jar"
+  ],
+  "midlet": "RAZER"
+ },
+ {
+  "file": "mrg/407.mrg",
+  "sha256": "78a7a1127b70efa85ba10aff310ce8bbf2efbda909605b7677d6e143089b033f",
+  "size": 8054,
+  "source": "dinedi.ru",
+  "title": "GD DOKER EDITION",
+  "author": "Doker1996",
+  "uploader": "",
+  "date": "07.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-407",
+  "download": "https://dinedi.ru/load/0-0-0-407-20",
+  "description": "Грава создана мною в честь сайта gravitudefied.wen.ru",
+  "found_in": [
+   "407__407_GDTRDOKEREDITIO.jar"
+  ],
+  "midlet": "GD DOKER EDITION"
+ },
+ {
+  "file": "mrg/408.mrg",
+  "sha256": "78369bb647423126f9bc00f9b584159c8ba3093836a36c5759224e930f75b135",
+  "size": 4852,
+  "source": "dinedi.ru",
+  "title": "GD TTAPKTP",
+  "author": "Латыш Олег",
+  "uploader": "oleglatysh",
+  "date": "13.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-408",
+  "download": "https://dinedi.ru/load/0-0-0-408-20",
+  "description": "",
+  "found_in": [
+   "408__408_007.jar"
+  ],
+  "midlet": "GD TTAPKYP"
+ },
+ {
+  "file": "mrg/410.mrg",
+  "sha256": "952bbd90219e71519e45da672d89dd7dbb7a011a7c9a44fef6bd7cff50342045",
+  "size": 208763,
+  "source": "dinedi.ru",
+  "title": "Gravity Defeat by Dambamer",
+  "author": "Dambamer",
+  "uploader": "",
+  "date": "13.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-410",
+  "download": "https://dinedi.ru/load/0-0-0-410-20",
+  "description": "",
+  "found_in": [
+   "410__410_Gravity_Defied_.jar"
+  ],
+  "midlet": "Gravity Defied by Dambamer"
+ },
+ {
+  "file": "mrg/411.mrg",
+  "sha256": "b1d0a356dc4da98e93001c4238ef8ef3e763755ade3c49de990edb25c0c86b37",
+  "size": 2824,
+  "source": "dinedi.ru",
+  "title": "GD gonka",
+  "author": "RomaK",
+  "uploader": "",
+  "date": "13.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-411",
+  "download": "https://dinedi.ru/load/0-0-0-411-20",
+  "description": "",
+  "found_in": [
+   "411__411_GDgonka.jar"
+  ],
+  "midlet": "pro300"
+ },
+ {
+  "file": "mrg/412.mrg",
+  "sha256": "4631222cf8491ee09c7ae2693739240c394c0eac1cab68607473ad083d1eec0f",
+  "size": 6456,
+  "source": "dinedi.ru",
+  "title": "Somoha RMX 3",
+  "author": "Somoha Defied (Овчинников Тимофей)",
+  "uploader": "",
+  "date": "14.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-412",
+  "download": "https://dinedi.ru/load/0-0-0-412-20",
+  "description": "",
+  "found_in": [
+   "412__412_SomohaRMX3.jar"
+  ],
+  "midlet": "Somoha RMX 3"
+ },
+ {
+  "file": "mrg/413.mrg",
+  "sha256": "1721f6b810a26aea96ce0d0f37bfb81f22a857ac2cc5ed9ab6854884120e3434",
+  "size": 4627,
+  "source": "dinedi.ru",
+  "title": "Somoha Def Pila (Saw)",
+  "author": "Somoha Defied (Овчинников Тимофей)",
+  "uploader": "",
+  "date": "14.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-413",
+  "download": "https://dinedi.ru/load/0-0-0-413-20",
+  "description": "",
+  "found_in": [
+   "413__413_SomohaDefPila.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/414.mrg",
+  "sha256": "615b4d1de8591cff19f05ac2fb0d701e4c34cc7e3b550276f2f51413d309966b",
+  "size": 4398,
+  "source": "dinedi.ru",
+  "title": "Somoha Def icq",
+  "author": "Somoha Defied (Тимофей ОвчинникоВ)",
+  "uploader": "",
+  "date": "14.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-414",
+  "download": "https://dinedi.ru/load/0-0-0-414-20",
+  "description": "",
+  "found_in": [
+   "414__414_SomohaDeficq.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/415.mrg",
+  "sha256": "f4ac230ee823bb6edd8046d29997a81aba337bae0cf4f96f4c74b8c40e9d5011",
+  "size": 12868,
+  "source": "dinedi.ru",
+  "title": "Somoha Def 5.0 beta",
+  "author": "Somoha Defied (Тимофей Овчинников)",
+  "uploader": "",
+  "date": "14.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-415",
+  "download": "https://dinedi.ru/load/0-0-0-415-20",
+  "description": "",
+  "found_in": [
+   "415__415_SOMOHA-5.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/416.mrg",
+  "sha256": "8b63c9769f9f94c45d29ae606579f008ae5a76ccd9b0bd00787e3465274605f4",
+  "size": 6093,
+  "source": "dinedi.ru",
+  "title": "Somoha RemiX 2",
+  "author": "Somoha Defied (Тимофей Овчинников)",
+  "uploader": "",
+  "date": "14.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-416",
+  "download": "https://dinedi.ru/load/0-0-0-416-20",
+  "description": "",
+  "found_in": [
+   "416__416_GD-SOMOHAREMIX2.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/417.mrg",
+  "sha256": "21af3eb283d5f59604674ad8b14784399db6ae65c1f9704c72e03ad56277e791",
+  "size": 1549,
+  "source": "dinedi.ru",
+  "title": "GD by RomaK 15 levels",
+  "author": "RomaK",
+  "uploader": "RomaK",
+  "date": "15.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-417",
+  "download": "https://dinedi.ru/load/0-0-0-417-20",
+  "description": "",
+  "found_in": [
+   "417__417_Gravitydefiedby.jar"
+  ],
+  "midlet": "GravityFun"
+ },
+ {
+  "file": "mrg/418.mrg",
+  "sha256": "b6595582c8a034b16410df2da83893534fa3677086bd184160a8623987883d4d",
+  "size": 1032,
+  "source": "dinedi.ru",
+  "title": "GD by ROMA K.",
+  "author": "RomaK",
+  "uploader": "RomaK",
+  "date": "15.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-418",
+  "download": "https://dinedi.ru/load/0-0-0-418-20",
+  "description": "",
+  "found_in": [
+   "418__418_GDbyRomaK.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/419.mrg",
+  "sha256": "d6394cb14e3294e66406a3de92c949196e286deaba3887f4ce2eff47761c4b34",
+  "size": 1519,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied 9 tracks",
+  "author": "RomaK",
+  "uploader": "RomaK",
+  "date": "15.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-419",
+  "download": "https://dinedi.ru/load/0-0-0-419-20",
+  "description": "",
+  "found_in": [
+   "419__419_Gravity_defied9.jar"
+  ],
+  "midlet": "Gravity defied JUMP!!!"
+ },
+ {
+  "file": "mrg/421.mrg",
+  "sha256": "1d7f6c86262e452c1e7b85ff8248bb287f77b31badd431e8ef91c715f8fedf7c",
+  "size": 3213,
+  "source": "dinedi.ru",
+  "title": "GD Easy Edition",
+  "author": "RomaK",
+  "uploader": "RomaK",
+  "date": "17.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-421",
+  "download": "https://dinedi.ru/load/0-0-0-421-20",
+  "description": "",
+  "found_in": [
+   "421__421_Gravity_Easy.jar"
+  ],
+  "midlet": "Gravity Fishbone"
+ },
+ {
+  "file": "mrg/424.mrg",
+  "sha256": "86dcf53d832f6281b0e129f3cce6e6b7b45bf0430d8e54fc50df7bfc3835bf35",
+  "size": 25241,
+  "source": "dinedi.ru",
+  "title": "Yalstyle Gravity Defied Demo",
+  "author": "Yalskilla",
+  "uploader": "Yalskilla",
+  "date": "20.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-424",
+  "download": "https://dinedi.ru/load/0-0-0-424-20",
+  "description": "",
+  "found_in": [
+   "424__424_YSGD.jar"
+  ],
+  "midlet": "Gravity Defied Yalstyle Edition 2.0"
+ },
+ {
+  "file": "mrg/430.mrg",
+  "sha256": "00cecb810ac4b11b810feb63d99c53de375f9f0ecb8ff0c26a7ab508589d451b",
+  "size": 7331,
+  "source": "dinedi.ru",
+  "title": "GD3 (Professional Edition)",
+  "author": "GoloVareZ",
+  "uploader": "",
+  "date": "23.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-430",
+  "download": "https://dinedi.ru/load/0-0-0-430-20",
+  "description": "Новая модификация игры GDTR 3.",
+  "found_in": [
+   "430__430_GD_3_PE.jar"
+  ],
+  "midlet": "Gravity Defied 3 Professional Edition"
+ },
+ {
+  "file": "mrg/434.mrg",
+  "sha256": "7df606603e1568ad7607a3ba509812499a46e67fb3c1eab5e6cfb9715c4557e3",
+  "size": 21742,
+  "source": "dinedi.ru",
+  "title": "GD DOKER EDITION 3x",
+  "author": "Doker1996",
+  "uploader": "Doker1996",
+  "date": "30.12.2009",
+  "page": "https://dinedi.ru/load/2-1-0-434",
+  "download": "https://dinedi.ru/load/0-0-0-434-20",
+  "description": "Третья часть моей игры в честь сайта http://gravitudefied.wen.ru/",
+  "found_in": [
+   "434__434_Gravity_Defied_.jar"
+  ],
+  "midlet": "GD DOKER EDITION 3x"
+ },
+ {
+  "file": "mrg/435.mrg",
+  "sha256": "8201ffd66a3f28f30db537dd1cff839a2bb9473d34389898b4a474e112c53e19",
+  "size": 5516,
+  "source": "dinedi.ru",
+  "title": "Новогодняя Gravity Defied",
+  "author": "Darkgrava",
+  "uploader": "Darkgrava",
+  "date": "01.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-435",
+  "download": "https://dinedi.ru/load/0-0-0-435-20",
+  "description": "Новогодняя Gravity defied. Эта Gravity defied была создана перед Новым Годом и выложена в сеть с 2009 по 2010 год. А так это стандартная Gravity defied, в которой просто немного изменено параметров. Переделаны скины( Дед Мороз на радужном мотике), созданы трассы. Вот в принципе и всё. Всех скачавших прошу отписаться здесь.",
+  "found_in": [
+   "435__435__GravityDefied.jar"
+  ],
+  "midlet": "Novogodniaia GravityDefied"
+ },
+ {
+  "file": "mrg/436.mrg",
+  "sha256": "6d0c1d6d285dc9902ce5c2e72c0bbcc8d06baf48c4b55b0fdad15fa24cc1489b",
+  "size": 2982,
+  "source": "dinedi.ru",
+  "title": "GD by TESTAMENT",
+  "author": "Я",
+  "uploader": "testament25",
+  "date": "01.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-436",
+  "download": "https://dinedi.ru/load/0-0-0-436-20",
+  "description": "описываю трассы (это главная задумка каждой трассы, так или иначе самое сложное в ней): \n 1.1 - прыгание по блокам, подобным треугольникам \n 1.2 - прыгание по блокам, подобным квадратам \n 1.3 - попробуй пройди финиш \n 1.4 - учись приземляться \n 1.5 - треугольные блоки, вариант 2 \n 1.6 - \"пока нервы не сдали\" \n 1.7 - попробуй-ка начни (старт оч сложный) \n 1.8 - вспоминаем трассу 150%, но на 100сс (да да, нагло спер) \n 1.9 - rewop (power, не менее известная трасса. rewop т.к. вывернута наизнанку. целым остался только финиш) \n 2.1 - прыжок с малой плоскости на приличное расстояние (а также пропуск, на сотке ее не пройти) \n 2.2 - где-то то найдется место где разобьешься \n 2.3 - ступеньки (классика!))))) \n 2.4 - спокойствие и терпение................. \n 3.1 - хрен поймешь где приземляться \n 3.2 - полный крындец. (сам не представляю как долго ее придется проходить) \n всего 15 трасс (9/4/2)",
+  "found_in": [
+   "436__436_GDbyTES_1.2.jar"
+  ],
+  "midlet": "GD by TESTAMENT v.1.2"
+ },
+ {
+  "file": "mrg/437.mrg",
+  "sha256": "5fe447df383501b4cdbfc99139b19a8438c3f82edcb1c6b4887db563d1a8dd94",
+  "size": 9528,
+  "source": "dinedi.ru",
+  "title": "GD General Mod",
+  "author": "Mishany,Andriy Rudyk,wariker...",
+  "uploader": "Admin",
+  "date": "02.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-437",
+  "download": "https://dinedi.ru/load/0-0-0-437-20",
+  "description": "",
+  "found_in": [
+   "437__437_GD_General_Mod.jar"
+  ],
+  "midlet": "GD General mod"
+ },
+ {
+  "file": "mrg/438.mrg",
+  "sha256": "af5886717650e5b96bc35a869a42f4a5e1cd0cace62778aab6eaa4837f37486c",
+  "size": 15717,
+  "source": "dinedi.ru",
+  "title": "GD 100Tracks by Mishany",
+  "author": "Mishany",
+  "uploader": "mishany",
+  "date": "02.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-438",
+  "download": "https://dinedi.ru/load/0-0-0-438-20",
+  "description": "Мод где 100 прикольных треков делал я сам! походу прикольно получилось)) Много моих модов можно скачать \nздесь",
+  "found_in": [
+   "438__438_100.jar"
+  ],
+  "midlet": "GD 100"
+ },
+ {
+  "file": "mrg/442.mrg",
+  "sha256": "cc166df8ec709eb5b42a9e248d968a1d2b9a25bb454244de6bd69022f4c6f1bd",
+  "size": 8044,
+  "source": "dinedi.ru",
+  "title": "GravityDEFIED-Kitay",
+  "author": "Вася Матико -==MATIKO Bas==-",
+  "uploader": "",
+  "date": "06.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-442",
+  "download": "https://dinedi.ru/load/0-0-0-442-20",
+  "description": "30 Уровней----------------но они класные!!!",
+  "found_in": [
+   "442__442_kitay.jar"
+  ],
+  "midlet": "Gravity Defied -Po Kitayski"
+ },
+ {
+  "file": "mrg/443.mrg",
+  "sha256": "9b6e548451d69d23c0314051b3ae9255768bbad999384cc4d1d0264420186739",
+  "size": 4497,
+  "source": "dinedi.ru",
+  "title": "GD-Planet",
+  "author": "Вася Матико -==MATIKO Bas==-",
+  "uploader": "",
+  "date": "06.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-443",
+  "download": "https://dinedi.ru/load/0-0-0-443-20",
+  "description": "30-LEVELS",
+  "found_in": [
+   "443__443_GD-Planet.jar"
+  ],
+  "midlet": "GD-Planet"
+ },
+ {
+  "file": "mrg/445.mrg",
+  "sha256": "20e5d2d5da0f28f475f52e6899028027a77ff40b4d8011f7bc6d6fae825cb33f",
+  "size": 1338,
+  "source": "dinedi.ru",
+  "title": "FIFA Defied",
+  "author": "-===MATIKO Bas==- & TURYANIN",
+  "uploader": "MatikoBas",
+  "date": "07.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-445",
+  "download": "https://dinedi.ru/load/0-0-0-445-20",
+  "description": "15-УРОВНЕЙ",
+  "found_in": [
+   "445__445_GD-FIFA_240_320.jar"
+  ],
+  "midlet": "FIFA Defied"
+ },
+ {
+  "file": "mrg/448.mrg",
+  "sha256": "f89780fb71fb2b86ef8789252e8b3ab9a03870ebd6a507e5cf53d98bb302acc4",
+  "size": 4762,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied-18 Tracks для НАЧИНАЮЩИХ",
+  "author": "Вася Матико -==MATIKO Bas==-",
+  "uploader": "MatikoBas",
+  "date": "09.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-448",
+  "download": "https://dinedi.ru/load/0-0-0-448-20",
+  "description": "www.vasya96grava.ucoz.ru - етот сайт ещё недоработан!!!!!",
+  "found_in": [
+   "448__448_GD-18_Tracks_v..jar"
+  ],
+  "midlet": "GD-18 Tracks v.2.0"
+ },
+ {
+  "file": "mrg/449.mrg",
+  "sha256": "4885c966dd8689d03e97fcb0ff24e5c42fd741a1804fb804bd069689bb50b2b3",
+  "size": 13399,
+  "source": "dinedi.ru",
+  "title": "GD-Super EDITION",
+  "author": "MATIKO Bas",
+  "uploader": "MatikoBas",
+  "date": "12.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-449",
+  "download": "https://dinedi.ru/load/0-0-0-449-20",
+  "description": "",
+  "found_in": [
+   "449__449_GD-Super_EDITIO.jar"
+  ],
+  "midlet": "GD-Super EDITION"
+ },
+ {
+  "file": "mrg/450.mrg",
+  "sha256": "1b65dc8d0aad66297eaa2c96ea04b0c316501d4b68aeb44000641e323fd25414",
+  "size": 9417,
+  "source": "dinedi.ru",
+  "title": "GD ВОСТАНИЕ МАШИН",
+  "author": "Латыш Олег",
+  "uploader": "",
+  "date": "15.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-450",
+  "download": "https://dinedi.ru/load/0-0-0-450-20",
+  "description": "скин машина трасс 10\\10\\10 все трассы хорошо проработаны и все проходимы но трудные",
+  "found_in": [
+   "450__450_122.jar"
+  ],
+  "midlet": "GDM"
+ },
+ {
+  "file": "mrg/451.mrg",
+  "sha256": "42e54ff45c65d42ad0381b8c4afaeed9de501bf8a5b81efa3add111798631054",
+  "size": 5931,
+  "source": "dinedi.ru",
+  "title": "GD-100%",
+  "author": "MATIKO Bas",
+  "uploader": "MatikoBas",
+  "date": "19.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-451",
+  "download": "https://dinedi.ru/load/0-0-0-451-20",
+  "description": "",
+  "found_in": [
+   "451__451_Gravity_Defied-.jar"
+  ],
+  "midlet": "Gravity Defied-100% by MATIKO Bas"
+ },
+ {
+  "file": "mrg/452.mrg",
+  "sha256": "6a7235bb55b037976a4c763b722326b20e89fc2dc7ae479f9cd12ccaef049071",
+  "size": 12424,
+  "source": "dinedi.ru",
+  "title": "GD-Fuck You",
+  "author": "MATIKO Bas , BlackONE ,Three-M",
+  "uploader": "MatikoBas",
+  "date": "19.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-452",
+  "download": "https://dinedi.ru/load/0-0-0-452-20",
+  "description": "",
+  "found_in": [
+   "452__452_GD-Fuck_You.jar"
+  ],
+  "midlet": "GD-Fuck You"
+ },
+ {
+  "file": "mrg/453.mrg",
+  "sha256": "9c9b4503d730e9f877049594ebd383c13ba496f1c02e87c37adfbb3d3585a5f3",
+  "size": 6312,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied klass",
+  "author": "Ковач Василь",
+  "uploader": "",
+  "date": "20.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-453",
+  "download": "https://dinedi.ru/load/0-0-0-453-20",
+  "description": "классссссссссссс",
+  "found_in": [
+   "453__453_Gravity_Defied_.jar"
+  ],
+  "midlet": "GD klass "
+ },
+ {
+  "file": "mrg/457.mrg",
+  "sha256": "f90997d65f5620c1b1a02e5caea308a59280fc43c48fb442054c02701e02ee22",
+  "size": 6312,
+  "source": "dinedi.ru",
+  "title": "GD-Klass",
+  "author": "KOVACH",
+  "uploader": "MatikoBas",
+  "date": "21.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-457",
+  "download": "https://dinedi.ru/load/0-0-0-457-20",
+  "description": "",
+  "found_in": [
+   "457__457_Gravity_klass.jar"
+  ],
+  "midlet": "GD klass "
+ },
+ {
+  "file": "mrg/459.mrg",
+  "sha256": "6c4ba0952c5e3aaa54ac7bd627d2ad64b922d781571e3dda13381e153b1c8b6c",
+  "size": 816,
+  "source": "dinedi.ru",
+  "title": "GD-Kovach",
+  "author": "kovachvasya14",
+  "uploader": "kovachvasya14",
+  "date": "30.01.2010",
+  "page": "https://dinedi.ru/load/2-1-0-459",
+  "download": "https://dinedi.ru/load/0-0-0-459-20",
+  "description": "",
+  "found_in": [
+   "459__459_GD-Kovach.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/462.mrg",
+  "sha256": "060b2d54aff81333ecf2381adaa73fc9443808abda279a60ad7169923f40400b",
+  "size": 2546,
+  "source": "dinedi.ru",
+  "title": "GD-MAG........",
+  "author": "ковач",
+  "uploader": "kovachvasya14",
+  "date": "06.02.2010",
+  "page": "https://dinedi.ru/load/2-1-0-462",
+  "download": "https://dinedi.ru/load/0-0-0-462-20",
+  "description": "Прикольная грава уровні не сложні \"заценіть\"",
+  "found_in": [
+   "462__462_Gravity_MAG.jar"
+  ],
+  "midlet": "GD klass "
+ },
+ {
+  "file": "mrg/463.mrg",
+  "sha256": "cb5afa2b8d5055af6e146276ef464e8146143394970e57a7c50fd21578bc1985",
+  "size": 6063,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied 2",
+  "author": "Gold",
+  "uploader": "",
+  "date": "14.02.2010",
+  "page": "https://dinedi.ru/load/2-1-0-463",
+  "download": "https://dinedi.ru/load/0-0-0-463-20",
+  "description": "Не особо сложная гравити.",
+  "found_in": [
+   "463__463_GD_v.2.jar"
+  ],
+  "midlet": "Gravity Defied CRAZY JUMP"
+ },
+ {
+  "file": "mrg/464.mrg",
+  "sha256": "676d54c313d0e4a76d62d35475d29bf6b0f8e3f116f8c1fcd5bb7a2e11ff0cdc",
+  "size": 8617,
+  "source": "dinedi.ru",
+  "title": "Gravity Defieded By_RomaН4iG  ^__^ ^__^",
+  "author": "RomaН4iG",
+  "uploader": "",
+  "date": "17.02.2010",
+  "page": "https://dinedi.ru/load/2-1-0-464",
+  "download": "https://dinedi.ru/load/0-0-0-464-20",
+  "description": "Моя гравити с новыми треками.",
+  "found_in": [
+   "464__464_Gravity_Defiede.jar"
+  ],
+  "midlet": "GravityDefied"
+ },
+ {
+  "file": "mrg/469.mrg",
+  "sha256": "68391507cb2e82397bc90eb017fab1c146009b6064d73e472a813a2095e3b752",
+  "size": 5930,
+  "source": "dinedi.ru",
+  "title": "gravity defied by ak47",
+  "author": "ak47",
+  "uploader": "",
+  "date": "05.03.2010",
+  "page": "https://dinedi.ru/load/2-1-0-469",
+  "download": "https://dinedi.ru/load/0-0-0-469-20",
+  "description": "это мой первый мод для gravity defied. \n Непроходимых участков нет (сам три раза свой мод проходил) \n Скачайте и оцените.",
+  "found_in": [
+   "469__469_gd_by_ak47.jar"
+  ],
+  "midlet": "GravityDefied Premiere 1966 Tracks"
+ },
+ {
+  "file": "mrg/471.mrg",
+  "sha256": "9bc73b17e3356dc957a00c5ed486cda322551fc9be42186fb580a9bc59ef5e8d",
+  "size": 9979,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied by Lite - First Edition",
+  "author": "Lite",
+  "uploader": "Lite",
+  "date": "29.03.2010",
+  "page": "https://dinedi.ru/load/2-1-0-471",
+  "download": "https://dinedi.ru/load/0-0-0-471-20",
+  "description": "",
+  "found_in": [
+   "471__471_Gravity_Defied_.jar"
+  ],
+  "midlet": "Gravity Defied by Lite - First Edition"
+ },
+ {
+  "file": "mrg/472.mrg",
+  "sha256": "f4ba0af8f5d76e66251baa4e129036070e42cc80b4f81e0a6e84a8f7cb93b3d5",
+  "size": 9534,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied by Lite - Second Edition",
+  "author": "Lite",
+  "uploader": "Lite",
+  "date": "29.03.2010",
+  "page": "https://dinedi.ru/load/2-1-0-472",
+  "download": "https://dinedi.ru/load/0-0-0-472-20",
+  "description": "",
+  "found_in": [
+   "472__472_Gravity_Defied_.jar"
+  ],
+  "midlet": "Gravity Defied by Lite - Second Edition"
+ },
+ {
+  "file": "mrg/473.mrg",
+  "sha256": "5fcd8af0484c223042f9db5987f3433b1a62c4ade0bb24b1d48cfff1c908aa33",
+  "size": 37081,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied by Lite - Third Edition",
+  "author": "Lite",
+  "uploader": "Lite",
+  "date": "29.03.2010",
+  "page": "https://dinedi.ru/load/2-1-0-473",
+  "download": "https://dinedi.ru/load/0-0-0-473-20",
+  "description": "",
+  "found_in": [
+   "473__473_Gravity_Defied_.jar"
+  ],
+  "midlet": "Gravity Defied by Lite - Third Edition"
+ },
+ {
+  "file": "mrg/474.mrg",
+  "sha256": "634f793c2d15f5d884694a82269103aaa4fd41f3866a50fa1e77bea94dae0bd4",
+  "size": 2954,
+  "source": "dinedi.ru",
+  "title": "GDBF Subaru 1.0",
+  "author": "Fantomazz",
+  "uploader": "forum40",
+  "date": "31.03.2010",
+  "page": "https://dinedi.ru/load/2-1-0-474",
+  "download": "https://dinedi.ru/load/0-0-0-474-20",
+  "description": "GDBF Subaru 1.0-мод, который был сделан после долго перерыва мной, Fantomazzom. Уровни:10/5/1))Постарался сделать людям добро))",
+  "found_in": [
+   "474__474_GBDF_Subaru_1.0.jar"
+  ],
+  "midlet": "GDBF Subaru 1.0"
+ },
+ {
+  "file": "mrg/477.mrg",
+  "sha256": "24e721bf4d55653db7e7c0c43b874b464dd25c2767b0d661d910ed8a50bcab0d",
+  "size": 12057,
+  "source": "dinedi.ru",
+  "title": "GD - Night",
+  "author": "MatikoBas",
+  "uploader": "MatikoBas",
+  "date": "06.04.2010",
+  "page": "https://dinedi.ru/load/2-1-0-477",
+  "download": "https://dinedi.ru/load/0-0-0-477-20",
+  "description": "Изменен цвет трека и фона, чуствуешь себя как вечером.",
+  "found_in": [
+   "477__477_GD-Night.jar"
+  ],
+  "midlet": "GD-Night"
+ },
+ {
+  "file": "mrg/478.mrg",
+  "sha256": "b80254d1f3876592b6e56165e00c34ddbd61d16ff47530591c44d9c002ee6c12",
+  "size": 6781,
+  "source": "dinedi.ru",
+  "title": "GD - MatikoBas vs Codebrew Software",
+  "author": "MatikoBas",
+  "uploader": "MatikoBas",
+  "date": "06.04.2010",
+  "page": "https://dinedi.ru/load/2-1-0-478",
+  "download": "https://dinedi.ru/load/0-0-0-478-20",
+  "description": "MatikoBas vs Codebrew Software",
+  "found_in": [
+   "478__478_GD-MatikoBas_vs.jar"
+  ],
+  "midlet": "GD-MatikoBas vs Codebrew Software"
+ },
+ {
+  "file": "mrg/480.mrg",
+  "sha256": "944ba7c8d2c2d363d542836dcd97913835b8da0548f1a1044aa1b74cf9d71207",
+  "size": 5488,
+  "source": "dinedi.ru",
+  "title": "GravityDefied part.2",
+  "author": "Antoz",
+  "uploader": "USSR",
+  "date": "09.04.2010",
+  "page": "https://dinedi.ru/load/2-1-0-480",
+  "download": "https://dinedi.ru/load/0-0-0-480-20",
+  "description": "Название мода: GravityDefied part.2 \n Автор: Antoz \n Треков: [5/10/10]",
+  "found_in": [
+   "480__480_pt2.jar"
+  ],
+  "midlet": "GDbyAntoz.p.2"
+ },
+ {
+  "file": "mrg/481.mrg",
+  "sha256": "601c65ec9878229e4d5360b146f0d4dc33ba6b54bfeccd5053e365fc220b5060",
+  "size": 10092,
+  "source": "dinedi.ru",
+  "title": "GravityDefied part.1",
+  "author": "Antoz",
+  "uploader": "USSR",
+  "date": "09.04.2010",
+  "page": "https://dinedi.ru/load/2-1-0-481",
+  "download": "https://dinedi.ru/load/0-0-0-481-20",
+  "description": "Трассы: 5/10/10 \n Автор: Antoz",
+  "found_in": [
+   "481__481_part1.jar"
+  ],
+  "midlet": "GD by Antoz 10"
+ },
+ {
+  "file": "mrg/497.mrg",
+  "sha256": "f868ba9b99abb9e7b65ad3fb0f6fdb765991abd67120df1959230b852e29c9b5",
+  "size": 17140,
+  "source": "dinedi.ru",
+  "title": "Scary Grava",
+  "author": "NoFeAR",
+  "uploader": "USSR",
+  "date": "08.05.2010",
+  "page": "https://dinedi.ru/load/2-1-0-497",
+  "download": "https://dinedi.ru/load/0-0-0-497-20",
+  "description": "Автор: NoFeAR \n Уровни: 23/19/19",
+  "found_in": [
+   "497__497_ScaryGrava.jar"
+  ],
+  "midlet": "Scary Grava"
+ },
+ {
+  "file": "mrg/498.mrg",
+  "sha256": "bf2843321e7bc249298a420b7e78f7dffb3a5dfbc3f7203881cc92e68b312942",
+  "size": 16862,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Dubfire",
+  "author": "CroSSFire",
+  "uploader": "USSR",
+  "date": "08.05.2010",
+  "page": "https://dinedi.ru/load/2-1-0-498",
+  "download": "https://dinedi.ru/load/0-0-0-498-20",
+  "description": "Автор: CroSSFire \n Уровни: 12/12/12",
+  "found_in": [
+   "498__498_114_gd-dubfire.jar"
+  ],
+  "midlet": "Gravity Defied Dubfire"
+ },
+ {
+  "file": "mrg/499.mrg",
+  "sha256": "a7e2db15954d285f9bfa1249b184cfe8bba164001170a074c00dd3e36c932084",
+  "size": 9641,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied Nokia Battle",
+  "author": "men43",
+  "uploader": "USSR",
+  "date": "08.05.2010",
+  "page": "https://dinedi.ru/load/2-1-0-499",
+  "download": "https://dinedi.ru/load/0-0-0-499-20",
+  "description": "Автор: men43 \n Уровни: 26/28/27",
+  "found_in": [
+   "499__499_GravityDefiedNo.jar"
+  ],
+  "midlet": "Gravity Defied Men43 GOLD EDITION"
+ },
+ {
+  "file": "mrg/501.mrg",
+  "sha256": "57cb207ff18a62bce2ee2ea431097071e88a0a9ae3daf04e9af2e707b8ecb33d",
+  "size": 10760,
+  "source": "dinedi.ru",
+  "title": "GDMania: Revolution",
+  "author": "Neber",
+  "uploader": "ZURG",
+  "date": "16.05.2010",
+  "page": "https://dinedi.ru/load/2-1-0-501",
+  "download": "https://dinedi.ru/load/0-0-0-501-20",
+  "description": "GDMania: Revolution (godmod) это игра которую хочется проходить! И ее можно пройти! \n Качаем, комментируем, мне очень важно ваше мнение! \n Гравити моя просто тут регался под другим ником. \n Кому понравилась ставим рейтинг =) \n Считаю мод не удался http://www.dinedi.ru/load/0-0-0-501-13 - это хороший мод.",
+  "found_in": [
+   "501__501_GDMania_Revolut.jar"
+  ],
+  "midlet": "Micro"
+ },
+ {
+  "file": "mrg/502.mrg",
+  "sha256": "ff6d2d29827431bcaf24fca073524b5c3dee4fd5df14be660a925137c0368eab",
+  "size": 19080,
+  "source": "dinedi.ru",
+  "title": "GD Mania: Pro",
+  "author": "Neber",
+  "uploader": "ZURG",
+  "date": "21.05.2010",
+  "page": "https://dinedi.ru/load/2-1-0-502",
+  "download": "https://dinedi.ru/load/0-0-0-502-20",
+  "description": "Количество треков: \n 30/40/50 \n Отличная, проходимая гравити! \n Думаю вам понравится. \n Кто скачал комментируем, мне очень важно вше мнение. \n Если вы обнаружили баг, либо непроходимую трассу напишите об этом здесь. \n Этот мод в 100 раз лучше предыдущего, и он без год мода. Я учел все ошибки которые совершил в GDMania: Revolution и сделал совершенно другой мод, в который интересно играть! Качайте, играйте оценивайте! Приятной вам игры!",
+  "found_in": [
+   "502__502_GD_Mania_PRO.jar"
+  ],
+  "midlet": "GravityDefied Rus"
+ },
+ {
+  "file": "mrg/505.mrg",
+  "sha256": "9473fb5ebf5991845cf3d8b50194a4146cc8193dc571668e92ed725a4dd72b41",
+  "size": 14150,
+  "source": "dinedi.ru",
+  "title": "GDMania: PRO 2.1",
+  "author": "Neber",
+  "uploader": "ZURG",
+  "date": "03.06.2010",
+  "page": "https://dinedi.ru/load/2-1-0-505",
+  "download": "https://dinedi.ru/load/0-0-0-505-20",
+  "description": "GDMania: PRO 2.1 третий мод из серии GDMania \n С новым дизайном и треками. \nТреки: 20/30/40\nОбновления:\n2.1\n - \nбыл исправлен баг с треком 0.2 (Старт с финишом перепутались)\n Приятной вам игры!",
+  "found_in": [
+   "505__505_GD_Mania_PRO_2..jar"
+  ],
+  "midlet": "GravityDefied Rus"
+ },
+ {
+  "file": "mrg/506.mrg",
+  "sha256": "4c387a35053c46af9755c18aeea8db0305d1de85f3f3f48b4034c60e57366629",
+  "size": 11370,
+  "source": "dinedi.ru",
+  "title": "GDMania: RelaX",
+  "author": "Neber(ZURG)",
+  "uploader": "ZURG",
+  "date": "05.06.2010",
+  "page": "https://dinedi.ru/load/2-1-0-506",
+  "download": "https://dinedi.ru/load/0-0-0-506-20",
+  "description": "Новейший мод GDMania \n Треки: 10/20/30 \n Версия: 1.0 \n Обновления: \n 1.1 - был заменен баганутый трек 3.5 \n Скачиваем, комментируем, оцениваем! \n Приятной вам игры!",
+  "found_in": [
+   "506__506_GDMania_Relax.jar"
+  ],
+  "midlet": "GravityDefied Rus"
+ },
+ {
+  "file": "mrg/510.mrg",
+  "sha256": "95cdb1c82a1643c77c80211273335ec213fe294cd19d57182d6e72726dc43df3",
+  "size": 3871,
+  "source": "dinedi.ru",
+  "title": "Hell Mountains",
+  "author": "Васяня",
+  "uploader": "USSR",
+  "date": "13.07.2010",
+  "page": "https://dinedi.ru/load/2-1-0-510",
+  "download": "https://dinedi.ru/load/0-0-0-510-20",
+  "description": "Эта гравити посвящается всем любителям очень высоких горок. Для того чтоб уметь заежать на эти горки, нужно знать один финт, с помощью которого заезжать на горки вам не составит никакого труда. Как сделать этот финт, догадайтесь сами, так будет интереснее. Всего представляю вам по 6 треков в каждом уровне сложности(18 треков). \nДемонстрационное видео:\nhttp://www.youtube.com/watch?v=iC4iBOalJ-k \nСкин:\n Bee by \n[$]denys[$]",
+  "found_in": [
+   "510__510_213_Hell_Mounta.jar"
+  ],
+  "midlet": "GDTEX_on_7_tracks_(DiMoN)_1275685136"
+ },
+ {
+  "file": "mrg/511.mrg",
+  "sha256": "b7b7c53ff42617d7cb47c81e55f54215c48fa99f9b15630238d3caa907358959",
+  "size": 7694,
+  "source": "dinedi.ru",
+  "title": "GD PRO Extrime",
+  "author": "-- vasya1994",
+  "uploader": "USSR",
+  "date": "13.07.2010",
+  "page": "https://dinedi.ru/load/2-1-0-511",
+  "download": "https://dinedi.ru/load/0-0-0-511-20",
+  "description": "30 сложных трэков + новые параметры байков, лого, растер, иконка игры также заменены в тему игры. \n Треки -- 10/10/10 \n Сложность мода -- Easy(10), Medium(10), Hard(10) \n Автор -- vasya1994 \n Скин -- GlassFigured Skin by \nvasya1994\n Цвет треков -- оранжевый \n Скоростя байков -- 170сс,250сс,330сс,540сс",
+  "found_in": [
+   "511__511_179_GD_PRO_Extr.jar"
+  ],
+  "midlet": "Grava"
+ },
+ {
+  "file": "mrg/512.mrg",
+  "sha256": "8109e299ea4fdb5a410ae5c2d18b670cefe3eda4f90ce427380a60a8e3357662",
+  "size": 5502,
+  "source": "dinedi.ru",
+  "title": "Гравити Дефиед 3 - Level Pack 4",
+  "author": "Васяня",
+  "uploader": "USSR",
+  "date": "13.07.2010",
+  "page": "https://dinedi.ru/load/2-1-0-512",
+  "download": "https://dinedi.ru/load/0-0-0-512-20",
+  "description": "Четвёртый Level Pack для ГД-3",
+  "found_in": [
+   "512__512_195_3-Level_Pac.jar"
+  ],
+  "midlet": "GDTEX_Graviti_Defied_3_(vasya1994)_1271408219"
+ },
+ {
+  "file": "mrg/513.mrg",
+  "sha256": "39ec9d102dd7cdff750c99be4d5a896692ea78970fa20e48baa14c439fb16d81",
+  "size": 2964,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied STALKER",
+  "author": "TeN",
+  "uploader": "TeN",
+  "date": "13.07.2010",
+  "page": "https://dinedi.ru/load/2-1-0-513",
+  "download": "https://dinedi.ru/load/0-0-0-513-20",
+  "description": "",
+  "found_in": [
+   "513__513_GrAViTY_DeFiED_.jar"
+  ],
+  "midlet": "GDTEX_TEN_c826c7"
+ },
+ {
+  "file": "mrg/514.mrg",
+  "sha256": "4e039649b019e09add38064078018d2becba339712a01e1458bc1df0d23416d7",
+  "size": 5913,
+  "source": "dinedi.ru",
+  "title": "Gravity deadmau5",
+  "author": "Deadmau5",
+  "uploader": "Nagand",
+  "date": "22.08.2010",
+  "page": "https://dinedi.ru/load/2-1-0-514",
+  "download": "https://dinedi.ru/load/0-0-0-514-20",
+  "description": "1 чaсть Gravity deadmau5",
+  "found_in": [
+   "514__514_Gravity_deadmau.jar"
+  ],
+  "midlet": "Gravity deadmau5"
+ },
+ {
+  "file": "mrg/516.mrg",
+  "sha256": "6a83c57812fbd953ebf89cc84a067962bbe8ecd4bc9327d5101bb0f75ab0d478",
+  "size": 14764,
+  "source": "dinedi.ru",
+  "title": "GD_WLBNG2",
+  "author": "StProZ",
+  "uploader": "StProZ",
+  "date": "11.09.2010",
+  "page": "https://dinedi.ru/load/2-1-0-516",
+  "download": "https://dinedi.ru/load/0-0-0-516-20",
+  "description": "",
+  "found_in": [
+   "516__516_GD_WLBNG2.jar"
+  ],
+  "midlet": "GravityDefiedWLBNG2"
+ },
+ {
+  "file": "mrg/519.mrg",
+  "sha256": "85be65a9d21a0029b5fd509972a411bb15b5c09fa7b51429029dbf89693ee686",
+  "size": 32381,
+  "source": "dinedi.ru",
+  "title": "Gravity Defied S.T.A.L.K.E.R.",
+  "author": "Doker1996",
+  "uploader": "Doker1996",
+  "date": "29.12.2010",
+  "page": "https://dinedi.ru/load/2-1-0-519",
+  "download": "https://dinedi.ru/load/0-0-0-519-20",
+  "description": "Ну вот как я и обещал, уже вышел мой новый мод - GD S.T.A.L.L.K.E.R. \n Мод получился ну очень то и легкий, по сравнению с предыдущими моими модами, ну вобщем играйте и сами все увидите. \n Разрешение: 240х320 \n Уровни: 50/50/50 \n Сложность: Что то среднее между \"Средним\" и \"Сложным\". \n Автор: Doker1996",
+  "found_in": [
+   "519__519_GDS.T.A.L.K.E.R.jar"
+  ],
+  "midlet": "GD S.T.A.L.K.E.R."
+ },
+ {
+  "file": "mrg/90.mrg",
+  "sha256": "542e33e87f69afd82de1ad196f1658e29e75b0615b9f305397e0161efa30d563",
+  "size": 5216,
+  "source": "dinedi.ru",
+  "title": "GDBF1",
+  "author": "Fantomazz(forum40)",
+  "uploader": "forum40",
+  "date": "05.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-90",
+  "download": "https://dinedi.ru/load/0-0-0-90-20",
+  "description": "",
+  "found_in": [
+   "90__90_1_GDBF1.jar!levels.mrg"
+  ],
+  "midlet": null
+ },
+ {
+  "file": "mrg/99.mrg",
+  "sha256": "3ebf86820157e6deeb7952c2b8cfb200b0e468e40c413589104d4edaa5e88e7f",
+  "size": 91711,
+  "source": "dinedi.ru",
+  "title": "GDMod BMX",
+  "author": "dark@omen",
+  "uploader": "Admin",
+  "date": "20.09.2008",
+  "page": "https://dinedi.ru/load/2-1-0-99",
+  "download": "https://dinedi.ru/load/0-0-0-99-20",
+  "description": "Мод от dark@omen",
+  "found_in": [
+   "99__99_gdbmx.jar"
+  ],
+  "midlet": "GravityDefied"
+ }
+]

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Validate every .mrg pack in the archive against Gravity Defied Web's exact LevelLoader/GameLevel rules,
- * compute SHA-256 deduplication across sources (gdtr.net, gdmod.ru, motofan), and emit summary stats.
+ * compute SHA-256 deduplication across sources (gdtr.net, gdmod.ru, motofan, dinedi.ru), and emit summary stats.
  */
 
 import crypto from 'node:crypto'
@@ -156,6 +156,7 @@ const all = [
   ...scanDir('gdtr_net', path.join(ARCHIVE_ROOT, 'levels/gdtr_net/mrg')),
   ...scanDir('gdmod_ru', path.join(ARCHIVE_ROOT, 'levels/gdmod_ru/mrg')),
   ...scanDir('motofan', path.join(ARCHIVE_ROOT, 'forums/motofan/extracted_mrg')),
+  ...scanDir('dinedi_ru', path.join(ARCHIVE_ROOT, 'levels/dinedi_ru/mrg')),
 ]
 
 const bySource = {}

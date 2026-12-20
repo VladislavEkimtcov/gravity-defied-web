@@ -1,9 +1,9 @@
 {
   "summary": {
-    "totalMrgFilesChecked": 2371,
-    "uniqueShaAll": 1096,
-    "uniqueShaValid": 1057,
-    "uniqueValidTotalTracks": 67171,
+    "totalMrgFilesChecked": 2590,
+    "uniqueShaAll": 1290,
+    "uniqueShaValid": 1244,
+    "uniqueValidTotalTracks": 84114,
     "sources": {
       "gdtr_net": {
         "total": 996,
@@ -149,6 +149,47 @@
           {
             "file": "193121_PeDaKTOP___levels.new.mrg",
             "error": "league 1 invalid trackCount=0"
+          }
+        ]
+      },
+      "dinedi_ru": {
+        "total": 219,
+        "valid": 211,
+        "invalid": 8,
+        "uniqueSha": 219,
+        "totalTracks": 20174,
+        "sampleErrors": [
+          {
+            "file": "106.mrg",
+            "error": "track (0,571) \"Everes†\" pointsCount=0 < 2"
+          },
+          {
+            "file": "213-28.mrg",
+            "error": "track (2,63) \"3.4\" pointsCount=0 < 2"
+          },
+          {
+            "file": "228.mrg",
+            "error": "track (2,0) \"\f\" offset=855638016 out of bounds (size=2695)"
+          },
+          {
+            "file": "238.mrg",
+            "error": "league 2 invalid trackCount=0"
+          },
+          {
+            "file": "241.mrg",
+            "error": "league 3 invalid trackCount=0"
+          },
+          {
+            "file": "2833.mrg",
+            "error": "track (0,40) \"Nu pogodi\" pointsCount=-19 < 2"
+          },
+          {
+            "file": "2862.mrg",
+            "error": "league 2 invalid trackCount=0"
+          },
+          {
+            "file": "499.mrg",
+            "error": "track (2,18) \"“ARMAAGEDON OF FORCES!!!\" pointsCount=0 < 2"
           }
         ]
       }
@@ -82703,6 +82744,7484 @@
           "Dantes Peak",
           "Abrupt",
           "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "101.mrg",
+      "size": 63829,
+      "sha256": "c83bb060b612787d376d08ea4c2e35d8e34c9e40086bc6115008e5b398b5a58c",
+      "valid": true,
+      "counts": [
+        127,
+        127,
+        127
+      ],
+      "totalTracks": 381,
+      "sampleNames": [
+        [
+          "Start",
+          "Bad Road",
+          "Carpet",
+          "It's not safe",
+          "To the sky"
+        ],
+        [
+          "One!",
+          "Spring",
+          "Geo",
+          "Conter",
+          "Loovy"
+        ],
+        [
+          "Trap",
+          "Dropping",
+          "X!",
+          "Trialling",
+          "3075"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "103.mrg",
+      "size": 758,
+      "sha256": "ae0c82958fe51edeff30cb4fd397c5c31228502ce916d1fff61121de632e19f0",
+      "valid": true,
+      "counts": [
+        5,
+        4,
+        4
+      ],
+      "totalTracks": 13,
+      "sampleNames": [
+        [
+          " a1",
+          "  a2",
+          "  a3",
+          "  a4",
+          "  a5"
+        ],
+        [
+          "  b1",
+          "   b2",
+          "   b3",
+          "   b4"
+        ],
+        [
+          "  c1",
+          "   c2",
+          "   c3",
+          "   c4"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "106.mrg",
+      "size": 824422,
+      "sha256": "261b789256f88ca61bf1308477272ee785132685f708e163ffe50148d6fe6c99",
+      "valid": false,
+      "error": "track (0,571) \"Everes†\" pointsCount=0 < 2"
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "107.mrg",
+      "size": 396558,
+      "sha256": "857f1c63745734e0112c63dc7b2b2c5ab7307c4b884e80a79c51b153ee6e084a",
+      "valid": true,
+      "counts": [
+        512,
+        498,
+        956
+      ],
+      "totalTracks": 1966,
+      "sampleNames": [
+        [
+          "TES IV OBLIVION",
+          "S.T.A.L.K.E.R",
+          "NFS Carbon",
+          "CRASHDAY",
+          "THE SHIP"
+        ],
+        [
+          "cs assault",
+          "cs backalley",
+          "New mod 3X",
+          "4y6",
+          "3aMoPo4ka"
+        ],
+        [
+          "Bumer",
+          "XopoIIIo",
+          "Fack",
+          "yHuTa3",
+          "Dub"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "111.mrg",
+      "size": 4158,
+      "sha256": "f4459244e44ff8f15bae54da05dca9cd6e8aaed24474d57b104065f5f3c29b2e",
+      "valid": true,
+      "counts": [
+        6,
+        6,
+        7
+      ],
+      "totalTracks": 19,
+      "sampleNames": [
+        [
+          "trEkhgorny",
+          "STRAiker",
+          "9\"A\"rulezZz",
+          "TrG",
+          "acky sotona!"
+        ],
+        [
+          "Hacker",
+          "zavyalikha",
+          "Mega spusk!!",
+          "proed'",
+          "No name"
+        ],
+        [
+          "New level",
+          "Everest",
+          "STRAiker.ru",
+          "Chubarov.G.",
+          "alena prosti"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "114.mrg",
+      "size": 15151,
+      "sha256": "cbaba0337ce487af59dbba1a94345524352d61c58433d4baafd9411fcdb76585",
+      "valid": true,
+      "counts": [
+        4,
+        13,
+        78
+      ],
+      "totalTracks": 95,
+      "sampleNames": [
+        [
+          "й34",
+          "snork",
+          "FADYMAN",
+          "The end - Easy"
+        ],
+        [
+          "rodent",
+          "Baton",
+          "Nachalo",
+          "-3-",
+          "Middle"
+        ],
+        [
+          "xa XA xA",
+          "Big spusk",
+          "Big spusk. Part 2.",
+          "Big spusk. Part 3 - the end.",
+          "bly"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "115.mrg",
+      "size": 3516,
+      "sha256": "6789b613ee95397dcaadc5575a17f3e5360ba5a2d1531976c9644d3075f05cc2",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        5
+      ],
+      "totalTracks": 25,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "117.mrg",
+      "size": 10686,
+      "sha256": "28684516579fe37e22de1a5df34c0b55035a78cc0f84b261b5133ce6a81a1774",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Inpro",
+          "Sporty",
+          "Skope",
+          "Craple",
+          "Ktolls"
+        ],
+        [
+          "Inboor",
+          "Stikehoses",
+          "Downpill",
+          "Hillclimp",
+          "Mopesty"
+        ],
+        [
+          "Floosboarps",
+          "Pip-Pop",
+          "Pontess Keak",
+          "Abstrukt",
+          "UnderBraker"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "118.mrg",
+      "size": 6529,
+      "sha256": "9019188aac49c2a664b55fbdb33ea8c8202c8c00d7141e6c8688ddb52d90f574",
+      "valid": true,
+      "counts": [
+        7,
+        7,
+        11
+      ],
+      "totalTracks": 25,
+      "sampleNames": [
+        [
+          "XA66L&LLIATL",
+          "KOCMOC",
+          "KOCMOC 2",
+          "KOCMOC 3",
+          "reLuoc-2"
+        ],
+        [
+          "MuP&CBo6oDa",
+          "KBA3AP",
+          "53BE3DA",
+          "6eLb|u' KAPLuK",
+          "nuoHEP-10"
+        ],
+        [
+          "nadaI-0LLIa9I 3BE3DA",
+          "HLO",
+          "14 MLH rpadycoB",
+          "AHDPOMEDA",
+          "KOMETA 2062"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "128.mrg",
+      "size": 126972,
+      "sha256": "0266750d517c9dce0bae6cfcc38535bfe109759c9df9f0916522f9d94c7cf5af",
+      "valid": true,
+      "counts": [
+        168,
+        145,
+        302
+      ],
+      "totalTracks": 615,
+      "sampleNames": [
+        [
+          "TES IV OBLIVION",
+          "S.T.A.L.K.E.R",
+          "NFS Carbon",
+          "CRASHDAY",
+          "THE SHIP"
+        ],
+        [
+          "cs assault",
+          "cs backalley",
+          "New mod 3X",
+          "4y6",
+          "3aMoPo4ka"
+        ],
+        [
+          "Bumer",
+          "XopoIIIo",
+          "Fack",
+          "yHuTa3",
+          "Dub"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "130.mrg",
+      "size": 7641,
+      "sha256": "239087657ce26fd57d6def2127386824e4db51fed022509dc7403e889389636b",
+      "valid": true,
+      "counts": [
+        16,
+        11,
+        13
+      ],
+      "totalTracks": 40,
+      "sampleNames": [
+        [
+          "Prosto",
+          "CuCbKu",
+          "HI",
+          "Vniz",
+          "Vverh"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "131.mrg",
+      "size": 6907,
+      "sha256": "d78c0d08a88f5f59d1721cf6565306a4a863d0260817b0c40a658e38ff36cf44",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "fc karpatbl",
+          "fc kn9)l(a",
+          "fc lbvov",
+          "fc sevastopolb",
+          "fc kommynalbnik"
+        ],
+        [
+          "fc kriv6ac",
+          "fc krblmteplica",
+          "fc zakarpatb9",
+          "fc alexandri9",
+          "fc decna"
+        ],
+        [
+          "fc mettalyrg d",
+          "fc vorskla",
+          "fc mettalict",
+          "fc arsenal",
+          "fc dnipro"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "134.mrg",
+      "size": 6766,
+      "sha256": "7e286820228506e1cb062e5252b46b8333b4a6113fd200f39b6687c27bada501",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Track 1",
+          "Track 2",
+          "Track 3",
+          "Track 4",
+          "Track 5"
+        ],
+        [
+          "Track 11",
+          "Track 12 ",
+          "Track 13",
+          "Track 14",
+          "Track 15"
+        ],
+        [
+          "Track 21",
+          "Track 22",
+          "Track 23",
+          "Track 24",
+          "Track 25"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "135.mrg",
+      "size": 5727,
+      "sha256": "c2de2486a682e2890183601dbbb8f717738e172ea3d3d35597eff65948ebcb58",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "-= Start =-",
+          "-= Underground =-",
+          "-= Fucking =-",
+          "-= Easy =-",
+          "-= Matherfuckers =-"
+        ],
+        [
+          "-= Medium start =-",
+          "-= Fuck =-",
+          "-= What? =-",
+          "-= Ha-ha! =-",
+          "-= KISS my ASS =-"
+        ],
+        [
+          "-= by DrAiv =-",
+          "-= Penis =-",
+          "-= Fucking Bitches! ",
+          "-= Ass =-",
+          "-= The Gangsta =-"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "137.mrg",
+      "size": 8697,
+      "sha256": "1a0711117347e7025fa2e6fc1aea79cf8622979d38e9c816b7f9b8dffd1b52f7",
+      "valid": true,
+      "counts": [
+        12,
+        13,
+        20
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "x1",
+          "x2",
+          "x3",
+          "x4",
+          "x5"
+        ],
+        [
+          "x1",
+          "x2",
+          "x3",
+          "x4",
+          "x5"
+        ],
+        [
+          "x1",
+          "x2",
+          "x3",
+          "x4",
+          "x5"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "140.mrg",
+      "size": 8048,
+      "sha256": "05175bceb7129fd141bab73a5f00601a02053076c119d9d95aef44dbe3514d63",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Nachalo",
+          "Steick po RUSSKI",
+          "GDCosmos",
+          "Tochka opory",
+          "}-{attaBych"
+        ],
+        [
+          "Zlotnik",
+          "GIMN93",
+          "Petr2",
+          "Validol",
+          "Nasha Russia"
+        ],
+        [
+          "Rizhskiy Hleb",
+          "Halva",
+          "SAS",
+          "Serpantin2",
+          "CS1.6 Final"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "142.mrg",
+      "size": 6907,
+      "sha256": "10e384b0c4d2598c88bfc44a7086c356ae3f29d12c4864912077ec6fa2eac3da",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "fc karpatbl",
+          "fc kn9)l(a",
+          "fc lbvov",
+          "fc sevastopolb",
+          "fc kommynalbnik"
+        ],
+        [
+          "fc kriv6ac",
+          "fc krblmteplica",
+          "fc zakarpatb9",
+          "fc alexandri9",
+          "fc decna"
+        ],
+        [
+          "fc mettalyrg d",
+          "fc vorskla",
+          "fc mettalict",
+          "fc arsenal",
+          "fc dnipro"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "163.mrg",
+      "size": 6669,
+      "sha256": "691b32bf331ca8372acf8b21913979a8606bbddd8f9c5a4670772b25d2287e45",
+      "valid": true,
+      "counts": [
+        10,
+        9,
+        11
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Vpered v ad!!",
+          "Zubi Devil!",
+          "Ogon Devil",
+          "More Ugasa!",
+          "Draka s Demonomi!!"
+        ],
+        [
+          "Orel smerti!",
+          "Doroga Smerti!",
+          "Ispitanie ada!",
+          "Adskii Spusk!",
+          "Ognenii plod!!!"
+        ],
+        [
+          "Doroga k Devil!!",
+          "Gora Devil!!!",
+          "Bitva s Devil!!!!",
+          "Ti pobedil!No...",
+          "...Vzriv!!!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "168.mrg",
+      "size": 13027,
+      "sha256": "888648517ef85e8d4423614582a176316a61d44b121c8a2c5911a989115a7dd2",
+      "valid": true,
+      "counts": [
+        20,
+        25,
+        15
+      ],
+      "totalTracks": 60,
+      "sampleNames": [
+        [
+          "Vj haker",
+          "ZENIT",
+          "GUKOVO",
+          "RAP",
+          "GUF"
+        ],
+        [
+          "Transaero",
+          "Pizda",
+          "Z0xan",
+          "K750i",
+          "W850i"
+        ],
+        [
+          "Rio",
+          "Mr. Bean",
+          "DVD",
+          "Prince",
+          "100000000"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "170.mrg",
+      "size": 7144,
+      "sha256": "ca7a86572d7412b5d5764500855ac05fb997d9335ccf3022f1157038d9ead6ad",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Start",
+          "Underground",
+          "Yeah",
+          "Track",
+          "Window"
+        ],
+        [
+          "Very hard",
+          "Pool",
+          "M&M",
+          "BR",
+          "GD History"
+        ],
+        [
+          "Pro",
+          "Black",
+          "Racers",
+          "LMA",
+          "Games-Java.at.ua"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "175.mrg",
+      "size": 5981,
+      "sha256": "3e6eb12e591d53abf2d73ae0eaabd57c08fdd2511fbcaaeb0087a7a36a2a7f99",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        14
+      ],
+      "totalTracks": 34,
+      "sampleNames": [
+        [
+          "1514",
+          "5-1",
+          " 5-1",
+          " 5-1",
+          " 5-1gt"
+        ],
+        [
+          "6-1",
+          "valya",
+          " kak Nikolaevy do Ole",
+          "shluha",
+          " valya"
+        ],
+        [
+          "ELENA Vladimirovna",
+          "#1#",
+          "#2#",
+          "1x2",
+          "XxX."
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "178.mrg",
+      "size": 24008,
+      "sha256": "09127b847d2275e50ae338994eb4f27bec74103eaf1d3d881121d43558007241",
+      "valid": true,
+      "counts": [
+        40,
+        40,
+        40
+      ],
+      "totalTracks": 120,
+      "sampleNames": [
+        [
+          "EL",
+          "R;",
+          "FK",
+          "TK",
+          "TJ"
+        ],
+        [
+          "MS",
+          "DP",
+          "DK",
+          "DK",
+          "D["
+        ],
+        [
+          "OP",
+          "LK",
+          "RC",
+          "AN",
+          "BV"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "183.mrg",
+      "size": 4683,
+      "sha256": "8ab86c2baeabbf201b0e85a5a7410684722afa3fc74cc2402a579fe0c07de7da",
+      "valid": true,
+      "counts": [
+        6,
+        6,
+        8
+      ],
+      "totalTracks": 20,
+      "sampleNames": [
+        [
+          "Razminka!",
+          "Zaryadka:)",
+          "Kubiki",
+          "Gorki",
+          "Gorki vol. 2"
+        ],
+        [
+          "Lesenki",
+          "Sverxu vniz",
+          "Fast kill",
+          "Star race",
+          "Star race vol. 2"
+        ],
+        [
+          "Razgon...",
+          "Cool race!",
+          "Hot zaD",
+          "Dantes Peak NEW MOD vol.2",
+          "Dve steni"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "184.mrg",
+      "size": 30352,
+      "sha256": "fa822294540b8e3c3721a4e5b887410c9f7de8f8823203d1dda5428b043ac646",
+      "valid": true,
+      "counts": [
+        50,
+        50,
+        50
+      ],
+      "totalTracks": 150,
+      "sampleNames": [
+        [
+          "HelloNoob",
+          "Dust",
+          "Inferno",
+          "Dust2",
+          "Nuke"
+        ],
+        [
+          "HelloMedium",
+          "Precipice",
+          "WayInHell",
+          "Curve",
+          "SkiSpringboard"
+        ],
+        [
+          "HiPro",
+          "Proffesional",
+          "Dark",
+          "Jetune",
+          "Deep"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "185.mrg",
+      "size": 2608,
+      "sha256": "4a918eb2441c3736e2a997b862238d23a01229945e595a59fa5926201d718c00",
+      "valid": true,
+      "counts": [
+        7,
+        4,
+        3
+      ],
+      "totalTracks": 14,
+      "sampleNames": [
+        [
+          "easy",
+          "7 nomreli mekteb",
+          "11 b ",
+          "reshid muellim",
+          "dongulu tisbaga"
+        ],
+        [
+          "hard",
+          "bir teher kec",
+          "Kepez :)",
+          "Azerbaycan yollari"
+        ],
+        [
+          "jump jump jump",
+          "11b 2008- 2009 by Ar",
+          "Finish"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "193.mrg",
+      "size": 1315,
+      "sha256": "010e342614d98af5e5646dfbce286a71e271bcb42cec5906a049f38f70d84c69",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        6
+      ],
+      "totalTracks": 16,
+      "sampleNames": [
+        [
+          "mine 1",
+          "mine2",
+          "mine 3",
+          "mine 4",
+          "mine 5"
+        ],
+        [
+          "petroliferous factory",
+          "store",
+          "iron mine",
+          "brazen mine",
+          "colliery"
+        ],
+        [
+          "stone-pit",
+          "lough",
+          "stove",
+          "room red",
+          "bunker"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "197.mrg",
+      "size": 553,
+      "sha256": "78c522d817d8eab97c9dc9a923ef824b62fffaf1175ffb407529ea0a88699e3f",
+      "valid": true,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "totalTracks": 6,
+      "sampleNames": [
+        [
+          "TUUUUUUUUUU-TUUUUUUUUUUUUUUUU",
+          "CHUH-CHUH"
+        ],
+        [
+          "stantia",
+          "blya!!!!!!!!!!!!!!!!!!!!!"
+        ],
+        [
+          "esho 2",
+          "nashey doroge conec"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "199.mrg",
+      "size": 4894,
+      "sha256": "88b5b63241240cddbbd3acc88f3fab606c55aa24f535dfd793a414725f9ca53e",
+      "valid": true,
+      "counts": [
+        9,
+        10,
+        10
+      ],
+      "totalTracks": 29,
+      "sampleNames": [
+        [
+          "@ Dj PeeX @",
+          "@ Dj DeeX @",
+          "Zaraza",
+          "First mission",
+          "Nagrada"
+        ],
+        [
+          "Poshlo delo!",
+          "Ha-ha-ha4!!!",
+          "The second mission",
+          "Part2",
+          "Part3"
+        ],
+        [
+          "Demon rydom!!!",
+          "Novay pomexa-bes",
+          "kill bes",
+          "victory!",
+          "d1gger17"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "201.mrg",
+      "size": 3870,
+      "sha256": "e1ab24f7f9239cd5a32c96da7f7bd86ef0b17c53aed87df73e39ffa482af1f56",
+      "valid": true,
+      "counts": [
+        10,
+        11,
+        10
+      ],
+      "totalTracks": 31,
+      "sampleNames": [
+        [
+          "ne goni",
+          "spusk",
+          " pryamaya",
+          "legko",
+          "yami"
+        ],
+        [
+          "penis'",
+          "без названия",
+          "popka",
+          "piramida",
+          "vito likkkkk"
+        ],
+        [
+          "treugolniki",
+          "ступеньки",
+          "7ostalos",
+          "6oostalos",
+          "kochki"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "202.mrg",
+      "size": 5043,
+      "sha256": "9508884a61346377b7b219d6c6f470f0345bd0ffd3f12aaf146009de396fecc5",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Ramp",
+          "Boxes",
+          "Jump",
+          "Crazy drop",
+          "Transfer"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "203.mrg",
+      "size": 40657,
+      "sha256": "6d921b879b08121387dacd3aa10b8d2d11df7a76b870e373aa8cf12fe51228ae",
+      "valid": true,
+      "counts": [
+        214,
+        1,
+        1
+      ],
+      "totalTracks": 216,
+      "sampleNames": [
+        [
+          "XD",
+          "Training day",
+          "60%",
+          "Intense",
+          "Liberty"
+        ],
+        [
+          "Sd"
+        ],
+        [
+          "f"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "210.mrg",
+      "size": 8969,
+      "sha256": "e32ebe1e1fa470468d922ba6e874ace7a88ed8e4adbd71156ba7ab91f536b3ec",
+      "valid": true,
+      "counts": [
+        16,
+        14,
+        12
+      ],
+      "totalTracks": 42,
+      "sampleNames": [
+        [
+          "Begin",
+          "Clear sky",
+          "Pick",
+          "Alex",
+          "Gta"
+        ],
+        [
+          "Sky",
+          "AXE",
+          "Yahooo!!!",
+          "ZDOXHUI!!!",
+          "Give to shot"
+        ],
+        [
+          "Syka",
+          "tramplin",
+          "Lenex",
+          "Globus",
+          "Fly"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-10.mrg",
+      "size": 7911,
+      "sha256": "d0f999457bf984f402e62f60a57a2822de862c9cd204b024d03c27a5019c7071",
+      "valid": true,
+      "counts": [
+        18,
+        6,
+        17
+      ],
+      "totalTracks": 41,
+      "sampleNames": [
+        [
+          "Na4neM",
+          "IntRo",
+          "StARt",
+          "BiG GoRRa",
+          "PRostO"
+        ],
+        [
+          "PuLs",
+          "PRiG skOk",
+          "BakkLAN",
+          "DVD",
+          "SunDaY"
+        ],
+        [
+          "MyXa-XA",
+          "ByGRi",
+          "FiGa",
+          "EmotiON",
+          "BeZyMstVo"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-11.mrg",
+      "size": 6896,
+      "sha256": "2770f78364dea3c85f6986119b8c4cd3c98e2532ac7ddfc1db86dec7b8004ff8",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        13
+      ],
+      "totalTracks": 33,
+      "sampleNames": [
+        [
+          "It's EaSy",
+          "it'S nOt EaSy",
+          "MS-DoS",
+          "WinDoWS",
+          "4%"
+        ],
+        [
+          "AsUs",
+          "StUPeNki",
+          "HoUsE",
+          "CR@ZY JuMp",
+          "TuRbulEnt StReAm"
+        ],
+        [
+          "TwInS 2.0",
+          "StILiSSimo",
+          "KonVeeR",
+          "MeTaTRon",
+          "VulKaN"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-12.mrg",
+      "size": 4447,
+      "sha256": "812c4e4638a78d3d52668ae547b36152aa63fd30c6227524cf65af381530d3a3",
+      "valid": true,
+      "counts": [
+        2,
+        4,
+        15
+      ],
+      "totalTracks": 21,
+      "sampleNames": [
+        [
+          "pogrom",
+          "greshnik"
+        ],
+        [
+          "igra",
+          "GRom",
+          "sigrit",
+          "ketchup"
+        ],
+        [
+          "tramplin",
+          "Shestirenka",
+          "snaker",
+          "grimm",
+          "grad"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-13.mrg",
+      "size": 4670,
+      "sha256": "301becf16b259c1fe1e020b44b7fb4dd7ca255968a1195c20bbded044081c3df",
+      "valid": true,
+      "counts": [
+        7,
+        6,
+        7
+      ],
+      "totalTracks": 20,
+      "sampleNames": [
+        [
+          "Antipich-LOH",
+          "LUBLANA",
+          "BABAN-PIDR",
+          "MURRRZIK!",
+          "SISKI!"
+        ],
+        [
+          "VINNY-PUX",
+          "Cheburashka",
+          "Kakashka",
+          "JOPU RVET!!!",
+          "COLOMA-KOROVA"
+        ],
+        [
+          "Tatiacha-KRICA",
+          "gospodibozhemoooy!",
+          "Vonychaya dixalka",
+          "Sanya Z",
+          "666"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-14.mrg",
+      "size": 220970,
+      "sha256": "a0861a00c5156fbe00e018f023ddeb5589ea2bc20ed28cfaaef2e7f2831d895c",
+      "valid": true,
+      "counts": [
+        266,
+        246,
+        503
+      ],
+      "totalTracks": 1015,
+      "sampleNames": [
+        [
+          "TES IV OBLIVION",
+          "S.T.A.L.K.E.R",
+          "NFS Carbon",
+          "CRASHDAY",
+          "THE SHIP"
+        ],
+        [
+          "cs assault",
+          "cs backalley",
+          "New mod 3X",
+          "4y6",
+          "3aMoPo4ka"
+        ],
+        [
+          "Bumer",
+          "XopoIIIo",
+          "Fack",
+          "yHuTa3",
+          "Dub"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-15.mrg",
+      "size": 30846,
+      "sha256": "0a36dd9a98d31942db9e62fb1cba11e226ad9e766c3795baa72ef2c6dfcc0b1a",
+      "valid": true,
+      "counts": [
+        32,
+        35,
+        33
+      ],
+      "totalTracks": 100,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "33",
+          "34",
+          "35",
+          "36",
+          "37"
+        ],
+        [
+          "68",
+          "69",
+          "70",
+          "71",
+          "72"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-16.mrg",
+      "size": 601,
+      "sha256": "f0c83abf3d7e1ffdfc0c3b9074eebf8e525cff039a0245cbbb8890401f59e23f",
+      "valid": true,
+      "counts": [
+        2,
+        2,
+        1
+      ],
+      "totalTracks": 5,
+      "sampleNames": [
+        [
+          "Willer",
+          "Konoplya"
+        ],
+        [
+          "Roller",
+          "Kolyaxxxzzz"
+        ],
+        [
+          "eblo"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-17.mrg",
+      "size": 3689,
+      "sha256": "df31572004adadf5298cc743c804f4c2c1fdc338ac8f919c4f7767b8783abcd0",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Rock",
+          "Thorough",
+          "Pedestrian",
+          "Cross",
+          "Error"
+        ],
+        [
+          "Copeck",
+          "Motion",
+          "Squeeze",
+          "Sharp",
+          "Orden"
+        ],
+        [
+          "Step",
+          "Masterpiece",
+          "Mine",
+          "Element",
+          "Export"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-18.mrg",
+      "size": 5987,
+      "sha256": "611fe1770d415cf6194a5dd613ffe0e2d054513cd08f37485c0e4b3248920a2b",
+      "valid": true,
+      "counts": [
+        15,
+        15,
+        15
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "DarkWolfer",
+          "Small Jamp",
+          "StarTrek",
+          "From america",
+          "Diesel"
+        ],
+        [
+          "Case",
+          "Distans",
+          "Willage",
+          "Ga-ga-ga!",
+          "Po Prikoly"
+        ],
+        [
+          "UserDead",
+          "Dast",
+          "Balans",
+          "Zybki",
+          "SYKERMAN"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-19.mrg",
+      "size": 7048,
+      "sha256": "1c6e2aa1ad77aaeda3e482f5be56ab02b63695b5d8b986c91c06e95efde66455",
+      "valid": true,
+      "counts": [
+        15,
+        15,
+        15
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "Winter",
+          "Askania",
+          "Balka",
+          "A-3",
+          "LibertiWinsert"
+        ],
+        [
+          "Street Racing",
+          "Brown Volt",
+          "Bobi-Boba",
+          "Mast Died",
+          "AlpineGold"
+        ],
+        [
+          "Aaammazafakha",
+          "Boi Nasmert",
+          "RockStars",
+          "Trams",
+          "Zombi )))"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-2.mrg",
+      "size": 5114,
+      "sha256": "f410e492853b44d818a17d5e94827940b5c9624276bc2765d72c3ffd58727b9b",
+      "valid": true,
+      "counts": [
+        7,
+        7,
+        6
+      ],
+      "totalTracks": 20,
+      "sampleNames": [
+        [
+          "Bari",
+          "Cagliari",
+          "Aosta",
+          "Genova",
+          "Trieste"
+        ],
+        [
+          "Torino",
+          "Firenze",
+          "Roma",
+          "Perugia",
+          "Ancona"
+        ],
+        [
+          "Palermo",
+          "Trento",
+          "Catanzaro",
+          "Campobasso",
+          "Potenza"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-20.mrg",
+      "size": 126578,
+      "sha256": "67ebf078c211c2ef706d9ecbddc084d5339aebc265c373943deb7a1835a1646c",
+      "valid": true,
+      "counts": [
+        165,
+        145,
+        302
+      ],
+      "totalTracks": 612,
+      "sampleNames": [
+        [
+          "TES IV OBLIVION",
+          "S.T.A.L.K.E.R",
+          "NFS Carbon",
+          "CRASHDAY",
+          "THE SHIP"
+        ],
+        [
+          "cs assault",
+          "cs backalley",
+          "New mod 3X",
+          "4y6",
+          "3aMoPo4ka"
+        ],
+        [
+          "Bumer",
+          "XopoIIIo",
+          "Fack",
+          "yHuTa3",
+          "Dub"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-21.mrg",
+      "size": 4019,
+      "sha256": "c29ae09c7ada1efd860d04f202f1b35f89e528a4b83e4b9a3013160730630c1f",
+      "valid": true,
+      "counts": [
+        15,
+        5,
+        4
+      ],
+      "totalTracks": 24,
+      "sampleNames": [
+        [
+          "New Game",
+          ":)    :(",
+          "Gavrilova kasha",
+          "Zhu4ok",
+          "McDonalds"
+        ],
+        [
+          "Splash or 99.5%",
+          "Shylo v srake",
+          "BaRaBaN",
+          "Salo",
+          "Napor"
+        ],
+        [
+          "Stop me if you can",
+          "Evil joke",
+          "3ay4ka",
+          " Prodlzhenie sleduet"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-22.mrg",
+      "size": 5545,
+      "sha256": "bab665de534c8d03e22c87b338353d299b7516a313277b5fb9c25946b2be1e04",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Start",
+          "Strong",
+          "Skins",
+          "Cracked",
+          "Torses"
+        ],
+        [
+          "Piramz",
+          "Dropingpol",
+          "Torturel",
+          "FallHalls",
+          "Moderty"
+        ],
+        [
+          "LongTracker",
+          "Tolsi  ",
+          "Downhilltwo",
+          "Abort",
+          "Underhornes"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-23.mrg",
+      "size": 16904,
+      "sha256": "ce26e2300dbfdf60bd2d31d0f6097f9c2ee10642648c69043c737dd0dfd9d5ef",
+      "valid": true,
+      "counts": [
+        20,
+        20,
+        20
+      ],
+      "totalTracks": 60,
+      "sampleNames": [
+        [
+          "TES IV OBLIVION",
+          "S.T.A.L.K.E.R",
+          "NFS Carbon",
+          "CRASHDAY",
+          "THE SHIP"
+        ],
+        [
+          "cs assault",
+          "cs backalley",
+          "New mod 3X",
+          "4y6",
+          "3aMoPo4ka"
+        ],
+        [
+          "Bumer",
+          "XopoIIIo",
+          "Fack",
+          "yHuTa3",
+          "Dub"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-24.mrg",
+      "size": 12870,
+      "sha256": "c18360cb8b19e35147d01278e6637be2f3486db30ec0e0609b54c53e7919d700",
+      "valid": true,
+      "counts": [
+        16,
+        22,
+        26
+      ],
+      "totalTracks": 64,
+      "sampleNames": [
+        [
+          "Training day",
+          "Enter",
+          "Easy",
+          "Soft",
+          "PowerRate"
+        ],
+        [
+          "Episode one:\"Pride\"",
+          "This only began!",
+          "Raider",
+          "Waves",
+          "One good reason"
+        ],
+        [
+          "Episode two:\"I'm back\"",
+          "Adventures continue",
+          "Highway ",
+          "Blazing Horison ",
+          "Surfing"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-25.mrg",
+      "size": 11172,
+      "sha256": "2c4f605834b1f26175859be4ca8c8ff0400c5c2cfef605d5a8458f750f73a172",
+      "valid": true,
+      "counts": [
+        10,
+        15,
+        20
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
+        ],
+        [
+          "31",
+          "32",
+          "33",
+          "34",
+          "35"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-26.mrg",
+      "size": 9952,
+      "sha256": "93cdbff0df7ab1e0990cdeb91339e734e52433791d1278146f25263663798498",
+      "valid": true,
+      "counts": [
+        20,
+        20,
+        16
+      ],
+      "totalTracks": 56,
+      "sampleNames": [
+        [
+          "Nachalo",
+          "Start",
+          "Dirka",
+          "Pryamaya",
+          "Shipovanaya rezina"
+        ],
+        [
+          "Lezvia",
+          "Cholmi",
+          "Tipa Downhill",
+          "Cheshuiki",
+          "Vzlyot i padenie"
+        ],
+        [
+          "X-tracer's life",
+          "Igli",
+          "Downhill",
+          "Abort",
+          "hornes"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-27.mrg",
+      "size": 43192,
+      "sha256": "4ba25a0a7b3e9218d0d99fe24b229f3a06be8afe2b4620e1840141e1c08d26d9",
+      "valid": true,
+      "counts": [
+        17,
+        21,
+        133
+      ],
+      "totalTracks": 171,
+      "sampleNames": [
+        [
+          "Mobilka",
+          "Neotlosjka",
+          "Hard",
+          "Vista",
+          "Extremator"
+        ],
+        [
+          "Sudak",
+          "Swenot",
+          "Drel",
+          "Mansjerok",
+          "Krokodil"
+        ],
+        [
+          "Sjaluzi",
+          "Megafon",
+          "Alex",
+          "Goodbuay",
+          "Deluxe"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-28.mrg",
+      "size": 31369,
+      "sha256": "a2f2064e35e57aaefaeaa92c68cdbebc1aeaf3c9ebe6b68de1349a6657c9884e",
+      "valid": false,
+      "error": "track (2,63) \"3.4\" pointsCount=0 < 2"
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-29.mrg",
+      "size": 25133,
+      "sha256": "09ae31e1db34d17b0d2a551e9cfe5fe7793e6ed95f3c0518e4f5a51d69d86bb2",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        102
+      ],
+      "totalTracks": 122,
+      "sampleNames": [
+        [
+          "Start",
+          "Warning",
+          "Go",
+          "Jump",
+          "Ugol"
+        ],
+        [
+          "Piggy",
+          "Aviator",
+          "Glover",
+          "Chopin",
+          "Cancan"
+        ],
+        [
+          "Member",
+          "Concour",
+          "DbIPKA",
+          "Kracatoa",
+          "Soundcard"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-3.mrg",
+      "size": 24712,
+      "sha256": "e4fb940dbac9bac915cbb59dc37af42003e49cda8411e4b659cf5f9d115c0378",
+      "valid": true,
+      "counts": [
+        28,
+        27,
+        45
+      ],
+      "totalTracks": 100,
+      "sampleNames": [
+        [
+          "New mod t.100",
+          "Ooops!",
+          "Traning",
+          "Apstena",
+          "Easy"
+        ],
+        [
+          "New on",
+          "4y6",
+          "Casion",
+          "Zamorochka",
+          "Nynka"
+        ],
+        [
+          "mountains",
+          "dawnhill3",
+          "hillclimb",
+          "<ABC=90'",
+          "Doooownnnn!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-30.mrg",
+      "size": 62749,
+      "sha256": "7adf40a40498d8582f145a091263fae6fda697d54060c442b63ee4f82ad0fcbb",
+      "valid": true,
+      "counts": [
+        100,
+        100,
+        100
+      ],
+      "totalTracks": 300,
+      "sampleNames": [
+        [
+          "0XI",
+          "0X2",
+          "0X3",
+          "0X4",
+          "0X5"
+        ],
+        [
+          "0X1",
+          "0X2",
+          "0X3",
+          "0X4",
+          "0X5"
+        ],
+        [
+          "0XI",
+          "0X2",
+          "0X3",
+          "0X4",
+          "0X5"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-31.mrg",
+      "size": 24160,
+      "sha256": "138d078cf84673165cd166efecf68938487a460a1566f7ea881216687d687e1f",
+      "valid": true,
+      "counts": [
+        39,
+        43,
+        33
+      ],
+      "totalTracks": 115,
+      "sampleNames": [
+        [
+          "Enter",
+          "butterfly",
+          "Bzbzbzbzb",
+          "Back",
+          "Sword"
+        ],
+        [
+          "&&&-!!!",
+          "yahoooooooooo",
+          "Loading...",
+          "Room",
+          "Prosto spusk"
+        ],
+        [
+          "De-ja-vu",
+          "FireFox",
+          "NBC",
+          "Linux",
+          "Go2"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-32.mrg",
+      "size": 105409,
+      "sha256": "df4f8fb51882ef9092be785cd36a1a29467cdf5adc94fbee468733171678763a",
+      "valid": true,
+      "counts": [
+        176,
+        178,
+        162
+      ],
+      "totalTracks": 516,
+      "sampleNames": [
+        [
+          "South park",
+          "Stan",
+          "Kail",
+          "Erik Cartman",
+          "Keny"
+        ],
+        [
+          "X=0 ; Y=0",
+          "0x036",
+          "0x03D",
+          "0x045",
+          "0x04A"
+        ],
+        [
+          "GENIUS",
+          "Pramaya",
+          "Sailent Hill ",
+          "0x051",
+          "0x059"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-4.mrg",
+      "size": 1764,
+      "sha256": "98566c4e2e2a28defa94d3f65c847289878e0a592a29e5a7c941d7cdb2c537a3",
+      "valid": true,
+      "counts": [
+        10,
+        7,
+        1
+      ],
+      "totalTracks": 18,
+      "sampleNames": [
+        [
+          "sprint",
+          "padenie",
+          "gorohka",
+          "tramplin",
+          "obruv"
+        ],
+        [
+          "nahnem xD",
+          "idiotizm? soglasen",
+          "tipa downhill )))",
+          "tormoz? net! gaz!!!!!",
+          "poprugaem?"
+        ],
+        [
+          "skorost"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-5.mrg",
+      "size": 4660,
+      "sha256": "740a082b95f442c8b368e12ec2af53662cbb39e1196f1ce6e11cf359a04421d6",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        10
+      ],
+      "totalTracks": 20,
+      "sampleNames": [
+        [
+          "mi0",
+          "park gorkogo",
+          "gyk",
+          "london",
+          "no comnets"
+        ],
+        [
+          "parise",
+          "parkur",
+          "don't worry",
+          "best",
+          "mountain"
+        ],
+        [
+          "lamo2",
+          "pillar2",
+          "rots",
+          "Twist",
+          "Training day2"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-6.mrg",
+      "size": 10943,
+      "sha256": "37c246ec9a6c710c209396577ff7a94c270aa855fbe84bdcc465281a98ae27bf",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        25
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "Dezlayd",
+          "Safety",
+          "Suggestion",
+          "Kiki",
+          "Tramp"
+        ],
+        [
+          "Intenso",
+          "DonwANDup",
+          "Uterus",
+          "Hedgehod",
+          "Chest"
+        ],
+        [
+          "Chazer",
+          "Copern",
+          "Scoop",
+          "Treasure",
+          "Acorn"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-7.mrg",
+      "size": 7035,
+      "sha256": "0322945f5a597ffbba089618804429e37858c157a13e4ee6dc4efa123c1057af",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Depths",
+          "Winding",
+          "Tableland",
+          "Departure",
+          "Coulisses"
+        ],
+        [
+          "Needles",
+          "Pits",
+          "Nails",
+          "Restart",
+          "Hoods"
+        ],
+        [
+          "Potter",
+          "Rip Rot",
+          "Steps",
+          "Gyrfalcon",
+          "Honest Day"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-8.mrg",
+      "size": 1371,
+      "sha256": "42dc5bc8c9c429a9cac8345896c314cb13181408d1d52ef25e9e8d29c90d9d4c",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        5
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213-9.mrg",
+      "size": 1284,
+      "sha256": "bf149277054ff497e0ed354d2cd5aa4563dd98fe89ce0eb9a38250d6f45cc5d3",
+      "valid": true,
+      "counts": [
+        9,
+        3,
+        1
+      ],
+      "totalTracks": 13,
+      "sampleNames": [
+        [
+          "-=Rulez=-",
+          "-=Start=-",
+          "-=Legko=-",
+          "-=Kolbaska=-",
+          "-=New=-"
+        ],
+        [
+          "-=Mjaso=-",
+          "-=Domik=-",
+          "-=Soba4ka=-"
+        ],
+        [
+          "-=Lodka=-"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "213.mrg",
+      "size": 14595,
+      "sha256": "24e1fb5b4008ca7b69ef6f5ba6fc49d088883dcae38f0437a47af296a115696d",
+      "valid": true,
+      "counts": [
+        21,
+        19,
+        17
+      ],
+      "totalTracks": 57,
+      "sampleNames": [
+        [
+          "Lite",
+          "Abyss",
+          "Car`s",
+          "Short",
+          "Collapse"
+        ],
+        [
+          "Top",
+          "Rime",
+          "Forward",
+          "Indent",
+          "Average"
+        ],
+        [
+          "1\\2 final",
+          "Tip top",
+          "Trial again",
+          "Floorboards",
+          "Training"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "216.mrg",
+      "size": 17935,
+      "sha256": "125c03398866624b3f9530fc857d07e9ba6c97aa781a137c7cf22fe705ed1928",
+      "valid": true,
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "totalTracks": 90,
+      "sampleNames": [
+        [
+          "CT resp",
+          "T resp",
+          "Go go go",
+          "Roger that",
+          "Regroup team"
+        ],
+        [
+          "Server",
+          "karta",
+          "100 helsov",
+          "pricel",
+          "granata"
+        ],
+        [
+          "de dust ",
+          "de inferno",
+          "de train",
+          "de nuke",
+          "de inferno 2"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "217.mrg",
+      "size": 70068,
+      "sha256": "6df3141298cb33f11202e2f4f0cebfec9ee3d38f387ff99fce9df1376105cc17",
+      "valid": true,
+      "counts": [
+        154,
+        111,
+        89
+      ],
+      "totalTracks": 354,
+      "sampleNames": [
+        [
+          "monkey",
+          "two hand",
+          "reverse",
+          "speed",
+          "lazy"
+        ],
+        [
+          "veselo",
+          "ti mozhezh",
+          "stupeny",
+          "boy s tenyu",
+          "fleha"
+        ],
+        [
+          "solnce",
+          "nogi",
+          "vera",
+          "schastie",
+          "znayu"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "218.mrg",
+      "size": 11165,
+      "sha256": "965189ca5e0662662ec0d50c68eda2ea1d0d1a45a9ffbe04f0b376e223eb52ae",
+      "valid": true,
+      "counts": [
+        10,
+        9,
+        37
+      ],
+      "totalTracks": 56,
+      "sampleNames": [
+        [
+          "GRAVITY",
+          "Batista",
+          ":-)-kruto",
+          "heavy metal",
+          "joker"
+        ],
+        [
+          "New2009Year",
+          "| BLR |",
+          "Panasonic",
+          "Very LONG",
+          "The HARD--^"
+        ],
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "219.mrg",
+      "size": 7156,
+      "sha256": "b98e81a1bf2b65eac92cda3328e397f3644bcf04a38d2ccab5c55fba4da98a4b",
+      "valid": true,
+      "counts": [
+        9,
+        21,
+        20
+      ],
+      "totalTracks": 50,
+      "sampleNames": [
+        [
+          "59",
+          "60",
+          "61",
+          "63",
+          "64"
+        ],
+        [
+          "69",
+          "70",
+          "71",
+          "72",
+          "73"
+        ],
+        [
+          "90",
+          "91",
+          "92",
+          "93",
+          "94"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "221.mrg",
+      "size": 5543,
+      "sha256": "cdea93535afae0b8aec415cd72d08127691c07aeefb95ccdd2d4c6adb2971228",
+      "valid": true,
+      "counts": [
+        12,
+        13,
+        13
+      ],
+      "totalTracks": 38,
+      "sampleNames": [
+        [
+          "South Park Intro",
+          "Shef",
+          "Mr.Hanky",
+          "South Park Awap Ru",
+          "Rendi"
+        ],
+        [
+          "Erik",
+          "Professor Chaos",
+          "Satana",
+          "Polotenchik",
+          "Tvik"
+        ],
+        [
+          "Mr.Slyapa",
+          "South Park",
+          "McCormick",
+          "Timmy",
+          "Mtv"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "222.mrg",
+      "size": 5046,
+      "sha256": "8063e8c4ef9b412a469db776c5a02065df612d950078822a3e1ff84ae617fc25",
+      "valid": true,
+      "counts": [
+        10,
+        7,
+        11
+      ],
+      "totalTracks": 28,
+      "sampleNames": [
+        [
+          "LOL 2",
+          "LOL",
+          "Podem",
+          "KuLLI",
+          "3y6"
+        ],
+        [
+          "HIT",
+          "PyJIb roga",
+          "HACt9I LOL",
+          "CS 1.6",
+          "NOOB"
+        ],
+        [
+          "SUPER",
+          "4epHo6bIJIb",
+          "Rally",
+          "FReeZZZZZZZZZ",
+          "KJIaBa gaBau"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "224.mrg",
+      "size": 12913,
+      "sha256": "853163b820a77450b1051a466f48811e0c188e851524407c72927452f0e7ce11",
+      "valid": true,
+      "counts": [
+        25,
+        9,
+        19
+      ],
+      "totalTracks": 53,
+      "sampleNames": [
+        [
+          "Trudno",
+          "UUUUIIIINNNN-NE SKAGU",
+          "dari-podarki",
+          "aassaass",
+          "Sadist"
+        ],
+        [
+          "inomarka",
+          "zapor",
+          "bardachok",
+          "SE",
+          "vezdehod"
+        ],
+        [
+          "tank",
+          "shevrole",
+          "parkour-st.clan.su",
+          "mashina",
+          "fara"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "227.mrg",
+      "size": 1886,
+      "sha256": "0fd59a9cfffffd6e396f08229d3af055bf833ba332daf6c009b6790ac07809ae",
+      "valid": true,
+      "counts": [
+        4,
+        4,
+        6
+      ],
+      "totalTracks": 14,
+      "sampleNames": [
+        [
+          "V 1",
+          "V 2",
+          "V 3",
+          "M 1"
+        ],
+        [
+          "M 2",
+          "M 3",
+          "D 1",
+          "D 2"
+        ],
+        [
+          "V 4",
+          "M 4",
+          "V 4",
+          "M 5",
+          "=M V D="
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "228.mrg",
+      "size": 2695,
+      "sha256": "22eb43f51dc41a1b67f771c76e44d0857ea1ae0cec1c192f1f5e3c86b5791d97",
+      "valid": false,
+      "error": "track (2,0) \"\f\" offset=855638016 out of bounds (size=2695)"
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "231.mrg",
+      "size": 12624,
+      "sha256": "3e2a4eb3e040344edb31a4687523dc7248e70adb9e7e1e8f98a30333e4032bcb",
+      "valid": true,
+      "counts": [
+        23,
+        64,
+        16
+      ],
+      "totalTracks": 103,
+      "sampleNames": [
+        [
+          "START",
+          "Next - 100 Best games",
+          "100 - Test Drive Unlimited",
+          "99 - Need For Speed MW",
+          "98 - GTA Vice City"
+        ],
+        [
+          "79- Splinter Cell Double Agent",
+          "78 -Half Life 2 Episode 2",
+          "77- Burnout Paradise",
+          "76 - Tomb Raider Underworld",
+          "75- Resident Evil 4"
+        ],
+        [
+          "15 - Fallout 3",
+          "14 - Far Cry 2",
+          "13 - Skate 2",
+          "12 - Tom Clansy's HAWK",
+          "11 - StarCraft 2"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "237.mrg",
+      "size": 20685,
+      "sha256": "4cd044756d4e95afeff9fbbc5648c43d9c9246750dbbb55ac9ccfdcfd73626a1",
+      "valid": true,
+      "counts": [
+        50,
+        50,
+        50
+      ],
+      "totalTracks": 150,
+      "sampleNames": [
+        [
+          "silent",
+          "brauser",
+          "mir2",
+          "forest",
+          "rim"
+        ],
+        [
+          "ninjza",
+          "rudik",
+          "riiiiiiiiiiiiiiiiiii",
+          "kachai",
+          "uuuuuuuuuuuuuuuxxxxx"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "238.mrg",
+      "size": 119976,
+      "sha256": "fb37969d6a34e9bb1159f02df8afb4c2e4a34ae9931549e41e02ccd2a9b6b68c",
+      "valid": false,
+      "error": "league 2 invalid trackCount=0"
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "239.mrg",
+      "size": 5204,
+      "sha256": "5c0540e73f20861765de12eede276e85f1f5efb23e71d588d6cae268a2b43ba8",
+      "valid": true,
+      "counts": [
+        10,
+        5,
+        1
+      ],
+      "totalTracks": 16,
+      "sampleNames": [
+        [
+          "Russkii",
+          "Angliiskii",
+          "Matematika",
+          "Fizika",
+          "Aramgutang"
+        ],
+        [
+          "need for speed",
+          "sigal",
+          "99999999999999$",
+          "20 kilometrov",
+          "taxi"
+        ],
+        [
+          "jeeeeeeerrrrrrrrrrro"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "241.mrg",
+      "size": 136145,
+      "sha256": "331584385abd4b1e4d8c4daa1568219a5dfdce511ddfa71328a1be0911199d84",
+      "valid": false,
+      "error": "league 3 invalid trackCount=0"
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "245.mrg",
+      "size": 199537,
+      "sha256": "af164ac7cc9f853d08d0fcea2b6c4c946819d52740ff05b0e0ae0c55c9c964b0",
+      "valid": true,
+      "counts": [
+        500,
+        300,
+        200
+      ],
+      "totalTracks": 1000,
+      "sampleNames": [
+        [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5"
+        ],
+        [
+          "W501",
+          "W502",
+          "W503",
+          "W504",
+          "W505"
+        ],
+        [
+          "Z801",
+          "Z802",
+          "Z803",
+          "Z804",
+          "Z805"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "249.mrg",
+      "size": 11332,
+      "sha256": "d22240e6798c2ab7b6200f9d7929972b4ec19eaf925b8517956f3ace510b2e64",
+      "valid": true,
+      "counts": [
+        29,
+        20,
+        20
+      ],
+      "totalTracks": 69,
+      "sampleNames": [
+        [
+          "bmx",
+          "drel",
+          "1",
+          "2",
+          "4"
+        ],
+        [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "1.5"
+        ],
+        [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4",
+          "3.5"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "251.mrg",
+      "size": 22191,
+      "sha256": "9f4b66d3c88d2d0fc8514c63ce02877c559556dc95dacdc9620074009b04a709",
+      "valid": true,
+      "counts": [
+        34,
+        32,
+        39
+      ],
+      "totalTracks": 105,
+      "sampleNames": [
+        [
+          "Tallin1",
+          "Tallin 2",
+          "Tallin 3",
+          "Tallin 4",
+          "Tallin 5"
+        ],
+        [
+          "Shama",
+          "Mikra",
+          "Issa",
+          "Daut",
+          "Inal"
+        ],
+        [
+          "Russkii",
+          "Literatura",
+          "Algebra",
+          "Geometria",
+          "}{imia"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "264.mrg",
+      "size": 7439,
+      "sha256": "0a251610e15af5dcac454f60887344b1fffdf32aa63b7be20f620a36ba91851c",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "ATEM Racing",
+          "Bemelegнtйs",
+          "Kokinyuszi",
+          "mobiel2000",
+          "AudiO"
+        ],
+        [
+          "Lйpcsх",
+          "Vйgveszйly",
+          "veszйlyes domb",
+          "JEAH Baby",
+          "Doftest"
+        ],
+        [
+          "A Cikk",
+          "Hellraiser",
+          "A dal messze szбl",
+          "HARD",
+          "Kunyermбl"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "265.mrg",
+      "size": 33313,
+      "sha256": "6f3e341029f1e70675592ae8aeb323e6f3b4b8460e15e28c70b6d8d7f9e024cd",
+      "valid": true,
+      "counts": [
+        54,
+        26,
+        52
+      ],
+      "totalTracks": 132,
+      "sampleNames": [
+        [
+          "Gravity Defied SpawN©",
+          "Mix Edйsцn",
+          "Mix® version!",
+          "Thanks For $pдwС",
+          "Desinged in Heaven"
+        ],
+        [
+          "2. szint! Vйgre!",
+          "www.gd-spawn.extra.hu",
+          "Te хrьlt Vagy?",
+          "-= Nebuchadnezzar =-",
+          "Alap map-ok"
+        ],
+        [
+          "Ъj szint, Ъj pбlyбk!",
+          "A kцv. pбlyбk 18йven",
+          "aluliaknak nem ajбnlom.",
+          "Ьdvцzцl A Pokol",
+          "Koituszi Transzvensztбtort"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "266.mrg",
+      "size": 6811,
+      "sha256": "d9607a1a11ce609da6d1154c4fa3608e885fc24e399190de9644d779e0b5032a",
+      "valid": true,
+      "counts": [
+        12,
+        9,
+        30
+      ],
+      "totalTracks": 51,
+      "sampleNames": [
+        [
+          "Lestnica",
+          "Galaxy",
+          "†Kvadrat†",
+          "Lira",
+          "Chang"
+        ],
+        [
+          "H! Vltg3",
+          "PoMyCuK",
+          "Ghelob †",
+          "End?",
+          "St@rt"
+        ],
+        [
+          "UIQ",
+          "Yam",
+          "Jopa",
+          "Nokla",
+          "Meshok"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "267.mrg",
+      "size": 4455,
+      "sha256": "b02af8c09c1c8fb857641f0d6e44435c115c525d3dfc50dcc3531c74bc837912",
+      "valid": true,
+      "counts": [
+        9,
+        10,
+        7
+      ],
+      "totalTracks": 26,
+      "sampleNames": [
+        [
+          "Elwynn Forest",
+          "Dun Morogh",
+          "Teldrassil",
+          "Azuremyst Isle",
+          "Mulgore"
+        ],
+        [
+          "Westfall",
+          "The Barrens",
+          "Thunder Bluff",
+          "Redridge Mountains",
+          "Ghostlands"
+        ],
+        [
+          "Blade's Edge Mountains",
+          "Hellfire Peninsula",
+          "Netherstorm",
+          "Darnassus",
+          "Shattrath City"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "272.mrg",
+      "size": 17104,
+      "sha256": "9f82ca18052f1c4e1d9f199202701ad1ddfc6317fb89296c2180f38dc0a26af0",
+      "valid": true,
+      "counts": [
+        20,
+        20,
+        21
+      ],
+      "totalTracks": 61,
+      "sampleNames": [
+        [
+          "V puti",
+          "Visadka ",
+          "1 trenirovka",
+          "2 trenirovka",
+          "trenirovka na viziva"
+        ],
+        [
+          "ulet z trenirovki",
+          "V pole",
+          "pervaya bitva",
+          "pervoe porazenie",
+          "uyti iz bitvi"
+        ],
+        [
+          "perexod na teritoriu",
+          "bitva v puti",
+          "krovvvv....",
+          "bitva s monstrami",
+          "bitva na okrainax"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "273.mrg",
+      "size": 5541,
+      "sha256": "da1c4dd59e16f475c090116ae007cd0d7211bc65e9c1403b4b0a256d7ccb31a8",
+      "valid": true,
+      "counts": [
+        4,
+        4,
+        21
+      ],
+      "totalTracks": 29,
+      "sampleNames": [
+        [
+          "RunawayFromTheHouse",
+          "SearchOfA way",
+          "ChoiceOfA way",
+          "Ur! HasFound!"
+        ],
+        [
+          "Heavy choice",
+          "Tin",
+          "Your mother!",
+          "Home I Want!"
+        ],
+        [
+          "Return",
+          "8 Miles",
+          "Milana",
+          "B-8",
+          "Oh No!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "275.mrg",
+      "size": 125676,
+      "sha256": "c83addfd1eef95c48cdd7c60f5ef111559d637b0c55345a9da92076fd566d4f0",
+      "valid": true,
+      "counts": [
+        63,
+        53,
+        495
+      ],
+      "totalTracks": 611,
+      "sampleNames": [
+        [
+          "Nachalo!",
+          "Nu poveril?",
+          "FoZI FOREVER",
+          "FoZI ya Anatoliy Papenko",
+          "www.privettoli.mylivepage.ru"
+        ],
+        [
+          "Nice Hill",
+          "Intro",
+          "Shorty",
+          "Slope",
+          "Crackle"
+        ],
+        [
+          "Clite",
+          "Hope",
+          "Slimdump",
+          "Intro",
+          "steep"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "276.mrg",
+      "size": 4814,
+      "sha256": "82858e62e3c2dba673a27fb48f9d2cfded02de45311f253fcd561541c650591f",
+      "valid": true,
+      "counts": [
+        11,
+        8,
+        9
+      ],
+      "totalTracks": 28,
+      "sampleNames": [
+        [
+          "Begining",
+          "NeXt",
+          "Made by Bce3naющий",
+          "CS-rulezzz",
+          "Numb"
+        ],
+        [
+          "It's demo",
+          "Internet are disired",
+          "DOOM",
+          "Quake 3 - Arena",
+          "DFM - 103.0"
+        ],
+        [
+          "Linkin Park's demo",
+          "Rigt answer",
+          "Russian roads",
+          "The Gun",
+          "LMC"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "277.mrg",
+      "size": 11711,
+      "sha256": "b78c196be31c7c2e32d8968e55611886ec5e342be61de5f2074bc941322af7e9",
+      "valid": true,
+      "counts": [
+        35,
+        22,
+        8
+      ],
+      "totalTracks": 65,
+      "sampleNames": [
+        [
+          "Polet v Ameriku!",
+          "Rozisk prestupnikov!",
+          "Opros ludei",
+          "Po adresu",
+          "Ti ih nashel!"
+        ],
+        [
+          "Prosipaisa!!!",
+          "Vtorgenie terroristov i ...",
+          "...oni ohotatsa za you!",
+          "Ybegai iz otela!",
+          "VZRIV!!!"
+        ],
+        [
+          "Ti ih nashel!",
+          "Mest!",
+          "Draka part 1",
+          "Draka part 2",
+          "Poslednaia bitva!!!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "278.mrg",
+      "size": 59869,
+      "sha256": "9811956d5fd2806d93ee0446c64912824dc5839063315bf53aed07ffe6a1ec2f",
+      "valid": true,
+      "counts": [
+        52,
+        112,
+        83
+      ],
+      "totalTracks": 247,
+      "sampleNames": [
+        [
+          "ATAS",
+          "OopS",
+          "-><><><><-",
+          "SAN ANdreAs",
+          "Sist-)r"
+        ],
+        [
+          "BBC",
+          "ewew",
+          "ggg",
+          "Dd",
+          "145"
+        ],
+        [
+          "DowNNNNN!!@",
+          "nokia6680",
+          "ozicom hebrew 7650",
+          "Bumer",
+          "XopoIIIo"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "279.mrg",
+      "size": 2808,
+      "sha256": "c2023ff8b07cc2d9656da87e643ccbd04d288cd1eba179bc46a994e959c8b3a9",
+      "valid": true,
+      "counts": [
+        8,
+        10,
+        4
+      ],
+      "totalTracks": 22,
+      "sampleNames": [
+        [
+          "Intro 5%",
+          "Shorty 10%",
+          "Slope 15%",
+          "Crackle 20%",
+          "25%"
+        ],
+        [
+          "45%",
+          "50%",
+          "55%",
+          "60%",
+          "65%"
+        ],
+        [
+          "---=== Hard ===---   95%",
+          "MOST 100%",
+          "VNIZ BOSHKOY 110%",
+          "GLOBAL GD TRACK 120%"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "281.mrg",
+      "size": 3213,
+      "sha256": "6a76359d35da3d5a63dd4df7a68919a22d491f7466691a45c9044048fc7074b2",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        9
+      ],
+      "totalTracks": 29,
+      "sampleNames": [
+        [
+          "BEGIN",
+          "ZHIVOT NIKICHA",
+          "CBCMRB",
+          "TRAMPLIN 15%",
+          "CROSS"
+        ],
+        [
+          "BELKA V KOLESE )",
+          "TURBO PRYZHOK",
+          "STUPENYKI+TRAMPLIN",
+          "SEA and SEASIDE",
+          "SHIFER"
+        ],
+        [
+          "MOST",
+          "IO",
+          "CAR ANDREY",
+          "HUMMER",
+          "FEAR 28"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "282.mrg",
+      "size": 7633,
+      "sha256": "8f1fe29b2e43395452d596c707bef8c4a3ead953e03a6a1019ec427a13c2ff3e",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Sprint",
+          "Klassssssssssssss!!!",
+          "SHIPi",
+          "Beeline",
+          "Mts"
+        ],
+        [
+          "Pole2",
+          "Vpadini",
+          "Ship",
+          "Roj",
+          "Rodina"
+        ],
+        [
+          "Kislotnii Dojd",
+          "Marafon",
+          "Berozi",
+          "SHALASH",
+          "Mp3"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2822.mrg",
+      "size": 16922,
+      "sha256": "3622779c6763151c9c3943999f7867c336ab3896bbbc4b607c49d6319d572d68",
+      "valid": true,
+      "counts": [
+        20,
+        20,
+        20
+      ],
+      "totalTracks": 60,
+      "sampleNames": [
+        [
+          "Alien Attack",
+          "Predator vs you",
+          "Alien Track Easy",
+          "Matrix Preview",
+          "Ratatoille"
+        ],
+        [
+          "Death Valley",
+          "FC Arsenal vs Alien",
+          "Adrenalin ",
+          "Pro Evolution Gravit",
+          "Unlimited Gravity"
+        ],
+        [
+          "Fast and Furious",
+          "Bruce Wiilis vs Pred",
+          "Die Hard",
+          "Die Hard 2",
+          "Die Hard 3"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2827.mrg",
+      "size": 1703,
+      "sha256": "f4175e362edf24ccd0fdb928195b36be95b4034ec5df20a1a796177a7b1344cc",
+      "valid": true,
+      "counts": [
+        6,
+        3,
+        4
+      ],
+      "totalTracks": 13,
+      "sampleNames": [
+        [
+          "wen",
+          "89%esay",
+          "kogda budet more?",
+          "nafig",
+          "5"
+        ],
+        [
+          "che tak dolgo?",
+          "blya",
+          "nuuuuuuuuuuuuuuuuuuuuu"
+        ],
+        [
+          "DOLBANAYA KOLUCHKA!!!",
+          "NE CHISTOE NEBO V 1.5",
+          "MARSHRUTKA",
+          "FINISH TRAK"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2828.mrg",
+      "size": 1103,
+      "sha256": "068ad374739ee1d3247fe8c200e07d9505ae7d9144702359e904aabeb89e2dd3",
+      "valid": true,
+      "counts": [
+        5,
+        3,
+        3
+      ],
+      "totalTracks": 11,
+      "sampleNames": [
+        [
+          "QQQQQ",
+          "V2.0!!!!!!!",
+          "TRON",
+          "KLON NE CHISTOGO NEBA",
+          "2 SMENA"
+        ],
+        [
+          "LUCHE RAZGONIS",
+          "POLETELI",
+          "LOL"
+        ],
+        [
+          "DVA KOROLYA",
+          "HOME",
+          "FINISH NE CHISTOE NEBO"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2829.mrg",
+      "size": 2995,
+      "sha256": "bc927876e294f1f16d6b4b6edd7c749ef3649086348872ebef9bc9aa56a4fc89",
+      "valid": true,
+      "counts": [
+        13,
+        7,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "WLAN MEGA OPEN!!!",
+          "OPEN",
+          "NICKELODEON",
+          "FINEAS AND FERB",
+          "MOLOTOCK.RU"
+        ],
+        [
+          "HREN",
+          "WE",
+          "GIBDD",
+          "DISNEY CHANELL",
+          "LOL"
+        ],
+        [
+          "ZOPA!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+          "BAS OLDRIN",
+          "PERI UTCKONOS",
+          "INTRO2",
+          "DEEP2"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "283.mrg",
+      "size": 15551,
+      "sha256": "c793d5a0761d6f7c495b8e95f853ee078853d6465c36161c1ea6ff80510b2a1d",
+      "valid": true,
+      "counts": [
+        15,
+        19,
+        21
+      ],
+      "totalTracks": 55,
+      "sampleNames": [
+        [
+          "Start",
+          "Fort",
+          "Goga",
+          "Big Titka",
+          "MASHINA VREMENI"
+        ],
+        [
+          "SEREDINA",
+          "MYASO",
+          "PROPKA",
+          "LABUDA",
+          "LABUDA 2"
+        ],
+        [
+          "Konchik",
+          "Klir",
+          "Haker",
+          "OP'EZD",
+          "PROEZD 007"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2830.mrg",
+      "size": 1480,
+      "sha256": "e4ca2e9f1aaa2673c9908f6bebb839c2a82ca66ce0cff2a1787478d03b093b55",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        5
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          " GO TO NBA",
+          "ZIP",
+          "LAIKERS",
+          "MAYAMI HET",
+          "HOME MOD "
+        ],
+        [
+          "DALLAS",
+          "CHIKAGO",
+          "TUAPSE",
+          "HER",
+          "ZIP 2"
+        ],
+        [
+          "GO TO NBA 2",
+          "ZIP 3",
+          "LAIKERS 2",
+          "MAYAMI HET 2",
+          "FINISH NBA"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2832.mrg",
+      "size": 4743,
+      "sha256": "1c02fc2a6732c7d72094e0fc19a6bb88bf53b658facf6d0045ef3d01541012be",
+      "valid": true,
+      "counts": [
+        6,
+        6,
+        7
+      ],
+      "totalTracks": 19,
+      "sampleNames": [
+        [
+          "nachalo",
+          "aa",
+          "93",
+          "Serious sam",
+          "kakaha"
+        ],
+        [
+          "spider-man",
+          "gora",
+          "Mega speed",
+          "Ca}I{a",
+          "4aIIaeB"
+        ],
+        [
+          "Kordon",
+          "9-XBoCTbIY",
+          "LEto",
+          "Cukuemi",
+          "Makaka"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2833.mrg",
+      "size": 105397,
+      "sha256": "f12a4bb60074be167b6407ed27a2bb3a7b7f06f5dadcb155c5862ecfe55d96f3",
+      "valid": false,
+      "error": "track (0,40) \"Nu pogodi\" pointsCount=-19 < 2"
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2834.mrg",
+      "size": 79285,
+      "sha256": "662984d303909d1c3eca053e926de995d3be20c579316edeb1195aa45cf1efc4",
+      "valid": true,
+      "counts": [
+        100,
+        100,
+        100
+      ],
+      "totalTracks": 300,
+      "sampleNames": [
+        [
+          "Intro",
+          "Shorty",
+          "Slope",
+          "Crackle",
+          "Knolls"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2835.mrg",
+      "size": 15219,
+      "sha256": "45913c129123419a6243c00f07ef980b5e81d335d3888c302e205bb31c72803e",
+      "valid": true,
+      "counts": [
+        34,
+        28,
+        38
+      ],
+      "totalTracks": 100,
+      "sampleNames": [
+        [
+          "!!!",
+          "Glero",
+          "Gazyi!",
+          "FPS",
+          "ZZed"
+        ],
+        [
+          "Brigada",
+          "FonT",
+          "10000000000%",
+          "Yes!",
+          "Need Backup!"
+        ],
+        [
+          "RicH",
+          "Boss",
+          "Round",
+          "BroS!",
+          "Prodolzhaem ehat"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2836.mrg",
+      "size": 10144,
+      "sha256": "e8ba811a1412830aa95ba96d589add562e56a90c8128fd0afe9e562ef196e13b",
+      "valid": true,
+      "counts": [
+        16,
+        20,
+        22
+      ],
+      "totalTracks": 58,
+      "sampleNames": [
+        [
+          "Start",
+          "go!",
+          "grunt",
+          "suzuki",
+          "audi"
+        ],
+        [
+          "jec",
+          "S.T.A.L.K.E.R.",
+          "JUCT",
+          "gonka",
+          "ak-102"
+        ],
+        [
+          "vinkers",
+          "STAR",
+          "carbon",
+          "GTA",
+          "ul-56"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2838.mrg",
+      "size": 5660,
+      "sha256": "d78a44f0979c610bcb81b4c28e9f355331a10a684f9422e3b833676ba5e5850c",
+      "valid": true,
+      "counts": [
+        5,
+        14,
+        17
+      ],
+      "totalTracks": 36,
+      "sampleNames": [
+        [
+          "Дорога",
+          "Холм",
+          "Углы",
+          "Ущелья",
+          "Горка"
+        ],
+        [
+          "jec",
+          "S.T.A.L.K.E.R.",
+          "JUCT",
+          "gonka",
+          "ak-102"
+        ],
+        [
+          "vinkers",
+          "STAR",
+          "carbon",
+          "GTA",
+          "ul-56"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "284.mrg",
+      "size": 3529,
+      "sha256": "049eee88936338a9579b67e7c3cc78656c5572d515dc0214e893317ef4dc16a5",
+      "valid": true,
+      "counts": [
+        10,
+        11,
+        12
+      ],
+      "totalTracks": 33,
+      "sampleNames": [
+        [
+          "BEGIN",
+          "ZHIVOT NIKICHA",
+          "CBCMRB",
+          "TRAMPLIN 15%",
+          "CROSS1"
+        ],
+        [
+          "BELKA V KOLESE )",
+          "TURBO PRYZHOK",
+          "STUPENYKI+TRAMPLIN",
+          "SEA and SEASIDE",
+          "LAMBORGHINI"
+        ],
+        [
+          "SHIFER",
+          "NOTEBOOK",
+          "MOST",
+          "CAR ANDREY",
+          "HUMMER"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2840.mrg",
+      "size": 7052,
+      "sha256": "8780a89805b5366670bb167dbf02a66c10d0b2b2b34d65ce0793bef3f32fd2dd",
+      "valid": true,
+      "counts": [
+        8,
+        11,
+        11
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Start",
+          "Nachalo",
+          "Go!",
+          "Gora",
+          "Nizmenost"
+        ],
+        [
+          "5 km",
+          "10 km",
+          "15 km",
+          "20 km",
+          "25 km"
+        ],
+        [
+          "vylkan",
+          "jump",
+          "jump 2",
+          "super jump",
+          "lestniha"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2841.mrg",
+      "size": 7686,
+      "sha256": "49a612339453fd00bc2330666b372e53980d1523cce71469a75a9c579b25c523",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Space",
+          "Back",
+          "Dead",
+          "==--Conect--==",
+          "|Transcend|"
+        ],
+        [
+          "nachalo |medium|",
+          "nachalo",
+          "gorka1lvl",
+          "assassins parkur",
+          "dust2x2"
+        ],
+        [
+          "cod modern warfare",
+          "konec",
+          "final pro nub",
+          "x3{super treck}",
+          " =Marwar= "
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2843-2.mrg",
+      "size": 2071,
+      "sha256": "58154016cbcad6d7a315ea1f599d23fcb110d562ef32335f26de5f636303c84c",
+      "valid": true,
+      "counts": [
+        5,
+        4,
+        6
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "EGOREK!",
+          "Ya lomal steklo!",
+          "Egor. part 1!",
+          "Prodolzaem! part2!",
+          "1000% uroven dla Psatuka Sashi :D"
+        ],
+        [
+          "Ne real!!!",
+          "Ushe seredina!",
+          "www.egor.kudryshov.narod.ru",
+          "ne 5B ne 5b ne 5a ne rulit! vse gavno!"
+        ],
+        [
+          "Ushe trudno! prikin!",
+          "Ya tvoy dom truba shatal :D",
+          "ah ti shkololo!!",
+          "Korona!",
+          "Hardcor!:D"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2843-3.mrg",
+      "size": 2071,
+      "sha256": "e24764f4875c080566524b139ced64d64c44339a48e51486e81d9fb4afa4db7e",
+      "valid": true,
+      "counts": [
+        5,
+        4,
+        6
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "EGOREK!",
+          "Ya lomal steklo!",
+          "Egor. part 1!",
+          "Prodolzaem! part2!",
+          "1000% uroven dla Psatuka Sashi :D"
+        ],
+        [
+          "Ne real!!!",
+          "Ushe seredina!",
+          "www.egor.kudryshov.narod.ru",
+          "ne 5B ne 5b ne 5a ne rulit! vse gavno!"
+        ],
+        [
+          "Ushe trudno! prikin!",
+          "Ya tvoy dom truba shatal :D",
+          "ah ti shkololo!!",
+          "Korona!",
+          "Hardcor!:D"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2843.mrg",
+      "size": 1748,
+      "sha256": "3399a94085a375792ed5ff12d00543032a8f7ad397a8180382633ebc67487167",
+      "valid": true,
+      "counts": [
+        5,
+        4,
+        4
+      ],
+      "totalTracks": 13,
+      "sampleNames": [
+        [
+          "EGOREK!",
+          "Ya lomal steklo!",
+          "Egor. part 1!",
+          "Prodolzaem! part2!",
+          "1000% uroven dla Psatuka Sashi :D"
+        ],
+        [
+          "Ne real!!!",
+          "Ushe seredina!",
+          "www.egor.kudryshov.narod.ru",
+          "ne 5B ne 5b ne 5a ne rulit! vse gavno!"
+        ],
+        [
+          "Ushe trudno! prikin!",
+          "Ya tvoy dom truba shatal :D",
+          "ah ti shkololo!!",
+          "Konec ne prohodimiy! ^ ^"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2844.mrg",
+      "size": 5944,
+      "sha256": "7011463d4ddccb4e74cccaff676c900d39e13ed383a120f47fb0ea5a6db6cc30",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "New-york",
+          "Necho",
+          "Noski",
+          "NoUsp",
+          "Nike"
+        ],
+        [
+          "Ghost",
+          "Gorka",
+          "Ganibal",
+          "Gas",
+          "Gravity"
+        ],
+        [
+          "Killer",
+          "Kanada",
+          "Kash",
+          "Kisa",
+          "Kasha"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2848.mrg",
+      "size": 1992,
+      "sha256": "9b57e2afaf46d20ac6b80209226f452e116a8dc91936dfb5e1fb4eac2c933068",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        5
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "stars !!!!",
+          "2 treck",
+          "3 treck",
+          "Help&& @ !",
+          "Final 1 levla"
+        ],
+        [
+          "good Life",
+          "xana",
+          "Treck Chet",
+          "Delete",
+          "Bat files"
+        ],
+        [
+          "MP5",
+          "Uzi",
+          "Jeck",
+          "Holzed",
+          "Map please dresniy"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2850.mrg",
+      "size": 22196,
+      "sha256": "2bc6b3aca368d259c6dd5c635bccbb21cbd06789a765e4531feae12febc66c5d",
+      "valid": true,
+      "counts": [
+        30,
+        10,
+        20
+      ],
+      "totalTracks": 60,
+      "sampleNames": [
+        [
+          "Intro",
+          "Go!",
+          "Sips",
+          "Smile",
+          "Lin"
+        ],
+        [
+          "Tramp",
+          "Tramp 2",
+          "Tramp 3",
+          "Tramp 4",
+          "Tramp 5"
+        ],
+        [
+          "Jamp",
+          "Saem",
+          "Foks",
+          "Masha Vakarchuk",
+          "Dasha Vakarchuk"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2853.mrg",
+      "size": 9812,
+      "sha256": "f7ddc9dfc93c83ad045b8b677510edfce541fe9858d169bdbcdfd6b75500abea",
+      "valid": true,
+      "counts": [
+        4,
+        4,
+        5
+      ],
+      "totalTracks": 13,
+      "sampleNames": [
+        [
+          "The way to home",
+          "The champion of jumping",
+          "Shenzhou 0",
+          "Despair"
+        ],
+        [
+          "long and tough",
+          "Unchallegeable",
+          "coincidence",
+          "Fighting"
+        ],
+        [
+          "Fly fly fly!!!",
+          "It's no joking!",
+          "Try again",
+          "Downhill",
+          "Trust me!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2860.mrg",
+      "size": 1242,
+      "sha256": "1be99c8a9ad3afb833ca6bb79baed60eaf0bdc259cfa255e4b306c7f623b5e3e",
+      "valid": true,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "totalTracks": 3,
+      "sampleNames": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2861.mrg",
+      "size": 3522,
+      "sha256": "3d75f58265f7c6907a71805a87f61201502f92e8f7a288f16bb334167eb72510",
+      "valid": true,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "totalTracks": 3,
+      "sampleNames": [
+        [
+          "15000 km"
+        ],
+        [
+          "20000 km"
+        ],
+        [
+          "25000 km"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2862.mrg",
+      "size": 4164,
+      "sha256": "7f7cd5eaa43da312e8f18c98fb1a59fc18a0fbeb68c82250771eef02ff0061f1",
+      "valid": false,
+      "error": "league 2 invalid trackCount=0"
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2863.mrg",
+      "size": 687,
+      "sha256": "46cc6c3fc1f7e27323588b037340e98b03cfdcb08ca4fd66ce9f0c0e88191d4d",
+      "valid": true,
+      "counts": [
+        5,
+        2,
+        3
+      ],
+      "totalTracks": 10,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7"
+        ],
+        [
+          "8",
+          "9",
+          "10"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2864.mrg",
+      "size": 12147,
+      "sha256": "b75a888abf671df7cfd4600ec11d84b537bc6743db4ca423fd9871aff13ee918",
+      "valid": true,
+      "counts": [
+        20,
+        30,
+        10
+      ],
+      "totalTracks": 60,
+      "sampleNames": [
+        [
+          "nachalo GDNFSPS",
+          "gp3r 1/4 mu/\\u",
+          "gp3r 1/2 mu/\\u",
+          "ckopocTHbIe roHku 4993km",
+          "NFS:Pro Street"
+        ],
+        [
+          "3TAnbI 4yTb no3>I<e",
+          "conepHuku:",
+          "EA",
+          "GRAVITIMAN",
+          "AsGraviti"
+        ],
+        [
+          "3TanoB 6o/\\bwe HET",
+          "Kopo/\\u!",
+          "KOROL' speed roHok!",
+          "KOROL' DRIFT'a!!",
+          "KOROL' gp3ra!!!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2865.mrg",
+      "size": 980,
+      "sha256": "59e8bb05696cf0531290a38192837381bccf89f1cb4afef8d0b115aaccd67985",
+      "valid": true,
+      "counts": [
+        5,
+        2,
+        3
+      ],
+      "totalTracks": 10,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "777",
+          "88"
+        ],
+        [
+          "6",
+          "99",
+          "100"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2867.mrg",
+      "size": 9683,
+      "sha256": "fe03ad16124345b827c2efdbb0a27a665a296472a835afe5b2c63348e4e54ba1",
+      "valid": true,
+      "counts": [
+        8,
+        8,
+        8
+      ],
+      "totalTracks": 24,
+      "sampleNames": [
+        [
+          "MaxBike",
+          "Blade",
+          "Genesis",
+          "Ancona",
+          "Fearing"
+        ],
+        [
+          "InRussia",
+          "25 region",
+          "3Plex",
+          "Spreak",
+          "Reset"
+        ],
+        [
+          "TopFlight",
+          "Arder",
+          "Splatter",
+          "150%",
+          "Turnover"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2868.mrg",
+      "size": 62121,
+      "sha256": "3a3228d418da6b6e7cdc0398227ec54234740653cb3ed0d87e6f80575de06f6a",
+      "valid": true,
+      "counts": [
+        85,
+        85,
+        55
+      ],
+      "totalTracks": 225,
+      "sampleNames": [
+        [
+          "--== Begin ==--",
+          "--== Going ==--",
+          "--== Flyes ==--",
+          "--== X-Generation 2013 ==--",
+          "--== Raster ==--"
+        ],
+        [
+          "--== Medium ==--",
+          "--== Click ==--",
+          "--== Notice ==--",
+          "--== Creator ==--",
+          "--== Immoral ==--"
+        ],
+        [
+          "--== Giver ==--",
+          "--== Fake ==--",
+          "--== Evil ==--",
+          "--== Tramplines ==--",
+          "--== Sourt ==--"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2869.mrg",
+      "size": 6521,
+      "sha256": "b7de5355b3e1966b026c570968ba360ea5dd431ab4e4bc7e0574e808d41aab27",
+      "valid": true,
+      "counts": [
+        8,
+        3,
+        3
+      ],
+      "totalTracks": 14,
+      "sampleNames": [
+        [
+          "--==Begin==--",
+          "--== Going ==--",
+          "--== Fly ==--",
+          "--==X-Generation 2013==--",
+          "--== Creator ==--"
+        ],
+        [
+          "--== Click ==--",
+          "--== Good==--",
+          "--== Next ==--"
+        ],
+        [
+          "--== Craft ==--",
+          "--== Estate ==--",
+          "-----=== Final Track===-----"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2870.mrg",
+      "size": 56090,
+      "sha256": "e92d5cb6697fabcf57e0544deed4c60de721cec5011c310502d97d67c218c3b6",
+      "valid": true,
+      "counts": [
+        79,
+        55,
+        46
+      ],
+      "totalTracks": 180,
+      "sampleNames": [
+        [
+          "Start!",
+          "Vstuplenie",
+          "Jumps 1",
+          "Jumps 2",
+          "Jumps 3"
+        ],
+        [
+          "\"Opasnosti\"",
+          "Yami",
+          "Steps 1",
+          "Steps 2",
+          "Steps 3"
+        ],
+        [
+          "W23",
+          "W24",
+          "W25",
+          "W26",
+          "W27"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2874.mrg",
+      "size": 15117,
+      "sha256": "d4e34f1fa6088e4282f7c392438c3a631173205b38ffcfc0bba7a28aae7ee6c3",
+      "valid": true,
+      "counts": [
+        20,
+        20,
+        10
+      ],
+      "totalTracks": 50,
+      "sampleNames": [
+        [
+          "Jumps 1",
+          "Jumps 2",
+          "Jumps 3",
+          "Avant Garde 2013",
+          "Falls"
+        ],
+        [
+          "Steps 1",
+          "Steps 2",
+          "Steps 3",
+          "Responsibility",
+          "Gever"
+        ],
+        [
+          "W23",
+          "W24",
+          "W25",
+          "W26",
+          "W27"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2875.mrg",
+      "size": 8363,
+      "sha256": "b3e413dba96e8dfadfafb57806806285aad9504d72d38001f8ce01e510cf81ae",
+      "valid": true,
+      "counts": [
+        12,
+        12,
+        12
+      ],
+      "totalTracks": 36,
+      "sampleNames": [
+        [
+          "Grava dlya GRAVITIMAN'a",
+          "Crazy Jumps 2013",
+          "Tears",
+          "High Track",
+          "One Jump"
+        ],
+        [
+          "Grava dlya EA",
+          "Jokehill",
+          "Outdoor",
+          "Downpeakesty",
+          "Speedrun"
+        ],
+        [
+          "Grava dlya asterix'a",
+          "Lost Hill",
+          "Restin'",
+          "Figures",
+          "Pillars"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2877.mrg",
+      "size": 4939,
+      "sha256": "9467c21a375ffd09b220b9fd42d04e1252daf0fc5441a8abc279a5e30f6bec71",
+      "valid": true,
+      "counts": [
+        1,
+        7,
+        2
+      ],
+      "totalTracks": 10,
+      "sampleNames": [
+        [
+          "$$$"
+        ],
+        [
+          "HarD",
+          "HarD 4",
+          "HarD 5",
+          "HarD 6",
+          "HarD 7"
+        ],
+        [
+          "HarD 2",
+          "HarD 8"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2880.mrg",
+      "size": 5289,
+      "sha256": "c1bf8e9a1bf31c8a96f543f61751f7494340d316c7ad8a3c73583595995f238b",
+      "valid": true,
+      "counts": [
+        6,
+        5,
+        2
+      ],
+      "totalTracks": 13,
+      "sampleNames": [
+        [
+          "zm maps",
+          "css34",
+          "PRO)))",
+          "As-Graviti",
+          "razminka"
+        ],
+        [
+          "WeLk0m",
+          "to.....",
+          "-=HELL=-",
+          "GRAVITIMAN",
+          "EA"
+        ],
+        [
+          "ReMB0",
+          "QQQQQ"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2881.mrg",
+      "size": 6193,
+      "sha256": "805892a62fd9b9979b945f4b63cb89886ac7815d30515091292da96b738e1eed",
+      "valid": true,
+      "counts": [
+        5,
+        4,
+        5
+      ],
+      "totalTracks": 14,
+      "sampleNames": [
+        [
+          "ropa N1",
+          "START HARDS rop",
+          "ypaJIbckue rops",
+          "ropbI N4",
+          "END HARDS rops!!!"
+        ],
+        [
+          "START SUPERHARD rops",
+          "XpeHoBbIe ropbI!!!",
+          "ropku kochki 9Imki!",
+          "EEND SUPERHARD rops"
+        ],
+        [
+          "START HARDCORE rops!",
+          "Tu6eT u... derevo?",
+          "np9IMbIe... ropbI???",
+          "kuTauckuE rops CTEHA",
+          "4eJI9I6uHckuE ropbI"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2887.mrg",
+      "size": 9416,
+      "sha256": "b9c459e1fa55d45027914bd33cb816f77c8a9fd6807b24b5c847e13043d9deb2",
+      "valid": true,
+      "counts": [
+        11,
+        8,
+        11
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "metro 2033",
+          "Digimortal",
+          "zxc",
+          "WERR",
+          "Assasin"
+        ],
+        [
+          "Pilar",
+          "Matrix",
+          "POSTAL 2",
+          "it is difficult, it is impossible :D",
+          "Save"
+        ],
+        [
+          "tbd3",
+          "tbd4",
+          "tbd5",
+          "tbd6",
+          "tbd7"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2889.mrg",
+      "size": 12674,
+      "sha256": "324664818c144c0fc4710eeeb7b9f18fd4a598455b8a21b3b5363ee3e34b404a",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Glen Park",
+          "Niga",
+          "Mount Chiliad",
+          "Port of L.S.",
+          "Vespucci Canals"
+        ],
+        [
+          "Beverly Hilton",
+          "Vinewood Hills",
+          "Davis Quartz",
+          "Zancudo River",
+          "Alamo Sea"
+        ],
+        [
+          "Lago Zancudo",
+          "Del Perro Pier",
+          "Tongva Valley",
+          "Downtown",
+          "Maze bank"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "2892.mrg",
+      "size": 98526,
+      "sha256": "0db831f8becb9c1c5bc875946a03cfe2a1c6204dcd5b7e3068559a65080ba3f8",
+      "valid": true,
+      "counts": [
+        100,
+        100,
+        100
+      ],
+      "totalTracks": 300,
+      "sampleNames": [
+        [
+          "0X1",
+          "0X2",
+          "0X3",
+          "0X4",
+          "0X5"
+        ],
+        [
+          "0X1",
+          "0X2",
+          "0X3",
+          "0X4",
+          "0X5"
+        ],
+        [
+          "0X1",
+          "0X2",
+          "0X3",
+          "0X4",
+          "0X5"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "291.mrg",
+      "size": 7196,
+      "sha256": "05a5253de356c213c18a7357fb1a0189e4b47fa14f43110eb72fb50589d6ff7a",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "intro mix",
+          "Shorty mix",
+          "Slope mix",
+          "Crackle mix",
+          "Knolls mix"
+        ],
+        [
+          "Indoor mix",
+          "Spik mix",
+          "Downhill mix",
+          "Hilclimb mix",
+          "Modesty mix"
+        ],
+        [
+          "boards mix",
+          "Tip top mix",
+          "Peak mix",
+          "Abrupt mix",
+          "Und mix"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "292.mrg",
+      "size": 3266,
+      "sha256": "0ed7dc866e9337cef6fa875e51916ee6376b3dc219035f2aa929c5ef999fb102",
+      "valid": true,
+      "counts": [
+        11,
+        4,
+        3
+      ],
+      "totalTracks": 18,
+      "sampleNames": [
+        [
+          "Go!",
+          "LOL",
+          ":)",
+          "111",
+          "Ko4ki"
+        ],
+        [
+          "LESENKA",
+          "Back Flip",
+          "=(",
+          "Yahoho!!!"
+        ],
+        [
+          "Jump (=",
+          "Yaho!!!",
+          "CYPER E)I(|/|K"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "302.mrg",
+      "size": 5317,
+      "sha256": "fdabe6992f42e64bada7cb8636e6435e0455444e41432c4307503d1b446f0ea6",
+      "valid": true,
+      "counts": [
+        12,
+        10,
+        10
+      ],
+      "totalTracks": 32,
+      "sampleNames": [
+        [
+          "Varshava",
+          "Sofia",
+          "Ulan-Bator",
+          "Miami",
+          "Seul"
+        ],
+        [
+          "Dublin",
+          "Bern",
+          "La-Roshel",
+          "Taranto",
+          "Petrozavodsk"
+        ],
+        [
+          "Praga",
+          "Tbilisi",
+          "Samara",
+          "Smolensk",
+          "Murmansk"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "304.mrg",
+      "size": 6231,
+      "sha256": "8af2d4a72445b54682e203e08dd3f1bd88da973206f24ef220f8eecec3aa855b",
+      "valid": true,
+      "counts": [
+        8,
+        5,
+        23
+      ],
+      "totalTracks": 36,
+      "sampleNames": [
+        [
+          "суки",
+          "Bce TeJIku cyku",
+          "за русский рэп",
+          "PEn",
+          "ЧТО-ЛИ"
+        ],
+        [
+          "smert",
+          "Doroga v huy",
+          "а я * что-ли",
+          "1 Spusk!",
+          "Ognenii Зрпививе"
+        ],
+        [
+          "Doroga k Devil!!",
+          "Gora",
+          "Bitva",
+          "олтавмыа.",
+          "...Vzriv!!!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "306.mrg",
+      "size": 5465,
+      "sha256": "2fb55c3aaaab46b06440a6a2701d36190a4cbd5448152902dd54f55e84f9f721",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "BnEPED!!!",
+          "eazy",
+          "Blocks",
+          "3AKPyTu!!!",
+          "ZYBASTIC"
+        ],
+        [
+          "ROBINSONADA BY TOXA",
+          "PYE`S",
+          "Downhill 3",
+          "POSLE BZRIVA",
+          "PULSAR"
+        ],
+        [
+          "DJEKA",
+          "Ky6uKu",
+          "STynEHbKu",
+          "CRASH!!!",
+          "BY VANKYA"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "322.mrg",
+      "size": 15878,
+      "sha256": "569a9dcc401fbbbc5f392bb182e92983932ba021a2e6905b741cff7791db5a77",
+      "valid": true,
+      "counts": [
+        25,
+        25,
+        50
+      ],
+      "totalTracks": 100,
+      "sampleNames": [
+        [
+          "FROZT 1",
+          "FROZT 2",
+          "FROZT 3",
+          "FROZT 4",
+          "FROZT 5"
+        ],
+        [
+          "FROZT 26",
+          "FROZT 27",
+          "FROZT 28",
+          "FROZT 29",
+          "FROZT 30"
+        ],
+        [
+          "FROZT 51",
+          "FROZT 52",
+          "FROZT 53",
+          "FROZT 54",
+          "FROZT 55"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "326.mrg",
+      "size": 5772,
+      "sha256": "040f1e44e2bfea422c31aac75d1f5ce2fbee4dd3df01a9ce47f3dbd2ad0089f4",
+      "valid": true,
+      "counts": [
+        11,
+        10,
+        11
+      ],
+      "totalTracks": 32,
+      "sampleNames": [
+        [
+          "Super Game",
+          "Intro",
+          "Shorty",
+          "Slope",
+          "Crackle"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "341.mrg",
+      "size": 34693,
+      "sha256": "acb7989215273d232a2cb66c84d7f808860bc330da1691eb5f93f5167929d218",
+      "valid": true,
+      "counts": [
+        87,
+        39,
+        45
+      ],
+      "totalTracks": 171,
+      "sampleNames": [
+        [
+          "1+1",
+          "1+2",
+          "1+3",
+          "1+4",
+          "1+5"
+        ],
+        [
+          "sKAFANdR",
+          "EA Games",
+          "RoZetka",
+          "Niger",
+          "Kinder Dead"
+        ],
+        [
+          "Sarafan",
+          "Xtrimal",
+          "Vint",
+          "Babay Volohatuy",
+          "OrO"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "348.mrg",
+      "size": 11255,
+      "sha256": "1b022c01b11706f49a76aabdafe2b77e9152ee612cbc8f5b7c3feaea2dbf3a20",
+      "valid": true,
+      "counts": [
+        15,
+        15,
+        15
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "TREK 1",
+          "new sezon",
+          "rover R5",
+          "kidalovo",
+          "fignya"
+        ],
+        [
+          "TREK 2",
+          "VAZELIN",
+          "GD 1",
+          "MEDIUM",
+          "GONI"
+        ],
+        [
+          "TREK 3",
+          "BLA BLA BLA...",
+          "ZAPADLO",
+          "KIDALOVO 2",
+          "YA VOLNA"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "350.mrg",
+      "size": 10992,
+      "sha256": "4dbf52c775d7b8dc6c22247c40f04dbe3b880448168da93b9d3ae1bfe61ea9bd",
+      "valid": true,
+      "counts": [
+        50,
+        3,
+        3
+      ],
+      "totalTracks": 56,
+      "sampleNames": [
+        [
+          "1$",
+          "!!!",
+          "PreveD",
+          "Start",
+          "2$"
+        ],
+        [
+          "GDDE",
+          "<<<>>>",
+          ">>>>>>>>>"
+        ],
+        [
+          "qwerty",
+          "45%",
+          "<<<<<<<<<"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "351.mrg",
+      "size": 9040,
+      "sha256": "6522a751ddc5e56bfb1c413c840c7b232ff89da46ac915fdf837b58c73f8c57a",
+      "valid": true,
+      "counts": [
+        13,
+        13,
+        13
+      ],
+      "totalTracks": 39,
+      "sampleNames": [
+        [
+          "AERODROM",
+          "VIZANTIYA",
+          "KOKAN",
+          "NaStAl",
+          "JAMPERS"
+        ],
+        [
+          "START",
+          "5 %",
+          "PRESENT",
+          "10 %",
+          "STRATEGIYA"
+        ],
+        [
+          "PROGULKA",
+          "30 %",
+          "MAGIYA",
+          "35 %",
+          "LIFINDJAR"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "360.mrg",
+      "size": 2490,
+      "sha256": "2353b61da0f2fe306e5b8468d4b5866713fdcad11c32fecb09a716df8443115f",
+      "valid": true,
+      "counts": [
+        7,
+        3,
+        3
+      ],
+      "totalTracks": 13,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "8",
+          "9",
+          "10"
+        ],
+        [
+          "10",
+          "11",
+          "12"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "363.mrg",
+      "size": 6088,
+      "sha256": "9f5bd6e93273fdcffd005cd8880894df2eb481c6245f0841fa07806acc173d1a",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        5
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "+++ST@RT+++",
+          "+++B0NUS+++",
+          "+++M&R+++",
+          "+++GIF+++",
+          "+++BMP+++"
+        ],
+        [
+          "+++PNG+++",
+          "+++WAW+++",
+          "+++MID+++",
+          "+++MP3+++",
+          "+++3GP+++"
+        ],
+        [
+          "+++MP4+++",
+          "+++AVI+++",
+          "+++WMV+++",
+          "+++VOB+++",
+          "+++MRG+++"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "367.mrg",
+      "size": 23029,
+      "sha256": "7507d6536db5fab794593350426eaca314c3b48117621e2d07e1b1fa83472c21",
+      "valid": true,
+      "counts": [
+        30,
+        30,
+        43
+      ],
+      "totalTracks": 103,
+      "sampleNames": [
+        [
+          "Welcome to HyperCUBE",
+          "Sinus (OID)",
+          "WareZ",
+          "Dendy",
+          "HyperCUBE runepKY6"
+        ],
+        [
+          "PC-PYJIUT!!!",
+          "fl-studio 9",
+          "Photoshop CS5",
+          "3ds max 2010",
+          "ICQ 7"
+        ],
+        [
+          "HEY!!!!",
+          "Math",
+          "Physic",
+          "English",
+          "Avi"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "371.mrg",
+      "size": 222088,
+      "sha256": "766520cc1fa5b9009f74d759592c0a7f693dc18d5b2860fd396a37686ba74f10",
+      "valid": true,
+      "counts": [
+        350,
+        150,
+        500
+      ],
+      "totalTracks": 1000,
+      "sampleNames": [
+        [
+          "0x1",
+          "0x2",
+          "0x3",
+          "0x4",
+          "0x5"
+        ],
+        [
+          "0x1",
+          "0x2",
+          "0x3",
+          "0x4",
+          "0x5"
+        ],
+        [
+          "0x1",
+          "0x2",
+          "0x3",
+          "0x4",
+          "0x5"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "373.mrg",
+      "size": 91538,
+      "sha256": "57febf98ace787d81766a570d952b37335257d463e1847c9c1d7235ffeca8d76",
+      "valid": true,
+      "counts": [
+        200,
+        200,
+        100
+      ],
+      "totalTracks": 500,
+      "sampleNames": [
+        [
+          "1% by Ace-Man (Polovets)",
+          "2% by Ace-Man (Polovets)",
+          "3% by Ace-Man (Polovets)",
+          "4% by Ace-Man (Polovets)",
+          "5% by Ace-Man (Polovets)"
+        ],
+        [
+          "201% by Ace-Man (Polovets)",
+          "202% by Ace-Man (Polovets)",
+          "203% by Ace-Man (Polovets)",
+          "204% by Ace-Man (Polovets)",
+          "205% by Ace-Man (Polovets)"
+        ],
+        [
+          "401% by Ace-Man (Polovets)",
+          "402% by Ace-Man (Polovets)",
+          "403% by Ace-Man (Polovets)",
+          "404% by Ace-Man (Polovets)",
+          "405% by Ace-Man (Polovets)"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "375.mrg",
+      "size": 60252,
+      "sha256": "fcacbf1dc6533d524b7f5642f316efa285dc182e6016171559ec975d8a152278",
+      "valid": true,
+      "counts": [
+        100,
+        101,
+        101
+      ],
+      "totalTracks": 302,
+      "sampleNames": [
+        [
+          "galstyk loh",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "334",
+          "335",
+          "336",
+          "337",
+          "338"
+        ],
+        [
+          "667",
+          "668",
+          "669",
+          "670",
+          "671"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "379.mrg",
+      "size": 7693,
+      "sha256": "11e49ad1a96dd5288aea7cfdbcfda63539861ebe4c9155a0334c158d6e804f87",
+      "valid": true,
+      "counts": [
+        15,
+        15,
+        15
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "Start",
+          "Vpered",
+          "Mechta",
+          "Segodnya",
+          "Rabota"
+        ],
+        [
+          "kva-kva",
+          "Astral",
+          "Zapoy",
+          "Zavod",
+          "KapycTa"
+        ],
+        [
+          "750%",
+          "Reliz@give onmesahap",
+          "Trepet",
+          "Krateryi",
+          "Lersaveas... BOOM!!!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "382.mrg",
+      "size": 4828,
+      "sha256": "9c3ea2d4a554c946a6f121da40b84b6b7beabdf7c51d90014502a9787dfc04a1",
+      "valid": true,
+      "counts": [
+        10,
+        8,
+        10
+      ],
+      "totalTracks": 28,
+      "sampleNames": [
+        [
+          "NoMeR 1",
+          "+ad+",
+          "Penyok 2000",
+          "Obrivs",
+          "-=Up & Down=-"
+        ],
+        [
+          "=SiSKi=",
+          "*Everest*",
+          "CrazyCow",
+          "LitlieBlocks",
+          "*Trane*"
+        ],
+        [
+          "*Pila*",
+          "BigBlocks",
+          "-=Crysis=-",
+          "**BirdShit**",
+          "2009%"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "390.mrg",
+      "size": 1294,
+      "sha256": "1427c189d1c80ffa1041b5e17a66988e8dbe10a56e765c5297125f51753e4442",
+      "valid": true,
+      "counts": [
+        5,
+        3,
+        1
+      ],
+      "totalTracks": 9,
+      "sampleNames": [
+        [
+          "pesok",
+          "derevnya tumana",
+          "gandzubas",
+          "derevnya kamnya",
+          "KOHOXA"
+        ],
+        [
+          "1 kamenЬ",
+          "gandzubas vs pesok",
+          "KONOXA VS tuman"
+        ],
+        [
+          "GAARA VS NARUTO^^^"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "392.mrg",
+      "size": 22485,
+      "sha256": "d68ce1b7297ff26a8e8e5b15584fe77ff3c10eb798675934c4a6f1cb4223feea",
+      "valid": true,
+      "counts": [
+        57,
+        30,
+        26
+      ],
+      "totalTracks": 113,
+      "sampleNames": [
+        [
+          "!!! Preved !!!",
+          "Deep3",
+          "Kinder",
+          "NoMeR 2",
+          "Rus52"
+        ],
+        [
+          "=SiSKi 2",
+          "*Everest*",
+          "CrazyCow",
+          "LitlieBlocks",
+          "-= F@SHIST =-"
+        ],
+        [
+          "HardTrack",
+          "-= Moroz =-",
+          "LongJump 2",
+          "!!! PizDAAAAA !!!",
+          "-= Phiramid 666 =-"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "393.mrg",
+      "size": 7533,
+      "sha256": "07e35a331d264168415276a35e3614393b8da712842ee31d61e9f99491a5e808",
+      "valid": true,
+      "counts": [
+        6,
+        19,
+        16
+      ],
+      "totalTracks": 41,
+      "sampleNames": [
+        [
+          "LAHARIK",
+          "Reka",
+          "<Sortir>",
+          "SecretKod",
+          "<<< MedvedRulit >>>"
+        ],
+        [
+          "2009god",
+          "Nesterov",
+          "NoMeR 3",
+          "AK-47",
+          "Amerikos"
+        ],
+        [
+          "Zuboskal",
+          "Prishavaya Spina",
+          "Spina",
+          "Tverdohleb",
+          "TorchyOK"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "398.mrg",
+      "size": 6371,
+      "sha256": "df21d530070d8c42105ba0317ce0a65515efec57b388c4b891658cf12736a16a",
+      "valid": true,
+      "counts": [
+        14,
+        7,
+        3
+      ],
+      "totalTracks": 24,
+      "sampleNames": [
+        [
+          "-1-",
+          "-2-",
+          "-3-",
+          "-4-",
+          "-5-"
+        ],
+        [
+          "-15-",
+          "-16-",
+          "-17-",
+          "-18-",
+          "-19-"
+        ],
+        [
+          "Orgazm!!",
+          "AH!AH!",
+          "O!O!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "400.mrg",
+      "size": 3173,
+      "sha256": "88baa704071c1945c1b23bb9c6de40e212804355694b14256ceeb448593f6813",
+      "valid": true,
+      "counts": [
+        7,
+        3,
+        1
+      ],
+      "totalTracks": 11,
+      "sampleNames": [
+        [
+          "@",
+          "( * )",
+          "<3",
+          ":-*",
+          ":-)"
+        ],
+        [
+          "rambler.ru",
+          "yandex.ru",
+          "mail.ru"
+        ],
+        [
+          "!!!!!THE END!!!!!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "402.mrg",
+      "size": 1935,
+      "sha256": "9903d5189d340701b70586af9ee090b79fcdd7a777b3932db09042631815b1ce",
+      "valid": true,
+      "counts": [
+        10,
+        6,
+        3
+      ],
+      "totalTracks": 19,
+      "sampleNames": [
+        [
+          "шишка",
+          "шишка",
+          "Маша",
+          "Саша",
+          "GDMODS"
+        ],
+        [
+          "1",
+          "1",
+          "23№",
+          "корабль",
+          "gradinko ужинает"
+        ],
+        [
+          "gradinko ушёл",
+          "www.--------.ru",
+          " www.--------.ru"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "405.mrg",
+      "size": 7189,
+      "sha256": "6d9fecca0ba79a3820f8605be7bf90841691bbdbfbc7814e6f117ccb3b3e57d2",
+      "valid": true,
+      "counts": [
+        15,
+        15,
+        14
+      ],
+      "totalTracks": 44,
+      "sampleNames": [
+        [
+          "Hello my name is...",
+          "RA...",
+          "ZE...",
+          "R!",
+          "So Lets GO!"
+        ],
+        [
+          "Hardcore",
+          "Nreal",
+          "Real",
+          "COOL",
+          "RUSSIA"
+        ],
+        [
+          "Dibil",
+          "LAMER",
+          "Hleb",
+          "360",
+          "LOXI"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "407.mrg",
+      "size": 8054,
+      "sha256": "78a7a1127b70efa85ba10aff310ce8bbf2efbda909605b7677d6e143089b033f",
+      "valid": true,
+      "counts": [
+        20,
+        20,
+        20
+      ],
+      "totalTracks": 60,
+      "sampleNames": [
+        [
+          "0X1",
+          "0X2",
+          "0X3",
+          "0X4",
+          "0X5"
+        ],
+        [
+          "2X1",
+          "2X2",
+          "2X3",
+          "2X4",
+          "2X5"
+        ],
+        [
+          "4XI",
+          "4X2",
+          "4X3",
+          "4X4",
+          "4X5"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "408.mrg",
+      "size": 4852,
+      "sha256": "78369bb647423126f9bc00f9b584159c8ba3093836a36c5759224e930f75b135",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "PISDEC",
+          "uuuxxxaaa",
+          "moped",
+          "GANGSTER",
+          "leva"
+        ],
+        [
+          "EKSTREEM",
+          "Hardcore",
+          "Nreal",
+          "Real",
+          "COOL"
+        ],
+        [
+          "NOKIA N 81",
+          "Dibil",
+          "LAMER",
+          "Hleb",
+          "360"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "410.mrg",
+      "size": 208763,
+      "sha256": "952bbd90219e71519e45da672d89dd7dbb7a011a7c9a44fef6bd7cff50342045",
+      "valid": true,
+      "counts": [
+        244,
+        226,
+        523
+      ],
+      "totalTracks": 993,
+      "sampleNames": [
+        [
+          "Nachalo",
+          "Start",
+          "Dirka",
+          "Pryamaya",
+          "Shipovanaya rezina"
+        ],
+        [
+          "Lezvia",
+          "Cholmi",
+          "Tipa Downhill",
+          "Cheshuiki",
+          "Vzlyot i padenie"
+        ],
+        [
+          "X-tracer's life",
+          "Igli",
+          "Downhill",
+          "Abort",
+          "hornes"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "411.mrg",
+      "size": 2824,
+      "sha256": "b1d0a356dc4da98e93001c4238ef8ef3e763755ade3c49de990edb25c0c86b37",
+      "valid": true,
+      "counts": [
+        9,
+        9,
+        5
+      ],
+      "totalTracks": 23,
+      "sampleNames": [
+        [
+          "Nachalo",
+          "Ugol",
+          "Faktor",
+          "Samuray",
+          "Dark Sektor"
+        ],
+        [
+          "Gonka nachalas'",
+          "Proshol perviy km.",
+          "Proshol vtoroy km.",
+          "Pochti uzhe finish!",
+          "Uzhe skoro..."
+        ],
+        [
+          "U menya ostanovilos'",
+          "Ya pochti umer",
+          "Ya umer!",
+          "V mogile",
+          "Konec!!!"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "412.mrg",
+      "size": 6456,
+      "sha256": "4631222cf8491ee09c7ae2693739240c394c0eac1cab68607473ad083d1eec0f",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "New Life",
+          "Poeben'",
+          "CD-RW",
+          "Dh-DownHill",
+          "Zoom Zoom"
+        ],
+        [
+          "Krasnaya Plesen'",
+          "Dyk-Dyk forever",
+          "Gonka",
+          "NFS",
+          "Amigo"
+        ],
+        [
+          "Salient Hill",
+          "Hard Core",
+          "Aztec-Maya",
+          "Russian Road",
+          "Cordiler"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "413.mrg",
+      "size": 4627,
+      "sha256": "1721f6b810a26aea96ce0d0f37bfb81f22a857ac2cc5ed9ab6854884120e3434",
+      "valid": true,
+      "counts": [
+        11,
+        11,
+        12
+      ],
+      "totalTracks": 34,
+      "sampleNames": [
+        [
+          "Pila 1",
+          "John Kramor",
+          "Teoria straha",
+          "Gonka",
+          "Operacia"
+        ],
+        [
+          "Maska Smerti",
+          "Avaria",
+          "Dom straha i smerti",
+          "Hod za dvoih",
+          "Shodstvo"
+        ],
+        [
+          "Pila 3",
+          "Pila+Amanda",
+          "Eto rok,rok,rok",
+          "Katastrofa",
+          "Dan' pamyati"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "414.mrg",
+      "size": 4398,
+      "sha256": "615b4d1de8591cff19f05ac2fb0d701e4c34cc7e3b550276f2f51413d309966b",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Kapusta",
+          "http://vkontakte.ru/",
+          "SKINHEADS",
+          "SVD",
+          "SITY"
+        ],
+        [
+          "WWW.error.ru",
+          "slabo",
+          "KOLDOBINY",
+          "LEGO",
+          "SKATE"
+        ],
+        [
+          "DYADA VASIYA...",
+          "DAYI KRABA",
+          "LO}{",
+          "NAVRAL",
+          "100$"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "415.mrg",
+      "size": 12868,
+      "sha256": "f4ac230ee823bb6edd8046d29997a81aba337bae0cf4f96f4c74b8c40e9d5011",
+      "valid": true,
+      "counts": [
+        20,
+        22,
+        20
+      ],
+      "totalTracks": 62,
+      "sampleNames": [
+        [
+          "somoha-1",
+          "somoha-2",
+          "somoha-3",
+          "somoha-4",
+          "somoha-5"
+        ],
+        [
+          "somoha-21",
+          "somoha-22",
+          "somoha-23",
+          "somoha-24",
+          "somoha-25"
+        ],
+        [
+          "SOMOHA-41",
+          "SOMOHA-42",
+          "SOMOHA-43",
+          "SOMOHA-44",
+          "SOMOHA-45"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "416.mrg",
+      "size": 6093,
+      "sha256": "8b63c9769f9f94c45d29ae606579f008ae5a76ccd9b0bd00787e3465274605f4",
+      "valid": true,
+      "counts": [
+        11,
+        11,
+        14
+      ],
+      "totalTracks": 36,
+      "sampleNames": [
+        [
+          "igra. Nachalo",
+          "3",
+          "Cream",
+          "sd",
+          "Killing"
+        ],
+        [
+          "---===CS===---",
+          "22",
+          "Special",
+          "Parkur",
+          "svoboda"
+        ],
+        [
+          "mission 3",
+          "50",
+          "Football",
+          "4 8 15...",
+          "gora"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "417.mrg",
+      "size": 1549,
+      "sha256": "21af3eb283d5f59604674ad8b14784399db6ae65c1f9704c72e03ad56277e791",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        5
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "Perviy track",
+          "GD PRO otdihaet",
+          "Felix",
+          "Track hard",
+          "Easy goodbye"
+        ],
+        [
+          "Grand Prix",
+          "Death track",
+          "Stress",
+          "Easy",
+          "Race attack"
+        ],
+        [
+          "Protest",
+          "Fuck",
+          "Sucker",
+          "Gunsler",
+          "GD konec"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "418.mrg",
+      "size": 1032,
+      "sha256": "b6595582c8a034b16410df2da83893534fa3677086bd184160a8623987883d4d",
+      "valid": true,
+      "counts": [
+        3,
+        2,
+        1
+      ],
+      "totalTracks": 6,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "4",
+          "5"
+        ],
+        [
+          "6"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "419.mrg",
+      "size": 1519,
+      "sha256": "d6394cb14e3294e66406a3de92c949196e286deaba3887f4ce2eff47761c4b34",
+      "valid": true,
+      "counts": [
+        3,
+        3,
+        3
+      ],
+      "totalTracks": 9,
+      "sampleNames": [
+        [
+          "Zadnica",
+          "Pipka",
+          "Sis'ki"
+        ],
+        [
+          "XEROX (Original)",
+          "lkn (Original)",
+          "Intro (Original)"
+        ],
+        [
+          "Tetrad'",
+          "Ravshan",
+          "Posledniy Trek"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "421.mrg",
+      "size": 3213,
+      "sha256": "1d7f6c86262e452c1e7b85ff8248bb287f77b31badd431e8ef91c715f8fedf7c",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Bratuxa",
+          "Ushi",
+          "Hoc",
+          "Vremya",
+          "Norbert"
+        ],
+        [
+          "Medyuxa",
+          "V rayu",
+          "Grecia",
+          "Turcia",
+          "Ciria"
+        ],
+        [
+          "Fight",
+          "Trudno",
+          "Zadnica",
+          "LOST",
+          "Gradinko"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "424.mrg",
+      "size": 25241,
+      "sha256": "86dcf53d832f6281b0e129f3cce6e6b7b45bf0430d8e54fc50df7bfc3835bf35",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        102
+      ],
+      "totalTracks": 122,
+      "sampleNames": [
+        [
+          "Yalsex",
+          "Traceone",
+          "Are",
+          "Teske",
+          "Skizzy"
+        ],
+        [
+          "Varya",
+          "Remor",
+          "Drilla",
+          "Ksesha",
+          "KatyaPryanick"
+        ],
+        [
+          "Jam",
+          "Nirvashque",
+          "LadyLu",
+          "Kuzya",
+          "Nastenka"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "430.mrg",
+      "size": 7331,
+      "sha256": "00cecb810ac4b11b810feb63d99c53de375f9f0ecb8ff0c26a7ab508589d451b",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "O4ko",
+          "PROCTO",
+          "PETPO FM",
+          "O HET!",
+          "Panasonik"
+        ],
+        [
+          "KAPAM6A",
+          "KyPTKA",
+          "Hard level",
+          "1943",
+          "KOMHATA 402"
+        ],
+        [
+          "GORODOK",
+          "Professional",
+          "KOHTPA",
+          "WABEPMA",
+          "Red Line"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "434.mrg",
+      "size": 21742,
+      "sha256": "7df606603e1568ad7607a3ba509812499a46e67fb3c1eab5e6cfb9715c4557e3",
+      "valid": true,
+      "counts": [
+        60,
+        45,
+        55
+      ],
+      "totalTracks": 160,
+      "sampleNames": [
+        [
+          "start",
+          "promo",
+          "promo1",
+          "promo2",
+          "promo3"
+        ],
+        [
+          "start",
+          "gover",
+          "gover1",
+          "gover2",
+          "gover3"
+        ],
+        [
+          "START!!!!",
+          "1km",
+          "2km",
+          "3km",
+          "4km"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "435.mrg",
+      "size": 5516,
+      "sha256": "8201ffd66a3f28f30db537dd1cff839a2bb9473d34389898b4a474e112c53e19",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Pogremushka",
+          "Karandash",
+          "Inkvizicia",
+          "Pazli",
+          "Konstructor"
+        ],
+        [
+          "Repetisia",
+          "Vistuplenie repetisia",
+          "Gotovosti",
+          "Deyskii utrennik",
+          "Shkola"
+        ],
+        [
+          "Les",
+          "Tolpa",
+          "Dom",
+          "WWW",
+          "Kvartira"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "436.mrg",
+      "size": 2982,
+      "sha256": "6d0c1d6d285dc9902ce5c2e72c0bbcc8d06baf48c4b55b0fdad15fa24cc1489b",
+      "valid": true,
+      "counts": [
+        9,
+        4,
+        2
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "1.5"
+        ],
+        [
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4"
+        ],
+        [
+          "3.1",
+          "3.2"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "437.mrg",
+      "size": 9528,
+      "sha256": "5fe447df383501b4cdbfc99139b19a8438c3f82edcb1c6b4887db563d1a8dd94",
+      "valid": true,
+      "counts": [
+        40,
+        5,
+        5
+      ],
+      "totalTracks": 50,
+      "sampleNames": [
+        [
+          "Surface",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        [
+          "Landscape",
+          "IQ",
+          "KOB6ACA",
+          "PLOSKA-DOSKA",
+          "KPy>l<KA"
+        ],
+        [
+          "Exiting",
+          "White ROSE",
+          "xXxXxxxxxxxXxXxXXxxXXxXXxxXXxxXXxXxxXX",
+          "HE6O",
+          "DdD"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "438.mrg",
+      "size": 15717,
+      "sha256": "af5886717650e5b96bc35a869a42f4a5e1cd0cace62778aab6eaa4837f37486c",
+      "valid": true,
+      "counts": [
+        80,
+        10,
+        10
+      ],
+      "totalTracks": 100,
+      "sampleNames": [
+        [
+          "-=Letchiki=-",
+          "-=Barak=-",
+          "-=Ketchup=-",
+          "-=Banka=-",
+          "-=Baklagan=-"
+        ],
+        [
+          "-=BiNgO=-",
+          "-=ChainiK=-",
+          "-=SveTLoFOR=-",
+          "-=Chasiki=-",
+          "-=6A/IET=-"
+        ],
+        [
+          "-=[andriyrudyk]=-",
+          "-=[men43]=-",
+          "-=[Subaru]=-",
+          "-=[DiMoN (SDG)]=-",
+          "-=[gdman96]=-"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "442.mrg",
+      "size": 8044,
+      "sha256": "cc166df8ec709eb5b42a9e248d968a1d2b9a25bb454244de6bd69022f4c6f1bd",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Engine",
+          "Radar",
+          "Funtik",
+          "6a6y B cpaKy",
+          "Tupo pryamo"
+        ],
+        [
+          "4oPT",
+          "54oK",
+          "0K",
+          "DJ 40PTIK",
+          "DiDa B cPaKy"
+        ],
+        [
+          "ReLaX",
+          "cBeH",
+          "CoHi ePiKcOH",
+          "Ociu",
+          "MeD"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "443.mrg",
+      "size": 4497,
+      "sha256": "9b6e548451d69d23c0314051b3ae9255768bbad999384cc4d1d0264420186739",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Venesuela",
+          "Canada",
+          "USA",
+          "PERU",
+          "Mexico"
+        ],
+        [
+          "Livia",
+          "Nigeria",
+          "Somali",
+          "Egypt",
+          "Ghana"
+        ],
+        [
+          "Portugal",
+          "Spain",
+          "France",
+          "Italy",
+          "Germany"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "445.mrg",
+      "size": 1338,
+      "sha256": "20e5d2d5da0f28f475f52e6899028027a77ff40b4d8011f7bc6d6fae825cb33f",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        5
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "Puyol",
+          "Ramos",
+          "Fabregas",
+          "Gerrard",
+          "Terry"
+        ],
+        [
+          "Essien",
+          "Ronaldo",
+          "Kaka",
+          "Henry",
+          "Ribery"
+        ],
+        [
+          "Messi",
+          "Benzema",
+          "Drogba",
+          "Torres",
+          "Villa"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "448.mrg",
+      "size": 4762,
+      "sha256": "f89780fb71fb2b86ef8789252e8b3ab9a03870ebd6a507e5cf53d98bb302acc4",
+      "valid": true,
+      "counts": [
+        6,
+        6,
+        6
+      ],
+      "totalTracks": 18,
+      "sampleNames": [
+        [
+          "Kyiv",
+          "Kharkov",
+          "Donetsk",
+          "Odessa",
+          "Uzhgorod"
+        ],
+        [
+          "Moskow",
+          "Kazan",
+          "Saint-Peterburg",
+          "Ufa",
+          "Ekatirinburg"
+        ],
+        [
+          "Milano",
+          "Napoli",
+          "Palermo",
+          "Roma",
+          "Sampdoria"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "449.mrg",
+      "size": 13399,
+      "sha256": "4885c966dd8689d03e97fcb0ff24e5c42fd741a1804fb804bd069689bb50b2b3",
+      "valid": true,
+      "counts": [
+        20,
+        20,
+        20
+      ],
+      "totalTracks": 60,
+      "sampleNames": [
+        [
+          "Fly",
+          "Amazing",
+          "Stop",
+          "Walkman",
+          "Stars"
+        ],
+        [
+          "Start in The Medium",
+          "Home",
+          "Insert",
+          "Escape",
+          "Burning"
+        ],
+        [
+          "1X",
+          "1X1",
+          "1X2",
+          "1X3",
+          "1X4"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "450.mrg",
+      "size": 9417,
+      "sha256": "1b65dc8d0aad66297eaa2c96ea04b0c316501d4b68aeb44000641e323fd25414",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "451.mrg",
+      "size": 5931,
+      "sha256": "42e54ff45c65d42ad0381b8c4afaeed9de501bf8a5b81efa3add111798631054",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "StarCraft",
+          "WarCraft",
+          "10000000 KM",
+          "10 M",
+          "1 KM"
+        ],
+        [
+          "Akon",
+          "David Guetta",
+          "Akcent",
+          "Inna",
+          "Kiss FM - T H E  B E S T ! ! !"
+        ],
+        [
+          "King of Party ",
+          "American Pie",
+          "Ali J",
+          "Avatar",
+          "Taxi"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "452.mrg",
+      "size": 12424,
+      "sha256": "6a7235bb55b037976a4c763b722326b20e89fc2dc7ae479f9cd12ccaef049071",
+      "valid": true,
+      "counts": [
+        15,
+        15,
+        15
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "Start",
+          "Enter",
+          "Intro",
+          "Home",
+          "Find"
+        ],
+        [
+          "Back",
+          "Lock",
+          "Joys",
+          "XxX",
+          "X1X"
+        ],
+        [
+          "Green",
+          "I-lite",
+          "Warning",
+          "For You",
+          "Number 1"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "453.mrg",
+      "size": 6312,
+      "sha256": "9c9b4503d730e9f877049594ebd383c13ba496f1c02e87c37adfbb3d3585a5f3",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "xxx",
+          "lord",
+          "adidas",
+          "milka",
+          "ura ura ura"
+        ],
+        [
+          "start track",
+          "yo dog",
+          "13%",
+          "aaaaaaaaaaaaaaaa",
+          "new level"
+        ],
+        [
+          "start hard",
+          "zhah",
+          "klasssssssss",
+          "phe phe 1",
+          "tetris"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "457.mrg",
+      "size": 6312,
+      "sha256": "f90997d65f5620c1b1a02e5caea308a59280fc43c48fb442054c02701e02ee22",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "xxx",
+          "lord",
+          "adidas",
+          "milka",
+          "ura ura ura"
+        ],
+        [
+          "start track",
+          "yo dog",
+          "13%",
+          "aaaaaaaaaaaaaaaa",
+          "new level"
+        ],
+        [
+          "start hard",
+          "zhah",
+          "klasssssssss",
+          "phe phe 1",
+          "tetris"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "459.mrg",
+      "size": 816,
+      "sha256": "6c4ba0952c5e3aaa54ac7bd627d2ad64b922d781571e3dda13381e153b1c8b6c",
+      "valid": true,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "totalTracks": 3,
+      "sampleNames": [
+        [
+          "gitler kaput"
+        ],
+        [
+          "guper brok"
+        ],
+        [
+          "ganster"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "462.mrg",
+      "size": 2546,
+      "sha256": "060b2d54aff81333ecf2381adaa73fc9443808abda279a60ad7169923f40400b",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        5
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "Ganster",
+          "Haker",
+          "Doktor",
+          "Bemax",
+          "Track"
+        ],
+        [
+          "Most Wanted",
+          "Carbon",
+          "Baxter",
+          "Mers",
+          "Port"
+        ],
+        [
+          "Respect",
+          "Struna",
+          "Prukol",
+          "The",
+          "Finish"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "463.mrg",
+      "size": 6063,
+      "sha256": "cb5afa2b8d5055af6e146276ef464e8146143394970e57a7c50fd21578bc1985",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Vlad",
+          "Vladislav",
+          "Rostislav",
+          "Leonid",
+          "Alfa"
+        ],
+        [
+          "Vladochka",
+          "Gomer",
+          "Mr. Green",
+          "Garol`d",
+          "Helga"
+        ],
+        [
+          "Hard",
+          "Page 1",
+          "Svin",
+          "Page 2",
+          "Page 3"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "464.mrg",
+      "size": 8617,
+      "sha256": "676d54c313d0e4a76d62d35475d29bf6b0f8e3f116f8c1fcd5bb7a2e11ff0cdc",
+      "valid": true,
+      "counts": [
+        12,
+        16,
+        33
+      ],
+      "totalTracks": 61,
+      "sampleNames": [
+        [
+          "By RoManЫ4",
+          " MMMMMM",
+          "Vovik SeVer",
+          "Юrik NiKesHin",
+          "I AM ...%%%..."
+        ],
+        [
+          "+18",
+          "Jeka Dosaev",
+          "KolBasa",
+          "My1",
+          "Ukraina"
+        ],
+        [
+          "^ ^",
+          "SD Cool",
+          "MashA IkimoVa",
+          "Gaga",
+          "AkA-47"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "469.mrg",
+      "size": 5930,
+      "sha256": "68391507cb2e82397bc90eb017fab1c146009b6064d73e472a813a2095e3b752",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "nachalo",
+          "one step clother",
+          "kamikadze",
+          "russkie dorogi",
+          "russkie dorogi 2"
+        ],
+        [
+          "boevoe krehsenie",
+          "marshrutka",
+          "korobka peredach",
+          "1 peredacha",
+          "2 peredacha"
+        ],
+        [
+          "wake",
+          "spusk i podyem",
+          "russkie dorogi forever",
+          "tramplin",
+          "everest"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "471.mrg",
+      "size": 9979,
+      "sha256": "9bc73b17e3356dc957a00c5ed486cda322551fc9be42186fb580a9bc59ef5e8d",
+      "valid": true,
+      "counts": [
+        12,
+        10,
+        10
+      ],
+      "totalTracks": 32,
+      "sampleNames": [
+        [
+          "Again at first",
+          "Almost easily",
+          "mini hills",
+          "Precipice",
+          "danger?"
+        ],
+        [
+          "60,6 degrees",
+          "Obstacles",
+          "3x sprint",
+          "Almost a hedgehog",
+          "Delirium?"
+        ],
+        [
+          "In the beginning a grass",
+          "Jump and falling",
+          "Tuno Bo/\\HbI",
+          "juuuuuump!",
+          "Increase"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "472.mrg",
+      "size": 9534,
+      "sha256": "f4ba0af8f5d76e66251baa4e129036070e42cc80b4f81e0a6e84a8f7cb93b3d5",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Easy Start",
+          "bots",
+          "Spusk",
+          "BBEPX",
+          "E)l("
+        ],
+        [
+          "It's medium track",
+          "JUmping",
+          "blocks",
+          "Gorka",
+          "TPABA"
+        ],
+        [
+          "no hard",
+          "mini jump",
+          "volni",
+          "1%",
+          "light (46% hard)"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "473.mrg",
+      "size": 37081,
+      "sha256": "5fcd8af0484c223042f9db5987f3433b1a62c4ade0bb24b1d48cfff1c908aa33",
+      "valid": true,
+      "counts": [
+        30,
+        30,
+        40
+      ],
+      "totalTracks": 100,
+      "sampleNames": [
+        [
+          "new start",
+          "X3",
+          "HOPM",
+          "omg! 2 (13% hard)",
+          "hole"
+        ],
+        [
+          "unknown track 2",
+          "aaaa (13% hard)",
+          "small jump",
+          "It's fuck!!!",
+          "step on track"
+        ],
+        [
+          "fly",
+          "up",
+          "Esc",
+          "Jump accurately",
+          "<big hill>"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "474.mrg",
+      "size": 2954,
+      "sha256": "634f793c2d15f5d884694a82269103aaa4fd41f3866a50fa1e77bea94dae0bd4",
+      "valid": true,
+      "counts": [
+        10,
+        5,
+        1
+      ],
+      "totalTracks": 16,
+      "sampleNames": [
+        [
+          "1-yi",
+          "2-oi",
+          "3-ii",
+          "4-yi",
+          "5-yi"
+        ],
+        [
+          "1.1-yi",
+          "1.2-oi",
+          "1.3-ii",
+          "1.4-yi",
+          "1.5-yi"
+        ],
+        [
+          "The Cup"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "477.mrg",
+      "size": 12057,
+      "sha256": "24e721bf4d55653db7e7c0c43b874b464dd25c2767b0d661d910ed8a50bcab0d",
+      "valid": true,
+      "counts": [
+        20,
+        20,
+        20
+      ],
+      "totalTracks": 60,
+      "sampleNames": [
+        [
+          "Look",
+          "Bad",
+          "Foot",
+          "Ice",
+          "Very"
+        ],
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "Hard",
+          "Warning",
+          "Danger",
+          "City",
+          "zzzzZZZ"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "478.mrg",
+      "size": 6781,
+      "sha256": "b80254d1f3876592b6e56165e00c34ddbd61d16ff47530591c44d9c002ee6c12",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Intro",
+          "Shorty",
+          "Slope",
+          "Crackle",
+          "Knolls"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "480.mrg",
+      "size": 5488,
+      "sha256": "944ba7c8d2c2d363d542836dcd97913835b8da0548f1a1044aa1b74cf9d71207",
+      "valid": true,
+      "counts": [
+        5,
+        10,
+        10
+      ],
+      "totalTracks": 25,
+      "sampleNames": [
+        [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)",
+          "(5)"
+        ],
+        [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)",
+          "(5)"
+        ],
+        [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)",
+          "(5)"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "481.mrg",
+      "size": 10092,
+      "sha256": "601c65ec9878229e4d5360b146f0d4dc33ba6b54bfeccd5053e365fc220b5060",
+      "valid": true,
+      "counts": [
+        15,
+        10,
+        20
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "497.mrg",
+      "size": 17140,
+      "sha256": "f868ba9b99abb9e7b65ad3fb0f6fdb765991abd67120df1959230b852e29c9b5",
+      "valid": true,
+      "counts": [
+        23,
+        19,
+        19
+      ],
+      "totalTracks": 61,
+      "sampleNames": [
+        [
+          "Kaliningrad",
+          "Myrmansk",
+          "S-Petersburg",
+          "Moskva2009",
+          "Upi"
+        ],
+        [
+          "Lissaboa",
+          "London",
+          "Kopengagen",
+          "Berlin",
+          "Rome"
+        ],
+        [
+          "Los-Angels",
+          "New-York",
+          "Fly",
+          "Vashington",
+          "Detroit"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "498.mrg",
+      "size": 16862,
+      "sha256": "bf2843321e7bc249298a420b7e78f7dffb3a5dfbc3f7203881cc92e68b312942",
+      "valid": true,
+      "counts": [
+        12,
+        12,
+        12
+      ],
+      "totalTracks": 36,
+      "sampleNames": [
+        [
+          "Intro",
+          "Venom",
+          "}|{u3Hb u CBO6ODA",
+          "Feel",
+          "ZerO"
+        ],
+        [
+          "HavEFuN",
+          "NeRoN",
+          "NeO",
+          "CIIOPT",
+          "Luminary"
+        ],
+        [
+          "cOOler",
+          "Cause of Dead",
+          "TrackMania United",
+          "LLIEBE/\\u 3agoM!!!",
+          "St1M"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "499.mrg",
+      "size": 9641,
+      "sha256": "a7e2db15954d285f9bfa1249b184cfe8bba164001170a074c00dd3e36c932084",
+      "valid": false,
+      "error": "track (2,18) \"“ARMAAGEDON OF FORCES!!!\" pointsCount=0 < 2"
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "501.mrg",
+      "size": 10760,
+      "sha256": "57cb207ff18a62bce2ee2ea431097071e88a0a9ae3daf04e9af2e707b8ecb33d",
+      "valid": true,
+      "counts": [
+        32,
+        30,
+        21
+      ],
+      "totalTracks": 83,
+      "sampleNames": [
+        [
+          "One Track",
+          "Track Two",
+          "Laska",
+          "The",
+          "ET One"
+        ],
+        [
+          "Descent",
+          "Found",
+          "Aurum",
+          "Alps One",
+          "Standart Two"
+        ],
+        [
+          "Money",
+          "Ops",
+          "Killer Track",
+          "YE",
+          "Evolution"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "502.mrg",
+      "size": 19080,
+      "sha256": "ff6d2d29827431bcaf24fca073524b5c3dee4fd5df14be660a925137c0368eab",
+      "valid": true,
+      "counts": [
+        30,
+        40,
+        50
+      ],
+      "totalTracks": 120,
+      "sampleNames": [
+        [
+          "ET 1",
+          "ET 2",
+          "ET 3",
+          "ET 4",
+          "ET 5"
+        ],
+        [
+          "2.6",
+          "2.7",
+          "2.8",
+          "2.9",
+          "3.0"
+        ],
+        [
+          "7.2",
+          "7.3",
+          "7.4",
+          "7.5",
+          "7.6"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "505.mrg",
+      "size": 14150,
+      "sha256": "9473fb5ebf5991845cf3d8b50194a4146cc8193dc571668e92ed725a4dd72b41",
+      "valid": true,
+      "counts": [
+        20,
+        30,
+        40
+      ],
+      "totalTracks": 90,
+      "sampleNames": [
+        [
+          "0.1",
+          "0.2",
+          "0.3",
+          "0.4",
+          "0.5"
+        ],
+        [
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.5"
+        ],
+        [
+          "5.1",
+          "5.2",
+          "5.3",
+          "5.4",
+          "5.5"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "506.mrg",
+      "size": 11370,
+      "sha256": "4c387a35053c46af9755c18aeea8db0305d1de85f3f3f48b4034c60e57366629",
+      "valid": true,
+      "counts": [
+        10,
+        20,
+        30
+      ],
+      "totalTracks": 60,
+      "sampleNames": [
+        [
+          "0.1",
+          "0.2",
+          "0.3",
+          "0.4",
+          "0.5"
+        ],
+        [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "1.5"
+        ],
+        [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4",
+          "3.5"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "510.mrg",
+      "size": 3871,
+      "sha256": "95cdb1c82a1643c77c80211273335ec213fe294cd19d57182d6e72726dc43df3",
+      "valid": true,
+      "counts": [
+        6,
+        6,
+        6
+      ],
+      "totalTracks": 18,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        [
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "511.mrg",
+      "size": 7694,
+      "sha256": "b7b7c53ff42617d7cb47c81e55f54215c48fa99f9b15630238d3caa907358959",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "--= Nagrada =--",
+          "--= Pochet =--",
+          "--= Zvanie =--",
+          "--= Zasluga =--",
+          "--= Medal =--"
+        ],
+        [
+          "--= Konfig =--",
+          "--= Sobranie =--",
+          "--= Quake =--",
+          "--= Java =--",
+          "--= Programma =--"
+        ],
+        [
+          "--= Bak =--",
+          "--= Prestupnik =--",
+          "--= Maroder =--",
+          "--= Holler =--",
+          "--= Gameta =--"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "512.mrg",
+      "size": 5502,
+      "sha256": "8109e299ea4fdb5a410ae5c2d18b670cefe3eda4f90ce427380a60a8e3357662",
+      "valid": true,
+      "counts": [
+        5,
+        7,
+        9
+      ],
+      "totalTracks": 21,
+      "sampleNames": [
+        [
+          "*",
+          "*",
+          "*",
+          "*",
+          "*"
+        ],
+        [
+          "*",
+          "*",
+          "*",
+          "*",
+          "*"
+        ],
+        [
+          "*",
+          "*",
+          "*",
+          "*",
+          "*"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "513.mrg",
+      "size": 2964,
+      "sha256": "39ec9d102dd7cdff750c99be4d5a896692ea78970fa20e48baa14c439fb16d81",
+      "valid": true,
+      "counts": [
+        7,
+        6,
+        4
+      ],
+      "totalTracks": 17,
+      "sampleNames": [
+        [
+          "S.T.A.L.K.E.R",
+          "Chernobyl",
+          "Pripyat ",
+          "Prohod K CHAES ",
+          "Agroprom "
+        ],
+        [
+          "CBA/\\KA",
+          "3OHA OTCHyGDENIYA",
+          "CAPKOFAG",
+          "3OB Pripyati",
+          "AHOMA/\\ЬHAЯ 3OHA"
+        ],
+        [
+          "Begi OT KPOBOCOCA",
+          "CMEPT` MECHENOGO",
+          "Novyi Vybros",
+          "A HREN TEBE OPEN 325 /\\iGU"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "514.mrg",
+      "size": 5913,
+      "sha256": "4e039649b019e09add38064078018d2becba339712a01e1458bc1df0d23416d7",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "516.mrg",
+      "size": 14764,
+      "sha256": "6a83c57812fbd953ebf89cc84a067962bbe8ecd4bc9327d5101bb0f75ab0d478",
+      "valid": true,
+      "counts": [
+        20,
+        20,
+        20
+      ],
+      "totalTracks": 60,
+      "sampleNames": [
+        [
+          "  1/60",
+          "  2/60",
+          "  3/60",
+          "  4/60",
+          "  5/60"
+        ],
+        [
+          " 21/60",
+          " 22/60",
+          " 23/60",
+          " 24/60",
+          " 25/60"
+        ],
+        [
+          " 41/60",
+          " 42/60",
+          " 43/60",
+          " 44/60",
+          " 45/60"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "519.mrg",
+      "size": 32381,
+      "sha256": "85be65a9d21a0029b5fd509972a411bb15b5c09fa7b51429029dbf89693ee686",
+      "valid": true,
+      "counts": [
+        50,
+        50,
+        50
+      ],
+      "totalTracks": 150,
+      "sampleNames": [
+        [
+          "Kordon",
+          "Svalka",
+          "NUU\"Agroprom\"",
+          "Podzemelie NUU\"Agrop",
+          "Temnaya Dolina"
+        ],
+        [
+          "Boloto",
+          "Kordon",
+          "Svalka",
+          "NUU\"Agroprom\"",
+          "Podzemelie NUU\"Agrop"
+        ],
+        [
+          "Skadovsk",
+          "Yanov",
+          "Podzemelie",
+          "Pripyat",
+          "Boroda"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "90.mrg",
+      "size": 5216,
+      "sha256": "542e33e87f69afd82de1ad196f1658e29e75b0615b9f305397e0161efa30d563",
+      "valid": true,
+      "counts": [
+        11,
+        11,
+        11
+      ],
+      "totalTracks": 33,
+      "sampleNames": [
+        [
+          "Next",
+          "SLADE",
+          "FloppyDOG",
+          "Fint Il`icha",
+          "Trial 2"
+        ],
+        [
+          "Cartoon Network",
+          "NFS U2",
+          "Fantomazz!!!",
+          "Tags",
+          "GD"
+        ],
+        [
+          "Hirosima",
+          "Apollo 13",
+          "GetFlash",
+          "Hdh",
+          "Ben 10"
+        ]
+      ]
+    },
+    {
+      "source": "dinedi_ru",
+      "file": "99.mrg",
+      "size": 91711,
+      "sha256": "3ebf86820157e6deeb7952c2b8cfb200b0e468e40c413589104d4edaa5e88e7f",
+      "valid": true,
+      "counts": [
+        128,
+        124,
+        127
+      ],
+      "totalTracks": 379,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "129",
+          "130",
+          "131",
+          "132",
+          "133"
+        ],
+        [
+          "253",
+          "254",
+          "255",
+          "256",
+          "257"
         ]
       ]
     }
