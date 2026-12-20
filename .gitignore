@@ -30,3 +30,7 @@ tracks/
 
 # Mod downloads stay outside the repo; only tracks, covers and chosen assets are committed
 archive/levels/gd_club_at_ua/files/
+
+# Museum: curator dossiers are rebuilt by archive/scripts/build_museum.mjs
+archive/museum/dossiers.jsonl
+__pycache__/

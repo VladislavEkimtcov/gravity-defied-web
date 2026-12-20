@@ -22,6 +22,7 @@
     "preview": "vite preview",
     "deploy": "npm run build:gh-pages && npx gh-pages -d dist",
     "golden": "node scripts/physics_golden.mjs",
+    "museum": "node archive/scripts/build_museum.mjs",
     "server": "node server/dedicated.ts",
     "test": "node --test \"server/**/*.test.ts\"",
     "bots:ladder": "node scripts/bot_ladder.mjs",

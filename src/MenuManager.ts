@@ -21,6 +21,8 @@ import { MultiplayerMenus } from './mp/MultiplayerMenus.ts'
 import { TextEntryMenu } from './mp/TextEntryMenu.ts'
 import ALT_CAREER_MRG_URL from './assets/alt-career.mrg?url'
 import LEVELS_MRG_URL from './assets/levels.mrg?url'
+import type { CartridgeMuseum } from './museum/Museum.ts'
+import type { Exhibit } from './museum/catalog.ts'
 import RASTER_URL from './assets/raster.png?url'
 
 /** Persisted career session (separate from the 19-byte RecordStore state buffer). */
@@ -93,6 +95,10 @@ export class MenuManager implements IMenuManager {
   private reloadDiskFileAction: SettingsStringRender | null = null
   private loadOriginalCareerAction: SettingsStringRender | null = null
   private loadAltCareerAction: SettingsStringRender | null = null
+  private museumAction: SettingsStringRender | null = null
+  private museum: CartridgeMuseum | null = null
+  /** The museum exhibit in the game (`<id>` or `<id>:restored`), or null for any other pack. */
+  private activeMuseumId: string | null = null
   private activePackLabel = 'Original'
   private loadedFileHandle: FileSystemFileHandle | null = null
   private fileInputElement: HTMLInputElement | null = null
@@ -376,6 +382,7 @@ export class MenuManager implements IMenuManager {
         this.reloadDiskFileAction = new SettingsStringRender('Reload file>', 0, this, [], false, this.micro, this.gameMenuLevelLoader, true)
         this.loadOriginalCareerAction = new SettingsStringRender('Original Career>', 0, this, [], false, this.micro, this.gameMenuLevelLoader, true)
         this.loadAltCareerAction = new SettingsStringRender('100% Pro Career>', 0, this, [], false, this.micro, this.gameMenuLevelLoader, true)
+        this.museumAction = new SettingsStringRender('Cartridge Museum>', 0, this, [], false, this.micro, this.gameMenuLevelLoader, true)
         this.rebuildLevelLoaderMenu()
         this.taskStart = new SettingsStringRender('Start>', 0, this, [], false, this.micro, this.gameMenuMain, true)
         this.gameMenuPlay?.addMenuElement(this.taskStart)
@@ -1027,6 +1034,7 @@ export class MenuManager implements IMenuManager {
    * - 'custom:<fnv32hex>' for any user-loaded .mrg file
    */
   private getActivePackId(): string {
+    if (this.activeMuseumId !== null) return `museum:${this.activeMuseumId}`
     if (this.activePackLabel === 'Original') return 'original'
     if (this.activePackLabel === '100% Pro Career') return 'alt100'
     // For custom files the packPrefix already contains the fnv32 hash
@@ -1079,6 +1087,17 @@ export class MenuManager implements IMenuManager {
   async restoreCareerFromSave(save: CareerSave): Promise<void> {
     if (save.packId === 'alt100') {
       await this.loadBuiltInLevelPack(ALT_CAREER_MRG_URL, '100% Pro Career', 'alt100_')
+    } else if (save.packId.startsWith('museum:')) {
+      const [id, variant] = save.packId.slice('museum:'.length).split(':')
+      try {
+        const { loadCatalog, fetchExhibitPack } = await import('./museum/catalog.ts')
+        const exhibit = (await loadCatalog()).exhibits.find((e) => e.id === id)
+        if (exhibit !== undefined) {
+          this.insertMuseumCartridge(exhibit, await fetchExhibitPack(exhibit, variant === 'restored'), variant === 'restored', null)
+        }
+      } catch (error) {
+        console.warn('Could not restore the museum cartridge', error)
+      }
     }
     // After the pack is applied (or immediately for 'original'), set selection indices.
     // The level/track indices from the 19-byte buffer (bytes 10/11) have already been
@@ -1176,6 +1195,11 @@ export class MenuManager implements IMenuManager {
 
     if (menuElement === this.downloadSourceAction) {
       if (this.sharingView !== null) downloadSource(this.sharingView.downloadUrl)
+      return
+    }
+
+    if (menuElement === this.museumAction) {
+      void this.openMuseum()
       return
     }
 
@@ -1561,6 +1585,9 @@ export class MenuManager implements IMenuManager {
     }
     this.gameMenuLevelLoader.clearVector()
     this.gameMenuLevelLoader.addMenuElement(new TextRender(`Active: ${this.activePackLabel}`, this.micro))
+    if (this.museumAction !== null) {
+      this.gameMenuLevelLoader.addMenuElement(this.museumAction)
+    }
     if (this.loadDiskFileAction !== null) {
       this.gameMenuLevelLoader.addMenuElement(this.loadDiskFileAction)
     }
@@ -1716,6 +1743,7 @@ export class MenuManager implements IMenuManager {
 
     this.recordManager?.setPackPrefix(packPrefix)
     this.activePackLabel = label
+    this.activeMuseumId = null
     this.loadedFileHandle = fileHandle
     this.levelNames = this.micro.levelLoader.levelNames
     for (let i = 0; i < 3; ++i) {
@@ -1748,6 +1776,50 @@ export class MenuManager implements IMenuManager {
     this.persistState()
     this.showAlert(`Loaded: ${label}`, `Loaded level pack: ${label}`, null)
     this.repaint()
+  }
+
+  /** Opens the Cartridge Museum (loaded on first use). */
+  private async openMuseum(): Promise<void> {
+    if (this.museum === null) {
+      const { CartridgeMuseum } = await import('./museum/Museum.ts')
+      const parent = document.querySelector<HTMLElement>('.app-root') ?? document.body
+      this.museum = new CartridgeMuseum(parent, {
+        insert: (exhibit, bytes, restored, start) => this.insertMuseumCartridge(exhibit, bytes, restored, start),
+        activeId: () => this.activeMuseumId ?? (this.activePackLabel === 'Original' ? 'original' : this.activePackLabel === '100% Pro Career' ? 'alt100' : null),
+      })
+    }
+    this.micro.gameCanvas?.resetInputState()
+    await this.museum.open()
+  }
+
+  /** Puts a museum exhibit in the game; with `start`, rides that track at once. Highscores are kept per exhibit. */
+  insertMuseumCartridge(exhibit: Exhibit, bytes: ArrayBuffer, restored: boolean, start: { level: number; track: number } | null): void {
+    if (exhibit.id === 'original' || exhibit.id === 'alt100') {
+      const [label, prefix] = exhibit.id === 'original' ? ['Original', ''] : ['100% Pro Career', 'alt100_']
+      this.applyLoadedLevelPack(bytes, label, prefix, null)
+    } else {
+      const label = restored ? `${exhibit.title} (restored)` : exhibit.title
+      this.applyLoadedLevelPack(bytes, label, `museum_${exhibit.id}${restored ? 'r' : ''}_`, null)
+      if (this.activePackLabel !== label) return
+      this.activeMuseumId = restored ? `${exhibit.id}:restored` : exhibit.id
+      this.saveCareerState()
+    }
+    const loader = this.micro.levelLoader
+    if (start === null || loader === null || start.track >= loader.getTrackCount(start.level)) return
+    this.settingStringLevel?.setCurrentOptionPos(start.level)
+    if (this.settingsStringTrack !== null) {
+      this.settingsStringTrack.setOptionsList(this.levelNames[start.level])
+      this.settingsStringTrack.setCurrentOptionPos(start.track)
+    }
+    this.selectedTrackByLevel[start.level] = start.track
+    this.resumeLevelIndex = start.level
+    this.resumeTrackIndex = start.track
+    this.micro.gamePhysics?.disableGenerateInputAI()
+    loader.loadLevel(start.level, start.track)
+    this.micro.gamePhysics?.setMotoLeague(this.settingsStringLeague?.getCurrentOptionPos() ?? 0)
+    this.saveCareerState()
+    this.restartRequested = true
+    this.micro.menuToGame()
   }
 
   private hashString(value: string): string {

@@ -7,6 +7,7 @@ import { themeManager } from './ThemeManager.ts'
 import { TouchControls } from './TouchControls.ts'
 import { ChatOverlay } from './mp/ChatOverlay.ts'
 import { MpSession } from './mp/MpSession.ts'
+import { museumState } from './museum/state.ts'
 import LEVELS_MRG_URL from './assets/levels.mrg?url'
 
 type AppState = {
@@ -460,7 +461,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   window.visualViewport?.addEventListener('resize', handleResize)
 
   window.addEventListener('keydown', (event) => {
-    if (chatOverlay.isOpen() || chatOverlay.containsTarget(event.target)) {
+    if (museumState.open || chatOverlay.isOpen() || chatOverlay.containsTarget(event.target)) {
       return
     }
 
@@ -527,7 +528,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   })
 
   window.addEventListener('keyup', (event) => {
-    if (chatOverlay.isOpen() || chatOverlay.containsTarget(event.target)) {
+    if (museumState.open || chatOverlay.isOpen() || chatOverlay.containsTarget(event.target)) {
       return
     }
     const keyCode = browserKeyCodeToGameKeyCode(event.code)
