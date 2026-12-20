@@ -34,6 +34,8 @@ export class RiderSim {
   crashDeadline = 0
   /** Physics steps simulated in the current run. */
   runSteps = 0
+  /** Optional predicate called on finish; returning true keeps riding instead of entering the goal respawn loop. */
+  continueOnFinish: (() => boolean) | null = null
 
   constructor(loader: LevelLoader) {
     this.physics = new GamePhysics(loader, 'sim')
@@ -113,9 +115,12 @@ export class RiderSim {
       } else if (res === 1 || res === 2) {
         if (res === 2) this.runMs -= 10
         events.push({ type: 'finish', runId: this.runId, timeCs: Math.trunc(this.runMs / 10) })
+        this.timerRunning = true
+        if (this.continueOnFinish !== null && this.continueOnFinish()) {
+          continue
+        }
         this.state = 'goal'
         this.respawnAt = now + 1000
-        this.timerRunning = true
         break
       }
       this.timerRunning = res !== 4

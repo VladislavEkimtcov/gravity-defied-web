@@ -22,6 +22,8 @@ export class LevelLoader {
   private levelOffsetInFile: number[][] = [[], [], []]
   private edgeNormalsCapacity = 0
   private levelFileStream: FileStream
+  private nextAppendLevel = -1
+  private nextAppendTrack = -1
 
   /** Collision window used by the primary (player) physics; also drives shadow projection. */
   readonly defaultCursor = new CollisionCursor(true)
@@ -191,6 +193,8 @@ export class LevelLoader {
     if (this.currentTrackIndex >= this.levelNames[this.currentLeagueIndex].length) {
       this.currentTrackIndex = 0
     }
+    this.nextAppendLevel = -1
+    this.nextAppendTrack = -1
 
     this.readLevelFromArchive(this.currentLeagueIndex + 1, this.currentTrackIndex + 1)
     return this.currentTrackIndex
@@ -236,7 +240,9 @@ export class LevelLoader {
     const offsetX = lastBase[0] - firstNext[0]
     const offsetY = lastBase[1] - firstNext[1]
 
-    base.rainbowStartIndex = base.pointsCount - 1
+    if (base.rainbowStartIndex === -1) {
+      base.rainbowStartIndex = base.pointsCount - 1
+    }
     for (let i = 1; i < next.pointsCount; ++i) {
       const p = next.pointPositions[i]
       base.addPoint(p[0] + offsetX, p[1] + offsetY)
@@ -244,6 +250,37 @@ export class LevelLoader {
 
     this.prepareLevelGeometry(base)
     return true
+  }
+
+  /**
+   * Appends the next track in career order (wrapping from the last track of the last difficulty
+   * back to the first track of Easy). Returns true if a track was appended.
+   */
+  appendNextTrack(): boolean {
+    const counts = this.levelNames.map((n) => n.length)
+    const fromLevel = this.nextAppendLevel === -1 ? this.currentLeagueIndex : this.nextAppendLevel
+    const fromTrack = this.nextAppendTrack === -1 ? this.currentTrackIndex : this.nextAppendTrack
+    const count = counts[fromLevel] ?? 0
+    let nl = fromLevel
+    let nt = fromTrack + 1
+    if (nt >= count) {
+      nl = (fromLevel + 1) % counts.length
+      nt = 0
+    }
+    this.nextAppendLevel = nl
+    this.nextAppendTrack = nt
+    return this.appendTrack(nl, nt)
+  }
+
+  /** Ensures Rainbow Road geometry extends well ahead of the given level-space X coordinate. */
+  ensureRainbowAhead(levelX: number): void {
+    const margin = 1600 << 13
+    for (let guard = 0; guard < 8; ++guard) {
+      const lvl = this.gameLevel
+      if (lvl === null || lvl.pointsCount < 2) return
+      if (lvl.pointPositions[lvl.pointsCount - 1][0] - levelX >= margin) return
+      if (!this.appendNextTrack()) return
+    }
   }
 
   /** True if the loaded track has a flag fault (see GameLevel.flagIssue) that fixCurrentTrack can repair. */

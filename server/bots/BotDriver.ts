@@ -163,12 +163,14 @@ export class BotDriver {
   onPhotoFinish: ((t: TeacherRun, o: PhotoFinishOutcome) => void) | null = null
   private league = 0
   private rr = 0
+  private readonly rainbowNext: boolean
   private ane: AneInferenceClient | null = null
   private batcher: NeuralBatcher | null = null
 
   constructor(loader: LevelLoader, match: Match, config: HostConfig, skills = assignSkills(config.bots)) {
     this.loader = loader
     this.match = match
+    this.rainbowNext = config.afterFinish === 'rainbow-next'
     const neural = config.botMode === 'neural'
     if (neural && skills.length > 0) {
       this.ane = new AneInferenceClient()
@@ -181,6 +183,9 @@ export class BotDriver {
         const rec = match.addBot({ name: `Bot ${BOT_NAMES[i % BOT_NAMES.length]}`, hue, ...(flavor?.fx ? { fx: flavor.fx } : {}) })
         const sim = new RiderSim(loader)
         sim.physics.setMode(1)
+        if (this.rainbowNext) {
+          sim.continueOnFinish = () => Math.random() < 0.5
+        }
         const mimic = new Mimic(this.board)
         if (neural) mimic.forcedW = 0
         const index = i
@@ -283,6 +288,9 @@ export class BotDriver {
 
   onMap(map: MapInfo): void {
     this.loader.loadLevel(map.level, map.track)
+    if (this.rainbowNext) {
+      this.loader.appendNextTrack()
+    }
     this.league = map.league
     for (const b of this.bots) {
       b.sim.physics.setMotoLeague(map.league)
@@ -320,6 +328,16 @@ export class BotDriver {
       }
     } finally {
       LevelLoader.isEnabledPerspective = basePersp
+    }
+    if (this.rainbowNext && n > 0) {
+      let maxX = -Infinity
+      for (const b of this.bots) {
+        const front = b.sim.physics.bikeParts[1].motoComponents[5].xF16
+        const rear = b.sim.physics.bikeParts[2].motoComponents[5].xF16
+        const x = Math.max(front, rear) >> 1
+        if (x > maxX) maxX = x
+      }
+      if (maxX > -Infinity) this.loader.ensureRainbowAhead(maxX)
     }
     this.runPhotoJob(Math.min(PHOTO_JOB_MS, Math.max(0.5, BOT_CPU_BUDGET_MS - this.scheduler.spent())))
   }

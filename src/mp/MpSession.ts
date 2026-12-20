@@ -17,7 +17,6 @@ import {
   SNAPSHOT_INTERVAL_MS,
   base64ToBytes,
   bytesToBase64,
-  nextTrack,
   sanitizeChatText,
   type ChatMessage,
   type HostConfig,
@@ -315,9 +314,7 @@ export class MpSession {
     this.stuntRows = []
     levelLoader.loadLevel(map.level, map.track)
     if (this.isRainbowNext()) {
-      const counts = levelLoader.levelNames.map((n) => n.length)
-      const next = nextTrack(map.level, map.track, counts)
-      levelLoader.appendTrack(next.level, next.track)
+      levelLoader.appendNextTrack()
     }
     gamePhysics.setMotoLeague(map.league)
     this.stunts = new StuntTracker(gamePhysics)
@@ -344,6 +341,42 @@ export class MpSession {
       // Freeze the local run; the authoritative winner arrives in the results message.
       this.state = 'results'
       if (this.results === null) this.results = { winner: this.standings.leader, rows: this.standings.rows, nextAt: this.map.resultsUntil, stuntWinner: this.stuntWinnerOf() }
+    } else if (this.state === 'racing' && this.isRainbowNext()) {
+      this.updateRainbowRoad(sn)
+    }
+  }
+
+  private updateRainbowRoad(sn: number): void {
+    const { levelLoader, gamePhysics } = this.deps
+    const level = levelLoader.gameLevel
+    if (level === null || level.rainbowStartIndex === -1) return
+    if (!level.rainbowRevealActive) {
+      if (this.standings.rows.some((r) => r.bestTimeCs !== null || r.bestProgressF16 >= 65536)) {
+        level.rainbowRevealActive = true
+      }
+    }
+    const front = gamePhysics.bikeParts[1].motoComponents[5].xF16
+    const rear = gamePhysics.bikeParts[2].motoComponents[5].xF16
+    let leaderX = Math.max(front, rear) >> 1
+    for (const r of this.standings.rows) {
+      if (r.bestProgressF16 > 0) {
+        const rx = level.progressToLevelX(r.bestProgressF16)
+        if (rx > leaderX) leaderX = rx
+      }
+    }
+    for (const entry of this.roster) {
+      if (entry.id === this.playerId) continue
+      const snap = this.ghosts.sample(entry.id, sn - 100, sn)
+      if (snap !== null) {
+        const gx = Math.max(snap.p[2], snap.p[4]) >> 1
+        if (gx > leaderX) leaderX = gx
+      }
+    }
+    if (leaderX > level.rainbowLeaderX) {
+      level.rainbowLeaderX = leaderX
+    }
+    if (level.rainbowRevealActive) {
+      levelLoader.ensureRainbowAhead(level.rainbowLeaderX)
     }
   }
 
@@ -413,6 +446,9 @@ export class MpSession {
 
   onLocalFinish(timeCs: number): void {
     if (this.state !== 'racing' || this.runVoided) return
+    if (this.isRainbowNext() && this.deps.levelLoader.gameLevel !== null) {
+      this.deps.levelLoader.gameLevel.rainbowRevealActive = true
+    }
     this.client?.send({ t: 'finish', runId: this.runId, timeCs: Math.max(0, Math.trunc(timeCs)), ...this.takeInputs() })
   }
 

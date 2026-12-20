@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DEFAULT_TIME_LIMIT_INDEX, PROTOCOL_VERSION, TIME_LIMIT_OPTIONS_S, clampHostConfig, parseB2A, parseBeacon, parseC2S, parseS2C, sanitizeChatText, sanitizeName, timeLimitIndexOf, bytesToBase64, base64ToBytes } from '../src/mp/protocol.ts'
+import { DEFAULT_TIME_LIMIT_INDEX, MAX_PROGRESS_F16, PROTOCOL_VERSION, TIME_LIMIT_OPTIONS_S, clampHostConfig, parseB2A, parseBeacon, parseC2S, parseS2C, sanitizeChatText, sanitizeName, timeLimitIndexOf, bytesToBase64, base64ToBytes } from '../src/mp/protocol.ts'
 
 const snap = { p: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], w: [5, 6], r: 32768, c: 0 }
 const j = (o: unknown) => JSON.stringify(o)
@@ -45,7 +45,7 @@ test('parseC2S rejects malformed, out-of-range, unknown and oversized frames', (
     j({ t: 'hello', v: 1, name: 'x', clientId: 'a', hostToken: '<script>' }),
     j({ t: 'runStart', runId: -1 }),
     j({ t: 'runStart', runId: 1.5 }),
-    j({ t: 'state', runId: 1, runCs: 1, progressF16: 65537, s: snap }),
+    j({ t: 'state', runId: 1, runCs: 1, progressF16: MAX_PROGRESS_F16 + 1, s: snap }),
     j({ t: 'state', runId: 1, runCs: 1, progressF16: 1, s: { ...snap, p: [1, 2] } }),
     j({ t: 'state', runId: 1, runCs: 1, progressF16: 1, s: { ...snap, c: 2 } }),
     j({ t: 'state', runId: 1, runCs: 1, progressF16: 1, s: { ...snap, p: [...snap.p.slice(0, 11), 2 ** 40] } }),

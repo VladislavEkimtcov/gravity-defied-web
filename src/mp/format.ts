@@ -14,7 +14,7 @@ export function formatClock(ms: number): string {
   return `${Math.trunc(total / 60)}:${ss < 10 ? '0' : ''}${ss}`
 }
 
-/** Whole percent of a 0..65536 progress value. */
+/** Whole percent of a progress value (0..65536 = 0..100%; can exceed 100% on Rainbow Road). */
 export function formatPercent(f16: number): string {
-  return `${Math.floor((Math.max(0, Math.min(65536, f16)) * 100) / 65536)}%`
+  return `${Math.floor((Math.max(0, f16) * 100) / 65536)}%`
 }

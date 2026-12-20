@@ -656,7 +656,8 @@ export class GameCanvas {
     } else {
       this.setColor(255, 255, 255)
     }
-    this.graphics.fillRect(2, h - 3, toInt((BigInt((this.width - 4) << 16) * BigInt(var1)) >> 16n) >> 16, 1)
+    const clamped = Math.max(0, Math.min(65536, var1))
+    this.graphics.fillRect(2, h - 3, toInt((BigInt((this.width - 4) << 16) * BigInt(clamped)) >> 16n) >> 16, 1)
   }
 
   drawTimerMessage(): void {

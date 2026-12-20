@@ -51,6 +51,8 @@ export const IDLE_SHUTDOWN_MS = 600000
 export const RECONNECT_HOLD_MS = 60000
 export const PERSPECTIVE_Y_OFFSET_F16 = 131072
 export const MAX_PACK_BYTES = 1048576
+/** Upper sanity bound on progressF16 (10,000%) so Rainbow Road ongoing progress past 100% is accepted. */
+export const MAX_PROGRESS_F16 = 65536 * 100
 export const LEAGUE_NAMES = ['100cc', '175cc', '220cc', '325cc'] as const
 export const LEVEL_NAMES = ['Easy', 'Medium', 'Pro'] as const
 
@@ -501,13 +503,13 @@ export function parseC2S(raw: string): C2S | null {
       if (o.persp !== undefined && o.persp !== 0 && o.persp !== 1) return null
       return { t: 'runStart', runId: o.runId, ...(o.persp !== undefined ? { persp: o.persp } : {}) }
     case 'state': {
-      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.runCs, -1000, TIME_CS_MAX) || !isInt(o.progressF16, 0, 65536) || !isInputs(o.in)) return null
+      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.runCs, -1000, TIME_CS_MAX) || !isInt(o.progressF16, 0, MAX_PROGRESS_F16) || !isInputs(o.in)) return null
       const s = parseGhostSnap(o.s)
       if (s === null) return null
       return { t: 'state', runId: o.runId, runCs: o.runCs, progressF16: o.progressF16, s, ...inputsField(o.in) }
     }
     case 'crash':
-      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.progressF16, 0, 65536) || !isInputs(o.in)) return null
+      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.progressF16, 0, MAX_PROGRESS_F16) || !isInputs(o.in)) return null
       return { t: 'crash', runId: o.runId, progressF16: o.progressF16, ...inputsField(o.in) }
     case 'finish':
       if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.timeCs, 0, TIME_CS_MAX) || !isInputs(o.in)) return null
@@ -577,7 +579,7 @@ export function parseMapInfo(x: unknown): MapInfo | null {
 }
 
 function parseStandingRow(x: unknown): StandingRow | null {
-  if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64) || !isBool(x.isBot) || !isInt(x.bestProgressF16, 0, 65536) || !isNum(x.achievedAt)) return null
+  if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64) || !isBool(x.isBot) || !isInt(x.bestProgressF16, 0, MAX_PROGRESS_F16) || !isNum(x.achievedAt)) return null
   if (x.bestTimeCs !== null && !isInt(x.bestTimeCs, 0, TIME_CS_MAX)) return null
   if (x.progressAt !== undefined && !isNum(x.progressAt)) return null
   return {
@@ -596,7 +598,7 @@ function parseLeader(x: unknown): Leader | null | undefined {
   if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64)) return undefined
   const name = sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider')
   if (x.kind === 'time' && isInt(x.timeCs, 0, TIME_CS_MAX)) return { kind: 'time', id: x.id, name, timeCs: x.timeCs }
-  if (x.kind === 'distance' && isInt(x.progressF16, 0, 65536)) return { kind: 'distance', id: x.id, name, progressF16: x.progressF16 }
+  if (x.kind === 'distance' && isInt(x.progressF16, 0, MAX_PROGRESS_F16)) return { kind: 'distance', id: x.id, name, progressF16: x.progressF16 }
   return undefined
 }
 

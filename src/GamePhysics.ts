@@ -1439,13 +1439,17 @@ export class GamePhysics {
     this.setMotoComponents()
   }
 
-  /** Like getProgressF16() but computed from render state and clamped to 0..65536. */
+  /** Like getProgressF16() but computed from render state (clamped to 0..65536 outside Rainbow Road). */
   getRunProgressF16(): number {
     const front = this.bikeParts[1].motoComponents[5].xF16
     const rear = this.bikeParts[2].motoComponents[5].xF16
     const x = this.isCrashed ? this.bikeParts[0].motoComponents[5].xF16 : front < rear ? rear : front
     const progress = this.levelLoader.getProgressF16(x)
-    return progress < 0 ? 0 : progress > 65536 ? 65536 : progress
+    if (progress < 0) return 0
+    if (this.levelLoader.gameLevel !== null && this.levelLoader.gameLevel.rainbowStartIndex !== -1) {
+      return progress
+    }
+    return progress > 65536 ? 65536 : progress
   }
 
   copyDisplaySettingsFrom(src: GamePhysics): void {

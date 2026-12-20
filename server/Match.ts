@@ -2,6 +2,7 @@
 import {
   COUNTDOWN_MS,
   FINISH_GRACE_MS,
+  MAX_PROGRESS_F16,
   RECONNECT_HOLD_MS,
   RESULTS_MS,
   STUNT_COMBO_GAP_MS,
@@ -263,7 +264,7 @@ export class Match {
   }
 
   private updateProgress(p: PlayerRecord, progressF16: number, now: number): void {
-    const prog = Math.max(0, Math.min(65536, progressF16 | 0))
+    const prog = Math.max(0, Math.min(MAX_PROGRESS_F16, progressF16 | 0))
     if (prog > p.bestProgressF16) {
       p.bestProgressF16 = prog
       p.bestProgressAt = now

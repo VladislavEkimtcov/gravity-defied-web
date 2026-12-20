@@ -24,6 +24,10 @@ export class GameLevel {
   unusedLevelFlag = 0
   /** First point index appended as Rainbow Road; segments starting at or after it shimmer rainbow. -1 when none. */
   rainbowStartIndex = -1
+  /** True once anyone has finished and the Rainbow Road warp-in trail begins revealing ahead of the leader. */
+  rainbowRevealActive = false
+  /** Furthest level-space X reached by any rider blazing the Rainbow Road trail. */
+  rainbowLeaderX = 0
   pointPositions: number[][] = []
 
   constructor() {
@@ -37,6 +41,8 @@ export class GameLevel {
     this.pointsCount = 0
     this.unusedLevelFlag = 0
     this.rainbowStartIndex = -1
+    this.rainbowRevealActive = false
+    this.rainbowLeaderX = 0
   }
 
   /**
@@ -126,7 +132,13 @@ export class GameLevel {
     const var2 = var1 - this.pointPositions[this.startFlagPoint][0]
     const var3 = this.pointPositions[this.finishFlagPoint][0] - this.pointPositions[this.startFlagPoint][0]
 
-    return abs(var3) >= 3 && var2 <= var3 ? divideF16(var2, var3) : 65536
+    if (abs(var3) < 3) {
+      return 65536
+    }
+    if (this.rainbowStartIndex !== -1) {
+      return divideF16(var2, var3)
+    }
+    return var2 <= var3 ? divideF16(var2, var3) : 65536
   }
 
   /** Level x (F16, level units) of a progress value between the start and finish flags. */
@@ -269,6 +281,30 @@ export class GameLevel {
     gameCanvas.setColor(r, g, b)
   }
 
+  /**
+   * Vertical warp-in offset (in level units) for a Rainbow Road segment ahead of the leader.
+   * Returns null when the segment should be hidden (before anyone finishes, or far ahead of the trail frontier).
+   */
+  private rainbowWarpOffsetY(segmentIndex: number, segStartX: number): number | null {
+    if (!this.rainbowRevealActive) {
+      return null
+    }
+    // Convert screen-pixel distances into level units (1 px ≈ 8192 = 65536 >> 3).
+    const solidAhead = 95 << 13
+    const warpZone = 210 << 13
+    const dist = segStartX - this.rainbowLeaderX
+    if (dist <= solidAhead) {
+      return 0
+    }
+    if (dist >= solidAhead + warpZone) {
+      return null
+    }
+    const t = (dist - solidAhead) / warpZone
+    const fly = t * t
+    const dir = (segmentIndex & 1) === 0 ? 1 : -1
+    return Math.round(dir * fly * (185 << 13))
+  }
+
   renderLevel3D(gameCanvas: GameCanvas, xF16: number, yF16: number): void {
     let var7 = 0
     let var8 = 0
@@ -290,6 +326,7 @@ export class GameLevel {
     var10 = divideF16(var10, var11 >> 1 >> 1)
     this.setLevel3DColor(gameCanvas)
 
+    let lastVisibleLine = lineNo
     while (lineNo < this.pointsCount - 1) {
       const var4 = var9
       const var5 = var10
@@ -299,24 +336,32 @@ export class GameLevel {
       var9 = divideF16(var9, var11 >> 1 >> 1)
       var10 = divideF16(var10, var11 >> 1 >> 1)
 
+      let warpY = 0
       if (this.rainbowStartIndex !== -1 && lineNo >= this.rainbowStartIndex) {
-        this.setRainbowSegmentColor(gameCanvas, lineNo - this.rainbowStartIndex, nowMs)
+        const segIdx = lineNo - this.rainbowStartIndex
+        const off = this.rainbowWarpOffsetY(segIdx, this.pointPositions[lineNo][0])
+        if (off === null) {
+          break
+        }
+        warpY = off
+        this.setRainbowSegmentColor(gameCanvas, segIdx, nowMs)
       } else {
         this.setLevel3DColor(gameCanvas)
       }
+      lastVisibleLine = lineNo + 1
 
       gameCanvas.drawLine(
         ((this.pointPositions[lineNo][0] + var4) << 3) >> 16,
-        ((this.pointPositions[lineNo][1] + var5) << 3) >> 16,
+        ((this.pointPositions[lineNo][1] + warpY + var5) << 3) >> 16,
         ((this.pointPositions[lineNo + 1][0] + var9) << 3) >> 16,
-        ((this.pointPositions[lineNo + 1][1] + var10) << 3) >> 16,
+        ((this.pointPositions[lineNo + 1][1] + warpY + var10) << 3) >> 16,
       )
 
       gameCanvas.drawLine(
         (this.pointPositions[lineNo][0] << 3) >> 16,
-        (this.pointPositions[lineNo][1] << 3) >> 16,
+        ((this.pointPositions[lineNo][1] + warpY) << 3) >> 16,
         ((this.pointPositions[lineNo][0] + var4) << 3) >> 16,
-        ((this.pointPositions[lineNo][1] + var5) << 3) >> 16,
+        ((this.pointPositions[lineNo][1] + warpY + var5) << 3) >> 16,
       )
 
       if (lineNo > 1) {
@@ -352,12 +397,14 @@ export class GameLevel {
       ++lineNo
     }
 
-    gameCanvas.drawLine(
-      (this.pointPositions[this.pointsCount - 1][0] << 3) >> 16,
-      (this.pointPositions[this.pointsCount - 1][1] << 3) >> 16,
-      ((this.pointPositions[this.pointsCount - 1][0] + var9) << 3) >> 16,
-      ((this.pointPositions[this.pointsCount - 1][1] + var10) << 3) >> 16,
-    )
+    if (this.rainbowStartIndex === -1 || lastVisibleLine < this.rainbowStartIndex) {
+      gameCanvas.drawLine(
+        (this.pointPositions[this.pointsCount - 1][0] << 3) >> 16,
+        (this.pointPositions[this.pointsCount - 1][1] << 3) >> 16,
+        ((this.pointPositions[this.pointsCount - 1][0] + var9) << 3) >> 16,
+        ((this.pointPositions[this.pointsCount - 1][1] + var10) << 3) >> 16,
+      )
+    }
 
     if (LevelLoader.isEnabledShadows) {
       this.renderShadow(gameCanvas, var7, var8)
@@ -379,17 +426,24 @@ export class GameLevel {
     this.setTrackNearestColor(gameCanvas)
 
     while (pointNo < this.pointsCount - 1) {
+      let warpY = 0
       if (this.rainbowStartIndex !== -1 && pointNo >= this.rainbowStartIndex) {
-        this.setRainbowSegmentColor(gameCanvas, pointNo - this.rainbowStartIndex, nowMs)
+        const segIdx = pointNo - this.rainbowStartIndex
+        const off = this.rainbowWarpOffsetY(segIdx, this.pointPositions[pointNo][0])
+        if (off === null) {
+          break
+        }
+        warpY = off
+        this.setRainbowSegmentColor(gameCanvas, segIdx, nowMs)
       } else {
         this.setTrackNearestColor(gameCanvas)
       }
 
       gameCanvas.drawLine(
         (this.pointPositions[pointNo][0] << 3) >> 16,
-        (this.pointPositions[pointNo][1] << 3) >> 16,
+        ((this.pointPositions[pointNo][1] + warpY) << 3) >> 16,
         (this.pointPositions[pointNo + 1][0] << 3) >> 16,
-        (this.pointPositions[pointNo + 1][1] << 3) >> 16,
+        ((this.pointPositions[pointNo + 1][1] + warpY) << 3) >> 16,
       )
 
       if (this.startFlagPoint === pointNo) {
