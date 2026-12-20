@@ -1,0 +1,89 @@
+# Archive inventory
+
+As of 2026-12-20. This is a list of what the archive holds and where each part came from. The
+numbers in [README.md](README.md) are from before the December 2026 captures and are out of date.
+
+| Collection | Size | Path |
+|---|---|---|
+| Track packs (`.mrg`) | 1,244 unique valid packs, 84,114 tracks | [levels/](levels/) |
+| Skins | 399 from gdmod.ru, 163 from dinedi.ru | `levels/gdmod_ru/skins/`, `levels/dinedi_ru/skins/` |
+| Mod inventory | 409 JAR builds from 265 dinedi.ru downloads | `levels/dinedi_ru/mods.json` |
+| Forum and chat posts | 11,748 posts in 595 files, 19 sources | [forums/](forums/) |
+| Modding docs | gdtr.net handbook, 117 WikiGD articles | `levels/gdtr_net/handbook/`, `levels/gdmod_ru/wiki/` |
+| Translation aids | Russian→English phrase table and glossary, C99 `ru2en` | [translations/](translations/), [tools/](tools/) |
+
+## Track packs
+
+Every pack is checked by [scripts/verify_mrg_corpus.mjs](scripts/verify_mrg_corpus.mjs) against the
+game's own level-loader rules. The script also deduplicates the packs by SHA-256. Results are in
+`levels/mrg_verification_report.json`.
+
+| Source | Files | Valid | Unique SHA-256 | Tracks | Path |
+|---|---|---|---|---|---|
+| gdtr.net catalog | 996 | 963 | 956 | 57,191 | `levels/gdtr_net/` |
+| gdmod.ru catalog | 1,045 | 1,012 | 1,043 | 62,457 | `levels/gdmod_ru/` |
+| motofan forum attachments | 330 | 314 | 110 | 24,903 | `forums/motofan/extracted_mrg/` |
+| dinedi.ru catalog + gamestyle "1966" | 219 | 211 | 219 | 20,174 | `levels/dinedi_ru/` |
+| **All sources, deduplicated** | 2,590 | | 1,290 (1,244 valid) | 84,114 | |
+
+- **gdtr.net and gdmod.ru overlap heavily.** 939 packs appear in both.
+- **dinedi_ru holds only packs that weren't already archived.** Its `catalog.json` lists the original
+  download page, author, date and hash for each pack.
+- **gd-club.at.ua is in progress.** Its member-only catalog is being downloaded by
+  `scripts/archive_gd_club.mjs` into `levels/gd_club_at_ua/` (190 files so far). Not yet
+  verified or committed.
+- **Not found:** the 5,203-track "Meds" pack. The rozvahu.at.ua copy is deleted, and
+  thebestthere.ucoz.ua links to an outside host.
+
+## Skins and mods
+
+- **Skins** use the game's own asset names: `sprites.png`, `helmet.png`, `bluebody.png`,
+  `bluearm.png`, `blueleg.png`, `engine.png`, `fender.png` and `wheel.png`.
+  - The dinedi.ru skins store only the custom parts.
+  - Most of them match the sizes in `src/assets/` exactly (e.g. 138 of 142 sprite sheets), so they
+    can be swapped in file by file.
+  - Themes include Super Mario, South Park, STALKER, Harry Potter, a skeleton, a car, BMX, New Year
+    and Need for Speed.
+- **`levels/dinedi_ru/mods.json`** lists the custom images and custom class files in each JAR.
+  "Custom" means the file appears in at most 2 of the 409 JARs.
+  - About 160 JARs change code. Most change 1–2 classes, which is usually edited text.
+  - About 30 change 5 or more, e.g. GDTR_Max, FAST DEATH, God + Super Speed, Half-Life and
+    Reprise. They are listed in [levels/dinedi_ru/about.md](levels/dinedi_ru/about.md).
+- **Original JARs are not committed.** Only the tracks, the skins and the inventory are.
+
+## Forums and chat
+
+One markdown file per thread. Each post is headed
+`## [n] author — date (post \`id\`)`. Quotes of earlier posts are removed. VK authors are
+pseudonymized (`vk-aNN`, `vkl-NNN`).
+
+| Source | Language | Files | Posts | Era | Path |
+|---|---|---|---|---|---|
+| seclub.org (Sony Ericsson club) | RU | 5 | 2,532 | to 2014 | `forums/seclub/` |
+| gd-club.at.ua forum | RU | 108 | 1,360 | 2008–2012 | `forums/gdclub/gdc*.md` |
+| gd-club.at.ua mod-page comments | RU | 248 | 1,014 | 2008–2012 | `forums/gdclub/gdcm*.md` |
+| gd-club.at.ua off-topic lounge (only lines about the game are used for training) | RU | 45 | 1,621 | 2008–2012 | `forums/gdclub_lounge/` |
+| dinedi.ru forum (modders) | RU | 104 | 1,938 | 2008–2012 | `forums/dinedi/` |
+| VK boards | RU | 48 | 1,485 | 2007–2025 | `forums/vk/` |
+| 4pda.to | RU | 10 | 990 | to 2015 | `forums/4pda/` |
+| esato.com | EN | 6 | 348 | to 2012 | `forums/esato/` |
+| motofan.ru | RU | 5 | 236 | to 2010 | `forums/motofan/` |
+| pikabu.ru | RU | 1 | 60 | 2021–2025 | `forums/pikabu/` |
+| annimon.com | RU | 2 | 48 | 2011–2018 | `forums/annimon/` |
+| sports.ru | RU | 1 | 31 | 2020 | `forums/sportsru/` |
+| reddit, stopgame, trashbox, dimonvideo, github, codeforces, tildes, xda | EN/RU | 11 | 85 | various | `forums/<source>/` |
+
+- **VK boards** come from three communities: the 2008 "Любители Gravity Defied" board (39 topics,
+  1,366 posts), gdmodsnet and gdport.
+- **Leads** still to check, and pages already checked and skipped, are in
+  [forums/leads.md](forums/leads.md).
+- **Linked videos** are indexed in [forums/video_links.md](forums/video_links.md).
+
+## Use in the chat model
+
+`ml/prep_corpus.py` turns the forum files into chat lines, and `ml/build_sft.py` builds the
+training set for the bot chat model. Current numbers:
+
+- 11,402 posts
+- 11,546 chat lines
+- 12,744 training samples and 781 validation samples, including synthetic Russian-teen data
