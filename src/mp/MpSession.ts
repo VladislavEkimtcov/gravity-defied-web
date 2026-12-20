@@ -239,9 +239,6 @@ export class MpSession {
       client.on('stunts', (m) => {
         this.stuntRows = m.stunts
       }),
-      client.on('stunt', (m) => {
-        this.pushChat({ id: m.stunt.id, name: m.stunt.name, hue: this.hueOf(m.stunt.playerId), text: m.stunt.text, at: m.stunt.at })
-      }),
       client.on('results', (m) => {
         if (this.map !== null && m.mapSeq === this.map.mapSeq) {
           this.results = { winner: m.winner, rows: m.rows, nextAt: m.nextAt, stuntWinner: m.stuntWinner }
@@ -253,10 +250,6 @@ export class MpSession {
       client.on('lost', () => this.leave('lost')),
       client.on('reconnected', (w) => this.onReconnected(w)),
     ]
-  }
-
-  private hueOf(id: string): number {
-    return this.roster.find((r) => r.id === id)?.hue ?? 200
   }
 
   private setRoster(roster: RosterEntry[]): void {

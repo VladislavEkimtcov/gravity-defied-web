@@ -114,19 +114,13 @@ test('hosted server end to end', { timeout: 30000 }, async () => {
     }
     assert.ok(leaderOk, 'standings show Alice leading by time')
 
-    // A scored stunt is tallied, broadcast and announced in chat to everyone.
+    // A scored stunt is tallied and broadcast (chat gets only the stunt of the minute; see Match.test.ts).
     a.send({ t: 'runStart', runId: 7 })
     a.send({ t: 'stunt', runId: 7, s: { kind: 'flip', count: 2, airMs: 1900 } })
     const stuntA = await a.next('stunt')
     assert.ok(stuntA.t === 'stunt' && stuntA.stunt.playerId === w.playerId && stuntA.stunt.points === 60)
     const stuntsB = await b.next('stunts')
     assert.ok(stuntsB.t === 'stunts' && stuntsB.stunts.some((r) => r.id === w.playerId && r.points === 60))
-    let announced = false
-    for (let i = 0; i < 5 && !announced; i++) {
-      const m = await b.next('chat')
-      announced = m.t === 'chat' && m.msg.text.includes('double flip')
-    }
-    assert.ok(announced, 'stunt announcement reached the other client')
 
     // Only the host can stop the server.
     b.send({ t: 'admin', op: 'stop' })

@@ -199,6 +199,28 @@ export function stuntText(name: string, kind: StuntKind, count: number, points: 
   }
 }
 
+/** A stunt that starts within this many ms of the rider's previous stunt ending continues its combo. */
+export const STUNT_COMBO_GAP_MS = 2000
+
+/** Chat author for the per-minute best combo announcement. */
+export const STUNT_OF_MINUTE_AUTHOR = 'Stunt of the Minute'
+
+/**
+ * One stunt kind's running total within a combo: turns (flip) or ms (the others), summed over
+ * `times` separate pieces.
+ */
+export type StuntComboPart = { kind: StuntKind; count: number; times: number }
+
+function comboPartText(p: StuntComboPart): string {
+  if (p.kind === 'flip') return p.times === 1 ? `${flipWord(p.count)} flip` : `${p.times} flips (${p.count} turns)`
+  return `${p.kind} ${formatStuntMs(p.count)}`
+}
+
+/** A combo's stunts, each kind's total in the order first landed: "wheelie 3.1s + air 6.4s + double flip, 85 pts". */
+export function stuntComboText(parts: StuntComboPart[], points: number): string {
+  return `${parts.map(comboPartText).join(' + ')}, ${points} pts`
+}
+
 export type C2S =
   | { t: 'hello'; v: number; name: string; clientId: string; hostToken?: string }
   | { t: 'ping'; id: number; clientSentAt: number }

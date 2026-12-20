@@ -4,15 +4,18 @@ import {
   FINISH_GRACE_MS,
   RECONNECT_HOLD_MS,
   RESULTS_MS,
+  STUNT_COMBO_GAP_MS,
   STUNT_MIN,
+  STUNT_OF_MINUTE_AUTHOR,
   nextTrack,
+  stuntComboText,
   stuntPoints,
-  stuntText,
   type GhostSnap,
   type HostConfig,
   type Leader,
   type MapInfo,
   type RosterEntry,
+  type StuntComboPart,
   type StuntEvent,
   type StuntReport,
   type StuntRow,
@@ -42,7 +45,11 @@ export type PlayerRecord = {
   lastSnapRunId: number
   /** Stunt points this map. */
   stuntPoints: number
+  /** The combo still open for chat updates: its event id, run, parts, points and when it last grew. */
+  combo?: StuntCombo
 }
+
+type StuntCombo = { id: string; runId: number; parts: StuntComboPart[]; points: number; endAt: number }
 
 export type MatchEvent =
   | { type: 'map'; map: MapInfo }
@@ -50,7 +57,7 @@ export type MatchEvent =
   | { type: 'stunt'; stunt: StuntEvent }
   /** A stunt changed the tallies: broadcast the new stunt rows. */
   | { type: 'stunts'; stunts: StuntRow[] }
-  /** A new track time record was set; text is the chat announcement. */
+  /** Chat announcement from the server (track records, stunt of the minute). */
   | { type: 'record'; id: string; name: string; hue: number; text: string; at: number }
 
 export class Match {
@@ -60,6 +67,10 @@ export class Match {
   private nextPlayerNo = 1
   private map: MapInfo
   private resultsEmittedFor = -1
+  /** The next whole minute of the race clock (endsAt - k minutes) that announces the stunt of the minute. */
+  private nextMinuteMarkAt = Infinity
+  /** Best combo (by points) touched since the last minute mark. */
+  private minuteBest: { id: string; name: string; hue: number; text: string; points: number } | null = null
   private dirty = false
   private pendingEvents: MatchEvent[] = []
   /** Best finish time seen per track (level+track) this server session. */
@@ -105,7 +116,11 @@ export class Match {
       p.lastSnapAt = 0
       p.finishedRunId = -1
       p.stuntPoints = 0
+      p.combo = undefined
     }
+    // First whole minute left on the clock after the start (0:00, the end, if the race is shorter).
+    this.nextMinuteMarkAt = endsAt - Math.floor((endsAt - startsAt - 1) / 60000) * 60000
+    this.minuteBest = null
     this.dirty = true
     this.pendingEvents.push({ type: 'map', map: this.map })
   }
@@ -118,6 +133,7 @@ export class Match {
 
   /** Advances the clock; returns the events to broadcast (in order). */
   update(now: number): MatchEvent[] {
+    this.announceStuntOfMinute(now)
     // Wait out the finish grace so a finish accepted just after endsAt is in the broadcast standings.
     if (now >= this.map.endsAt + FINISH_GRACE_MS && this.resultsEmittedFor !== this.map.mapSeq) {
       this.resultsEmittedFor = this.map.mapSeq
@@ -317,6 +333,8 @@ export class Match {
 
   /**
    * Scores a reported stunt, adds it to the player's tally and queues the broadcast events.
+   * A stunt that starts within STUNT_COMBO_GAP_MS of the player's previous one (same run) joins
+   * that combo; the best combo of each minute is announced in chat (announceStuntOfMinute).
    * Reports outside racing, with a stale run id, or below the minimum are ignored.
    */
   reportStunt(id: string, runId: number, report: StuntReport, now: number): StuntEvent | null {
@@ -325,20 +343,54 @@ export class Match {
     if (report.count < STUNT_MIN[report.kind]) return null
     const points = stuntPoints(report.kind, report.count)
     p.stuntPoints += points
+    // Reports arrive as a stunt ends; its duration says when it began.
+    const startAt = now - (report.kind === 'flip' ? report.airMs : report.count)
+    let combo = p.combo
+    if (combo === undefined || combo.runId !== runId || startAt - combo.endAt > STUNT_COMBO_GAP_MS) {
+      combo = { id: `s${++this.stuntSeq}`, runId, parts: [], points: 0, endAt: now }
+      p.combo = combo
+    }
+    // Every piece of a kind adds to that kind's total: air to air, wheelie to wheelie.
+    const part = combo.parts.find((x) => x.kind === report.kind)
+    if (part !== undefined) {
+      part.count += report.count
+      part.times++
+    } else {
+      combo.parts.push({ kind: report.kind, count: report.count, times: 1 })
+    }
+    combo.points += points
+    combo.endAt = now
     const ev: StuntEvent = {
-      id: `s${++this.stuntSeq}`,
+      id: combo.id,
       playerId: p.id,
       name: p.name,
       kind: report.kind,
-      points,
+      points: combo.points,
       count: report.count,
       airMs: report.airMs,
       at: now,
-      text: stuntText(p.name, report.kind, report.count, points),
+      text: `${p.name}: ${stuntComboText(combo.parts, combo.points)}`,
+    }
+    if (this.minuteBest === null || combo.points > this.minuteBest.points) {
+      this.minuteBest = { id: p.id, name: p.name, hue: p.hue, text: stuntComboText(combo.parts, combo.points), points: combo.points }
     }
     this.pendingEvents.push({ type: 'stunt', stunt: ev })
     this.pendingEvents.push({ type: 'stunts', stunts: this.stuntRows() })
     return ev
+  }
+
+  /**
+   * At each whole minute left on the race clock (2:00, 1:00, and 0:00 at the end), announces the
+   * best combo landed since the previous mark, if any.
+   */
+  private announceStuntOfMinute(now: number): void {
+    if (now < this.nextMinuteMarkAt) return
+    const at = this.nextMinuteMarkAt
+    this.nextMinuteMarkAt = at >= this.map.endsAt ? Infinity : at + 60000
+    const best = this.minuteBest
+    this.minuteBest = null
+    if (best === null) return
+    this.pendingEvents.push({ type: 'record', id: best.id, name: STUNT_OF_MINUTE_AUTHOR, hue: best.hue, text: `${best.name} — ${best.text}`, at: now })
   }
 
   /** Stunt points this map, most first; empty rows are omitted. */

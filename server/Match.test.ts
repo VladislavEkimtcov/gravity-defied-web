@@ -200,7 +200,7 @@ test('stunts: points tally, sort, and the stunt winner', () => {
   const ev = m.reportStunt(a.id, 0, { kind: 'flip', count: 2, airMs: 1800 }, s + 100)
   assert.ok(ev)
   assert.equal(ev.points, 60)
-  assert.equal(ev.text, 'A landed a double flip! +60 pts')
+  assert.equal(ev.text, 'A: double flip, 60 pts')
   m.reportStunt(b.id, 0, { kind: 'wheelie', count: 1500, airMs: 0 }, s + 200)
   m.reportStunt(b.id, 0, { kind: 'stoppy', count: 700, airMs: 0 }, s + 300)
   m.reportStunt(a.id, 0, { kind: 'air', count: 2600, airMs: 2600 }, s + 400)
@@ -213,6 +213,63 @@ test('stunts: points tally, sort, and the stunt winner', () => {
     ],
   )
   assert.deepEqual(m.stuntWinner(), { id: a.id, name: 'A', points: 71 })
+})
+
+test('stunts: back-to-back stunts merge into one combo announcement with a running total', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const p = m.addHuman({ clientId: 'x', name: 'X', hue: 1 })
+  const a = m.reportStunt(p.id, 0, { kind: 'wheelie', count: 1400, airMs: 0 }, s + 2000)
+  assert.ok(a)
+  assert.equal(a.text, 'X: wheelie 1.4s, 12 pts')
+  // A jump 0.5s after the wheelie: flip then air of the same jump.
+  const b = m.reportStunt(p.id, 0, { kind: 'flip', count: 2, airMs: 1500 }, s + 4000)
+  const c = m.reportStunt(p.id, 0, { kind: 'air', count: 1500, airMs: 1500 }, s + 4000)
+  assert.ok(b && c)
+  assert.equal(b.id, a.id)
+  assert.equal(c.id, a.id)
+  assert.equal(c.points, 12 + 60 + 10)
+  assert.equal(c.text, 'X: wheelie 1.4s + double flip + air 1.5s, 82 pts')
+  // Later pieces add to their kind's total.
+  m.reportStunt(p.id, 0, { kind: 'wheelie', count: 600, airMs: 0 }, s + 4700)
+  m.reportStunt(p.id, 0, { kind: 'flip', count: 1, airMs: 1200 }, s + 6000)
+  const d = m.reportStunt(p.id, 0, { kind: 'air', count: 1200, airMs: 1200 }, s + 6000)
+  assert.ok(d)
+  assert.equal(d.id, a.id)
+  assert.equal(d.text, 'X: wheelie 2s + 2 flips (3 turns) + air 2.7s, 142 pts')
+  // A long quiet spell starts a new combo (new chat line).
+  const e = m.reportStunt(p.id, 0, { kind: 'stoppy', count: 400, airMs: 0 }, s + 9000)
+  assert.ok(e)
+  assert.notEqual(e.id, a.id)
+  assert.equal(e.text, 'X: stoppy 0.4s, 15 pts')
+  // A new run starts a new combo too.
+  m.reportRunStart(p.id, 1)
+  const f = m.reportStunt(p.id, 1, { kind: 'stoppy', count: 400, airMs: 0 }, s + 9100)
+  assert.ok(f)
+  assert.notEqual(f.id, e.id)
+  assert.equal(m.stuntRows()[0].points, 142 + 15 + 15)
+})
+
+test('stunts: the best combo of each race minute is announced at 2:00, 1:00 and 0:00', () => {
+  const m = new Match(cfg({ timeLimitS: 150 }), NAMES, 0)
+  const { startsAt: s, endsAt: e } = m.getMap()
+  const a = m.addHuman({ clientId: 'a', name: 'A', hue: 10 })
+  const b = m.addHuman({ clientId: 'b', name: 'B', hue: 20 })
+  const said = (now: number) =>
+    m
+      .update(now)
+      .filter((ev) => ev.type === 'record')
+      .map((ev) => (ev.type === 'record' ? `${ev.name}: ${ev.text}` : ''))
+  m.update(s)
+  m.reportStunt(a.id, 0, { kind: 'wheelie', count: 1000, airMs: 0 }, s + 5000)
+  m.reportStunt(b.id, 0, { kind: 'flip', count: 1, airMs: 1000 }, s + 6000)
+  m.reportStunt(b.id, 0, { kind: 'air', count: 1000, airMs: 1000 }, s + 6000)
+  assert.deepEqual(said(e - 120001), [], 'nothing before 2:00')
+  assert.deepEqual(said(e - 120000), ['Stunt of the Minute: B — full flip + air 1s, 50 pts'])
+  assert.deepEqual(said(e - 60000), [], 'a quiet minute says nothing')
+  m.reportStunt(a.id, 0, { kind: 'stoppy', count: 400, airMs: 0 }, e - 1000)
+  assert.deepEqual(said(e), ['Stunt of the Minute: A — stoppy 0.4s, 15 pts'])
+  assert.deepEqual(said(e + 1), [])
 })
 
 test('stunts: minimum thresholds, stale runs and outside racing are rejected', () => {

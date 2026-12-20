@@ -268,11 +268,10 @@ export class HostedServer {
     }
   }
 
-  /** Broadcasts a scored stunt and announces it in chat to the whole server. */
+  /** Broadcasts a scored stunt (chat only gets the stunt of the minute, from Match). */
   private pushStunt(stunt: StuntEvent): void {
     this.log(`[stunt] ${stunt.text}`)
     this.broadcast({ t: 'stunt', stunt })
-    this.pushChatMessage({ id: stunt.id, name: stunt.name, hue: this.match.get(stunt.playerId)?.hue ?? 200, text: stunt.text, at: stunt.at })
   }
 
   /** Stores and broadcasts a chat message (server announcements reuse the chat history). */
