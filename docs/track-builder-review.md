@@ -54,7 +54,7 @@ Not done:
 
 - Thumbnails in the Open dialog (each pack would have to be read); the track list has them.
 - A separate tree view: the level tabs, multi-select and Move to level cover the same moves.
-- `.lev` import: the format is undocumented in the archive, so it needs a clean-room format note first.
+- `.lev` import: format note written in [lev-format.md](lev-format.md); *Track Red GD*'s 4 samples are raw, headerless `.mrg` delta slices with slicing quirks, while GD Track Editor's own `*.lev` layout remains undocumented (no samples in the archive, `help.chm` unreadable here).
 - Interface languages and sharing (both L).
 - The Options, Load and Multiplayer menus still show in the test ride; with records, career and theme
   kept in memory they can't touch the player's data.
@@ -525,8 +525,10 @@ Effort: S = under a day, M = a few days, L = a week or more.
     cross-level moves and multi-select delete ("Are you sure you want to delete %d track(s)?" in the
     original), plus "new track goes to the top or the end of the list" (an original option).
 14. **Import and export (M).** "Add track from..." another pack (original), export or import a single
-    track, and `.lev` import (original "Add *.lev"). The `.lev` layout is not documented in the archive
-    as far as this review found **(unverified)**, so it needs a clean-room format note first.
+    track, and `.lev` import (original "Add *.lev"). See [lev-format.md](lev-format.md) for the
+    clean-room note: *Track Red GD*'s 4 archived `.lev` samples are raw, headerless delta slices,
+    while GD Track Editor's own `*.lev` layout remains unverified without GDTE samples or extracted
+    `help.chm` pages.
 15. **Search (S).** Filter the track list by name, and search names across all packs in the Open
     dialog.
 16. **Test ride options (M).** Start from a chosen point, toggle the 3D view, slow motion, auto
