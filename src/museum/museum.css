@@ -630,3 +630,12 @@
   margin: 0;
   text-align: center;
 }
+
+/* Shown when the museum is the multiplayer host's pack picker. */
+.museum-mode {
+  margin: 4px 0 0;
+  padding: 3px 10px;
+  border-left: 3px solid var(--m-accent);
+  color: var(--m-ink);
+  font-size: 13px;
+}

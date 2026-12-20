@@ -17,8 +17,11 @@ import {
 import { museumState } from './state.ts'
 import './museum.css'
 
+/** `ride`: inserting a cartridge plays it here. `host`: it becomes the pack of the server being set up. */
+export type MuseumMode = 'ride' | 'host'
+
 export interface MuseumHost {
-  /** Load the pack into the game; `start` also starts riding that track. */
+  /** Load the pack into the game; `start` also starts riding that track (in host mode: makes it the server's track). */
   insert(exhibit: Exhibit, bytes: ArrayBuffer, restored: boolean, start: { level: number; track: number } | null): void
   /** The id of the exhibit in the game now (`<id>` or `<id>:restored`), or null. */
   activeId(): string | null
@@ -163,6 +166,8 @@ export class CartridgeMuseum {
   private lastFocus: Element | null = null
 
   private readonly host: MuseumHost
+  private mode: MuseumMode = 'ride'
+  private readonly modeLine: HTMLElement
 
   constructor(parent: HTMLElement, host: MuseumHost) {
     this.host = host
@@ -180,6 +185,7 @@ export class CartridgeMuseum {
     this.filterBar = h('div', { class: 'museum-filters' })
     this.shelf = h('div', { class: 'museum-shelf', role: 'list' })
     this.sentinel = h('div', { class: 'museum-sentinel' })
+    this.modeLine = h('p', { class: 'museum-mode', hidden: true, text: 'Picking a cartridge for your server: every rider who joins gets its tracks.' })
     this.caseEl = h('div', { class: 'museum-case', hidden: true, role: 'dialog', 'aria-modal': 'true' })
     this.root = h(
       'div',
@@ -187,7 +193,7 @@ export class CartridgeMuseum {
       h(
         'header',
         { class: 'museum-head' },
-        h('div', { class: 'museum-brand' }, h('span', { class: 'museum-kicker', text: 'Gravity Defied · the archive' }), h('h1', { text: 'Cartridge Museum' })),
+        h('div', { class: 'museum-brand' }, h('span', { class: 'museum-kicker', text: 'Gravity Defied · the archive' }), h('h1', { text: 'Cartridge Museum' }), this.modeLine),
         h('div', { class: 'museum-tools' }, this.search, this.sort, close),
       ),
       this.hallNav,
@@ -229,7 +235,9 @@ export class CartridgeMuseum {
     return museumState.open
   }
 
-  async open(): Promise<void> {
+  async open(mode: MuseumMode = 'ride'): Promise<void> {
+    this.mode = mode
+    this.modeLine.hidden = mode !== 'host'
     this.lastFocus = document.activeElement
     this.root.hidden = false
     museumState.open = true
@@ -398,7 +406,7 @@ export class CartridgeMuseum {
     }
     const hasRestored = e.restored !== null
     let useRestored = false
-    const insertBtn = h('button', { type: 'button', class: 'museum-insert', text: 'Insert cartridge' })
+    const insertBtn = h('button', { type: 'button', class: 'museum-insert', text: this.mode === 'host' ? 'Put on the server' : 'Insert cartridge' })
     const status = h('p', { class: 'museum-status', role: 'status' })
     const insert = async (start: { level: number; track: number } | null) => {
       insertBtn.disabled = true
@@ -502,7 +510,7 @@ export class CartridgeMuseum {
             ...e.covers.map((c) => img(c, 'Other box art', 'museum-altcover', () => undefined)),
             ...e.collectionCovers.map((c) => h('figure', { class: 'museum-collcover' }, img(c.src, '', 'museum-altcover', () => undefined), h('figcaption', { class: 'museum-fine', text: `Box art of ${c.title}, a collection that carried it` }))),
             insertBtn,
-            active ? h('p', { class: 'museum-fine', text: 'This cartridge is in the game now.' }) : null,
+            active ? h('p', { class: 'museum-fine', text: this.mode === 'host' ? 'Your server will run this cartridge.' : 'This cartridge is in the game now.' }) : null,
             variant,
             status,
           ),
@@ -547,7 +555,7 @@ export class CartridgeMuseum {
       const list = h('ol', { class: 'museum-tracklist' })
       const add = (from: number, to: number) => {
         for (let i = from; i < Math.min(to, tracks.length); ++i) {
-          const b = h('button', { type: 'button', class: 'museum-track', title: 'Insert and ride this track' }, trackArt(tracks[i]), h('span', { text: trackName(tracks[i].name) || `Track ${i + 1}` }))
+          const b = h('button', { type: 'button', class: 'museum-track', title: this.mode === 'host' ? 'Put on the server, starting with this track' : 'Insert and ride this track' }, trackArt(tracks[i]), h('span', { text: trackName(tracks[i].name) || `Track ${i + 1}` }))
           b.addEventListener('click', () => ride(level, i))
           list.append(h('li', {}, b))
         }
@@ -564,7 +572,7 @@ export class CartridgeMuseum {
       }
       cols.append(col)
     })
-    sec.replaceChildren(h('h3', { text: 'The tracks' }), h('p', { class: 'museum-fine', text: 'Pick a track to insert the cartridge and ride it.' }), cols)
+    sec.replaceChildren(h('h3', { text: 'The tracks' }), h('p', { class: 'museum-fine', text: this.mode === 'host' ? 'Pick a track to put the cartridge on your server and start the match there.' : 'Pick a track to insert the cartridge and ride it.' }), cols)
   }
 
   private fillVoices(sec: HTMLElement, reviews: Review[]): void {

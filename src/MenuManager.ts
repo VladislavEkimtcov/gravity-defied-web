@@ -21,7 +21,7 @@ import { MultiplayerMenus } from './mp/MultiplayerMenus.ts'
 import { TextEntryMenu } from './mp/TextEntryMenu.ts'
 import ALT_CAREER_MRG_URL from './assets/alt-career.mrg?url'
 import LEVELS_MRG_URL from './assets/levels.mrg?url'
-import type { CartridgeMuseum } from './museum/Museum.ts'
+import type { CartridgeMuseum, MuseumMode } from './museum/Museum.ts'
 import type { Exhibit } from './museum/catalog.ts'
 import RASTER_URL from './assets/raster.png?url'
 
@@ -97,6 +97,7 @@ export class MenuManager implements IMenuManager {
   private loadAltCareerAction: SettingsStringRender | null = null
   private museumAction: SettingsStringRender | null = null
   private museum: CartridgeMuseum | null = null
+  private museumMode: MuseumMode = 'ride'
   /** The museum exhibit in the game (`<id>` or `<id>:restored`), or null for any other pack. */
   private activeMuseumId: string | null = null
   private activePackLabel = 'Original'
@@ -1778,18 +1779,38 @@ export class MenuManager implements IMenuManager {
     this.repaint()
   }
 
-  /** Opens the Cartridge Museum (loaded on first use). */
-  private async openMuseum(): Promise<void> {
+  /** The name of the level pack in the game, as the Load levels menu shows it. */
+  getActivePackLabel(): string {
+    return this.activePackLabel
+  }
+
+  /**
+   * Opens the Cartridge Museum (loaded on first use). Opened from the Host game menu, or from Load levels
+   * reached through it, the museum picks the server's pack instead of starting a ride.
+   */
+  async openMuseum(mode?: MuseumMode): Promise<void> {
+    const hostMenu = this.multiplayerMenus?.hostMenu ?? null
+    this.museumMode = mode ?? (hostMenu !== null && this.gameMenuLevelLoader?.getParentMenu() === hostMenu ? 'host' : 'ride')
     if (this.museum === null) {
       const { CartridgeMuseum } = await import('./museum/Museum.ts')
       const parent = document.querySelector<HTMLElement>('.app-root') ?? document.body
       this.museum = new CartridgeMuseum(parent, {
-        insert: (exhibit, bytes, restored, start) => this.insertMuseumCartridge(exhibit, bytes, restored, start),
+        insert: (exhibit, bytes, restored, start) => {
+          if (this.museumMode === 'ride') {
+            this.insertMuseumCartridge(exhibit, bytes, restored, start)
+            return
+          }
+          this.insertMuseumCartridge(exhibit, bytes, restored, null)
+          const mp = this.multiplayerMenus
+          if (mp === null) return
+          mp.pickHostTrack(start)
+          this.openMenu(mp.hostMenu, true)
+        },
         activeId: () => this.activeMuseumId ?? (this.activePackLabel === 'Original' ? 'original' : this.activePackLabel === '100% Pro Career' ? 'alt100' : null),
       })
     }
     this.micro.gameCanvas?.resetInputState()
-    await this.museum.open()
+    await this.museum.open(this.museumMode)
   }
 
   /** Puts a museum exhibit in the game; with `start`, rides that track at once. Highscores are kept per exhibit. */

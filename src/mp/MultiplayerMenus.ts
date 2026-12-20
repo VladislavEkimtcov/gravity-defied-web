@@ -72,6 +72,7 @@ export class MultiplayerMenus implements IMenuManager {
   private trackSetting: SettingsStringRender | null = null
   private leagueSetting: SettingsStringRender | null = null
   private loadLevelsItem: TimerOrMotoPartOrMenuElem | null = null
+  private museumItem: SettingsStringRender | null = null
 
   private readonly continueItem: SettingsStringRender
   private readonly retryItem: SettingsStringRender
@@ -169,6 +170,10 @@ export class MultiplayerMenus implements IMenuManager {
     const row = this.serverRows.get(el)
     if (row !== undefined) {
       this.joinServer(row)
+      return
+    }
+    if (el === this.museumItem) {
+      void this.menuManager.openMuseum('host')
       return
     }
     if (el === this.startItem) {
@@ -347,6 +352,21 @@ export class MultiplayerMenus implements IMenuManager {
     this.trackSetting = new SettingsStringRender('Track', track, this, levelNames[prefs.level] ?? [], false, micro, host, false)
     this.leagueSetting = new SettingsStringRender('League', prefs.league, this, [...LEAGUE_NAMES], false, micro, host, false)
     this.loadLevelsItem = new TimerOrMotoPartOrMenuElem('Load levels', this.getLevelLoaderMenu(), this)
+    this.museumItem = new SettingsStringRender('Cartridge Museum>', 0, this, [], false, micro, host, true)
+  }
+
+  /** After the museum put a cartridge on the server: show its tracks, starting at `start` when given. */
+  pickHostTrack(start: { level: number; track: number } | null): void {
+    if (this.levelSetting === null || this.trackSetting === null) return
+    if (start !== null) {
+      this.levelSetting.setCurrentOptionPos(start.level)
+      const names = this.micro.levelLoader?.levelNames[start.level] ?? []
+      this.trackSetting.setOptionsList(names)
+      this.trackSetting.setCurrentOptionPos(start.track < names.length ? start.track : 0)
+    } else {
+      this.refreshTrackOptions()
+    }
+    this.saveHostPrefs()
   }
 
   private refreshTrackOptions(): void {
@@ -375,7 +395,8 @@ export class MultiplayerMenus implements IMenuManager {
     ]
     if (this.agent.hosting !== null) items.push(this.rejoinItem, this.stopItem)
     else items.push(this.startItem)
-    items.push(this.hostDivider, this.levelSetting, this.trackSetting, this.leagueSetting, this.loadLevelsItem, this.back)
+    const pack = new TextRender(`Cartridge: ${this.menuManager.getActivePackLabel() || 'loaded file'}`, this.micro)
+    items.push(this.hostDivider, pack, this.levelSetting, this.trackSetting, this.leagueSetting, this.museumItem, this.loadLevelsItem, this.back)
     for (const addr of this.lanAddrs) items.push(new TextRender(`Join at ${addr}`, this.micro))
     for (const it of items) if (it !== null) host.addMenuElement(it)
     this.selectNear(host, prev, preserve)
