@@ -451,7 +451,7 @@ export class MenuManager implements IMenuManager {
           const mpHelp = new GameMenu('Multiplayer', this.micro, this.gameMenuHelp)
           this.addTextRender(mpHelp, 'Group time attack on your local network. Every track has a time limit (2:00 by default). Retry as often as you like until it runs out: the fastest finish wins, and if nobody finishes, the rider who got furthest wins. Results show for 10 seconds, then the next track starts in career order.')
           mpHelp.addMenuElement(this.spacerTextRender)
-          this.addTextRender(mpHelp, 'Other riders are tinted ghosts; there are no collisions. Backspace or Retry restarts your run, and pausing voids it. Hosting can add bots.')
+          this.addTextRender(mpHelp, 'Other riders are tinted ghosts; there are no collisions. R, Backspace or Retry restarts your run, and pausing voids it. Hosting can add bots.')
           mpHelp.addMenuElement(this.spacerTextRender)
           this.addTextRender(mpHelp, 'LAN play needs the desktop launcher (run.sh / run.ps1) on one machine. Others can open the address in Main > Sharing to play in their browser, or run their own launcher to host. It does not work on the static web build.')
           mpHelp.addMenuElement(this.settingStringBack!)

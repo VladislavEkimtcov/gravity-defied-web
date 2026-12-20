@@ -15,7 +15,7 @@ import type { AgentClient } from './AgentClient.ts'
 import { getHostPrefs, getPlayerName, getServerName, setHostPrefs, setPlayerName, setServerName } from './Cookies.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { MpSession } from './MpSession.ts'
-import { DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, type DiscoveredServer, type HostConfig } from './protocol.ts'
+import { DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, splitStandings, type DiscoveredServer, type HostConfig } from './protocol.ts'
 import { DividerRow } from './DividerRow.ts'
 import { SpinnerRow } from './SpinnerRow.ts'
 import { TextEntryMenu } from './TextEntryMenu.ts'
@@ -420,17 +420,28 @@ export class MultiplayerMenus implements IMenuManager {
     }
 
     m.addMenuElement(new TextRender('', this.micro))
-    m.addMenuElement(new TextRender('Leaderboard:', this.micro))
-    const rows = this.session.getStandings().rows
+    const { completers, speed } = splitStandings(this.session.getStandings().rows)
     const stuntRows = this.session.getStuntRows()
-    if (rows.length === 0) {
-      m.addMenuElement(new TextRender('No times yet', this.micro))
+    const dx = GameCanvas.spriteSizeX[5] + 1
+    m.addMenuElement(new TextRender('Top completers:', this.micro))
+    if (completers.length === 0) {
+      m.addMenuElement(new TextRender('No rides yet', this.micro))
     } else {
-      const dx = GameCanvas.spriteSizeX[5] + 1
-      for (let i = 0; i < rows.length; i++) {
-        const r = rows[i]
-        const score = r.bestTimeCs !== null ? formatRunTime(r.bestTimeCs) : formatPercent(r.bestProgressF16)
-        const row = new TextRender(`${i + 1}. ${r.name}  ${score}`, this.micro)
+      for (let i = 0; i < completers.length; i++) {
+        const r = completers[i]
+        const row = new TextRender(`${i + 1}. ${r.name}  ${formatPercent(r.bestProgressF16)}`, this.micro)
+        row.setDx(dx)
+        if (i < 3) row.setDrawSprite(true, 5 + i)
+        m.addMenuElement(row)
+      }
+    }
+    m.addMenuElement(new TextRender('Top speed:', this.micro))
+    if (speed.length === 0) {
+      m.addMenuElement(new TextRender('No finishes yet', this.micro))
+    } else {
+      for (let i = 0; i < speed.length; i++) {
+        const r = speed[i]
+        const row = new TextRender(`${i + 1}. ${r.name}  ${formatRunTime(r.bestTimeCs!)}`, this.micro)
         row.setDx(dx)
         if (i < 3) row.setDrawSprite(true, 5 + i)
         m.addMenuElement(row)

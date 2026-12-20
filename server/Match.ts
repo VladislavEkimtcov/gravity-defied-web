@@ -425,6 +425,7 @@ export class Match {
       bestTimeCs: p.bestTimeCs,
       bestProgressF16: p.bestProgressF16,
       achievedAt: p.bestTimeCs !== null ? p.bestTimeAt : p.bestProgressAt,
+      progressAt: p.bestProgressAt,
     }))
     rows.sort(compareRows)
     return { leader: leaderOf(rows), rows }

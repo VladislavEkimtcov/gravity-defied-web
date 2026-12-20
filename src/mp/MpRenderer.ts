@@ -9,7 +9,7 @@ import { FontStorage } from '../lcdui/FontStorage.ts'
 import { Graphics } from '../lcdui/Graphics.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { FLAG_DOWN_SEQUENCE } from './hudIconData.ts'
-import { GHOST_INTERP_DELAY_MS, nextTrack } from './protocol.ts'
+import { GHOST_INTERP_DELAY_MS, nextTrack, splitStandings } from './protocol.ts'
 import type { MpSession } from './MpSession.ts'
 
 const GHOST_MARGIN_PX = 24
@@ -193,11 +193,35 @@ export class MpRenderer implements MpRenderHooks {
 
     const large = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_LARGE)
     const medium = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_MEDIUM)
+    const smallBold = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_SMALL)
     const small = FontStorage.getFont(Font.STYLE_PLAIN, Font.SIZE_SMALL)
-    const rows = (res?.rows ?? []).slice(0, 8)
+    const { completers, speed } = splitStandings(res?.rows ?? [])
+    const maxRows = 5
+    const compLines = completers.slice(0, maxRows).map((r, i) => `${i + 1}. ${r.name}  ${formatPercent(r.bestProgressF16)}`)
+    const speedLines = speed.slice(0, maxRows).map((r, i) => `${i + 1}. ${r.name}  ${formatRunTime(r.bestTimeCs!)}`)
+    const compDisplay = compLines.length > 0 ? compLines : ['No rides yet']
+    const speedDisplay = speedLines.length > 0 ? speedLines : ['No finishes yet']
+
+    const medalW = GameCanvas.spriteSizeX[5] + 3
+    const rowH = small.getHeight() + 3
+    const headerH = smallBold.getHeight() + 3
+    const colGap = 18
+    const compW = Math.max(
+      smallBold.stringWidth('Top completers'),
+      compDisplay.reduce((m, l, i) => Math.max(m, small.stringWidth(l) + (compLines.length > 0 && i < 3 ? medalW : compLines.length > 0 ? medalW : 0)), 0),
+    )
+    const speedW = Math.max(
+      smallBold.stringWidth('Top speed'),
+      speedDisplay.reduce((m, l) => Math.max(m, small.stringWidth(l) + (speedLines.length > 0 ? medalW : 0)), 0),
+    )
+    const sideBySide = compW + colGap + speedW <= c.width - 12
+    const compBlockH = headerH + compDisplay.length * rowH
+    const speedBlockH = headerH + speedDisplay.length * rowH
+    const boardsH = sideBySide ? Math.max(compBlockH, speedBlockH) : compBlockH + 6 + speedBlockH
+
     const sw = res?.stuntWinner ?? null
     const stuntLine = sw === null ? '' : `Stunt king: ${sw.name} (${sw.points} pts)`
-    const blockH = large.getHeight() + 6 + medium.getHeight() * 2 + 10 + rows.length * (small.getHeight() + 3) + 8 + (stuntLine.length > 0 ? small.getHeight() + 6 : 0) + small.getHeight()
+    const blockH = large.getHeight() + 6 + medium.getHeight() * 2 + 10 + boardsH + 8 + (stuntLine.length > 0 ? small.getHeight() + 6 : 0) + small.getHeight()
     const cx = c.width >> 1
     let y = Math.max(4, (c.height2 - blockH) >> 1)
     this.fg(g)
@@ -217,17 +241,33 @@ export class MpRenderer implements MpRenderHooks {
     }
     y += 10
 
-    g.setFont(small)
-    const medalW = GameCanvas.spriteSizeX[5] + 3
-    const lines = rows.map((r, i) => `${i + 1}. ${r.name}  ${r.bestTimeCs !== null ? formatRunTime(r.bestTimeCs) : formatPercent(r.bestProgressF16)}`)
-    const listW = lines.reduce((m, l) => Math.max(m, small.stringWidth(l)), 0) + medalW
-    const listX = Math.max(4, cx - (listW >> 1))
-    for (let i = 0; i < lines.length; i++) {
-      if (i < 3) c.drawSprite(g, 5 + i, listX, y + ((small.getHeight() - GameCanvas.spriteSizeY[5]) >> 1))
+    const drawBoard = (title: string, lines: string[], hasEntries: boolean, x: number, width: number, topY: number): void => {
       this.fg(g)
-      g.setFont(small)
-      g.drawString(lines[i], listX + medalW, y, Graphics.LEFT | Graphics.TOP)
-      y += small.getHeight() + 3
+      g.setFont(smallBold)
+      g.drawString(title, x + (width >> 1), topY, Graphics.HCENTER | Graphics.TOP)
+      let rowY = topY + headerH
+      for (let i = 0; i < lines.length; i++) {
+        if (hasEntries && i < 3) c.drawSprite(g, 5 + i, x, rowY + ((small.getHeight() - GameCanvas.spriteSizeY[5]) >> 1))
+        this.fg(g)
+        g.setFont(small)
+        g.drawString(lines[i], x + (hasEntries ? medalW : 0), rowY, Graphics.LEFT | Graphics.TOP)
+        rowY += rowH
+      }
+    }
+
+    if (sideBySide) {
+      const totalW = compW + colGap + speedW
+      const startX = Math.max(4, cx - (totalW >> 1))
+      drawBoard('Top completers', compDisplay, compLines.length > 0, startX, compW, y)
+      drawBoard('Top speed', speedDisplay, speedLines.length > 0, startX + compW + colGap, speedW, y)
+      y += boardsH
+    } else {
+      const compX = Math.max(4, cx - (compW >> 1))
+      const speedX = Math.max(4, cx - (speedW >> 1))
+      drawBoard('Top completers', compDisplay, compLines.length > 0, compX, compW, y)
+      y += compBlockH + 6
+      drawBoard('Top speed', speedDisplay, speedLines.length > 0, speedX, speedW, y)
+      y += speedBlockH
     }
     y += 8
 

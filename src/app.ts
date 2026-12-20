@@ -444,6 +444,17 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       return
     }
 
+    if (!Micro.isInGameMenu && !event.ctrlKey && !event.metaKey && !event.altKey && !event.repeat && (event.code === 'KeyR' || event.key.toLowerCase() === 'r')) {
+      event.preventDefault()
+      if (mpSession.isActive()) {
+        mpSession.retryNow()
+      } else {
+        restart(true)
+      }
+      render()
+      return
+    }
+
     if (mpSession.isActive() && !Micro.isInGameMenu) {
       if (!event.ctrlKey && !event.metaKey && !event.altKey && !event.repeat && (event.code === 'KeyT' || event.key.toLowerCase() === 't' || event.code === 'Enter' || event.code === 'NumpadEnter')) {
         event.preventDefault()

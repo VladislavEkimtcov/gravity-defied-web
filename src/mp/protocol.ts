@@ -73,9 +73,29 @@ export type GhostFx = 'rainbow'
 export type RosterEntry = { id: string; name: string; hue: number; isBot: boolean; connected: boolean; fx?: GhostFx }
 /** All times are server ms. */
 export type MapInfo = { mapSeq: number; level: number; track: number; trackName: string; league: number; startsAt: number; endsAt: number; resultsUntil: number }
-export type StandingRow = { id: string; name: string; isBot: boolean; bestTimeCs: number | null; bestProgressF16: number; achievedAt: number }
+export type StandingRow = { id: string; name: string; isBot: boolean; bestTimeCs: number | null; bestProgressF16: number; achievedAt: number; progressAt?: number }
 export type Leader = { kind: 'time'; id: string; name: string; timeCs: number } | { kind: 'distance'; id: string; name: string; progressF16: number }
 export type Standings = { leader: Leader | null; rows: StandingRow[] }
+export type SplitStandings = { completers: StandingRow[]; speed: StandingRow[] }
+
+/** Splits standings into completion order (progress desc, earliest reached) and speed order (fastest finish first). */
+export function splitStandings(rows: readonly StandingRow[]): SplitStandings {
+  const completers = [...rows].sort((a, b) => {
+    if (a.bestProgressF16 !== b.bestProgressF16) return b.bestProgressF16 - a.bestProgressF16
+    const aAt = a.progressAt ?? a.achievedAt
+    const bAt = b.progressAt ?? b.achievedAt
+    if (a.bestProgressF16 > 0 && aAt !== bAt) return aAt - bAt
+    return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
+  })
+  const speed = rows
+    .filter((r) => r.bestTimeCs !== null)
+    .sort((a, b) => {
+      if (a.bestTimeCs !== b.bestTimeCs) return a.bestTimeCs! - b.bestTimeCs!
+      if (a.achievedAt !== b.achievedAt) return a.achievedAt - b.achievedAt
+      return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
+    })
+  return { completers, speed }
+}
 export type BotMode = 'classic' | 'neural'
 export type ServerInfo = { serverId: string; name: string; timeLimitS: number; maxHumans: number; bots: number; botMode?: BotMode }
 export type HostConfig = { serverName: string; timeLimitS: number; bots: number; level: number; track: number; league: number; botMode?: BotMode }
@@ -555,6 +575,7 @@ export function parseMapInfo(x: unknown): MapInfo | null {
 function parseStandingRow(x: unknown): StandingRow | null {
   if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64) || !isBool(x.isBot) || !isInt(x.bestProgressF16, 0, 65536) || !isNum(x.achievedAt)) return null
   if (x.bestTimeCs !== null && !isInt(x.bestTimeCs, 0, TIME_CS_MAX)) return null
+  if (x.progressAt !== undefined && !isNum(x.progressAt)) return null
   return {
     id: x.id,
     name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'),
@@ -562,6 +583,7 @@ function parseStandingRow(x: unknown): StandingRow | null {
     bestTimeCs: x.bestTimeCs as number | null,
     bestProgressF16: x.bestProgressF16,
     achievedAt: x.achievedAt,
+    ...(x.progressAt !== undefined ? { progressAt: x.progressAt } : {}),
   }
 }
 

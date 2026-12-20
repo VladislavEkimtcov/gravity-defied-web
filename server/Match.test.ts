@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Match, type MatchEvent } from './Match.ts'
-import { COUNTDOWN_MS, FINISH_GRACE_MS, RECONNECT_HOLD_MS, RESULTS_MS, nextTrack, type GhostSnap, type HostConfig } from '../src/mp/protocol.ts'
+import { COUNTDOWN_MS, FINISH_GRACE_MS, RECONNECT_HOLD_MS, RESULTS_MS, nextTrack, splitStandings, type GhostSnap, type HostConfig } from '../src/mp/protocol.ts'
 
 const NAMES = [
   ['E1', 'E2', 'E3'],
@@ -322,3 +322,32 @@ test('a new all-time best finish is announced as a track record (time only)', ()
   assert.ok(rec && rec.type === 'record')
   assert.equal(rec.text, 'X set the first track record: 0:04.00!')
 })
+
+test('splitStandings separates completers (first to 100%, then progress) from speed (fastest time)', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const first = m.addHuman({ clientId: 'c1', name: 'First', hue: 10 })
+  const fast = m.addHuman({ clientId: 'c2', name: 'Fast', hue: 20 })
+  const partial = m.addHuman({ clientId: 'c3', name: 'Partial', hue: 30 })
+
+  // First finishes slower at s+1000, then improves slightly at s+5000 (keeps progressAt = s+1000).
+  m.reportFinish(first.id, 0, 3000, s + 1000)
+  m.reportFinish(first.id, 1, 2500, s + 5000)
+  // Fast finishes later at s+2000 with a faster time.
+  m.reportFinish(fast.id, 0, 1200, s + 2000)
+  // Partial reaches 75%.
+  m.reportState(partial.id, 0, 49152, SNAP, s + 500)
+
+  const split = splitStandings(m.standings().rows)
+  assert.deepEqual(
+    split.completers.map((r) => r.name),
+    ['First', 'Fast', 'Partial'],
+  )
+  assert.equal(split.completers[0].progressAt, s + 1000)
+  assert.deepEqual(
+    split.speed.map((r) => r.name),
+    ['Fast', 'First'],
+  )
+  assert.equal(split.speed[0].bestTimeCs, 1200)
+})
+
