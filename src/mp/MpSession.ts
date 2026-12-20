@@ -20,6 +20,7 @@ import {
   bytesToBase64,
   sanitizeChatText,
   type ChatMessage,
+  type GhostSnap,
   type HostConfig,
   type MapInfo,
   type ResultsMsg,
@@ -35,6 +36,25 @@ export type ChatEntry = ChatMessage & { receivedAt: number }
 
 export type SessionState = 'idle' | 'connecting' | 'countdown' | 'racing' | 'results'
 export type LeaveReason = 'user' | 'stopped' | 'idle' | 'lost' | 'unload'
+export type SpectateMode = 'normal' | 'frontier' | 'speedster'
+
+const SPECTATE_MODES: readonly SpectateMode[] = ['normal', 'frontier', 'speedster']
+const SPECTATE_MODE_LABELS: Record<SpectateMode, string> = {
+  normal: 'Normal',
+  frontier: 'Furthest frontier',
+  speedster: 'Speedster',
+}
+const SPECTATE_BANNER_MS = 2000
+const SPEEDSTER_SWITCH_COOLDOWN_MS = 750
+const SPEEDSTER_HYSTERESIS = 1.05
+
+function cloneSnap(s: GhostSnap): GhostSnap {
+  return { p: s.p.slice(), w: [s.w[0], s.w[1]], r: s.r, c: s.c }
+}
+
+function riderTrackX(s: GhostSnap): number {
+  return s.c === 1 ? s.p[0] : Math.max(s.p[2], s.p[4])
+}
 
 export type MpSessionDeps = {
   micro: Micro
@@ -46,8 +66,6 @@ export type MpSessionDeps = {
 }
 
 export type ResultsView = { winner: ResultsMsg['winner']; rows: ResultsMsg['rows']; nextAt: number; stuntWinner: StuntWinner }
-
-const SPECTATE_BANNER_MS = 2000
 
 const LEAVE_ALERTS: Partial<Record<LeaveReason, string>> = {
   stopped: 'Server closed',
@@ -75,7 +93,14 @@ export class MpSession {
   private lastStateSentAt = 0
   private runVoided = false
   private spectating = false
+  private spectateMode: SpectateMode = 'normal'
   private spectateTargetId: string | null = null
+  private frontierX = -Infinity
+  private frontierId: string | null = null
+  private frontierSnap: GhostSnap | null = null
+  private frontierHolding = false
+  private frontierReached100 = false
+  private lastSpeedsterSwitchAt = 0
   /** Input bits of the current run not yet sent (one hex digit per physics step). */
   private pendingInputs = ''
   /** Local stunt detection for the current run. */
@@ -89,114 +114,6 @@ export class MpSession {
   constructor(deps: MpSessionDeps) {
     this.deps = deps
     this.renderer = new MpRenderer(this, deps.gameCanvas, deps.levelLoader, deps.gamePhysics)
-  }
-
-  // --- queries -----------------------------------------------------------------
-
-  isActive(): boolean {
-    return this.state !== 'idle' && this.state !== 'connecting'
-  }
-
-  getState(): SessionState {
-    return this.state
-  }
-
-  isHost(): boolean {
-    return this.hostFlag
-  }
-
-  getPlayerId(): string {
-    return this.playerId
-  }
-
-  getTrackName(): string {
-    return this.map?.trackName ?? ''
-  }
-
-  getMap(): MapInfo | null {
-    return this.map
-  }
-
-  getServer(): ServerInfo | null {
-    return this.server
-  }
-
-  isRainbowNext(): boolean {
-    return this.server?.afterFinish === 'rainbow-next'
-  }
-
-  getServerEndpoint(): string | null {
-    const ep = this.client?.getEndpoint()
-    if (ep == null) return null
-    const host = ep.address.includes(':') && !ep.address.startsWith('[') ? `[${ep.address}]` : ep.address
-    return `${host}:${ep.port}`
-  }
-
-  getStandings(): Standings {
-    return this.standings
-  }
-
-  onStandings(cb: () => void): () => void {
-    this.standingsListeners.add(cb)
-    return () => this.standingsListeners.delete(cb)
-  }
-
-  getChatMessages(): readonly ChatEntry[] {
-    return this.chatMessages
-  }
-
-  onChat(cb: () => void): () => void {
-    this.chatListeners.add(cb)
-    return () => this.chatListeners.delete(cb)
-  }
-
-  sendChat(raw: string): boolean {
-    if (!this.isActive() || this.client === null) return false
-    const text = sanitizeChatText(raw)
-    if (text === null) return false
-    this.client.send({ t: 'chat', text })
-    return true
-  }
-
-  getRoster(): RosterEntry[] {
-    return this.roster
-  }
-
-  /** Stunt points this map, most first. */
-  getStuntRows(): StuntRow[] {
-    return this.stuntRows
-  }
-
-  getResults(): ResultsView | null {
-    return this.results
-  }
-
-  isReconnecting(): boolean {
-    return this.client?.isReconnecting() ?? false
-  }
-
-  serverNow(): number {
-    return this.client?.serverNow() ?? Date.now()
-  }
-
-  getTimeLeftMs(): number {
-    const m = this.map
-    if (m === null || this.server === null) return 0
-    if (this.state === 'countdown') return this.server.timeLimitS * 1000
-    if (this.state === 'results') return 0
-    return Math.max(0, m.endsAt - this.serverNow())
-  }
-
-  isSpectating(): boolean {
-    return this.spectating
-  }
-
-  getSpectateTargetId(): string | null {
-    return this.spectating ? this.spectateTargetId : null
-  }
-
-  shouldStepPhysics(): boolean {
-    return this.state === 'racing' && !Micro.isInGameMenu && !this.spectating
   }
 
   // --- joining / hosting ---------------------------------------------------------
@@ -328,6 +245,7 @@ export class MpSession {
     this.results = null
     this.stuntRows = []
     this.spectateTargetId = null
+    this.resetFrontier()
     levelLoader.loadLevel(map.level, map.track)
     if (this.isRainbowNext()) {
       levelLoader.appendNextTrack()
@@ -357,10 +275,13 @@ export class MpSession {
       // Freeze the local run; the authoritative winner arrives in the results message.
       this.state = 'results'
       if (this.results === null) this.results = { winner: this.standings.leader, rows: this.standings.rows, nextAt: this.map.resultsUntil, stuntWinner: this.stuntWinnerOf() }
-    } else if (this.state === 'racing' && this.spectating) {
-      this.updateSpectateTarget()
-    } else if (this.state === 'racing' && this.isRainbowNext()) {
-      this.updateRainbowRoad(sn)
+    } else if (this.state === 'racing') {
+      if (this.spectating) {
+        this.updateSpectateTarget()
+      }
+      if (this.isRainbowNext()) {
+        this.updateRainbowRoad(sn)
+      }
     }
   }
 
@@ -422,7 +343,9 @@ export class MpSession {
     if (!this.isActive()) return
     this.spectating = true
     this.runVoided = true
+    this.spectateMode = 'normal'
     this.spectateTargetId = null
+    this.resetFrontier()
     this.client?.send({ t: 'spectate', on: true })
     this.updateSpectateTarget()
   }
@@ -431,11 +354,28 @@ export class MpSession {
     if (!this.spectating) return
     this.spectating = false
     this.spectateTargetId = null
+    this.resetFrontier()
     this.client?.send({ t: 'spectate', on: false })
+  }
+
+  cycleSpectateMode(dir: -1 | 1): void {
+    if (!this.spectating) return
+    const idx = SPECTATE_MODES.indexOf(this.spectateMode)
+    const next = SPECTATE_MODES[(idx + dir + SPECTATE_MODES.length) % SPECTATE_MODES.length]
+    this.spectateMode = next
+    this.lastSpeedsterSwitchAt = 0
+    this.deps.gameCanvas.scheduleGameTimerTask(`Spectate: ${SPECTATE_MODE_LABELS[next]}`, SPECTATE_BANNER_MS)
+    if (this.state === 'racing') {
+      this.updateSpectateTarget()
+    }
   }
 
   cycleSpectate(dir: -1 | 1): void {
     if (!this.spectating) return
+    if (this.spectateMode !== 'normal') {
+      this.spectateMode = 'normal'
+      this.frontierHolding = false
+    }
     const active = this.getSpectateCandidates(false)
     const pool = active.length > 0 ? active : this.getSpectateCandidates(true)
     if (pool.length === 0) {
@@ -445,6 +385,168 @@ export class MpSession {
     const curIdx = pool.findIndex((e) => e.id === this.spectateTargetId)
     const nextIdx = curIdx === -1 ? (dir > 0 ? 0 : pool.length - 1) : (curIdx + dir + pool.length) % pool.length
     this.setSpectateTarget(pool[nextIdx], true)
+  }
+
+  private resetFrontier(): void {
+    this.frontierX = -Infinity
+    this.frontierId = null
+    this.frontierSnap = null
+    this.frontierHolding = false
+    this.frontierReached100 = false
+  }
+
+  private updateSpectateTarget(): void {
+    if (this.spectateMode === 'frontier') {
+      this.updateFrontierTarget()
+      return
+    }
+    if (this.spectateMode === 'speedster') {
+      this.updateSpeedsterTarget()
+      return
+    }
+    this.frontierHolding = false
+    const sn = this.serverNow()
+    const renderAt = sn - GHOST_INTERP_DELAY_MS
+    const curId = this.spectateTargetId
+    const curEntry = curId === null ? undefined : this.roster.find((e) => e.id === curId && e.connected && e.id !== this.playerId)
+    const curSnap = curEntry === undefined ? null : this.ghosts.sample(curEntry.id, renderAt, sn)
+
+    // Still actively riding: keep watching.
+    if (curEntry !== undefined && curSnap !== null && curSnap.c === 0) return
+
+    // Pick a different actively riding player if one is available.
+    const active = this.getSpectateCandidates(false).filter((e) => e.id !== curId)
+    if (active.length > 0) {
+      this.setSpectateTarget(active[0], true)
+      return
+    }
+
+    // No other actively riding player: keep watching current if still visible, else fall back to any visible rider.
+    if (curEntry !== undefined && curSnap !== null) return
+    const anyVisible = this.getSpectateCandidates(true)
+    this.setSpectateTarget(anyVisible[0] ?? null, anyVisible.length > 0)
+  }
+
+  private updateFrontierTarget(): void {
+    const sn = this.serverNow()
+    const renderAt = sn - GHOST_INTERP_DELAY_MS
+    const isRainbow = this.isRainbowNext()
+    const hundredAlready = !isRainbow && (this.frontierReached100 || this.standings.rows.some((r) => r.bestTimeCs !== null || r.bestProgressF16 >= 65536))
+
+    let bestLive: { entry: RosterEntry; snap: GhostSnap; x: number; prog: number } | null = null
+    for (const entry of this.roster) {
+      if (entry.id === this.playerId || !entry.connected) continue
+      const snap = this.ghosts.sample(entry.id, renderAt, sn)
+      if (snap === null) continue
+      const x = riderTrackX(snap)
+      const prog = this.deps.levelLoader.getProgressF16(x)
+      if (snap.c === 0 && (bestLive === null || x > bestLive.x)) {
+        bestLive = { entry, snap, x, prog }
+      }
+      // If we're watching the frontier rider live and they just crashed, freeze at this point.
+      if (!this.frontierHolding && this.frontierId === entry.id && snap.c === 1) {
+        if (x >= this.frontierX) {
+          this.frontierX = x
+          this.frontierSnap = cloneSnap(snap)
+        }
+        this.frontierHolding = true
+      }
+    }
+
+    // Non-rainbow track with 100% achieved: freeze at the furthest point.
+    if (hundredAlready) {
+      this.frontierReached100 = true
+      if (bestLive !== null && bestLive.prog >= 65536 && this.frontierSnap === null) {
+        this.frontierX = bestLive.x
+        this.frontierId = bestLive.entry.id
+        this.frontierSnap = cloneSnap(bestLive.snap)
+        this.frontierHolding = true
+        this.setSpectateTarget(bestLive.entry, true)
+      } else if (this.frontierSnap !== null) {
+        this.frontierHolding = true
+      } else if (bestLive !== null) {
+        this.frontierX = bestLive.x
+        this.frontierId = bestLive.entry.id
+        this.frontierSnap = cloneSnap(bestLive.snap)
+        this.frontierHolding = false
+        this.setSpectateTarget(bestLive.entry, true)
+      }
+      return
+    }
+
+    // Live rider surpassed the previous furthest point (or no frontier planted yet).
+    if (bestLive !== null && (this.frontierSnap === null || bestLive.x > this.frontierX)) {
+      const switched = this.frontierId !== bestLive.entry.id || this.spectateTargetId !== bestLive.entry.id
+      this.frontierX = bestLive.x
+      this.frontierId = bestLive.entry.id
+      this.frontierSnap = cloneSnap(bestLive.snap)
+      this.frontierHolding = !isRainbow && bestLive.prog >= 65536
+      if (this.frontierHolding) this.frontierReached100 = true
+      if (switched) this.setSpectateTarget(bestLive.entry, true)
+      else this.spectateTargetId = bestLive.entry.id
+      return
+    }
+
+    // Nobody surpassed the frontier: if our frontier rider is gone or crashed, stay frozen at the furthest point.
+    if (this.frontierId !== null && this.frontierSnap !== null) {
+      const curSnap = this.ghosts.sample(this.frontierId, renderAt, sn)
+      if (curSnap === null || curSnap.c === 1) {
+        this.frontierHolding = true
+      } else {
+        const curX = riderTrackX(curSnap)
+        if (curX >= this.frontierX) {
+          this.frontierX = curX
+          this.frontierSnap = cloneSnap(curSnap)
+          this.frontierHolding = false
+        } else {
+          // Rider respawned behind their furthest point: keep watching the furthest point.
+          this.frontierHolding = true
+        }
+      }
+    }
+  }
+
+  private updateSpeedsterTarget(): void {
+    this.frontierHolding = false
+    const sn = this.serverNow()
+    const renderAt = sn - GHOST_INTERP_DELAY_MS
+    let best: { entry: RosterEntry; speed: number } | null = null
+    let curSpeed: number | null = null
+    const curId = this.spectateTargetId
+    let curValid = false
+
+    for (const entry of this.roster) {
+      if (entry.id === this.playerId || !entry.connected) continue
+      const snap = this.ghosts.sample(entry.id, renderAt, sn)
+      if (snap === null || snap.c === 1) continue
+      const sp = this.ghosts.speed(entry.id, sn)
+      if (entry.id === curId) {
+        curValid = true
+        curSpeed = sp
+      }
+      if (sp !== null && (best === null || sp > best.speed)) {
+        best = { entry, speed: sp }
+      }
+    }
+
+    if (best === null) {
+      if (!curValid) {
+        const anyVisible = this.getSpectateCandidates(false)
+        this.setSpectateTarget(anyVisible[0] ?? null, anyVisible.length > 0)
+      }
+      return
+    }
+
+    if (!curValid || curId === null) {
+      this.lastSpeedsterSwitchAt = sn
+      this.setSpectateTarget(best.entry, true)
+      return
+    }
+
+    if (best.entry.id !== curId && sn - this.lastSpeedsterSwitchAt >= SPEEDSTER_SWITCH_COOLDOWN_MS && (curSpeed === null || best.speed > curSpeed * SPEEDSTER_HYSTERESIS)) {
+      this.lastSpeedsterSwitchAt = sn
+      this.setSpectateTarget(best.entry, true)
+    }
   }
 
   private getSpectateCandidates(includeCrashed: boolean): RosterEntry[] {
@@ -468,29 +570,6 @@ export class MpSession {
     if (announce && entry !== null) {
       this.deps.gameCanvas.scheduleGameTimerTask(`Spectating: ${entry.name}`, SPECTATE_BANNER_MS)
     }
-  }
-
-  private updateSpectateTarget(): void {
-    const sn = this.serverNow()
-    const renderAt = sn - GHOST_INTERP_DELAY_MS
-    const curId = this.spectateTargetId
-    const curEntry = curId === null ? undefined : this.roster.find((e) => e.id === curId && e.connected && e.id !== this.playerId)
-    const curSnap = curEntry === undefined ? null : this.ghosts.sample(curEntry.id, renderAt, sn)
-
-    // Still actively riding: keep watching.
-    if (curEntry !== undefined && curSnap !== null && curSnap.c === 0) return
-
-    // Pick a different actively riding player if one is available.
-    const active = this.getSpectateCandidates(false).filter((e) => e.id !== curId)
-    if (active.length > 0) {
-      this.setSpectateTarget(active[0], true)
-      return
-    }
-
-    // No other actively riding player: keep watching current if still visible, else fall back to any visible rider.
-    if (curEntry !== undefined && curSnap !== null) return
-    const anyVisible = this.getSpectateCandidates(true)
-    this.setSpectateTarget(anyVisible[0] ?? null, anyVisible.length > 0)
   }
 
   onLocalRunStart(): void {
@@ -589,6 +668,123 @@ export class MpSession {
     if (this.state === 'racing') this.retryNow()
   }
 
+  // --- queries -----------------------------------------------------------------
+
+  isActive(): boolean {
+    return this.state !== 'idle' && this.state !== 'connecting'
+  }
+
+  getState(): SessionState {
+    return this.state
+  }
+
+  isHost(): boolean {
+    return this.hostFlag
+  }
+
+  getPlayerId(): string {
+    return this.playerId
+  }
+
+  getTrackName(): string {
+    return this.map?.trackName ?? ''
+  }
+
+  getMap(): MapInfo | null {
+    return this.map
+  }
+
+  getServer(): ServerInfo | null {
+    return this.server
+  }
+
+  isRainbowNext(): boolean {
+    return this.server?.afterFinish === 'rainbow-next'
+  }
+
+  getServerEndpoint(): string | null {
+    const ep = this.client?.getEndpoint()
+    if (ep == null) return null
+    const host = ep.address.includes(':') && !ep.address.startsWith('[') ? `[${ep.address}]` : ep.address
+    return `${host}:${ep.port}`
+  }
+
+  getStandings(): Standings {
+    return this.standings
+  }
+
+  onStandings(cb: () => void): () => void {
+    this.standingsListeners.add(cb)
+    return () => this.standingsListeners.delete(cb)
+  }
+
+  getChatMessages(): readonly ChatEntry[] {
+    return this.chatMessages
+  }
+
+  onChat(cb: () => void): () => void {
+    this.chatListeners.add(cb)
+    return () => this.chatListeners.delete(cb)
+  }
+
+  sendChat(raw: string): boolean {
+    if (!this.isActive() || this.client === null) return false
+    const text = sanitizeChatText(raw)
+    if (text === null) return false
+    this.client.send({ t: 'chat', text })
+    return true
+  }
+
+  getRoster(): RosterEntry[] {
+    return this.roster
+  }
+
+  /** Stunt points this map, most first. */
+  getStuntRows(): StuntRow[] {
+    return this.stuntRows
+  }
+
+  getResults(): ResultsView | null {
+    return this.results
+  }
+
+  isReconnecting(): boolean {
+    return this.client?.isReconnecting() ?? false
+  }
+
+  serverNow(): number {
+    return this.client?.serverNow() ?? Date.now()
+  }
+
+  getTimeLeftMs(): number {
+    const m = this.map
+    if (m === null || this.server === null) return 0
+    if (this.state === 'countdown') return this.server.timeLimitS * 1000
+    if (this.state === 'results') return 0
+    return Math.max(0, m.endsAt - this.serverNow())
+  }
+
+  isSpectating(): boolean {
+    return this.spectating
+  }
+
+  getSpectateMode(): SpectateMode {
+    return this.spectateMode
+  }
+
+  getSpectateTargetId(): string | null {
+    return this.spectating ? this.spectateTargetId : null
+  }
+
+  /** Frozen snapshot held by Furthest frontier mode (crashed or 100% reached), or null when watching live. */
+  getHeldSpectateSnap(): GhostSnap | null {
+    return this.spectating && this.spectateMode === 'frontier' && this.frontierHolding ? this.frontierSnap : null
+  }
+
+  shouldStepPhysics(): boolean {
+    return this.state === 'racing' && !Micro.isInGameMenu && !this.spectating
+  }
+
   // --- leaving -------------------------------------------------------------------
 
   leave(reason: LeaveReason): void {
@@ -597,6 +793,7 @@ export class MpSession {
     this.state = 'idle'
     this.spectating = false
     this.spectateTargetId = null
+    this.resetFrontier()
     for (const u of this.unsubscribers) u()
     this.unsubscribers = []
     if (this.client !== null) {

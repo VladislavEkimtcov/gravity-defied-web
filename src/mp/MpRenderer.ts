@@ -46,6 +46,12 @@ export class MpRenderer implements MpRenderHooks {
   }
 
   getCameraPhysics(): GamePhysics | null {
+    const held = this.session.getHeldSpectateSnap()
+    if (held !== null) {
+      this.spectatePuppet.copyDisplaySettingsFrom(this.primary)
+      this.spectatePuppet.applyRenderSnapshot(held)
+      return this.spectatePuppet
+    }
     const targetId = this.session.getSpectateTargetId()
     if (targetId === null) return null
     const sn = this.session.serverNow()
@@ -68,7 +74,8 @@ export class MpRenderer implements MpRenderHooks {
   drawGhosts(): void {
     const c = this.gameCanvas
     const self = this.session.getPlayerId()
-    const spectateTarget = this.session.getSpectateTargetId()
+    const holding = this.session.getHeldSpectateSnap() !== null
+    const spectateTarget = holding ? null : this.session.getSpectateTargetId()
     const sn = this.session.serverNow()
     const renderAt = sn - GHOST_INTERP_DELAY_MS
     for (const entry of this.session.getRoster()) {

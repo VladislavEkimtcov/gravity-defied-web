@@ -87,6 +87,16 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   const touchControls = new TouchControls(root, {
     keyPressed: (keyCode) => {
       if (mpSession.isActive() && mpSession.isSpectating() && !Micro.isInGameMenu) {
+        if (keyCode === 1) {
+          mpSession.cycleSpectateMode(-1)
+          render()
+          return
+        }
+        if (keyCode === 6) {
+          mpSession.cycleSpectateMode(1)
+          render()
+          return
+        }
         if (keyCode === 2) {
           mpSession.cycleSpectate(-1)
           render()
@@ -487,6 +497,12 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       if (mpSession.isSpectating() && !event.repeat && (event.code === 'ArrowLeft' || event.code === 'ArrowRight')) {
         event.preventDefault()
         mpSession.cycleSpectate(event.code === 'ArrowLeft' ? -1 : 1)
+        render()
+        return
+      }
+      if (mpSession.isSpectating() && !event.repeat && (event.code === 'ArrowUp' || event.code === 'ArrowDown')) {
+        event.preventDefault()
+        mpSession.cycleSpectateMode(event.code === 'ArrowUp' ? -1 : 1)
         render()
         return
       }

@@ -55,6 +55,21 @@ export class GhostStore {
     return newest.snap
   }
 
+  /** Current speed of rider `id` (F16 units/ms) from the two newest samples of the same run, or null if unavailable/crashed/stale. */
+  speed(id: string, now: number): number | null {
+    const buf = this.buffers.get(id)
+    if (buf === undefined || buf.length < 2) return null
+    const newest = buf[buf.length - 1]
+    if (now - newest.at > GHOST_STALE_MS || newest.snap.c === 1) return null
+    const prev = buf[buf.length - 2]
+    if (prev.runId !== newest.runId) return null
+    const dt = newest.at - prev.at
+    if (dt <= 0) return null
+    const dx = newest.snap.p[0] - prev.snap.p[0]
+    const dy = newest.snap.p[1] - prev.snap.p[1]
+    return Math.hypot(dx, dy) / dt
+  }
+
   ids(): string[] {
     return [...this.buffers.keys()]
   }
