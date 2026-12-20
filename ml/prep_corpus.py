@@ -24,7 +24,7 @@ FORUMS = ROOT / "archive" / "forums"
 PRETRANSLATED = ROOT / "archive" / "translations" / "forums_pretranslated.en.md"
 OUT = ROOT / "ml" / "data"
 
-POST_RE = re.compile(r"^#{2,4} \[(\d+)\] (.+?) — (.+?) \(post `(\d+)`\)\s*$")
+POST_RE = re.compile(r"^#{2,4} \[(\d+)\] (.+?) — (.+?) \(post `([^`]+)`\)\s*$")
 URL_RE = re.compile(r"(https?://|www\.)\S+|\b[\w.-]+\.(?:ru|com|net|org|to|info|ua|by)(?:/\S*)?", re.I)
 QUOTE_HDR_RE = re.compile(r"\S+ @ \d{1,2}\.\d{1,2}\.\d{2,4},? \d{1,2}:\d{2}\s*")
 CYR_RE = re.compile(r"[а-яёА-ЯЁ]")
