@@ -14,6 +14,7 @@ Master machine-readable catalog: [index.json](index.json). A plain list of every
 | **GDTR.net Mods Archive** | Classic mod catalog, handbook & `.mrg` binaries | **996** mod packs (**963** valid), **57,191** tracks | [levels/gdtr_net/](levels/gdtr_net/) |
 | **GDmod.RU Collection** | Level packs, skins, portal intro & WikiGD | **1,049** packs (`1,045` `.mrg` + `4` `.gdlvl`), **399** skins, **117** wiki articles, portal intro | [levels/gdmod_ru/](levels/gdmod_ru/) |
 | **MotoFan Forum Binaries** | 2005–2010 `.rar`/`.zip` attachments & extracted `.mrg`s | **52** archived binaries (`53` manifest rows; video `Grav.wmv` linked-only), **330** `.mrg` files on disk (`331` manifest entries, **314** valid) | [forums/motofan/](forums/motofan/) |
+| **gd-club.at.ua Catalog** | uCoz file catalog with closed registration (2007–2011) | **378** entries, **379** binaries (**83.4 MiB**), **221** screenshots | [levels/gd_club_at_ua/](levels/gd_club_at_ua/) |
 | **Dinedi.ru Catalog** | Level packs, skins & mod inventory (plus the gamestyle "1966" pack) | **219** `.mrg` packs (**211** valid, `20,174` tracks), **163** skins, **409** JAR builds listed from **265** downloads | [levels/dinedi_ru/](levels/dinedi_ru/) |
 | **XDA Android Mod Assets** | 2012 *Arty MoD* APK & JSON levels | **3** attachments (`GD_Arty_MoD.apk` + PNGs), **42** extracted APK assets | [forums/xda/](forums/xda/) |
 | **Video Links Index** | Linked-only video catalog (no video binaries downloaded) | **25** video references (YouTube, `.mp4`, `.wmv`, `.3gp`) | [forums/video_links.md](forums/video_links.md) |
@@ -88,14 +89,18 @@ Master machine-readable catalog: [index.json](index.json). A plain list of every
 | `579989` | Gravity Defied Classic (Android port) | 23 | 454 | `2014-06-13 .. 2026-12-14` | [579989.md](forums/4pda/579989.md) |
 | `771444` | Gravity Defied Classic (iOS port) | 2 | 30 | `2016-09-15 .. 2024-09-23` | [771444.md](forums/4pda/771444.md) |
 
-### 2.5 aNNiMON (`annimon.com`), XDA (`xdaforums.com`), Reddit (`reddit.com`), and DimonVideo (`dimonvideo.ru`)
+### 2.5 gd-club.at.ua (`Клуб Gravity Defied TR`) — uCoz File Catalog (2007–2011)
+**378 entries, 379 binaries (83.4 MiB), 221 screenshot PNGs** — [README.md](levels/gd_club_at_ua/README.md) | [manifest.json](levels/gd_club_at_ua/manifest.json)
+The site's registration was permanently closed when the owner moved to a paid uCoz plan, locking all downloads behind a login wall for guests. The lock is only template-deep: uCoz's legacy PDA/WAP template (`/pda/...`) still renders the real guest-visible download links (`/load/0-0-{n}-{id}-{slot}`, which redirect to unauthenticated `/_ld/` storage files), so the full catalog — *Gravity Defied TOXIC Edition*, the complete *Yu-Key* series, *GDTrackEditor v2.4 SE*, 5,203-track *Meds* and more — was archived without any authentication bypass via [archive/scripts/archive_gd_club.mjs](scripts/archive_gd_club.mjs). Three entries are unrecoverable (files deleted from the catalog or hosted on dead 2008-era wap mirrors; documented in the collection README).
+
+### 2.6 aNNiMON (`annimon.com`), XDA (`xdaforums.com`), Reddit (`reddit.com`), and DimonVideo (`dimonvideo.ru`)
 - **aNNiMON** (`2` topics, `48` posts): [threads.json](forums/annimon/threads.json) — `113235` ([113235.md](forums/annimon/113235.md), 2011–2018 J2ME source modding) & `365845` ([365845.md](forums/annimon/365845.md), 2014 Android port).
 - **XDA Forums** (`1` topic, `3` posts): [threads.json](forums/xda/threads.json) — `1622285` ([1622285.md](forums/xda/1622285.md), April–May 2012 *Arty MoD* where original co-creator `tors42` reacted; includes `GD_Arty_MoD.apk` and extracted JSON track files).
 - **Reddit** (`2` topics, `17` posts): [threads.json](forums/reddit/threads.json) — `285775` ([285775.md](forums/reddit/285775.md), 2014 Android Classic port launch) & `17vudsf` ([17vudsf.md](forums/reddit/17vudsf.md), retro J2ME discussion).
 - **DimonVideo** (`1` topic, `11` posts): [threads.json](forums/dimonvideo/threads.json) — `388949` ([388949.md](forums/dimonvideo/388949.md), Mar–Aug 2012 Android v0.923 port upload & user feedback).
 - **Video Links Index (No Video Downloads):** [video_links.md](forums/video_links.md) & [video_links.json](forums/video_links.json) (`25` external/attached video URLs linked without binary video downloads).
 
-### 2.6 Suckless Native C Translator & English Pre-Translations
+### 2.7 Suckless Native C Translator & English Pre-Translations
 - **Native C99 Hybrid Translator (`archive/tools/`):** [ru2en.c](tools/ru2en.c) (`548` lines, dependency-free ISO C99, compiles via [Makefile](tools/Makefile) with `-Wall -Wextra -Werror`) combines Markdown/URL preservation, longest-match compiled phrase memory (`377` phrases), UTF-8 morphological suffix stemming (`796` word lemmas), optional `-d <path.tsv>` runtime dictionaries, and Cyrillic-to-Latin transliteration fallback. See [translations/README.md](translations/README.md).
 - **Curated Pre-Translations (`archive/translations/`):** Meaning-preserving English pre-translations in [forums_pretranslated.en.md](translations/forums_pretranslated.en.md) and [wiki_gd.en.md](translations/wiki_gd.en.md) (all 117 WikiGD titles + 13 core technical/spec guides), backed by [phrases.tsv](translations/phrases.tsv) and [glossary.tsv](translations/glossary.tsv).
 
