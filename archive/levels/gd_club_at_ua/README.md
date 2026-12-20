@@ -6,7 +6,7 @@ hosted on uCoz, active 2007–2011. Archived December 2026.
 
 - Master manifest (per-entry metadata, download links, storage URLs, SHA-256,
   screenshots, dead-mirror provenance): [manifest.json](manifest.json)
-- Binaries: [files/](files/) — `{entryId}_{originalStorageName}` (editors and tools only; see below)
+- Binaries: not in the repo (see below); `manifest.json` names them `files/{entryId}_{originalStorageName}`
 - New track packs: [catalog.json](catalog.json), [mrg/](mrg/)
 
 ## Why this archive needed a special approach
@@ -72,15 +72,43 @@ under other names, such as the `levels.mrg.old` backups editors left inside 17 J
   league, `new_tracks` (tracks found nowhere else), page, the JARs it was found in, and its cover.
 - `mrg/<entry id>.mrg` — the new packs (`<id>-N.mrg` when one download held several).
 - `packs.json` — every pack found in every download, and which archive copy it matched.
-- `files/` — only the non-mod downloads: the *GDTrackEditor v2.4 SE* (#48) and *Gravity Edit Mobile* (#13)
-  editors, *Mrg Collector* (#29), the PHP source of an online mod builder (#328), *Bitmap Font Editor* (#329), the SE phone
-  theme (#35), *Cheats Gravity Edition* (#38) and the Counter-Strike map (#68). The mod downloads themselves
-  aren't kept in the tree: everything worth keeping was extracted, and they are still in git history (commit
-  `af336b9`) and listed with their SHA-256 in `manifest.json`. Skins and code changes in them haven't been
-  extracted yet.
+- `mods.json` and `skins.json` — the inventory of code and assets in the mod JARs (below).
+
+None of the downloads themselves are in the repo, not even the editors and tools: only the tracks, the cover
+art and assets chosen for the game will be. They are kept outside it under the same file names, and
+`manifest.json` lists every one with its SHA-256, so they can be checked and the scripts rerun.
 
 The packs with the most new tracks: *GD Anton (Sbornik)* (274), *Gravity Defied Белорусские Дороги* by PIKE
 (267), *GD - Bbeni v7.0* (161), and *GD-Buchasty mod*, *GD by MIKE* and *Gravity Defied Real Hills* (150 each).
+
+## Code and assets in the mods
+
+[../../scripts/inventory_mod_jars.py](../../scripts/inventory_mod_jars.py) lists what each of the 441 JARs in the
+downloads changes, in `mods.json`, the same way `../dinedi_ru/mods.json` does. A file is *custom* when its
+bytes occur in at most 2 of the 845 gd-club and dinedi.ru JARs together, so stock files from any original build
+don't count. It is *novel* when it's custom and no dinedi.ru JAR or skin, and no gdmod.ru skin, has the same
+bytes.
+
+| | JARs |
+|---|---|
+| Novel images | 298 (287 with their own splash screen or logo) |
+| Novel code (class files) | 172 |
+| 5 or more novel classes | 18 |
+| Novel music or sound (`.mid`, `.mp3`, `.amr`) | 12 |
+| Neither novel images nor novel code: track packs only | 129 |
+
+**Skins.** `skins.json` lists 148 novel bike and rider image sets from 142 mods, under the game's own file names
+(`sprites.png`, `helmet.png`, `bluebody.png`, `bluearm.png`, `blueleg.png`, `engine.png`, `fender.png`,
+`wheel.png`). 127 of them match the sizes of `src/assets/` exactly, so they can be swapped in file by file. The
+images themselves stay outside the repo until some are chosen.
+
+**Code mods** with 5 or more novel classes: *Gravity Defied: Mega Pack* (#14) and *8 модов Gravity Defied TR в 1*
+(#17), which bundle several mods each (108 classes); *GDTR 2: Remix* (#46, 53); *GravityDefied2-Reprise (beta)*
+(#32, 40); *GD championship v1.3* (#45, 25); *Gravity Defied EX* (#318, 8); *Master Pro v3.2* (#325, 7);
+*^GrDeFun^* (#121), *GDK-3* (#286) and *GDK-IV* (#287) (6 each); and with 5: *Grova Mega Party RemiX* (#119),
+*GravityDefied kosmos* 1 and 2 (#184, #185), *GD by Mobile-centeR* (#190), *Gravity Defied "Мото" 1.5* (#256),
+*Gravity Defied Hard* (#58) and *Grava Parkour* (#69). Changing 1–2 classes is usually edited text; 15 JARs
+also carry Russian translation files (`*.rus`).
 
 ## Known losses (not recoverable from the live site)
 

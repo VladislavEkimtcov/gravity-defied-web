@@ -7,10 +7,10 @@ forum transcripts listed in [README.md](README.md) are only the first eight foru
 |---|---|---|
 | Track packs (`.mrg`) | 1,557 unique playable packs, 110,710 tracks (560 of them repaired copies) | [levels/](levels/), [levels/repaired/](levels/repaired/) |
 | Cover art | 221 mod covers from gd-club.at.ua, linked to the packs they cover | [levels/covers/](levels/covers/) |
-| Skins | 399 from gdmod.ru, 163 from dinedi.ru | `levels/gdmod_ru/skins/`, `levels/dinedi_ru/skins/` |
-| Mod inventory | 409 JAR builds from 265 dinedi.ru downloads | `levels/dinedi_ru/mods.json` |
+| Skins | 399 from gdmod.ru, 163 from dinedi.ru; 148 novel sets from gd-club listed (images not in the repo yet) | `levels/gdmod_ru/skins/`, `levels/dinedi_ru/skins/`, `levels/gd_club_at_ua/skins.json` |
+| Mod inventory | 409 JAR builds from 265 dinedi.ru downloads, 441 from gd-club.at.ua | `levels/dinedi_ru/mods.json`, `levels/gd_club_at_ua/mods.json` |
 | Forum and chat posts | 11,748 posts in 595 files, 19 sources | [forums/](forums/) |
-| Level editors and source | 3 GD Track Editor builds (Windows), Gravity Edit (on-phone), Mrg Collector, decompiled game source | `forums/motofan/attachments/`, `levels/gd_club_at_ua/files/` |
+| Level editors and source | 2 GD Track Editor builds (Windows), decompiled game source; more from gd-club listed but kept outside the repo | `forums/motofan/attachments/` |
 | Modding docs | gdtr.net handbook, 117 WikiGD articles | `levels/gdtr_net/handbook/`, `levels/gdmod_ru/wiki/` |
 | Translation aids | Russian→English phrase table and glossary, C99 `ru2en` | [translations/](translations/), [tools/](tools/) |
 
@@ -48,8 +48,9 @@ game's own level-loader rules. The script also deduplicates the packs by SHA-256
 
 ## Level editors and game source
 
-The first four are forum attachments in `forums/motofan/attachments/`; the rest are gd-club.at.ua downloads in
-`levels/gd_club_at_ua/files/`. All are kept as the original files.
+The first four are forum attachments in `forums/motofan/attachments/`, kept as the original archives. The rest
+are gd-club.at.ua downloads: they are not in the repo, but `levels/gd_club_at_ua/manifest.json` lists them with
+their SHA-256.
 
 | File | What it is |
 |---|---|
@@ -64,7 +65,7 @@ The first four are forum attachments in `forums/motofan/attachments/`; the rest 
 | `329_329_MobileFonts.rar` | Bitmap Font Editor, for the phone fonts in mods |
 
 The [README](README.md) credits the desktop editor (v2.0–2.3) to `andruxin`, `BlackFan` and `X-ZeY`.
-Of `peter`'s on-phone editors, *Gravity Edit* is archived (from gd-club); *Gravity Remix* is not. Forum threads about editors include `forums/4pda/372958.md` ("Gravity Defied Editor")
+Of `peter`'s on-phone editors, *Gravity Edit* was found on gd-club; *Gravity Remix* was not found. Forum threads about editors include `forums/4pda/372958.md` ("Gravity Defied Editor")
 and `forums/dinedi/dn320.md` ("Вопросы по созданию модов").
 
 ## Skins and mods
@@ -81,9 +82,13 @@ and `forums/dinedi/dn320.md` ("Вопросы по созданию модов")
   - About 160 JARs change code. Most change 1–2 classes, which is usually edited text.
   - About 30 change 5 or more, e.g. GDTR_Max, FAST DEATH, God + Super Speed, Half-Life and
     Reprise. They are listed in [levels/dinedi_ru/about.md](levels/dinedi_ru/about.md).
-- **Original JARs are not committed.** Only the tracks, the skins and the inventory are. The gd-club mod
-  JARs were committed once (`af336b9`) and then taken out of the tree; their skins and code changes have
-  not been extracted yet.
+- **`levels/gd_club_at_ua/mods.json`** does the same for the 441 gd-club JARs, and also marks what is
+  *novel*: not in any dinedi.ru JAR or skin, or any gdmod.ru skin. 298 JARs have novel images, 172 novel
+  code, 18 of them 5 classes or more (listed in [levels/gd_club_at_ua/README.md](levels/gd_club_at_ua/README.md)),
+  and 12 novel music. `skins.json` lists 148 novel skin sets; 127 fit `src/assets/` sizes exactly.
+- **Original JARs are not committed,** and neither are the gd-club downloads (they were removed from the
+  history too). Only the tracks, cover art and inventories are, plus the dinedi.ru skins. The gd-club skin
+  images wait outside the repo until some are chosen for the game.
 
 ## Cover art
 

@@ -4,8 +4,8 @@ did not already have, and file the mods' cover screenshots under levels/covers/.
   python3 -I archive/scripts/catalog_gd_club.py SCRATCH_DIR [BINARIES_DIR]
 
 SCRATCH_DIR is an empty directory for unpacking the .rar downloads (bsdtar). The downloads are untrusted:
-nothing in them is run, only read as zip/rar members. The mod downloads are not kept in the repo (only the
-editors and tools are, in files/); BINARIES_DIR is where the rest of files/ was moved to.
+nothing in them is run, only read as zip/rar members. The downloads are not kept in the repo; BINARIES_DIR is
+where they are (manifest.json's files/ paths, by file name).
 
 Writes:
   levels/gd_club_at_ua/catalog.json   one entry per new pack (as in dinedi_ru/catalog.json, plus track counts)

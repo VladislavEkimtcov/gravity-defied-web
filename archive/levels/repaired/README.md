@@ -38,6 +38,9 @@ finish flag where it was.
 The game keeps this behaviour, as the original did. When a loaded track has a finish (or start) it can't
 reach, the pause menu offers **Fix track**, which moves the flags the same way these repairs do, for that
 ride only. The pack file is left alone.
+Run on every affected track in the archive, it fixes 1,386 of the 1,390 it offers to fix: none ride off the end
+afterwards. The other 4 also have a wrapped point count, which the in-game fix doesn't recover, so the game
+keeps only the first few points and the track finishes at once (the repaired copies here do recover them).
 
 **No track had its start and finish truly swapped.** In 4 packs the finish sat at or behind the start, which
 plays the same as a dead end, and got the same repair.

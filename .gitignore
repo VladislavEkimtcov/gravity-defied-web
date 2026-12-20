@@ -27,3 +27,6 @@ native/build-dev
 *.sw?
 runs
 tracks/
+
+# Mod downloads stay outside the repo; only tracks, covers and chosen assets are committed
+archive/levels/gd_club_at_ua/files/
