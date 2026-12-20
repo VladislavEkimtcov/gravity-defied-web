@@ -29,6 +29,7 @@ const SOURCES = {
   gdmod_ru: 'levels/gdmod_ru/mrg',
   motofan: 'forums/motofan/extracted_mrg',
   dinedi_ru: 'levels/dinedi_ru/mrg',
+  gd_club_at_ua: 'levels/gd_club_at_ua/mrg',
 }
 
 /** Engine point units: file values are integers, the engine stores (v << 16) >> 3. Start/finish are stored already scaled. */
@@ -293,7 +294,8 @@ function serialize(leagues) {
 const sha = b => crypto.createHash('sha256').update(b).digest('hex')
 const log = []
 const done = new Map()
-fs.rmSync(OUT_ROOT, { recursive: true, force: true })
+// Start from scratch, but keep the hand-written README.
+for (const name of Object.keys(SOURCES)) fs.rmSync(path.join(OUT_ROOT, name), { recursive: true, force: true })
 
 for (const [source, dir] of Object.entries(SOURCES)) {
   for (const file of fs.readdirSync(path.join(ARCHIVE_ROOT, dir)).filter(f => f.toLowerCase().endsWith('.mrg')).sort()) {

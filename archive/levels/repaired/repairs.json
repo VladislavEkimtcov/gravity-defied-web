@@ -19738,5 +19738,6012 @@
     "fix": "finish (x=14491648) is past the end of the track (x=14278656): moved to the last point"
    }
   ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/107.mrg",
+  "sha256": "05a65e9fa9a0412e22d517697e4544f7b4dbdd961885ee1d068a9b55205b761d",
+  "repaired": "levels/repaired/gd_club_at_ua/107.mrg",
+  "repaired_sha256": "38b7210c403821dfb86c2f9c2b58edaa2622c7ba37a610f474521b6250985eb1",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 26,
+    "name": "Bonus^^",
+    "fix": "finish (x=12312576) is past the end of the track (x=8069120): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/108.mrg",
+  "sha256": "453151258d02d94789ba7a1cca46dc501231dd3e2962dcdad2ca358a4527eec4",
+  "repaired": "levels/repaired/gd_club_at_ua/108.mrg",
+  "repaired_sha256": "cc0851f90c49f9d90046eed79c288578d933d8e17ebbb40d3497ad50578e16a7",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 10,
+    "name": "Small_Crater",
+    "fix": "finish (x=5226496) is past the end of the track (x=4325376): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/137.mrg",
+  "sha256": "0d8633c881837b56379d2a7f328c2defbaf1d2d6f1e6948dfe0e69a4df97167e",
+  "repaired": "levels/repaired/gd_club_at_ua/137.mrg",
+  "repaired_sha256": "5d14f9795968205221d8d63244e7433747092aaede0c1c36220eb19b30b76289",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 5,
+    "name": "TGWYH",
+    "fix": "finish (x=12328960) is past the end of the track (x=11681792): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 4,
+    "name": "_df",
+    "fix": "finish (x=12328960) is past the end of the track (x=12025856): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 10,
+    "name": "GJH",
+    "fix": "finish (x=12328960) is past the end of the track (x=11902976): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/142-3.mrg",
+  "sha256": "ff1a5d1ed7a1ff2f3454fc9aa1bde48adc5d30355f7088da564fc0afd32025d1",
+  "repaired": "levels/repaired/gd_club_at_ua/142-3.mrg",
+  "repaired_sha256": "239738b445c393a285cfe5437b0ddd042e918d0c56f59005a2bd1a1e77151e8a",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 41,
+    "name": "Notepad",
+    "fix": "point count 7 in the header, 263 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/142.mrg",
+  "sha256": "83ae200e5a87b869a4807d8ec9f45821ea420aaa11963c94ede91bae5e42b08f",
+  "repaired": "levels/repaired/gd_club_at_ua/142.mrg",
+  "repaired_sha256": "23b89b67fe0587cd805a9e2dd9316a67e96d266f7ff472f0d6ea0d6cc0773f7f",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 38,
+    "name": "Notepad",
+    "fix": "point count 42 in the header, 298 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/149.mrg",
+  "sha256": "9f36c24819080c21e2cfe32e3bd45d749205e843375d02f4f8d5ca7ba84c68f1",
+  "repaired": "levels/repaired/gd_club_at_ua/149.mrg",
+  "repaired_sha256": "4ed3ba4bd50d748c5039bcd45f07bdca4597844026b6b29a0a739935fb377fbc",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 7,
+    "name": "GooooooooooooooooAL",
+    "fix": "finish (x=12328960) is past the end of the track (x=11362304): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 16,
+    "name": "10",
+    "fix": "finish (x=14491648) is past the end of the track (x=11067392): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/150.mrg",
+  "sha256": "c304e58b00c12fc58e469391b2e354303f563fc731839e3e7ecca3398469df17",
+  "repaired": "levels/repaired/gd_club_at_ua/150.mrg",
+  "repaired_sha256": "bd7fec81fdfb558490b6bfea1db1abeb71fe8027e7ae32389feac5e631014a51",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 3,
+    "name": "tank",
+    "fix": "finish (x=16392192) is past the end of the track (x=15622144): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 7,
+    "name": "paralon",
+    "fix": "finish (x=12328960) is past the end of the track (x=11902976): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/152.mrg",
+  "sha256": "a8fe679aa779960db3eb19bdb8048d0cdeb010f8728969ac5177bc7b439a8f4f",
+  "repaired": "levels/repaired/gd_club_at_ua/152.mrg",
+  "repaired_sha256": "04138f475b97116f1d0d7325a5ea42456b527b1a31c6d34a33f9c23ddc414af9",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 10,
+    "name": "vigfgjhkjdfkjadfgb",
+    "fix": "point count 75 in the header, 72 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/155.mrg",
+  "sha256": "e01188457579ae6f770fe90065e9ca52e58c0253742f36c03810d9f341ec83a0",
+  "repaired": "levels/repaired/gd_club_at_ua/155.mrg",
+  "repaired_sha256": "061f50508f7f78c89568f48f3f40597bb3a450968d9103eeac641f9a722e6736",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 30,
+    "name": "DOMINATOR",
+    "fix": "finish (x=12328960) is past the end of the track (x=11747328): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/161.mrg",
+  "sha256": "171f8e1a2a0406e5089ae3dca31f1c48379ba8872978e0eff0753ec313aec28c",
+  "repaired": "levels/repaired/gd_club_at_ua/161.mrg",
+  "repaired_sha256": "a3b087664aa151ce29548fd1e70b6e2344b3691692dd379881de5c890ae1b62e",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 67,
+    "name": "A_tыzoltу",
+    "fix": "finish (x=8265728) is past the end of the track (x=6496256): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/170.mrg",
+  "sha256": "582e7ee9ee1eacd94fa5b555feef08d10e1bea436ddd17b1d8b25c3962ee27e9",
+  "repaired": "levels/repaired/gd_club_at_ua/170.mrg",
+  "repaired_sha256": "de51fef6ad58bdafc55f1e0259d5370cbb5a3c5a77a3d11d97dd54b3726ded16",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 2,
+    "name": ".:Duration:.",
+    "fix": "finish (x=13107200) is past the end of the track (x=11821056): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/177.mrg",
+  "sha256": "5cb00e37dee9f267dd40a4fab19f47bf727fb250a2de3f897ac26ab6be872ab7",
+  "repaired": "levels/repaired/gd_club_at_ua/177.mrg",
+  "repaired_sha256": "cb0fcf21a0a03f36ed089adfaecf6488e89baba742219d480b749ffa6bf6ff0d",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 9,
+    "name": "az_..._kenyerit",
+    "fix": "finish (x=13107200) is past the end of the track (x=13041664): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/182.mrg",
+  "sha256": "7c8e73fac1ad80eddec64a23d9a626135d8a432beff05e16226ffd585b9e4179",
+  "repaired": "levels/repaired/gd_club_at_ua/182.mrg",
+  "repaired_sha256": "5ab8c168041d8842d6dfe74fc576e7e142debcc7ff0ce07a3c0613e4a67ea2f4",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 12,
+    "name": "zhovtneve",
+    "fix": "finish (x=8265728) is past the end of the track (x=6832128): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 15,
+    "name": "vodoyom",
+    "fix": "finish (x=5226496) is past the end of the track (x=4489216): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/183.mrg",
+  "sha256": "546dacaa0fbf89bad32b270dce11f62628d266dd20bd5c5e56c735a40866c635",
+  "repaired": "levels/repaired/gd_club_at_ua/183.mrg",
+  "repaired_sha256": "bf88fd349d9804078603f08e0218cc73c9b8dd7dd1dd3ca4d9f3c7de3c225840",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 9,
+    "name": "Original_MAP!",
+    "fix": "finish (x=4931584) is past the end of the track (x=4358144): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 72,
+    "name": "Oi_BCPABC9|!!!",
+    "fix": "point count 4 in the header, 260 points in the data"
+   },
+   {
+    "league": 3,
+    "track": 18,
+    "name": "Cho_za_delo?",
+    "fix": "point count 24 in the header, 280 points in the data"
+   },
+   {
+    "league": 3,
+    "track": 56,
+    "name": "Super_puper_tyzgko!!",
+    "fix": "finish (x=14491648) is past the end of the track (x=13926400): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 61,
+    "name": "roP6u~~~Shit!",
+    "fix": "point count 99 in the header, 355 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/190.mrg",
+  "sha256": "c5fefe08a515e64c5c10c1189d3b486700df4d500058486fb8fc0fd8bf28704f",
+  "repaired": "levels/repaired/gd_club_at_ua/190.mrg",
+  "repaired_sha256": "7546208726c7d20555684f942e644f456f109e4b2abe28e9f94a88e6f0e3e638",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 7,
+    "name": "florek",
+    "fix": "finish (x=6103040) is past the end of the track (x=5390336): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 10,
+    "name": "aaaa",
+    "fix": "finish (x=4071424) is past the end of the track (x=3481600): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 13,
+    "name": "Sagem_my_401x",
+    "fix": "finish (x=8265728) is past the end of the track (x=7118848): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/192.mrg",
+  "sha256": "6875522e2280ae3e36b767bb6c57074422826cdd8177edb3ab0d51162b5f68fa",
+  "repaired": "levels/repaired/gd_club_at_ua/192.mrg",
+  "repaired_sha256": "cea2597872b5ae6dbcc84f6bc99874bfd95217767c06a37619d73d204c953e2b",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 3,
+    "name": "410632550",
+    "fix": "finish (x=12328960) is past the end of the track (x=12107776): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 8,
+    "name": "uTorrent",
+    "fix": "finish (x=8265728) is past the end of the track (x=8077312): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/194.mrg",
+  "sha256": "0ffaa5c5df0cf3d118269dc066c14508f4228cdf2ba7a26fcfa48fde3fda3044",
+  "repaired": "levels/repaired/gd_club_at_ua/194.mrg",
+  "repaired_sha256": "fa4baa82b0288bbcb05a079d525b2882053b171b01915e3d4e01f0864ef71040",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 33,
+    "name": "Downhill",
+    "fix": "finish (x=5226496) is past the end of the track (x=5095424): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/197.mrg",
+  "sha256": "c349c5990833d7d22d3a4505e4e99146228a00aa88880182d5bfbce9a6dc84c3",
+  "repaired": "levels/repaired/gd_club_at_ua/197.mrg",
+  "repaired_sha256": "57907305621b691aa9dfb709bd3f4fda6e7e82822c40033fcd8d80f8166d86f9",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 19,
+    "name": "Goblin",
+    "fix": "start (x=3) is past the end of the track (x=-327680): moved to the first point"
+   },
+   {
+    "league": 3,
+    "track": 19,
+    "name": "Goblin",
+    "fix": "finish (x=12328960) is past the end of the track (x=-327680): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 33,
+    "name": "Takoy_zhe.....",
+    "fix": "point count 4 in the header, 260 points in the data"
+   },
+   {
+    "league": 3,
+    "track": 34,
+    "name": "Takoy_zhe......................",
+    "fix": "point count 14 in the header, 270 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/201.mrg",
+  "sha256": "41931ebbda624b4d1f1ad95d9cf1ef1849df5f0a39a7b4cb696d70add7ce0a0f",
+  "repaired": "levels/repaired/gd_club_at_ua/201.mrg",
+  "repaired_sha256": "f9257ac49418e1b426458b9fc7c7e565cfe5b25f606f6036d35340b38d994639",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 5,
+    "name": "10",
+    "fix": "finish (x=8265728) is past the end of the track (x=6512640): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/212.mrg",
+  "sha256": "6dd308bcca8a023475dbb6e002aa7da9bd22d6adf22fe77dbc2b4b00398e8219",
+  "repaired": "levels/repaired/gd_club_at_ua/212.mrg",
+  "repaired_sha256": "c0be7765797c0398385bacc22847f8fa40135c46342a06e6f3b01863150a42c2",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 19,
+    "name": "Klick_Bot",
+    "fix": "finish (x=12328960) is past the end of the track (x=11583488): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 62,
+    "name": "Nasha_prima",
+    "fix": "finish (x=36839424) is past the end of the track (x=17735680): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/216.mrg",
+  "sha256": "0bfb9f9e1fc61ae3dbf1e5c047335ed628c2ce047440d7416c86af25d59c86d5",
+  "repaired": "levels/repaired/gd_club_at_ua/216.mrg",
+  "repaired_sha256": "a465015e717d09bbf072ebd7179051a504925829fd9adb1fed6fa8cca4257a99",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 8,
+    "name": "40%",
+    "fix": "finish (x=12328960) is past the end of the track (x=11804672): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 22,
+    "name": "F=mg",
+    "fix": "finish (x=12328960) is past the end of the track (x=11755520): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/220.mrg",
+  "sha256": "9110d2c1e5fd3143eff6336c53f1535d0c049f77d079ebf54a8905f247a1c25b",
+  "repaired": "levels/repaired/gd_club_at_ua/220.mrg",
+  "repaired_sha256": "7fe68082ad64a2aa33f847490164b921530c7bb5ff9cf76692bb473bdc2d073a",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 1,
+    "name": "Start",
+    "fix": "point count 16 in the header, 272 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/221.mrg",
+  "sha256": "27b6776094fd8f99008b5ff8998a6081953cf9dab23a222edc93b9675ed44f46",
+  "repaired": "levels/repaired/gd_club_at_ua/221.mrg",
+  "repaired_sha256": "9966bc72a7bf2759210c72272bd2c46f96603785effd645ac128baea44d32869",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 64,
+    "name": "ATAS",
+    "fix": "finish (x=12328960) is past the end of the track (x=12320768): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 78,
+    "name": "raaaiter",
+    "fix": "finish (x=12328960) is past the end of the track (x=12099584): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 80,
+    "name": "$BONNUS$",
+    "fix": "point count 25 in the header, 281 points in the data"
+   },
+   {
+    "league": 2,
+    "track": 19,
+    "name": "AAeA",
+    "fix": "finish (x=12328960) is past the end of the track (x=12312576): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 30,
+    "name": "sony",
+    "fix": "point count 25 in the header, 281 points in the data"
+   },
+   {
+    "league": 2,
+    "track": 40,
+    "name": "smart60.ru",
+    "fix": "finish (x=12328960) is past the end of the track (x=11624448): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 41,
+    "name": "OopsS0_o",
+    "fix": "point count 42 in the header, 298 points in the data"
+   },
+   {
+    "league": 2,
+    "track": 89,
+    "name": "Downhill",
+    "fix": "finish (x=5226496) is past the end of the track (x=5095424): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 2,
+    "name": "nokia6680",
+    "fix": "finish (x=12328960) is past the end of the track (x=11042816): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/233.mrg",
+  "sha256": "89cd8dce6d255b65f46253b0c6485a315bf6bfac80b805f55e1efa4e1a081a47",
+  "repaired": "levels/repaired/gd_club_at_ua/233.mrg",
+  "repaired_sha256": "ffb8eccbe0444e756af64908290fb2853f87076ccdaf3d316cab0b8b1ad1a11d",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 96,
+    "name": "Zemly",
+    "fix": "finish (x=14491648) is past the end of the track (x=14163968): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/250.mrg",
+  "sha256": "cbff5e024a5b093444b6d338c1f761ca671cfd961b0669f6206f270bb9d024cd",
+  "repaired": "levels/repaired/gd_club_at_ua/250.mrg",
+  "repaired_sha256": "0183faa55e5f825b528717edc5ea331f32911695444d93e563b1158220d63742",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 11,
+    "name": "A_Man_and_a_Women",
+    "fix": "finish (x=12328960) is past the end of the track (x=11640832): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/252.mrg",
+  "sha256": "6817d438e861ac6bb05f8b2f6b38c5cace0cc6df023123eee2d6da875bb7faaf",
+  "repaired": "levels/repaired/gd_club_at_ua/252.mrg",
+  "repaired_sha256": "640214184ebb882f2bb67cadb62c5617efe4e407d7c44820ef151f29bb6f674b",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 21,
+    "name": "76",
+    "fix": "finish (x=12328960) is past the end of the track (x=11378688): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 47,
+    "name": "102",
+    "fix": "finish (x=12328960) is past the end of the track (x=11100160): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 1,
+    "name": "111",
+    "fix": "finish (x=12328960) is past the end of the track (x=9216000): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 2,
+    "name": "112",
+    "fix": "finish (x=12328960) is past the end of the track (x=11370496): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 13,
+    "name": "123",
+    "fix": "finish (x=12328960) is past the end of the track (x=11927552): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 23,
+    "name": "133",
+    "fix": "finish (x=12328960) is past the end of the track (x=11681792): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/257.mrg",
+  "sha256": "1f6e078a451c45e45f17218339137abba9e708f41d78c1f614ab4b62aeee538c",
+  "repaired": "levels/repaired/gd_club_at_ua/257.mrg",
+  "repaired_sha256": "f7f338958a5959b7c390cd211a05cc19d9e324e921f1545d9fd5d4ec8a35d3a0",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 3,
+    "name": "йs_felcsнpek_nйha",
+    "fix": "finish (x=14491648) is past the end of the track (x=14475264): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 7,
+    "name": "nйhбny_csepp_kцnnyet_elmorzsolok",
+    "fix": "finish (x=6103040) is past the end of the track (x=5169152): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 4,
+    "name": "a_kezemben_a_gitбr",
+    "fix": "finish (x=10297344) is past the end of the track (x=9666560): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/259.mrg",
+  "sha256": "426aa130358ee13f6a053377de1d562afe23e5c25aac84f94b116f66c1e27ec7",
+  "repaired": "levels/repaired/gd_club_at_ua/259.mrg",
+  "repaired_sha256": "4080b668b70566d5b5ee885bd7cdab08166e577854a65c2541538cea0a9feb72",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 23,
+    "name": "De_jцn_a_normal!",
+    "fix": "finish (x=13107200) is past the end of the track (x=11886592): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 20,
+    "name": "Kiscako13",
+    "fix": "point count 4 in the header, 260 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/260.mrg",
+  "sha256": "ac6e7ca2fc56606a395d6adb8c8f1cf5151598eb1c11f0a84418931b7abb1a56",
+  "repaired": "levels/repaired/gd_club_at_ua/260.mrg",
+  "repaired_sha256": "47588a18de1562d940ae063720a3af74cfb2cf70fa0073ac0218fd7e4cd687a3",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 14,
+    "name": "Fog_neki!!",
+    "fix": "finish (x=12328960) is past the end of the track (x=11804672): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/262.mrg",
+  "sha256": "e67b1f6e9c78421eaaa5d49f55c6be3f6b0e6df154d79382b75dc7c19cdf0d0d",
+  "repaired": "levels/repaired/gd_club_at_ua/262.mrg",
+  "repaired_sha256": "ada3ffddaef14a78b08282ee15ca71f877474924640732b79e9759532afea3a5",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 5,
+    "name": "`'The_End_High'`_bY:iNDELET`",
+    "fix": "dropped: track data is truncated or unreadable"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/267.mrg",
+  "sha256": "e24bb2cbd76facbec41eb317ffc76d511b0c7011426086aded6d2351a097e91e",
+  "repaired": "levels/repaired/gd_club_at_ua/267.mrg",
+  "repaired_sha256": "9ef0b429206018980fe427e9a6fb793f8d404672bafee534ecc0c03517eb892b",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 4,
+    "name": "Dalee_po_Koroliova",
+    "fix": "finish (x=12328960) is past the end of the track (x=11804672): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 6,
+    "name": "Morskoy_Vokzal",
+    "fix": "finish (x=12328960) is past the end of the track (x=11698176): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/268.mrg",
+  "sha256": "28377a28d4632886f9b9659d8636ffca8981f707583a61d8a3c9d369891d651a",
+  "repaired": "levels/repaired/gd_club_at_ua/268.mrg",
+  "repaired_sha256": "8c64e364e3bbf142a9fc749975a5211faf55c49bc27053cee00917c5b2756fca",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 13,
+    "name": "For_Horse_100cc",
+    "fix": "finish (x=12328960) is past the end of the track (x=11747328): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 14,
+    "name": "Mustang's_track",
+    "fix": "finish (x=12328960) is past the end of the track (x=11763712): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 3,
+    "name": "Second_Flight",
+    "fix": "finish (x=12328960) is past the end of the track (x=11821056): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 4,
+    "name": "Good_Night!",
+    "fix": "finish (x=12328960) is past the end of the track (x=11739136): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/270.mrg",
+  "sha256": "7a48459cf8242225f58247f779ecb7b13f724d055dd69c236e69936e3535693b",
+  "repaired": "levels/repaired/gd_club_at_ua/270.mrg",
+  "repaired_sha256": "d12b65e8ccd51e805364c3798905afed6c3ae78154e723067d42c356ed3cc5bf",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "fix": "league was empty: given league 2's tracks"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/271.mrg",
+  "sha256": "c10039457cb51e07df6df7b552e15a3d9ef522451eb3bba35c66c90f475123ef",
+  "repaired": "levels/repaired/gd_club_at_ua/271.mrg",
+  "repaired_sha256": "17ea1e0aabcf929457aa7b8858bd9e7abfade179ede6c0cf914e8e97523ff2dc",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 5,
+    "name": "Hm...:-)",
+    "fix": "finish (x=5455872) is past the end of the track (x=3080192): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/274-2.mrg",
+  "sha256": "75bf32dcff4325dfbf7dcb2da88e13b0973353ed7b0710dd48b5d79be9600525",
+  "repaired": "levels/repaired/gd_club_at_ua/274-2.mrg",
+  "repaired_sha256": "d12ede329eab650ff842461485221430bd7fe169c9ed484d287fd479150d77d7",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 19,
+    "name": "Kirill_7_Batya",
+    "fix": "finish (x=12328960) is past the end of the track (x=11714560): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/276-12.mrg",
+  "sha256": "7bfb0612501d48764378610900c0f02587324d47e1ca6875a4bcd1c80699411a",
+  "repaired": "levels/repaired/gd_club_at_ua/276-12.mrg",
+  "repaired_sha256": "3404615e7a068f6f89be468f7f46c477755e1d7bf3b44617db2b5586056964fc",
+  "duplicates": [],
+  "fixes": [
+   {
+    "fix": "directory: a 40-byte track name is followed by an extra 0 byte, which shifts the engine's reading; rewritten"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/276-13.mrg",
+  "sha256": "7d4f74af4274b280c2e5888642b02fecee60e0df9e59ed76b904aa2545946783",
+  "repaired": "levels/repaired/gd_club_at_ua/276-13.mrg",
+  "repaired_sha256": "1e688c16d49d4ee9693c46d454410239f3c2696c73164333c368ec9c99b402d1",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 6,
+    "name": "***6***",
+    "fix": "finish (x=6103040) is past the end of the track (x=5324800): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/276-14.mrg",
+  "sha256": "d1b5751508864ad3cf5639dd7b41d890c105463358941627c3f79ca4b48894d0",
+  "repaired": "levels/repaired/gd_club_at_ua/276-14.mrg",
+  "repaired_sha256": "6428d017bf45a82c71158fee370bbcc25a4f4d0672449fcfcfae431147d57fbd",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 3,
+    "name": "%RANSE*23",
+    "fix": "finish (x=6103040) is past the end of the track (x=5144576): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/276-15.mrg",
+  "sha256": "0a0904e5f3c40ce556ca5517c6ff13bd6ef337296abf04047321739091a036fe",
+  "repaired": "levels/repaired/gd_club_at_ua/276-15.mrg",
+  "repaired_sha256": "c37e664b7b60270a223dde97ddabb40f3220e717f21bd26c09ab54fad66583a4",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 3,
+    "name": "HIP-HOP_Culture_250",
+    "fix": "finish (x=12328960) is past the end of the track (x=11378688): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/276-16.mrg",
+  "sha256": "4d79cba9379f8cfedb0eb3176d2e50f6066ff2c431bf7f04238c65c0aa041a24",
+  "repaired": "levels/repaired/gd_club_at_ua/276-16.mrg",
+  "repaired_sha256": "2ca7ccd4f8d3ea22099938390db2b335d836b4435de577e0d11cdff718528869",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 1,
+    "name": "$HU$HK@",
+    "fix": "finish (x=12328960) is past the end of the track (x=12214272): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/276-19.mrg",
+  "sha256": "59425655213bc4a54340c02bb058ab58cd2a4570fd68cf8076e859bc051d1933",
+  "repaired": "levels/repaired/gd_club_at_ua/276-19.mrg",
+  "repaired_sha256": "2fad89f6eb7e440d4bcae75af24482c85ad645859ede49a8385ff6cf840ae125",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 4,
+    "name": "www.14",
+    "fix": "finish (x=6103040) is past the end of the track (x=5136384): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/276-3.mrg",
+  "sha256": "c7512f729057a638bace11d25532205da478c065b6af89c2572f538b0d35b36a",
+  "repaired": "levels/repaired/gd_club_at_ua/276-3.mrg",
+  "repaired_sha256": "2e262083d79b19a0337e0b28655ccfc894b495b4759a91c57246333ed64a94d5",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 7,
+    "name": "4ASIKI!!!!@@@@((()))",
+    "fix": "finish (x=6103040) is past the end of the track (x=5038080): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 4,
+    "name": "FFFRRROOOZZZTTT",
+    "fix": "finish (x=6103040) is past the end of the track (x=4734976): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/276-7.mrg",
+  "sha256": "01ef6b01fc83cc4dc2739086911e42969c0b9015ec878d8d2362305260f1ca38",
+  "repaired": "levels/repaired/gd_club_at_ua/276-7.mrg",
+  "repaired_sha256": "ebe90bb418d7810a28cfbf127bd649b256941e271420dbdbe507a5dd8dd7a7df",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 4,
+    "name": "http://444",
+    "fix": "finish (x=6103040) is past the end of the track (x=5021696): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/286.mrg",
+  "sha256": "5613a06146109c6ba03f91994a64c0b47b6d6e4e1658cd2cdbba157ca33b7b77",
+  "repaired": "levels/repaired/gd_club_at_ua/286.mrg",
+  "repaired_sha256": "9835348473ba8cc195ae871d45916d98e185e0057b4415700f25731b26d2a795",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 113,
+    "name": "Sea",
+    "fix": "point count 4 in the header, 260 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/294.mrg",
+  "sha256": "bbe5e7b125fa1aea33a8b8ababa918b1255942731f9215079808e437ff0a74e9",
+  "repaired": "levels/repaired/gd_club_at_ua/294.mrg",
+  "repaired_sha256": "6509f05dd6cb53b283741c3a68edb6123abb9d245e47feddee5f59daa31e91a9",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 1,
+    "name": "kEzDхDiK_A_NeHйZ_MeNeT",
+    "fix": "finish (x=10297344) is past the end of the track (x=10133504): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/301.mrg",
+  "sha256": "78fc4e9d85c5d7c236470e5452b98e052006ed7dae75d424897dbc566d1ec2be",
+  "repaired": "levels/repaired/gd_club_at_ua/301.mrg",
+  "repaired_sha256": "b691f8afffa400218bba2f8f2d46baace9501c1a8cd1a9109ec6b8888f8ab4cc",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 6,
+    "name": "~vAL_mc~",
+    "fix": "finish (x=12328960) is past the end of the track (x=11534336): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 3,
+    "name": "St",
+    "fix": "finish (x=8265728) is past the end of the track (x=7102464): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/311.mrg",
+  "sha256": "e104ff67fc94c42c819a6d2984759a2990216c03be7c98100fc91a786e032ed1",
+  "repaired": "levels/repaired/gd_club_at_ua/311.mrg",
+  "repaired_sha256": "4cddff41fe90e59fed57f67aa8efeb0d9ff366257e3de8e58c6430955ac1ce8c",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 5,
+    "name": "HONDA",
+    "fix": "finish (x=40902656) is past the end of the track (x=37658624): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/319-2.mrg",
+  "sha256": "650bbb20833dfaf515f84b010ec5e3fec93240b7cfd0084d16421094b3361f2e",
+  "repaired": "levels/repaired/gd_club_at_ua/319-2.mrg",
+  "repaired_sha256": "bd1505fb93ff30eb49afd93d67e92d6952fe8ca66cfa715f5b602dea46c4a1af",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 257,
+    "name": "Dikobraz",
+    "fix": "finish (x=8265728) is past the end of the track (x=8011776): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 508,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 509,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 510,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 511,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 512,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 513,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 514,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 515,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 516,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 517,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 518,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 519,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 520,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 521,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 522,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 523,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 524,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 525,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 526,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 527,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 528,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 529,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 530,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 531,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 532,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 533,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 534,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 535,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 536,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 537,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 538,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 539,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 540,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 541,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 542,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 543,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 544,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 545,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 546,
+    "name": "",
+    "fix": "dropped: too short for separate start and finish flags"
+   },
+   {
+    "league": 1,
+    "track": 547,
+    "name": "",
+    "fix": "finish (x=0) is at or behind the start (x=0): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 548,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 549,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 550,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 551,
+    "name": "",
+    "fix": "finish (x=0) is at or behind the start (x=0): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 552,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 553,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 554,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 555,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 556,
+    "name": "",
+    "fix": "finish (x=3) is at or behind the start (x=0): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 557,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 559,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 560,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 561,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 562,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 563,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 1,
+    "track": 564,
+    "name": "1408",
+    "fix": "finish (x=12328960) is past the end of the track (x=11821056): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 262,
+    "name": "1408",
+    "fix": "finish (x=12328960) is past the end of the track (x=11821056): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 294,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 295,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 296,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 297,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 298,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 299,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 300,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 301,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 302,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 303,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 304,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 305,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 306,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 307,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 308,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 309,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 310,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 311,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 312,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 313,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 314,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 315,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 316,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 317,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 318,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 319,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 320,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 321,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 322,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 323,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 324,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 325,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 326,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 327,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 328,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 329,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 330,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 331,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 332,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 333,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 334,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 335,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 336,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 337,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 338,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 339,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 340,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 341,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 342,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 343,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 344,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 345,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 346,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 347,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 348,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 349,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 350,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 351,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 352,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 353,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 354,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 355,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 356,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 357,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 358,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 359,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 360,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 361,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 362,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 363,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 364,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 365,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 366,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 367,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 368,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 369,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 370,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 371,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 372,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 373,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 374,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 375,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 376,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 377,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 378,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 379,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 380,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 381,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 382,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 383,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 384,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 385,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 386,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 387,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 388,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 389,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 390,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 391,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 392,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 393,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 394,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 395,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 396,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 397,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 398,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 399,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 400,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 401,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 402,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 403,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 404,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 405,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 406,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 407,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 408,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 409,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 410,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 411,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 412,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 413,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 414,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 415,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 416,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 417,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 418,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 419,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 420,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 421,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 422,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 423,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 424,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 425,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 426,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 427,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 428,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 429,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 430,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 431,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 432,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 433,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 434,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 435,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 436,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 437,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 438,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 439,
+    "name": "",
+    "fix": "dropped: too short for separate start and finish flags"
+   },
+   {
+    "league": 2,
+    "track": 440,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 441,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 442,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 443,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 444,
+    "name": "",
+    "fix": "finish (x=0) is at or behind the start (x=0): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 445,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 446,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 447,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 448,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 449,
+    "name": "",
+    "fix": "finish (x=3) is at or behind the start (x=0): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 450,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 451,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 452,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 453,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 454,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 455,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 2,
+    "track": 456,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 1,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 2,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 3,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 4,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 5,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 6,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 7,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 8,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 9,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 10,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 11,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 12,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 13,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 14,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 15,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 16,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 17,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 18,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 19,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 20,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 21,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 22,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 23,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 24,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 25,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 26,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 27,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 28,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 29,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 30,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 31,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 32,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 33,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 34,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 35,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 36,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 37,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 38,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 39,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 40,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 41,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 42,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 43,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 44,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 45,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 46,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 47,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 48,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 49,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 50,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 51,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 52,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 53,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 54,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 55,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 56,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 57,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 58,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 59,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 60,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 61,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 62,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 63,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 64,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 65,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 66,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 67,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 68,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 69,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 70,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 71,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 72,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 73,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 74,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 75,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 76,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 77,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 78,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 79,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 80,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 81,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 82,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 83,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 84,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 85,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 86,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 87,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 88,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 89,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 90,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 91,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 92,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 93,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 94,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 95,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 96,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 97,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 98,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 99,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 100,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 101,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 102,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 103,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 104,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 105,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 106,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 107,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 108,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 109,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 110,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 111,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 112,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 113,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 114,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 115,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 116,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 117,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 118,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 119,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 120,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 121,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 122,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 123,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 124,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 125,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 126,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 127,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 128,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 129,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 130,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 131,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 132,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 133,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 134,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 135,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 136,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 137,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 138,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 139,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 140,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 141,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 142,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 143,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 144,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 145,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 146,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 147,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 148,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 149,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 150,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 151,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 152,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 153,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 154,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 155,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 156,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 157,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 158,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 159,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 160,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 161,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 162,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 163,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 164,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 165,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 166,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 167,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 168,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 169,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 170,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 171,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 172,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 173,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 174,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 175,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 176,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 177,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 178,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 179,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 180,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 181,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 182,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 183,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 184,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 185,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 186,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 187,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 188,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 189,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 190,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 191,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 192,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 193,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 194,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 195,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 196,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 197,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 198,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 199,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 200,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 201,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 202,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 203,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 204,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 205,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 206,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 207,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 208,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 209,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 210,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 211,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 212,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 213,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 214,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 215,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 216,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 217,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 218,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 219,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 220,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 221,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 222,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 223,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 224,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 225,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 226,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 227,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 228,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 229,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 230,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 231,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 232,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 233,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 234,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 235,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 236,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 237,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 238,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 239,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 240,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 241,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 242,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 243,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 244,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 245,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 246,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 247,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 248,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 249,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 250,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 251,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 252,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 253,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 254,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 255,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 256,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 257,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 258,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 259,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 260,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 261,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 262,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 263,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 264,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 265,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 266,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 267,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 268,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 269,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 270,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 271,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 272,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 273,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 274,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 275,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 276,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 277,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 278,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 279,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 280,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 281,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 282,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 283,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 284,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 285,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 286,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 287,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 288,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 289,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 290,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 291,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 292,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 293,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 294,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 295,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 296,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 297,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 298,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 299,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 300,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 301,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 302,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 303,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 304,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 305,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 306,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 307,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 308,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 309,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 310,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 311,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 312,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 313,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 314,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 315,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 316,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 317,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 318,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 319,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 320,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 321,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 322,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 323,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 324,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 325,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 326,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 327,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 328,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 329,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 330,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 331,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 332,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 333,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 334,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 335,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 336,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 337,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 338,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 339,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 340,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 341,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 342,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 343,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 344,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 345,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 346,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 347,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 348,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 349,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 350,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 351,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 352,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 353,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 354,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 355,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 356,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 357,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 358,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 359,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 360,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 361,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 362,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 363,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 364,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 365,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 366,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 367,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 368,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 369,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 370,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 371,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 372,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 373,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 374,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 375,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 376,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 377,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 378,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 379,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 380,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 381,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 382,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 383,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 384,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 385,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 386,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 387,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 388,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 389,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 390,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 391,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 392,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 393,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 394,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 395,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 396,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 397,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 398,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 399,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 400,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 401,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 402,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 403,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 404,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 405,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 406,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 407,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 408,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 409,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 410,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 411,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 412,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 413,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 414,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 415,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 416,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 417,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 418,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 419,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 420,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 421,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 422,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 423,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 424,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 425,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 426,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 427,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 428,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 429,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 430,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 431,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 432,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 433,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 434,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 435,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 436,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 437,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 438,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 439,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 440,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 441,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 442,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 443,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 444,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 445,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 446,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 447,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 448,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 449,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 450,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 451,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 452,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 453,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 454,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 455,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 456,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 457,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 458,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 459,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 460,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 461,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 462,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 463,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 464,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 465,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 466,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 467,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 468,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 469,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 470,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 471,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 472,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 473,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 474,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 475,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 476,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 477,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 478,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 479,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 480,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 481,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 482,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 483,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 484,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 485,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 486,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 487,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 488,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 489,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 490,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 491,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 492,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 493,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 494,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 495,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 496,
+    "name": "",
+    "fix": "dropped: too short for separate start and finish flags"
+   },
+   {
+    "league": 3,
+    "track": 497,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 498,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 499,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 500,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 501,
+    "name": "",
+    "fix": "finish (x=0) is at or behind the start (x=0): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 502,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 503,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 504,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 505,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 506,
+    "name": "",
+    "fix": "finish (x=3) is at or behind the start (x=0): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 507,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 508,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 509,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 510,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 511,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 512,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   },
+   {
+    "league": 3,
+    "track": 513,
+    "name": "",
+    "fix": "dropped: track data is truncated or unreadable"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/321.mrg",
+  "sha256": "745f9dd734e32c6d0ab85c66bd1d578afcee07c14192de733ebb90cbbfb9e68a",
+  "repaired": "levels/repaired/gd_club_at_ua/321.mrg",
+  "repaired_sha256": "8070bf9620cd1972a2020867671e8dd00e3f663c2c539cdb5964eefbf192925c",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 31,
+    "name": "ypaaa",
+    "fix": "finish (x=40902656) is past the end of the track (x=22134784): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/331.mrg",
+  "sha256": "193f3e38f5fae81288ed0603d27745d661e2eb986e8fc0e38165bc142bfe675b",
+  "repaired": "levels/repaired/gd_club_at_ua/331.mrg",
+  "repaired_sha256": "4a1b62cc0465deadf7ff85a4ba14cc00359c317d0b2ef6f7273c4d6400a8a3e6",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 10,
+    "name": "HardEnd",
+    "fix": "finish (x=12328960) is past the end of the track (x=11730944): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/336.mrg",
+  "sha256": "5d08e52d8aaa6e823aa4c3f1dc3d73263312ac5349ec59f87bb13bea0ccd746c",
+  "repaired": "levels/repaired/gd_club_at_ua/336.mrg",
+  "repaired_sha256": "914c59cd7a3d24c694481105a0598c401d84ada4983ed8bf9f12ca0c4921abfd",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 10,
+    "name": "10",
+    "fix": "point count 21 in the header, 277 points in the data"
+   },
+   {
+    "league": 2,
+    "track": 5,
+    "name": "15",
+    "fix": "finish (x=12328960) is past the end of the track (x=11886592): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/337.mrg",
+  "sha256": "5f0b5661f2d117b9a2f822e96c6680ea52e5e4f67a14292abbe5a9b09714855a",
+  "repaired": "levels/repaired/gd_club_at_ua/337.mrg",
+  "repaired_sha256": "5cf51ebe11440b96c5983123bb566e2f9b07af674ef6c008b9d06f3d90521d77",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 12,
+    "name": "SaKrA",
+    "fix": "finish (x=5521408) is past the end of the track (x=4620288): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 1,
+    "name": "K!NG",
+    "fix": "finish (x=5226496) is past the end of the track (x=5054464): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/346.mrg",
+  "sha256": "14c7341ded921f761ed982ce16bba43c2f25f7c8719027c05243768c8fb15cb3",
+  "repaired": "levels/repaired/gd_club_at_ua/346.mrg",
+  "repaired_sha256": "38a7174a532e00789a7f739e3cc443b1064b90aa67668dd0c2895564dc74830f",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 4,
+    "name": "Gori",
+    "fix": "point count 66 in the header, 322 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/351.mrg",
+  "sha256": "a58c41c36408516c12a49939d824ba5a74c9cc28bdf424cbcf4e57ceba983cfb",
+  "repaired": "levels/repaired/gd_club_at_ua/351.mrg",
+  "repaired_sha256": "2294a5d6cae4738a3c60dbb17bdcf382bb552f246ecdf52814ffbb0390fefa69",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 3,
+    "name": "8",
+    "fix": "finish (x=12328960) is past the end of the track (x=11640832): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/362.mrg",
+  "sha256": "cf5ebc97b9f342d55a883b02ca913be7b7ce7da842e6fd1ba1a93abddc502044",
+  "repaired": "levels/repaired/gd_club_at_ua/362.mrg",
+  "repaired_sha256": "b2e957170a94ef7e13635a010b567c93feb3d3ac38468719d1ad6ff29ab8d7e2",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 14,
+    "name": "...titulus.",
+    "fix": "finish (x=12328960) is past the end of the track (x=10838016): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 12,
+    "name": "III",
+    "fix": "finish (x=12328960) is past the end of the track (x=11812864): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/363-2.mrg",
+  "sha256": "eacdd7e3468f61c685c7d8232270aa8a607d18e86216a63ee1bc2d1681d82e8c",
+  "repaired": "levels/repaired/gd_club_at_ua/363-2.mrg",
+  "repaired_sha256": "88e3e3dddb834917e2a25ec35e7238510e53ff66b3876288405f9b201dc5a8ff",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 14,
+    "name": "TЦKMINDEGY!",
+    "fix": "finish (x=5226496) is past the end of the track (x=4972544): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 53,
+    "name": "Locsolуk_Anna",
+    "fix": "finish (x=5521408) is past the end of the track (x=-385024): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 90,
+    "name": "*10*",
+    "fix": "finish (x=5226496) is past the end of the track (x=4489216): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/363.mrg",
+  "sha256": "aca35ae20489c32c52543b301135b7ec8ba96371f7308122157431e90b5e2ca3",
+  "repaired": "levels/repaired/gd_club_at_ua/363.mrg",
+  "repaired_sha256": "77d26e265b596abdda6c55c88779ce261727593c1ef303f86e499fbe60709b7d",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 14,
+    "name": "TЦKMINDEGY!",
+    "fix": "finish (x=5226496) is past the end of the track (x=4972544): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 53,
+    "name": "Locsolуk_Anna",
+    "fix": "finish (x=5521408) is past the end of the track (x=-385024): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 90,
+    "name": "*10*",
+    "fix": "finish (x=5226496) is past the end of the track (x=4489216): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/365.mrg",
+  "sha256": "281163c73b74038dfc4420a1687d05808dd0c8892c698b2b15f94d1dbbbfa4a2",
+  "repaired": "levels/repaired/gd_club_at_ua/365.mrg",
+  "repaired_sha256": "5fd81ccd7e7a46cdb28569840700253d996367161b7830d86d25df2abb5a31dc",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 11,
+    "name": "Homoszexuбlisok",
+    "fix": "finish (x=10297344) is past the end of the track (x=7970816): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/375.mrg",
+  "sha256": "fc72ea2985dff681e81d1df9cdc0d7d3bcd9559fb7fa924d21231412deab289c",
+  "repaired": "levels/repaired/gd_club_at_ua/375.mrg",
+  "repaired_sha256": "c7482b9a8917c1784193578db8c61cae95194800fc5c4554d308c9ea9831ef49",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 11,
+    "name": "X11",
+    "fix": "point count 83 in the header, 339 points in the data"
+   },
+   {
+    "league": 3,
+    "track": 13,
+    "name": "X13",
+    "fix": "point count 213 in the header, 469 points in the data"
+   },
+   {
+    "league": 3,
+    "track": 27,
+    "name": "C1",
+    "fix": "point count 199 in the header, 455 points in the data"
+   },
+   {
+    "league": 3,
+    "track": 28,
+    "name": "C2",
+    "fix": "finish (x=20455424) is past the end of the track (x=786432): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 31,
+    "name": "C5",
+    "fix": "point count 26 in the header, 282 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/377.mrg",
+  "sha256": "01af1831828e7663ef3990ca4ab397fdadb5a7e46ffdb609c9c294faceae8494",
+  "repaired": "levels/repaired/gd_club_at_ua/377.mrg",
+  "repaired_sha256": "c7e91c562628b72fa58bc0786e1aa682cf3d8d64c580aee59e4e3233bd2a54bd",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 3,
+    "name": "mUtChufuCK!",
+    "fix": "finish (x=4071424) is past the end of the track (x=4055040): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/378.mrg",
+  "sha256": "bc335d6966a3440c8373300e9ce9a35decd9de5b97f641b71544b975f758ff1b",
+  "repaired": "levels/repaired/gd_club_at_ua/378.mrg",
+  "repaired_sha256": "00511e7eea6a102f2c166605a2c2b2de3e42ffe4a4da6906ae5a41ebd7cce7d9",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 8,
+    "name": "Zaborol",
+    "fix": "finish (x=10297344) is past the end of the track (x=9461760): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/389.mrg",
+  "sha256": "bd161c0ce7c1f2c6e82570a7454ba2d80f5526573cfaa09d5f021256f7d9f281",
+  "repaired": "levels/repaired/gd_club_at_ua/389.mrg",
+  "repaired_sha256": "c543ea945d27c47a1f442ef6b5a79a20f47e136aecbce7b284821c3e994628d2",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 1,
+    "name": "LOL",
+    "fix": "finish (x=4071424) is past the end of the track (x=3670016): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 3,
+    "name": "a_cat",
+    "fix": "finish (x=6103040) is past the end of the track (x=4792320): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/391.mrg",
+  "sha256": "f64fdb5c826483a980696baf6e613d55bcb57ad414cd589b69736ac9293a5f8c",
+  "repaired": "levels/repaired/gd_club_at_ua/391.mrg",
+  "repaired_sha256": "86cb931ebefe50da029db6175df286be7ea3cabbba60a67e17b084b72d087115",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 9,
+    "name": "...mбr_ъgyis_tudod.",
+    "fix": "finish (x=20455424) is past the end of the track (x=20430848): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/393.mrg",
+  "sha256": "6cdef0d5f0c08b2f94c53db4a3007fd444ba728c233101cf217baab1bd74ac61",
+  "repaired": "levels/repaired/gd_club_at_ua/393.mrg",
+  "repaired_sha256": "c39a1487411604266e61c508c276d5318a65abcc943c56c6747e05bcdf8c1bbd",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 2,
+    "name": "Talбld_ki",
+    "fix": "finish (x=12328960) is past the end of the track (x=11304960): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/41.mrg",
+  "sha256": "044e38a1cee27395202a9e2495fa8bd9bc4b9ae5fabdca7fac6289bca888d7bf",
+  "repaired": "levels/repaired/gd_club_at_ua/41.mrg",
+  "repaired_sha256": "bfe4e8b5f668efa54f13454d8250b5897759883bdf1c2181bc58343f44d26139",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 93,
+    "name": "9",
+    "fix": "finish (x=12328960) is past the end of the track (x=10928128): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 112,
+    "name": "akadem_gora",
+    "fix": "finish (x=12328960) is past the end of the track (x=11788288): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 67,
+    "name": "minskiy_sud",
+    "fix": "finish (x=12328960) is past the end of the track (x=11689984): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 87,
+    "name": "truk9",
+    "fix": "finish (x=12328960) is past the end of the track (x=10928128): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 104,
+    "name": "trek",
+    "fix": "finish (x=12328960) is past the end of the track (x=11780096): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 2,
+    "name": "extrime",
+    "fix": "finish (x=12328960) is past the end of the track (x=11804672): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 8,
+    "name": "Parcur4",
+    "fix": "finish (x=12328960) is past the end of the track (x=10575872): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 66,
+    "name": "Akvobel",
+    "fix": "finish (x=10297344) is past the end of the track (x=8339456): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/410.mrg",
+  "sha256": "7f6f12815017b9b5748cf49a7394b8ffcc0f3ba3fa40335f78b1ac8742065ae7",
+  "repaired": "levels/repaired/gd_club_at_ua/410.mrg",
+  "repaired_sha256": "d0788e48a3a10046d9e39b84b7722b63c559c2f13548e9f0629b1a8a5dcadfb1",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 19,
+    "name": "Short_track",
+    "fix": "finish (x=4071424) is past the end of the track (x=3948544): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/58.mrg",
+  "sha256": "ca6ac1702a1f1b8a49dc8e64692e67bc784e62120af3e40410982646b9968262",
+  "repaired": "levels/repaired/gd_club_at_ua/58.mrg",
+  "repaired_sha256": "fc00792375f93d18d17f3360aacade1c7d1b5e487ee318eea0839d0589fbcd09",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 76,
+    "name": "5X3",
+    "fix": "finish (x=5521408) is past the end of the track (x=-385024): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 174,
+    "name": "Downhill",
+    "fix": "finish (x=5226496) is past the end of the track (x=5095424): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 2,
+    "name": "Dead_route",
+    "fix": "finish (x=12328960) is past the end of the track (x=11665408): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 141,
+    "name": "9X!",
+    "fix": "finish (x=5226496) is past the end of the track (x=4489216): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 150,
+    "name": "Dido",
+    "fix": "finish (x=40902656) is past the end of the track (x=40828928): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 151,
+    "name": "Jump",
+    "fix": "finish (x=12328960) is past the end of the track (x=12206080): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 367,
+    "name": "Downhill",
+    "fix": "finish (x=5226496) is past the end of the track (x=5095424): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/60.mrg",
+  "sha256": "baf68f7df0f82b758c9650f389e978d4181c6dde0ef7972a4adfb1d3bcaaa759",
+  "repaired": "levels/repaired/gd_club_at_ua/60.mrg",
+  "repaired_sha256": "c972c6a048eca80e605af2871f3812fa4b68c4fd56d3f2a80c3110abf80b41e0",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 27,
+    "name": "150%",
+    "fix": "point count 100 in the header, 87 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/61.mrg",
+  "sha256": "dec3a4120799b724352557a65ca034c544f2153d1ace8bfbe0dd6eb7a4732fd8",
+  "repaired": "levels/repaired/gd_club_at_ua/61.mrg",
+  "repaired_sha256": "a6b3db1f19694b9cef6d1d7fe832c3122ccc884971eb0d33e13d3fef3cf9953c",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 7,
+    "name": "37%",
+    "fix": "finish (x=12328960) is past the end of the track (x=11558912): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 16,
+    "name": "76%",
+    "fix": "point count 4 in the header, 260 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/66-6.mrg",
+  "sha256": "1b82fcf5abb3b2899e2e000a907a785780f9b297245eb3c0dc90399322d99ae8",
+  "repaired": "levels/repaired/gd_club_at_ua/66-6.mrg",
+  "repaired_sha256": "8f2e653bed32c5c14d3a659b5b5d62995e8a5e3715c21c8902b55f1aa2723a04",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 4,
+    "name": "Puma",
+    "fix": "finish (x=16392192) is past the end of the track (x=15917056): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/83.mrg",
+  "sha256": "9008fc0668109d17aec38d51eb62dd46adda577c52fabc0c43f22ca37b1234e8",
+  "repaired": "levels/repaired/gd_club_at_ua/83.mrg",
+  "repaired_sha256": "b875f2339aa7fe2bbacefc3566272e3ade8569c29cac501a027f725d9d40e4a6",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 3,
+    "name": "Vnedoroje",
+    "fix": "finish (x=8265728) is past the end of the track (x=7970816): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/84.mrg",
+  "sha256": "c5389b2f04f5055f78d2a124fde8afe1322b257d350100855cbf2218eff14585",
+  "repaired": "levels/repaired/gd_club_at_ua/84.mrg",
+  "repaired_sha256": "dbc345acd5a9a5a14eac1b74c5fdaffc811816942f2b59b60db40217af1f5c68",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 5,
+    "name": "&50_cent&",
+    "fix": "finish (x=6103040) is past the end of the track (x=5677056): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/85.mrg",
+  "sha256": "13bbb641b956fd8a6cfb236762d7f96e3aedd86426a8325ce90bceb955220f19",
+  "repaired": "levels/repaired/gd_club_at_ua/85.mrg",
+  "repaired_sha256": "c1528910b00dbcb6fd7281030d2b52de290aa336a646f6989d1302435da448e8",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 4,
+    "name": "microsoft.com",
+    "fix": "finish (x=12328960) is past the end of the track (x=11837440): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/87.mrg",
+  "sha256": "87b20be552a5dbeb5e3e60367e057639844c15d6a1860747174746b43e7e74c1",
+  "repaired": "levels/repaired/gd_club_at_ua/87.mrg",
+  "repaired_sha256": "5ed28f221c8248b12e3a32869e2323832f4ae223167ac4eab66fabacb6a003c8",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 4,
+    "name": "MakingEas",
+    "fix": "finish (x=12328960) is past the end of the track (x=11804672): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 12,
+    "name": "Turbo-Dizel",
+    "fix": "finish (x=12328960) is past the end of the track (x=11837440): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/89.mrg",
+  "sha256": "4c33219eb61154dd78811c730e5d1ec98d12fa8957ae4aa0970ce7edc1794030",
+  "repaired": "levels/repaired/gd_club_at_ua/89.mrg",
+  "repaired_sha256": "20ba8042155a1a51d00a733c18731abd0a228ff70552c7e5dc10cfccb3e153e5",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 16,
+    "name": "Deeeeeeeep!",
+    "fix": "finish (x=10297344) is past the end of the track (x=8577024): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/95.mrg",
+  "sha256": "1f26a065d0ae0c6784fd9c750d4ddeff79ecba88b5602e9012b935b4cda881e2",
+  "repaired": "levels/repaired/gd_club_at_ua/95.mrg",
+  "repaired_sha256": "ed1352bd4a3d2297badd169e4d27d8f4ca5b465eadff019a1faab909826fcd20",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 18,
+    "name": "KyJIEP",
+    "fix": "finish (x=16392192) is past the end of the track (x=15605760): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 27,
+    "name": "Game:",
+    "fix": "finish (x=24518656) is past the end of the track (x=24518656): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 37,
+    "name": "otdih",
+    "fix": "finish (x=12328960) is past the end of the track (x=12009472): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 42,
+    "name": "III,a_prikol",
+    "fix": "finish (x=28647424) is past the end of the track (x=14483456): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 43,
+    "name": "Degavu_=]",
+    "fix": "finish (x=14491648) is past the end of the track (x=14483456): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 45,
+    "name": "che_ponravilos?_otdih",
+    "fix": "finish (x=10297344) is past the end of the track (x=9273344): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 49,
+    "name": "gizn_ota,_ota_ota_na",
+    "fix": "finish (x=20455424) is past the end of the track (x=19963904): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 2,
+    "name": "IIIinomontag",
+    "fix": "finish (x=24518656) is past the end of the track (x=24518656): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/98.mrg",
+  "sha256": "2ed55030f52b0a90c3ca3d3215561188428f4cd729ccf5c851645ad261a7991d",
+  "repaired": "levels/repaired/gd_club_at_ua/98.mrg",
+  "repaired_sha256": "099ef78e20f1e4b5005fbec61c7b75fc952c62daed3371b834f5dd109257551e",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 9,
+    "name": "Original_By_lildenny",
+    "fix": "finish (x=4931584) is past the end of the track (x=4358144): moved to the last point"
+   },
+   {
+    "league": 1,
+    "track": 10,
+    "name": "Savvy_By_Lildenny",
+    "fix": "finish (x=3653632) is past the end of the track (x=2711552): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/gd_club_at_ua/mrg/99.mrg",
+  "sha256": "9802d6fd70ec5cfedfc50e8c5bdd9ba27d2307e664a6baa5a54430a0ab11db50",
+  "repaired": "levels/repaired/gd_club_at_ua/99.mrg",
+  "repaired_sha256": "9720f31e8ddbfed6dc2b651cac0667c8baec040bb8a5a9de83eddc745906bbef",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 9,
+    "name": "Wheelie!",
+    "fix": "point count 28 in the header, 284 points in the data"
+   }
+  ]
  }
 ]

@@ -5,11 +5,12 @@ forum transcripts listed in [README.md](README.md) are only the first eight foru
 
 | Collection | Size | Path |
 |---|---|---|
-| Track packs (`.mrg`) | 1,289 unique playable packs, 93,103 tracks (482 of them repaired copies) | [levels/](levels/), [levels/repaired/](levels/repaired/) |
+| Track packs (`.mrg`) | 1,557 unique playable packs, 110,710 tracks (560 of them repaired copies) | [levels/](levels/), [levels/repaired/](levels/repaired/) |
+| Cover art | 221 mod covers from gd-club.at.ua, linked to the packs they cover | [levels/covers/](levels/covers/) |
 | Skins | 399 from gdmod.ru, 163 from dinedi.ru | `levels/gdmod_ru/skins/`, `levels/dinedi_ru/skins/` |
 | Mod inventory | 409 JAR builds from 265 dinedi.ru downloads | `levels/dinedi_ru/mods.json` |
 | Forum and chat posts | 11,748 posts in 595 files, 19 sources | [forums/](forums/) |
-| Level editors and source | 2 GD Track Editor builds (Windows), decompiled game source | `forums/motofan/attachments/` |
+| Level editors and source | 3 GD Track Editor builds (Windows), Gravity Edit (on-phone), Mrg Collector, decompiled game source | `forums/motofan/attachments/`, `levels/gd_club_at_ua/files/` |
 | Modding docs | gdtr.net handbook, 117 WikiGD articles | `levels/gdtr_net/handbook/`, `levels/gdmod_ru/wiki/` |
 | Translation aids | Russian→English phrase table and glossary, C99 `ru2en` | [translations/](translations/), [tools/](tools/) |
 
@@ -25,17 +26,21 @@ game's own level-loader rules. The script also deduplicates the packs by SHA-256
 | gdmod.ru catalog | 1,045 | 1,012 | 1,043 | 62,457 | `levels/gdmod_ru/` |
 | motofan forum attachments | 330 | 314 | 110 | 24,903 | `forums/motofan/extracted_mrg/` |
 | dinedi.ru catalog + gamestyle "1966" | 219 | 211 | 219 | 20,174 | `levels/dinedi_ru/` |
-| **All sources, deduplicated** | 2,590 | | 1,290 (1,244 valid) | 84,114 | |
-| **Playable, with repaired copies** | | | 1,289 | 93,103 | `levels/repaired/` |
+| gd-club.at.ua catalog | 268 | 262 | 268 | 16,542 | `levels/gd_club_at_ua/` |
+| **All sources, deduplicated** | 2,858 | | 1,558 (1,506 valid) | 100,656 | |
+| **Playable, with repaired copies** | | | 1,557 | 110,710 | `levels/repaired/` |
 
 - **gdtr.net and gdmod.ru overlap heavily.** 939 packs appear in both.
 - **dinedi_ru holds only packs that weren't already archived.** Its `catalog.json` lists the original
   download page, author, date and hash for each pack.
-- **gd-club.at.ua is in progress.** Its member-only catalog is being downloaded by
-  `scripts/archive_gd_club.mjs` into `levels/gd_club_at_ua/` (190 files so far). Not yet
-  verified or committed.
-- **482 packs have repaired copies.** The most common fault is a finish flag past the end of the track: the
-  rider rides off the end and falls forever, so the track can't be finished. That affects 1,198 tracks. Others have wrong point counts or empty
+- **gd_club_at_ua also holds only what's new.** Its 378 downloads held 512 packs. 244 were already archived or
+  repeats, and 30 more were new files made only of tracks already archived. The remaining 268 packs hold 9,107
+  tracks found nowhere else (compared by track geometry, not just by file). See
+  [levels/gd_club_at_ua/README.md](levels/gd_club_at_ua/README.md) and `scripts/catalog_gd_club.py`.
+- **Distinct tracks are fewer than the totals suggest.** Mods copy each other's tracks: before gd-club, the
+  archive's 1,291 packs held about 56,000 distinct track geometries.
+- **560 packs have repaired copies.** The most common fault is a finish flag past the end of the track: the
+  rider rides off the end and falls forever, so the track can't be finished. That affects 1,325 tracks. Others have wrong point counts or empty
   leagues, or their directories were damaged by an editor. The originals are kept as found. See
   [levels/repaired/README.md](levels/repaired/README.md) and `scripts/repair_mrg_corpus.mjs`.
 - **The "5,203-track" Meds pack** (`106_meds.jar`, motofan attachments 185921 and 223564, dinedi.ru download
@@ -43,7 +48,8 @@ game's own level-loader rules. The script also deduplicates the packs by SHA-256
 
 ## Level editors and game source
 
-All of these are forum attachments in `forums/motofan/attachments/`, kept as the original archives.
+The first four are forum attachments in `forums/motofan/attachments/`; the rest are gd-club.at.ua downloads in
+`levels/gd_club_at_ua/files/`. All are kept as the original files.
 
 | File | What it is |
 |---|---|
@@ -51,10 +57,14 @@ All of these are forum attachments in `forums/motofan/attachments/`, kept as the
 | `220935_1_gdtrackeditor.rar` | GD Track Editor, a later Windows build (`gdtrackeditor.exe`, 313 KB), with CHM help and UI language files for English, Russian, Czech, French, German and Italian |
 | `193121_PeDaKTOP.rar` | The same later build ("PeDaKTOP" is "Редактор", editor, typed in Latin letters), with its working `.mrg` files |
 | `55325_GDTR_source.rar` | Decompiled Java source of the original game: `Micro.java` and the obfuscated classes `a`–`n` |
+| `48_48_gdtrackeditor.rar` | GDTrackEditor v2.4 SE ("second edition"), a later Windows build |
+| `13_13_gravity_edit.jar`, `13_Gravity_Edit.jar` | *Gravity Edit*, the on-phone J2ME track editor by `peter` (two uploads) |
+| `29_29_mrgcollector1.0.exe` | Mrg Collector 1.0, a Windows tool that assembles a `.mrg` pack from easy, medium and hard track sets |
+| `328_328_gd_mod_construc.zip` | "Скрипт конструктора": the PHP source of a 2007–2008 online mod builder, with its library of skins and prebuilt class variants |
+| `329_329_MobileFonts.rar` | Bitmap Font Editor, for the phone fonts in mods |
 
 The [README](README.md) credits the desktop editor (v2.0–2.3) to `andruxin`, `BlackFan` and `X-ZeY`.
-There were also on-phone editors, *Gravity Remix* and *Gravity Edit* by `peter`, but they are not in
-the archive. Forum threads about editors include `forums/4pda/372958.md` ("Gravity Defied Editor")
+Of `peter`'s on-phone editors, *Gravity Edit* is archived (from gd-club); *Gravity Remix* is not. Forum threads about editors include `forums/4pda/372958.md` ("Gravity Defied Editor")
 and `forums/dinedi/dn320.md` ("Вопросы по созданию модов").
 
 ## Skins and mods
@@ -71,7 +81,16 @@ and `forums/dinedi/dn320.md` ("Вопросы по созданию модов")
   - About 160 JARs change code. Most change 1–2 classes, which is usually edited text.
   - About 30 change 5 or more, e.g. GDTR_Max, FAST DEATH, God + Super Speed, Half-Life and
     Reprise. They are listed in [levels/dinedi_ru/about.md](levels/dinedi_ru/about.md).
-- **Original JARs are not committed.** Only the tracks, the skins and the inventory are.
+- **Original JARs are not committed.** Only the tracks, the skins and the inventory are. The gd-club mod
+  JARs were committed once (`af336b9`) and then taken out of the tree; their skins and code changes have
+  not been extracted yet.
+
+## Cover art
+
+[levels/covers/](levels/covers/) holds 221 pictures that gd-club mods were published with: title screens,
+splash art and promo cards. `covers.json` links each one to every archive copy of the packs in its mod,
+including packs first archived from gdtr.net, gdmod.ru, dinedi.ru and motofan (61 covers). Those catalogs
+have a `covers` field pointing at them.
 
 ## Forums and chat
 

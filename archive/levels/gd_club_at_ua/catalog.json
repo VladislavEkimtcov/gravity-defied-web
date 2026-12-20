@@ -1,0 +1,5372 @@
+[
+ {
+  "file": "mrg/18.mrg",
+  "sha256": "cd4569671cacbe328dbe944bbcd3ccf97905f6977c892cfffee5345a33377671",
+  "size": 4184,
+  "source": "gd-club.at.ua",
+  "title": "Gravity_Defied 6",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   6,
+   6
+  ],
+  "new_tracks": 17,
+  "page": "https://gd-club.at.ua/load/2-1-0-18",
+  "found_in": [
+   "files/18_18_Gravity_Defied6.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/19.mrg",
+  "sha256": "20f7e9ade2ff17b258adbb180e0d6efe1af0da871200e91c0180024c899cfb2d",
+  "size": 5558,
+  "source": "gd-club.at.ua",
+  "title": "Happy Jump",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 21,
+  "page": "https://gd-club.at.ua/load/2-1-0-19",
+  "found_in": [
+   "files/19_19_HappyJamp.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/24.mrg",
+  "sha256": "2e1218e8694095eade26cdd6bba59d8097e14c328b74e73b7e283926821f2bb3",
+  "size": 25659,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied - Mod2 by Narket",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   5,
+   5,
+   130
+  ],
+  "new_tracks": 140,
+  "page": "https://gd-club.at.ua/load/2-1-0-24",
+  "found_in": [
+   "files/24_24_GravityDefiedMo.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/27.mrg",
+  "sha256": "7f35a53924e316fb85a67eb4edac6936abbe62c01ba3417d32c3f2c500f87739",
+  "size": 2484,
+  "source": "gd-club.at.ua",
+  "title": "GD 15' BY ANTIGER",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   2,
+   2,
+   2
+  ],
+  "new_tracks": 6,
+  "page": "https://gd-club.at.ua/load/2-1-0-27",
+  "found_in": [
+   "files/27_27_15.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/28.mrg",
+  "sha256": "de6e45546b937636f6ddff62eee160d0dd073ef8c6e217afcc56edda5e51fd34",
+  "size": 5643,
+  "source": "gd-club.at.ua",
+  "title": "GRAVITY NEFTEYGANSK2 by ZioN 2",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 29,
+  "page": "https://gd-club.at.ua/load/2-1-0-28",
+  "found_in": [
+   "files/28_28_6l8.rar!GRAVA NEFTEYGANSK2 CLEAN.jar!levels.mrg",
+   "files/28_28_6l8.rar!GRAVA NEFTEYGANSK2 DIRTY.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/41.mrg",
+  "sha256": "044e38a1cee27395202a9e2495fa8bd9bc4b9ae5fabdca7fac6289bca888d7bf",
+  "size": 66883,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Белорусские Дороги",
+  "author": "PIKE",
+  "levels": null,
+  "tracks": [
+   120,
+   120,
+   120
+  ],
+  "new_tracks": 267,
+  "page": "https://gd-club.at.ua/load/2-1-0-41",
+  "found_in": [
+   "files/41_41_13_GD_Belorussk.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/49.mrg",
+  "sha256": "784bb192e7f5550692137cc29f264dad73e343b2397ddb9154d29e0b6e8b0ced",
+  "size": 7609,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Покорение Бендерштата",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-49",
+  "found_in": [
+   "files/49_49_GravityDefied.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/50.mrg",
+  "sha256": "a82b71d966afef15e03ffb71d220eb3408c5a3e15891bc777e3f5dfaedcaecf0",
+  "size": 7723,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Без Цензуры",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-50",
+  "found_in": [
+   "files/50_50_GDBZ.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/56.mrg",
+  "sha256": "44406196dfa468ef7101514cd3d6bc5ab6f49d974c9b1d714d64aef7ce5fc7af",
+  "size": 25133,
+  "source": "gd-club.at.ua",
+  "title": "GD Dingo Edition (4 мода)",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   10,
+   102
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-56",
+  "found_in": [
+   "files/56_56_DingoEditionmod.rar!2_gdde2.0.jar!levels.mrg.old"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/57.mrg",
+  "sha256": "fbc1b38b2bfc4ba4d088b27fdfd164557905829576b75a0efa11b68a640280b6",
+  "size": 21077,
+  "source": "gd-club.at.ua",
+  "title": "GD by ZIP (3 мода)",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   25,
+   25,
+   50
+  ],
+  "new_tracks": 16,
+  "page": "https://gd-club.at.ua/load/2-1-0-57",
+  "found_in": [
+   "files/57_57_zipmods.rar!GRAVA_MX5_v548.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/57.png"
+ },
+ {
+  "file": "mrg/58.mrg",
+  "sha256": "ca6ac1702a1f1b8a49dc8e64692e67bc784e62120af3e40410982646b9968262",
+  "size": 220041,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Hard",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   322,
+   296,
+   484
+  ],
+  "new_tracks": 54,
+  "page": "https://gd-club.at.ua/load/2-1-0-58",
+  "found_in": [
+   "files/58_58_gravitydef_3vua.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/60.mrg",
+  "sha256": "baf68f7df0f82b758c9650f389e978d4181c6dde0ef7972a4adfb1d3bcaaa759",
+  "size": 10104,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Rom@",
+  "author": "Rom@",
+  "levels": "22/21/27",
+  "tracks": [
+   22,
+   21,
+   27
+  ],
+  "new_tracks": 68,
+  "page": "https://gd-club.at.ua/load/2-1-0-60",
+  "found_in": [
+   "files/60_60_gravity_defied_.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/61.mrg",
+  "sha256": "dec3a4120799b724352557a65ca034c544f2153d1ace8bfbe0dd6eb7a4732fd8",
+  "size": 17957,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 100%",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   30,
+   30,
+   40
+  ],
+  "new_tracks": 73,
+  "page": "https://gd-club.at.ua/load/2-1-0-61",
+  "found_in": [
+   "files/61_61_gravity_defied_.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/62.mrg",
+  "sha256": "0488f4ec162c1538ebb8e00046031a4259cd4eb2e668ea0190678e92a7bff40e",
+  "size": 34033,
+  "source": "gd-club.at.ua",
+  "title": "GD 66+6 Remake",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   33,
+   33,
+   6
+  ],
+  "new_tracks": 4,
+  "page": "https://gd-club.at.ua/load/2-1-0-62",
+  "found_in": [
+   "files/62_62_16_GD666byANTIG.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/63.mrg",
+  "sha256": "30e286cc42860ed469becbf376e7f4a1366997a0ea4db9a3c552a1cf2b2f372b",
+  "size": 18654,
+  "source": "gd-club.at.ua",
+  "title": "Graviti defied by DEAD",
+  "author": "DEAD",
+  "levels": "36/33/31",
+  "tracks": [
+   36,
+   33,
+   31
+  ],
+  "new_tracks": 99,
+  "page": "https://gd-club.at.ua/load/2-1-0-63",
+  "found_in": [
+   "files/63_63_JAVka.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/66-2.mrg",
+  "sha256": "b407d8e95b0bd26871844e902250c62be69d0d792e128d7f51f2d03d2a72b0c4",
+  "size": 4469,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Inistal (6 модов)",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   8,
+   6
+  ],
+  "new_tracks": 23,
+  "page": "https://gd-club.at.ua/load/2-1-0-66",
+  "found_in": [
+   "files/66_66_GD_INISTAL.zip!gd__inistal-gadyka_.jar!levels.mrg",
+   "files/135_135_gdinistal.rar!GD-Inistal_Gadyka.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/66-3.mrg",
+  "sha256": "b77da66d5a8471bf03924fe0be1fe0ab15ddb50dd4bb11685691282f8a0367e8",
+  "size": 2467,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Inistal (6 модов)",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   9,
+   5,
+   5
+  ],
+  "new_tracks": 19,
+  "page": "https://gd-club.at.ua/load/2-1-0-66",
+  "found_in": [
+   "files/66_66_GD_INISTAL.zip!gd_inistal.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/66-4.mrg",
+  "sha256": "b3fda2fcae84593eacf4d330aad4aa837dfb048c2b6cc074459947dd1b39f269",
+  "size": 2788,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Inistal (6 модов)",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   5,
+   5
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-66",
+  "found_in": [
+   "files/66_66_GD_INISTAL.zip!gd_inistal___dll-ini_v6.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/66-5.mrg",
+  "sha256": "b3936cd51b9a63b589f861bada9f406052ae6dbeebfc82e1a914bbd41eb98bda",
+  "size": 2224,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Inistal (6 модов)",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   5,
+   5
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-66",
+  "found_in": [
+   "files/66_66_GD_INISTAL.zip!gd_inistal_fo_blizzard.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/66-6.mrg",
+  "sha256": "1b82fcf5abb3b2899e2e000a907a785780f9b297245eb3c0dc90399322d99ae8",
+  "size": 2181,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Inistal (6 модов)",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   5,
+   5
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-66",
+  "found_in": [
+   "files/66_66_GD_INISTAL.zip!gd_inistal_fo_blizzard.jar!levels.mrg.old"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/66-7.mrg",
+  "sha256": "b56d97fb032a70ce2e33346f414622dadebdcfd1d9f206a8c436e49bdad0bae6",
+  "size": 2401,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Inistal (6 модов)",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   5,
+   5
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-66",
+  "found_in": [
+   "files/66_66_GD_INISTAL.zip!gd_inistal_v5.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/66.mrg",
+  "sha256": "0f4c40888d25162107698f47f828ef2bebcec1d67e165933002e158a93ee1fd0",
+  "size": 4194,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Inistal (6 модов)",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   9,
+   5
+  ],
+  "new_tracks": 17,
+  "page": "https://gd-club.at.ua/load/2-1-0-66",
+  "found_in": [
+   "files/66_66_GD_INISTAL.zip!gd_inistalv3.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/70.mrg",
+  "sha256": "76371be0f67ec9b8fccf2cff6cf2eeece6f24d6f78e75cca074e9b1df44a3418",
+  "size": 8242,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied BeaR BloodMod",
+  "author": "BeaR",
+  "levels": "15/15/13",
+  "tracks": [
+   15,
+   15,
+   13
+  ],
+  "new_tracks": 43,
+  "page": "https://gd-club.at.ua/load/2-1-0-70",
+  "found_in": [
+   "files/70_70_GravityDefiedru.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/71.mrg",
+  "sha256": "2825282eefb361f7e490b2afe9618ac2a6fe1044acd65f1652415de1a6179787",
+  "size": 8441,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied BloodMod 2.1",
+  "author": "BeaR",
+  "levels": "15/14/14",
+  "tracks": [
+   15,
+   14,
+   14
+  ],
+  "new_tracks": 38,
+  "page": "https://gd-club.at.ua/load/2-1-0-71",
+  "found_in": [
+   "files/71_71_GravityDefiedru.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/72.mrg",
+  "sha256": "e53abb6809816c58434328c05dca49e704c092e8d06f34160f26ed8e7ffc6881",
+  "size": 10059,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by ILYA",
+  "author": "ilyabraude",
+  "levels": "11/11/22",
+  "tracks": [
+   11,
+   11,
+   22
+  ],
+  "new_tracks": 36,
+  "page": "https://gd-club.at.ua/load/2-1-0-72",
+  "found_in": [
+   "files/72_72_1514_222.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/76-2.mrg",
+  "sha256": "72831f15aabfccfefd865784f94cf66ddee6885bd7a52a2b24f58ccba3686c40",
+  "size": 11067,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied New Year 2009 (2 части)",
+  "author": "CARNEW",
+  "levels": "30/23/10 и 29/23/11",
+  "tracks": [
+   30,
+   23,
+   10
+  ],
+  "new_tracks": 34,
+  "page": "https://gd-club.at.ua/load/2-1-0-76",
+  "found_in": [
+   "files/76_76_GDNEWYEAR.rar!GravityDefied New Year 1.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/76.mrg",
+  "sha256": "d0bca732ecff651f081c7819e7323353a81aff0d59035015e75f2a72475baeb5",
+  "size": 11129,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied New Year 2009 (2 части)",
+  "author": "CARNEW",
+  "levels": "30/23/10 и 29/23/11",
+  "tracks": [
+   29,
+   23,
+   11
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-76",
+  "found_in": [
+   "files/76_76_GDNEWYEAR.rar!GD New Year 2009 ver2.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/79.mrg",
+  "sha256": "d5f951becff06073dd2807c1105edb87520361ded95e9429e37b12a0dd883a34",
+  "size": 7942,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 40%",
+  "author": "Unlea$hed",
+  "levels": "17/6/19",
+  "tracks": [
+   17,
+   6,
+   19
+  ],
+  "new_tracks": 40,
+  "page": "https://gd-club.at.ua/load/2-1-0-79",
+  "found_in": [
+   "files/79_79_Gravity-40.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/80.mrg",
+  "sha256": "a181d671903074acaa92213b7c4847f664094033f936162b460504cefa67e46a",
+  "size": 17907,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied HUMMER",
+  "author": "неизвестно",
+  "levels": "40/15/10",
+  "tracks": [
+   40,
+   15,
+   10
+  ],
+  "new_tracks": 50,
+  "page": "https://gd-club.at.ua/load/2-1-0-80",
+  "found_in": [
+   "files/80_80_GravityHUMMERv..jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/81.mrg",
+  "sha256": "449175699a4d4b03da285e4f10b484e9fc82c7360258b10f95b0b993b3f11e28",
+  "size": 6703,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Lexus",
+  "author": "lexus",
+  "levels": "7/7/8",
+  "tracks": [
+   7,
+   7,
+   8
+  ],
+  "new_tracks": 22,
+  "page": "https://gd-club.at.ua/load/2-1-0-81",
+  "found_in": [
+   "files/81_81_Gravity-lexus.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/83.mrg",
+  "sha256": "9008fc0668109d17aec38d51eb62dd46adda577c52fabc0c43f22ca37b1234e8",
+  "size": 4034,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Fun",
+  "author": "Prizrak",
+  "levels": "10/9/10",
+  "tracks": [
+   10,
+   9,
+   10
+  ],
+  "new_tracks": 29,
+  "page": "https://gd-club.at.ua/load/2-1-0-83",
+  "found_in": [
+   "files/83_83_gravitacija_f.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/84.mrg",
+  "sha256": "c5389b2f04f5055f78d2a124fde8afe1322b257d350100855cbf2218eff14585",
+  "size": 4611,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Monster",
+  "author": "MAX",
+  "levels": "8/10/11",
+  "tracks": [
+   8,
+   10,
+   11
+  ],
+  "new_tracks": 29,
+  "page": "https://gd-club.at.ua/load/2-1-0-84",
+  "found_in": [
+   "files/84_84_Gravitydefied-m.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/85.mrg",
+  "sha256": "13bbb641b956fd8a6cfb236762d7f96e3aedd86426a8325ce90bceb955220f19",
+  "size": 6298,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied INET",
+  "author": "Неизвестно",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-85",
+  "found_in": [
+   "files/85_85_gravity_defied_.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/86.mrg",
+  "sha256": "04d2a08861f20750abf9bd8640dbe6f54cea292636a51b398051e4af95b563f0",
+  "size": 5885,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Free Extrime",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   10,
+   10,
+   7
+  ],
+  "new_tracks": 26,
+  "page": "https://gd-club.at.ua/load/2-1-0-86",
+  "found_in": [
+   "files/86_86_GDFreeextrime.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/87.mrg",
+  "sha256": "87b20be552a5dbeb5e3e60367e057639844c15d6a1860747174746b43e7e74c1",
+  "size": 8168,
+  "source": "gd-club.at.ua",
+  "title": "Gravity StimuL1 by TD",
+  "author": "TD",
+  "levels": "14/15/12",
+  "tracks": [
+   15,
+   15,
+   12
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-87",
+  "found_in": [
+   "files/87_87_Gravity_StimuL1.jar!evels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/88.mrg",
+  "sha256": "6a50d13ce0548a2d2bb6801081969dfed5d7ccd303af2ce67a801840ae180eb0",
+  "size": 4020,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Ultimate Challenge",
+  "author": "Sergey Sverdlov",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-88",
+  "found_in": [
+   "files/88_88_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/89.mrg",
+  "sha256": "4c33219eb61154dd78811c730e5d1ec98d12fa8957ae4aa0970ce7edc1794030",
+  "size": 9203,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied MOD by Spmart",
+  "author": "Spmart",
+  "levels": "21/11/10",
+  "tracks": [
+   21,
+   11,
+   10
+  ],
+  "new_tracks": 38,
+  "page": "https://gd-club.at.ua/load/2-1-0-89",
+  "found_in": [
+   "files/89_89_GravityesyMODby.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/95.mrg",
+  "sha256": "1f26a065d0ae0c6784fd9c750d4ddeff79ecba88b5602e9012b935b4cda881e2",
+  "size": 16848,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by apakalipsis",
+  "author": "apakalipsis",
+  "levels": "54/9/2",
+  "tracks": [
+   54,
+   9,
+   2
+  ],
+  "new_tracks": 56,
+  "page": "https://gd-club.at.ua/load/2-1-0-95",
+  "found_in": [
+   "files/95_95__p_k_JIp_i_.jar!levels.mrg.old",
+   "files/95_95__p_k_JIp_i_.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/97.mrg",
+  "sha256": "b124bd582c8dedceade3f6ab4029d4186fbcc9cdcee7f9323e493135689db833",
+  "size": 7902,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Moto",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   12,
+   13,
+   16
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-97",
+  "found_in": [
+   "files/97_97_GravityDefiedMo.jar!levels.mrg.old"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/98.mrg",
+  "sha256": "2ed55030f52b0a90c3ca3d3215561188428f4cd729ccf5c851645ad261a7991d",
+  "size": 5304,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Real Time",
+  "author": "Lildennys",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 13,
+  "page": "https://gd-club.at.ua/load/2-1-0-98",
+  "found_in": [
+   "files/98_98_GravityDefied_R.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/99-2.mrg",
+  "sha256": "26b8ece5b330e3dfb03f423042bf11ef6951e3d543a775f0822f9ff5c5c631da",
+  "size": 9425,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied K",
+  "author": "Mato",
+  "levels": "10/12/12, 6/32/2, 10/30/1, 1/38/2, 1/50/2, 1/70/1.",
+  "tracks": [
+   6,
+   32,
+   2
+  ],
+  "new_tracks": 40,
+  "page": "https://gd-club.at.ua/load/2-1-0-99",
+  "found_in": [
+   "files/99_99_gravitydefiedby.zip!Gravity Defied K2.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/99-3.mrg",
+  "sha256": "69481fc2c926fb5357a129314c909d4c274a029838d65c072f4e4413c30454eb",
+  "size": 9139,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied K",
+  "author": "Mato",
+  "levels": "10/12/12, 6/32/2, 10/30/1, 1/38/2, 1/50/2, 1/70/1.",
+  "tracks": [
+   10,
+   30,
+   1
+  ],
+  "new_tracks": 41,
+  "page": "https://gd-club.at.ua/load/2-1-0-99",
+  "found_in": [
+   "files/99_99_gravitydefiedby.zip!Gravity Defied K3(Kamchatka).jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/99-4.mrg",
+  "sha256": "4445c06ef7ba9bdd7e908cebdc3cbd7c1a0bf9e7f3a6ebb37f2424ee246ceadc",
+  "size": 9846,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied K",
+  "author": "Mato",
+  "levels": "10/12/12, 6/32/2, 10/30/1, 1/38/2, 1/50/2, 1/70/1.",
+  "tracks": [
+   1,
+   38,
+   2
+  ],
+  "new_tracks": 41,
+  "page": "https://gd-club.at.ua/load/2-1-0-99",
+  "found_in": [
+   "files/99_99_gravitydefiedby.zip!Gravity Defied K4-ADRENALIN.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/99-5.mrg",
+  "sha256": "ff957c5b4c62cbad37270989eb902a99f655bdc4d395e4599dd7532695e0f209",
+  "size": 21865,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied K",
+  "author": "Mato",
+  "levels": "10/12/12, 6/32/2, 10/30/1, 1/38/2, 1/50/2, 1/70/1.",
+  "tracks": [
+   1,
+   50,
+   2
+  ],
+  "new_tracks": 46,
+  "page": "https://gd-club.at.ua/load/2-1-0-99",
+  "found_in": [
+   "files/99_99_gravitydefiedby.zip!Gravity Defied K5 Hell Rider.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/99-6.mrg",
+  "sha256": "8c42ec5d59de451cf6661c4b930fc596c68c6527e8bc142964d239094d8d0f19",
+  "size": 21632,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied K",
+  "author": "Mato",
+  "levels": "10/12/12, 6/32/2, 10/30/1, 1/38/2, 1/50/2, 1/70/1.",
+  "tracks": [
+   1,
+   70,
+   1
+  ],
+  "new_tracks": 72,
+  "page": "https://gd-club.at.ua/load/2-1-0-99",
+  "found_in": [
+   "files/99_99_gravitydefiedby.zip!Gravity Defied K7-Arctic2.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/99.mrg",
+  "sha256": "9802d6fd70ec5cfedfc50e8c5bdd9ba27d2307e664a6baa5a54430a0ab11db50",
+  "size": 7045,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied K",
+  "author": "Mato",
+  "levels": "10/12/12, 6/32/2, 10/30/1, 1/38/2, 1/50/2, 1/70/1.",
+  "tracks": [
+   10,
+   12,
+   12
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-99",
+  "found_in": [
+   "files/99_99_gravitydefiedby.zip!Gravity Defied K1.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/101.mrg",
+  "sha256": "575b86ef50a3b0e5a992f27263d119d04f707ad384a467ed1cd1af4c7f023bed",
+  "size": 3495,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied S.T.A.L.K.E.R. CLEAR SKY",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   13,
+   8,
+   7
+  ],
+  "new_tracks": 28,
+  "page": "https://gd-club.at.ua/load/2-1-0-101",
+  "found_in": [
+   "files/101_101_GravityDefiedST.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/102.mrg",
+  "sha256": "6b7f6f50c191e464aabaa04efb4aed105248902d861c8437057bccbb84ee6d8b",
+  "size": 3175,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Vydlacka Verze 2008",
+  "author": "DawerkeR",
+  "levels": "7/7/7",
+  "tracks": [
+   7,
+   7,
+   7
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-102",
+  "found_in": [
+   "files/102_102_GravityDefiedVy.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/103.mrg",
+  "sha256": "0680e874a2079bc3583588b83843f106b61fbbccc542e4bf6780e67584212d78",
+  "size": 5787,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied MP by MightyPaji",
+  "author": "MightyPaji",
+  "levels": "9/9/10",
+  "tracks": [
+   9,
+   9,
+   10
+  ],
+  "new_tracks": 26,
+  "page": "https://gd-club.at.ua/load/2-1-0-103",
+  "found_in": [
+   "files/103_103_GravityDefiedMP.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/105.mrg",
+  "sha256": "eb117ce437673e59572fdd812493b2f0bc4ec3cc4caddc28aceda4946ef0279d",
+  "size": 6454,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Deluxe 7",
+  "author": "switt",
+  "levels": "12/9/11",
+  "tracks": [
+   12,
+   9,
+   11
+  ],
+  "new_tracks": 5,
+  "page": "https://gd-club.at.ua/load/2-1-0-105",
+  "found_in": [
+   "files/105_105_GravityDefiedby.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/106.mrg",
+  "sha256": "e4664a0ffd4671dadbd572e906f282cfd384113fd83ba9dfe2277706633244f4",
+  "size": 5285,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Gothic 3",
+  "author": "Sh4d0ws",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   11
+  ],
+  "new_tracks": 2,
+  "page": "https://gd-club.at.ua/load/2-1-0-106",
+  "found_in": [
+   "files/106_106_GravityDefiedby.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/107.mrg",
+  "sha256": "05a65e9fa9a0412e22d517697e4544f7b4dbdd961885ee1d068a9b55205b761d",
+  "size": 19476,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Chochi",
+  "author": "Chochi",
+  "levels": "25/24/26",
+  "tracks": [
+   25,
+   24,
+   26
+  ],
+  "new_tracks": 43,
+  "page": "https://gd-club.at.ua/load/2-1-0-107",
+  "found_in": [
+   "files/107_107_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/108.mrg",
+  "sha256": "453151258d02d94789ba7a1cca46dc501231dd3e2962dcdad2ca358a4527eec4",
+  "size": 4885,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by M4touch final",
+  "author": "M4touch",
+  "levels": "14/7/5",
+  "tracks": [
+   14,
+   7,
+   5
+  ],
+  "new_tracks": 9,
+  "page": "https://gd-club.at.ua/load/2-1-0-108",
+  "found_in": [
+   "files/108_108_GravityDefiedby.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/110.mrg",
+  "sha256": "357fe14db590410b3e7a6ce1e7766491d719aa66d58310c8bb38b44f601280bf",
+  "size": 6163,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied By KLOREL",
+  "author": "KLORELsoft",
+  "levels": "43/11/7",
+  "tracks": [
+   43,
+   11,
+   7
+  ],
+  "new_tracks": 61,
+  "page": "https://gd-club.at.ua/load/2-1-0-110",
+  "found_in": [
+   "files/110_110_GravityDefiedBy.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/111-2.mrg",
+  "sha256": "0da6600bc31cb3dd8fbe65a2b17cb0ce8f67291b9a07d33108bc03b2db838999",
+  "size": 5493,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Gogan",
+  "author": "Gogan",
+  "levels": "15/20/40, 10/15/20, 5/5/20, 7/6/7, 10/10/10, 10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-111",
+  "found_in": [
+   "files/111_111_GravityDefiedby.zip!Standart_PRO.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/111-3.mrg",
+  "sha256": "1100be36f91e0550199272891bdfbd2a320e67fc4c078dc629b088905aff3c83",
+  "size": 18116,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Gogan",
+  "author": "Gogan",
+  "levels": "15/20/40, 10/15/20, 5/5/20, 7/6/7, 10/10/10, 10/10/10",
+  "tracks": [
+   15,
+   20,
+   40
+  ],
+  "new_tracks": 23,
+  "page": "https://gd-club.at.ua/load/2-1-0-111",
+  "found_in": [
+   "files/111_111_GravityDefiedby.zip!75_Challenge.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/111-4.mrg",
+  "sha256": "dc1d8c7eb38b748c3dbdfdc182bd981bddad64972e84dc687074cc303242e250",
+  "size": 8101,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Gogan",
+  "author": "Gogan",
+  "levels": "15/20/40, 10/15/20, 5/5/20, 7/6/7, 10/10/10, 10/10/10",
+  "tracks": [
+   10,
+   15,
+   20
+  ],
+  "new_tracks": 14,
+  "page": "https://gd-club.at.ua/load/2-1-0-111",
+  "found_in": [
+   "files/111_111_GravityDefiedby.zip!GD_2008.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/111-5.mrg",
+  "sha256": "a42867fcb865d821f5eca737f738bfe4784558734f77153e04d9ce735e5bd6c7",
+  "size": 4369,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Gogan",
+  "author": "Gogan",
+  "levels": "15/20/40, 10/15/20, 5/5/20, 7/6/7, 10/10/10, 10/10/10",
+  "tracks": [
+   5,
+   5,
+   20
+  ],
+  "new_tracks": 14,
+  "page": "https://gd-club.at.ua/load/2-1-0-111",
+  "found_in": [
+   "files/111_111_GravityDefiedby.zip!GD_Lost.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/111.mrg",
+  "sha256": "8f71bfc694d0c0cf315a4af492937925c3edc380ac5b30db7d79424cd1fec0ca",
+  "size": 3178,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Gogan",
+  "author": "Gogan",
+  "levels": "15/20/40, 10/15/20, 5/5/20, 7/6/7, 10/10/10, 10/10/10",
+  "tracks": [
+   7,
+   6,
+   7
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-111",
+  "found_in": [
+   "files/111_111_GravityDefiedby.zip!PAC-MAN.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/112.mrg",
+  "sha256": "34933ef5c6c0f0bea0d01ea10ec9eb1a190d9c12a8be6c4f6c5fd6be1527249b",
+  "size": 6380,
+  "source": "gd-club.at.ua",
+  "title": "Traktor Defied",
+  "author": "Home Software",
+  "levels": "10/11/10",
+  "tracks": [
+   10,
+   11,
+   10
+  ],
+  "new_tracks": 31,
+  "page": "https://gd-club.at.ua/load/2-1-0-112",
+  "found_in": [
+   "files/112_112_Traktor_Defied.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/113.mrg",
+  "sha256": "dbe4accc4966604c9a8ee2b8d8bd32e2e6088d56ecb2fb81c40ae7501e2232a2",
+  "size": 5852,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Chicago",
+  "author": "Chicago",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-113",
+  "found_in": [
+   "files/113_113_Gravity_Chicago.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/115.mrg",
+  "sha256": "72b6cf8ed636967cd6d777ae1797dcc3e548eb9c00b8e8d0c7f6e05907813f5f",
+  "size": 8177,
+  "source": "gd-club.at.ua",
+  "title": "GD Hypercube edition",
+  "author": null,
+  "levels": null,
+  "tracks": [
+   13,
+   13,
+   21
+  ],
+  "new_tracks": 47,
+  "page": "https://gd-club.at.ua/load/2-1-0-115",
+  "found_in": [
+   "files/115_115_hypercubeNOKIA.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/117.mrg",
+  "sha256": "bff9b1d43654fb8c1be023813680139faebbd0f835fc9bbc0bd12da64729d4d4",
+  "size": 7136,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied BBC",
+  "author": "BBC",
+  "levels": "12/14/10",
+  "tracks": [
+   12,
+   14,
+   10
+  ],
+  "new_tracks": 36,
+  "page": "https://gd-club.at.ua/load/2-1-0-117",
+  "found_in": [
+   "files/117_117_gd2.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/124.mrg",
+  "sha256": "2ee1996f0ae565e3a9af5751a8496dffe4a6358504ba3b7b0c97854b4f2bf8f1",
+  "size": 6870,
+  "source": "gd-club.at.ua",
+  "title": "GD by BenDer",
+  "author": "BenDer",
+  "levels": "10/10/9",
+  "tracks": [
+   10,
+   10,
+   9
+  ],
+  "new_tracks": 27,
+  "page": "https://gd-club.at.ua/load/2-1-0-124",
+  "found_in": [
+   "files/124_124_gdtex_bybender.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/128.mrg",
+  "sha256": "fe84701539b98a3e626cffbf79f3363cb29b186c113f514546aa996d473a3d21",
+  "size": 5975,
+  "source": "gd-club.at.ua",
+  "title": "GD FOOTBALL STARS",
+  "author": "a_go",
+  "levels": "22/8/5",
+  "tracks": [
+   22,
+   8,
+   5
+  ],
+  "new_tracks": 35,
+  "page": "https://gd-club.at.ua/load/2-1-0-128",
+  "found_in": [
+   "files/128_128_GD-FOOTBALL.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/129.mrg",
+  "sha256": "f191623e01db5b50c97e1e2a064138f8d0acc87c06ed6db90e581cd6544ca0fa",
+  "size": 12274,
+  "source": "gd-club.at.ua",
+  "title": "GD Scoria Dev.Team (PRO-1)",
+  "author": "XeoN_RUs",
+  "levels": "15/19/20",
+  "tracks": [
+   15,
+   19,
+   20
+  ],
+  "new_tracks": 3,
+  "page": "https://gd-club.at.ua/load/2-1-0-129",
+  "found_in": [
+   "files/129_129_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/130.mrg",
+  "sha256": "a3d95bd311a2c5f83e554cd910adc1f72a2b7ae0f24f9742016ef357b49d74be",
+  "size": 4635,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Fied",
+  "author": "Durin",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 26,
+  "page": "https://gd-club.at.ua/load/2-1-0-130",
+  "found_in": [
+   "files/130_130_Gravity_Fied_by.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/135-2.mrg",
+  "sha256": "ffca6c53189bdfee841bc56e914845a16ce127e3713ed48ebc87a12e1724efa6",
+  "size": 3490,
+  "source": "gd-club.at.ua",
+  "title": "GD Inistal",
+  "author": "Inistal",
+  "levels": "10/8/6, 10/5/5, 10/5/5",
+  "tracks": [
+   10,
+   5,
+   5
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-135",
+  "found_in": [
+   "files/135_135_gdinistal.rar!GD-Inistal_v9.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/135.jpg"
+ },
+ {
+  "file": "mrg/135.mrg",
+  "sha256": "7f1d116474f3d5235ce223608f2470e5a1356b66ffa95e37f66945a3d2eaa023",
+  "size": 3027,
+  "source": "gd-club.at.ua",
+  "title": "GD Inistal",
+  "author": "Inistal",
+  "levels": "10/8/6, 10/5/5, 10/5/5",
+  "tracks": [
+   10,
+   5,
+   5
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-135",
+  "found_in": [
+   "files/135_135_gdinistal.rar!GD-Inistal_v8.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/135.jpg"
+ },
+ {
+  "file": "mrg/136.mrg",
+  "sha256": "b3c25ee349968b89acc929a5f73507832d6d67a6da913447d545e618793d962c",
+  "size": 5448,
+  "source": "gd-club.at.ua",
+  "title": "GD Alizee",
+  "author": "Alizee Fan",
+  "levels": "10/10/11",
+  "tracks": [
+   10,
+   10,
+   11
+  ],
+  "new_tracks": 31,
+  "page": "https://gd-club.at.ua/load/2-1-0-136",
+  "found_in": [
+   "files/136_136_alizee_gravity.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/136.png"
+ },
+ {
+  "file": "mrg/137.mrg",
+  "sha256": "0d8633c881837b56379d2a7f328c2defbaf1d2d6f1e6948dfe0e69a4df97167e",
+  "size": 5701,
+  "source": "gd-club.at.ua",
+  "title": "GD 200x GOD",
+  "author": "sergei vs dimon",
+  "levels": "19/22/18",
+  "tracks": [
+   19,
+   22,
+   18
+  ],
+  "new_tracks": 59,
+  "page": "https://gd-club.at.ua/load/2-1-0-137",
+  "found_in": [
+   "files/137_137_itydefaid-200x-.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/137.png"
+ },
+ {
+  "file": "mrg/142-2.mrg",
+  "sha256": "a57003547a111a118b53b54f1b89d3ac3d9a2044b625957875e29a5bbcf4b3af",
+  "size": 32424,
+  "source": "gd-club.at.ua",
+  "title": "GD Descent",
+  "author": "Palvy",
+  "levels": "3/6/98",
+  "tracks": [
+   3,
+   6,
+   98
+  ],
+  "new_tracks": 61,
+  "page": "https://gd-club.at.ua/load/2-1-0-142",
+  "found_in": [
+   "files/142_142_1205218286_grav.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/142.png"
+ },
+ {
+  "file": "mrg/142-3.mrg",
+  "sha256": "ff1a5d1ed7a1ff2f3454fc9aa1bde48adc5d30355f7088da564fc0afd32025d1",
+  "size": 13039,
+  "source": "gd-club.at.ua",
+  "title": "GD Descent",
+  "author": "Palvy",
+  "levels": "3/6/98",
+  "tracks": [
+   3,
+   6,
+   41
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-142",
+  "found_in": [
+   "files/142_142_1205218286_grav.jar!levels.mrg.old"
+  ],
+  "cover": "../covers/gd_club/142.png"
+ },
+ {
+  "file": "mrg/142.mrg",
+  "sha256": "83ae200e5a87b869a4807d8ec9f45821ea420aaa11963c94ede91bae5e42b08f",
+  "size": 13109,
+  "source": "gd-club.at.ua",
+  "title": "GD Descent",
+  "author": "Palvy",
+  "levels": "3/6/98",
+  "tracks": [
+   3,
+   6,
+   41
+  ],
+  "new_tracks": 50,
+  "page": "https://gd-club.at.ua/load/2-1-0-142",
+  "found_in": [
+   "files/142_142_1205218286_grav.jar!d1gger17_PRO.YPOBHU"
+  ],
+  "cover": "../covers/gd_club/142.png"
+ },
+ {
+  "file": "mrg/144.mrg",
+  "sha256": "2a4a6b0f4406600c67ad290a7517ed261f4113539b153cbd172dc50eb89a0a18",
+  "size": 6764,
+  "source": "gd-club.at.ua",
+  "title": "GD BMX Zainsk Edition",
+  "author": "Maks",
+  "levels": "10/10/6",
+  "tracks": [
+   10,
+   10,
+   6
+  ],
+  "new_tracks": 26,
+  "page": "https://gd-club.at.ua/load/2-1-0-144",
+  "found_in": [
+   "files/144_144_GD_BMX_Zainsk_E.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/144.jpg"
+ },
+ {
+  "file": "mrg/149.mrg",
+  "sha256": "9f36c24819080c21e2cfe32e3bd45d749205e843375d02f4f8d5ca7ba84c68f1",
+  "size": 9253,
+  "source": "gd-club.at.ua",
+  "title": "GD by Bender V 1.04",
+  "author": "Bender",
+  "levels": "10/14/17",
+  "tracks": [
+   10,
+   14,
+   17
+  ],
+  "new_tracks": 19,
+  "page": "https://gd-club.at.ua/load/2-1-0-149",
+  "found_in": [
+   "files/149_149_grava-by-bender.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/149.png"
+ },
+ {
+  "file": "mrg/150.mrg",
+  "sha256": "c304e58b00c12fc58e469391b2e354303f563fc731839e3e7ecca3398469df17",
+  "size": 5894,
+  "source": "gd-club.at.ua",
+  "title": "Gr. D. 3 Russian Drift 2008",
+  "author": "ALEX",
+  "levels": "9/10/9",
+  "tracks": [
+   9,
+   10,
+   9
+  ],
+  "new_tracks": 4,
+  "page": "https://gd-club.at.ua/load/2-1-0-150",
+  "found_in": [
+   "files/150_150_noname.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/150.png"
+ },
+ {
+  "file": "mrg/152.mrg",
+  "sha256": "a8fe679aa779960db3eb19bdb8048d0cdeb010f8728969ac5177bc7b439a8f4f",
+  "size": 3746,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied D1",
+  "author": "Di@s",
+  "levels": "16/16/16",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 27,
+  "page": "https://gd-club.at.ua/load/2-1-0-152",
+  "found_in": [
+   "files/152_152_dengrava2.8.jar!levels.mrg",
+   "files/227_227_dengrava2.8.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/152.png"
+ },
+ {
+  "file": "mrg/154.mrg",
+  "sha256": "9319596be040aa3c9d449ddd6ac1949fb28506cc021464623c329d8ff35b9afa",
+  "size": 12304,
+  "source": "gd-club.at.ua",
+  "title": "GD3 e71",
+  "author": "Vir, VANOLORD, Dj_Den, GeNetiK",
+  "levels": "15/15/15",
+  "tracks": [
+   15,
+   15,
+   15
+  ],
+  "new_tracks": 35,
+  "page": "https://gd-club.at.ua/load/2-1-0-154",
+  "found_in": [
+   "files/154_154_1331_GD3.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/154.png"
+ },
+ {
+  "file": "mrg/155.mrg",
+  "sha256": "e01188457579ae6f770fe90065e9ca52e58c0253742f36c03810d9f341ec83a0",
+  "size": 19552,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied e71",
+  "author": "Vir & VANOLORD",
+  "levels": "30/30/30",
+  "tracks": [
+   30,
+   30,
+   30
+  ],
+  "new_tracks": 90,
+  "page": "https://gd-club.at.ua/load/2-1-0-155",
+  "found_in": [
+   "files/155_155_1249_GDe71.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/155.png"
+ },
+ {
+  "file": "mrg/156.mrg",
+  "sha256": "f67d285f758c9f469e65268a6d3ed53ef8420f1ee648caf753a74dd00c6dd461",
+  "size": 10290,
+  "source": "gd-club.at.ua",
+  "title": "GD e71 created by vir",
+  "author": "Vir",
+  "levels": "15/15/15",
+  "tracks": [
+   15,
+   15,
+   15
+  ],
+  "new_tracks": 42,
+  "page": "https://gd-club.at.ua/load/2-1-0-156",
+  "found_in": [
+   "files/156_156_GD_e71.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/156.png"
+ },
+ {
+  "file": "mrg/157.mrg",
+  "sha256": "ad6c7c8e10d97b362d4829c0cf949511ea0a3d26b0b717fdc460302755ed5de5",
+  "size": 6982,
+  "source": "gd-club.at.ua",
+  "title": "GD 2.5 CZ",
+  "author": "Ruba",
+  "levels": "10/10/23",
+  "tracks": [
+   10,
+   10,
+   23
+  ],
+  "new_tracks": 41,
+  "page": "https://gd-club.at.ua/load/2-1-0-157",
+  "found_in": [
+   "files/157_157_GravityDefied2..jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/157.png"
+ },
+ {
+  "file": "mrg/158.mrg",
+  "sha256": "37d819bc147c66b018fb3f9333853fa72838d61245f5381f759ea42bb9064d2e",
+  "size": 69971,
+  "source": "gd-club.at.ua",
+  "title": "GD SpawN 8.0",
+  "author": "SpawN",
+  "levels": "99/92/127",
+  "tracks": [
+   99,
+   92,
+   127
+  ],
+  "new_tracks": 55,
+  "page": "https://gd-club.at.ua/load/2-1-0-158",
+  "found_in": [
+   "files/158_158_GDSpawN8.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/158.png"
+ },
+ {
+  "file": "mrg/159.mrg",
+  "sha256": "a0af3a26075f964ceb304ba041750012526c441f6ae595435c4c022e76228c9c",
+  "size": 73180,
+  "source": "gd-club.at.ua",
+  "title": "GD SpawN 9.0",
+  "author": "SpawN",
+  "levels": "96/90/123",
+  "tracks": [
+   96,
+   90,
+   123
+  ],
+  "new_tracks": 42,
+  "page": "https://gd-club.at.ua/load/2-1-0-159",
+  "found_in": [
+   "files/159_159_GDSpawN9.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/159.png"
+ },
+ {
+  "file": "mrg/160.mrg",
+  "sha256": "fe2ecad8ae3fa1cc0f0100d685c6e03ce68f828a6d64b8bb793e2cd6624aaf8b",
+  "size": 78577,
+  "source": "gd-club.at.ua",
+  "title": "GD SpawN real",
+  "author": "SpawN",
+  "levels": "92/89/120",
+  "tracks": [
+   92,
+   89,
+   120
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-160",
+  "found_in": [
+   "files/160_160_GDSpawNreal.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/160.png"
+ },
+ {
+  "file": "mrg/161.mrg",
+  "sha256": "171f8e1a2a0406e5089ae3dca31f1c48379ba8872978e0eff0753ec313aec28c",
+  "size": 70661,
+  "source": "gd-club.at.ua",
+  "title": "GD SpawN 11.0",
+  "author": "SpawN",
+  "levels": "121/55/76",
+  "tracks": [
+   121,
+   55,
+   76
+  ],
+  "new_tracks": 29,
+  "page": "https://gd-club.at.ua/load/2-1-0-161",
+  "found_in": [
+   "files/161_161_GDSpawN11.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/161.png"
+ },
+ {
+  "file": "mrg/162.mrg",
+  "sha256": "0f6a22a34aa55b92a96e584b019d84075505a2a65d97f519ad712cfaa6b94717",
+  "size": 58284,
+  "source": "gd-club.at.ua",
+  "title": "GD SpawN 12.0",
+  "author": "SpawN",
+  "levels": "82/46/81",
+  "tracks": [
+   82,
+   46,
+   81
+  ],
+  "new_tracks": 18,
+  "page": "https://gd-club.at.ua/load/2-1-0-162",
+  "found_in": [
+   "files/162_162_GDSpawN12.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/162.png"
+ },
+ {
+  "file": "mrg/163.mrg",
+  "sha256": "b659b4c2b82a114a6ca82263152d74ea3631da34cbff1dbbad7326d2d92f37ed",
+  "size": 33508,
+  "source": "gd-club.at.ua",
+  "title": "GravityDefied NewYear2008",
+  "author": "AeS, Ded Pihto & DED MOROZZ",
+  "levels": "33/45/88",
+  "tracks": [
+   33,
+   45,
+   88
+  ],
+  "new_tracks": 4,
+  "page": "https://gd-club.at.ua/load/2-1-0-163",
+  "found_in": [
+   "files/163_163_GravitydefiedNE.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/163.png"
+ },
+ {
+  "file": "mrg/167.mrg",
+  "sha256": "b0fa6638621a0edc60ab71d93ac01839317d2424f633c05e5e2ee3f2182d1146",
+  "size": 2655,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied NFS MW",
+  "author": "MTV",
+  "levels": "5/5/5",
+  "tracks": [
+   5,
+   5,
+   5
+  ],
+  "new_tracks": 13,
+  "page": "https://gd-club.at.ua/load/2-1-0-167",
+  "found_in": [
+   "files/167_167_141_GDNFSMWbyMT.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/167.png"
+ },
+ {
+  "file": "mrg/170.mrg",
+  "sha256": "582e7ee9ee1eacd94fa5b555feef08d10e1bea436ddd17b1d8b25c3962ee27e9",
+  "size": 6029,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Black Rider",
+  "author": "Durin",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 22,
+  "page": "https://gd-club.at.ua/load/2-1-0-170",
+  "found_in": [
+   "files/170_170_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/170.png"
+ },
+ {
+  "file": "mrg/171.mrg",
+  "sha256": "212157556ac6044e94c83a1108202147b1263326a0dcc139065a8144019d5aab",
+  "size": 10273,
+  "source": "gd-club.at.ua",
+  "title": "GD Fliper mod v.1.2.",
+  "author": "Fliper",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-171",
+  "found_in": [
+   "files/171_171_GravityDefied_R.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/171.png"
+ },
+ {
+  "file": "mrg/172.mrg",
+  "sha256": "7fc2257ae80e9637e60d5119bbae2c18446a568f975a74940547f999bfa002dc",
+  "size": 4905,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied eXtreme",
+  "author": "Неизвестно",
+  "levels": "15/10/5",
+  "tracks": [
+   15,
+   10,
+   5
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-172",
+  "found_in": [
+   "files/172_172_Gravity_eXtreme.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/172.png"
+ },
+ {
+  "file": "mrg/173-2.mrg",
+  "sha256": "9977eeed511f117b50967b00250f2810ab39a6c118d724dd14fba032c5d211ba",
+  "size": 1216,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Stails",
+  "author": "Gnilozub",
+  "levels": "14/14/14",
+  "tracks": [
+   3,
+   3,
+   3
+  ],
+  "new_tracks": 5,
+  "page": "https://gd-club.at.ua/load/2-1-0-173",
+  "found_in": [
+   "files/173_173_gravitydefied-h.jar!levels.mrg.old"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/173.mrg",
+  "sha256": "8467d4428ad794fe4e5b035969abcd025b802405941a43192c4afd98b803fbc4",
+  "size": 7208,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Stails",
+  "author": "Gnilozub",
+  "levels": "14/14/14",
+  "tracks": [
+   14,
+   14,
+   14
+  ],
+  "new_tracks": 40,
+  "page": "https://gd-club.at.ua/load/2-1-0-173",
+  "found_in": [
+   "files/173_173_gravitydefied-h.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/175.mrg",
+  "sha256": "10bf0453608516350f89607acfebfee5be82bfb7c84f1810d361c8adbb636951",
+  "size": 21392,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied: parkour_st mod",
+  "author": "Parkour_st team",
+  "levels": "40/40/16",
+  "tracks": [
+   40,
+   40,
+   16
+  ],
+  "new_tracks": 96,
+  "page": "https://gd-club.at.ua/load/2-1-0-175",
+  "found_in": [
+   "files/175_175_183_GravityDefi.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/175.png"
+ },
+ {
+  "file": "mrg/176.mrg",
+  "sha256": "e49f404c036e7c95bbb40dc3fd16823b3fef56ab2dc08a408e38e4aa89e5e162",
+  "size": 10129,
+  "source": "gd-club.at.ua",
+  "title": "GD Hezbi 2.0",
+  "author": "^H3zb0llah",
+  "levels": "20/20/20",
+  "tracks": [
+   20,
+   20,
+   20
+  ],
+  "new_tracks": 60,
+  "page": "https://gd-club.at.ua/load/2-1-0-176",
+  "found_in": [
+   "files/176_176_GravityDefied_H.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/176.png"
+ },
+ {
+  "file": "mrg/177.mrg",
+  "sha256": "5cb00e37dee9f267dd40a4fab19f47bf727fb250a2de3f897ac26ab6be872ab7",
+  "size": 5980,
+  "source": "gd-club.at.ua",
+  "title": "GravityDefied Space",
+  "author": "Dexter",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 28,
+  "page": "https://gd-club.at.ua/load/2-1-0-177",
+  "found_in": [
+   "files/177_177_GravityDefiedSp.jar!levels.mrg",
+   "files/366_366_GravityDefiedSp.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/177.png"
+ },
+ {
+  "file": "mrg/178.mrg",
+  "sha256": "2feb845054cec6f5c919e7b07480eece30b70c97a592214bfe9b7a13c979768a",
+  "size": 24735,
+  "source": "gd-club.at.ua",
+  "title": "GD motosikl",
+  "author": "КОДЛО",
+  "levels": "20/20/20",
+  "tracks": [
+   20,
+   20,
+   20
+  ],
+  "new_tracks": 60,
+  "page": "https://gd-club.at.ua/load/2-1-0-178",
+  "found_in": [
+   "files/178_178_GD_motosikl.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/178.png"
+ },
+ {
+  "file": "mrg/181.mrg",
+  "sha256": "6859382e6f3e65c79b2d99f70b448b52c8615d6fe8c5acef261c822288b27b02",
+  "size": 15372,
+  "source": "gd-club.at.ua",
+  "title": "GD Light trot",
+  "author": "Smart",
+  "levels": "60/19/9",
+  "tracks": [
+   60,
+   19,
+   9
+  ],
+  "new_tracks": 88,
+  "page": "https://gd-club.at.ua/load/2-1-0-181",
+  "found_in": [
+   "files/181_181_GravityLightTro.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/182.mrg",
+  "sha256": "7c8e73fac1ad80eddec64a23d9a626135d8a432beff05e16226ffd585b9e4179",
+  "size": 8710,
+  "source": "gd-club.at.ua",
+  "title": "Gravity KP",
+  "author": "Неизвестно",
+  "levels": "7/12/25",
+  "tracks": [
+   7,
+   12,
+   25
+  ],
+  "new_tracks": 34,
+  "page": "https://gd-club.at.ua/load/2-1-0-182",
+  "found_in": [
+   "files/182_182_GravityKamyanec.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/182.png"
+ },
+ {
+  "file": "mrg/183.mrg",
+  "sha256": "546dacaa0fbf89bad32b270dce11f62628d266dd20bd5c5e56c735a40866c635",
+  "size": 62759,
+  "source": "gd-club.at.ua",
+  "title": "GD by DoLaR",
+  "author": "DoLaR",
+  "levels": "138/107/80",
+  "tracks": [
+   138,
+   107,
+   80
+  ],
+  "new_tracks": 59,
+  "page": "https://gd-club.at.ua/load/2-1-0-183",
+  "found_in": [
+   "files/183_183_38_GdbyDOLAR.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/183.png"
+ },
+ {
+  "file": "mrg/184.mrg",
+  "sha256": "1517f698b84b7149e4eee940b7654da0bf6a4e9a89a36b96b9f760d408be34f4",
+  "size": 3372,
+  "source": "gd-club.at.ua",
+  "title": "GravityDefied kosmos",
+  "author": "MrFischer",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-184",
+  "found_in": [
+   "files/184_184_GravityDefied_k.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/184.png"
+ },
+ {
+  "file": "mrg/185.mrg",
+  "sha256": "44a62adab07dcd3a1a4edd197865f80355fa5547810e2a52eadd5b855cce52db",
+  "size": 4184,
+  "source": "gd-club.at.ua",
+  "title": "GravityDefied kosmos 2",
+  "author": "MrFischer",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-185",
+  "found_in": [
+   "files/185_185_GravityDefied_k.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/185.png"
+ },
+ {
+  "file": "mrg/186.mrg",
+  "sha256": "0b64b53042f6226ad978e7f249bfcd36dd3eda46c584d81102c9e53dcd277f72",
+  "size": 3407,
+  "source": "gd-club.at.ua",
+  "title": "GD Alien vs. Predators",
+  "author": "Walkman",
+  "levels": "5/4/5",
+  "tracks": [
+   5,
+   4,
+   5
+  ],
+  "new_tracks": 14,
+  "page": "https://gd-club.at.ua/load/2-1-0-186",
+  "found_in": [
+   "files/186_186_gd_alien_vs_pre.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/186.png"
+ },
+ {
+  "file": "mrg/187.mrg",
+  "sha256": "2796c2767717d1dfe48735827356b72541b222f23160f7766eadfde55ae30daf",
+  "size": 10496,
+  "source": "gd-club.at.ua",
+  "title": "GD *KEL-MOD*",
+  "author": "kel",
+  "levels": "10/10/31",
+  "tracks": [
+   10,
+   10,
+   31
+  ],
+  "new_tracks": 51,
+  "page": "https://gd-club.at.ua/load/2-1-0-187",
+  "found_in": [
+   "files/187_187_kel-mod.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/187.png"
+ },
+ {
+  "file": "mrg/188.mrg",
+  "sha256": "a6483642e8ab8236364399ffb1c28a8cead21e81ebac9d784209df62ddd64205",
+  "size": 5651,
+  "source": "gd-club.at.ua",
+  "title": "GD *KEL-MOD* 2",
+  "author": "kel",
+  "levels": "11/11/11",
+  "tracks": [
+   11,
+   11,
+   11
+  ],
+  "new_tracks": 33,
+  "page": "https://gd-club.at.ua/load/2-1-0-188",
+  "found_in": [
+   "files/188_188_kel2.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/188.png"
+ },
+ {
+  "file": "mrg/189.mrg",
+  "sha256": "c1a191677a755e19064a04570dfd3348c3eb43933b67596e7b85037ceaeb623c",
+  "size": 4634,
+  "source": "gd-club.at.ua",
+  "title": "GD Alien vs. Predators v1.2",
+  "author": "Walkman",
+  "levels": "5/6/7",
+  "tracks": [
+   5,
+   6,
+   7
+  ],
+  "new_tracks": 6,
+  "page": "https://gd-club.at.ua/load/2-1-0-189",
+  "found_in": [
+   "files/189_189_gd_alien_vs_pre.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/190.mrg",
+  "sha256": "c5fefe08a515e64c5c10c1189d3b486700df4d500058486fb8fc0fd8bf28704f",
+  "size": 5486,
+  "source": "gd-club.at.ua",
+  "title": "GD by Mobile-centeR",
+  "author": "Mobile-centeR",
+  "levels": "21/24/13",
+  "tracks": [
+   21,
+   24,
+   13
+  ],
+  "new_tracks": 58,
+  "page": "https://gd-club.at.ua/load/2-1-0-190",
+  "found_in": [
+   "files/190_190_324715.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/190.png"
+ },
+ {
+  "file": "mrg/192.mrg",
+  "sha256": "6875522e2280ae3e36b767bb6c57074422826cdd8177edb3ab0d51162b5f68fa",
+  "size": 2835,
+  "source": "gd-club.at.ua",
+  "title": "GrDef torrents.ru",
+  "author": "Неизвестно",
+  "levels": "12/3/3",
+  "tracks": [
+   12,
+   3,
+   3
+  ],
+  "new_tracks": 18,
+  "page": "https://gd-club.at.ua/load/2-1-0-192",
+  "found_in": [
+   "files/192_192_gravitydefied3.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/192.png"
+ },
+ {
+  "file": "mrg/193-2.mrg",
+  "sha256": "338b456e6453956d441c5167046c3ca2622e814eb4463211fd9d9e3ae2847e7f",
+  "size": 1055,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Tappen Edition",
+  "author": "Tappen",
+  "levels": "21/1/1",
+  "tracks": [
+   8,
+   1,
+   1
+  ],
+  "new_tracks": 2,
+  "page": "https://gd-club.at.ua/load/2-1-0-193",
+  "found_in": [
+   "files/193_193_GravityTappenne.jar!Gravity Tappen edition.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/193.png"
+ },
+ {
+  "file": "mrg/193.mrg",
+  "sha256": "ff6326e5d8d9b37cb5e88951b33141d9891426a05d0ede387a91e85300afe5bb",
+  "size": 3442,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Tappen Edition",
+  "author": "Tappen",
+  "levels": "21/1/1",
+  "tracks": [
+   21,
+   1,
+   1
+  ],
+  "new_tracks": 23,
+  "page": "https://gd-club.at.ua/load/2-1-0-193",
+  "found_in": [
+   "files/193_193_GravityTappenne.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/193.png"
+ },
+ {
+  "file": "mrg/194.mrg",
+  "sha256": "0ffaa5c5df0cf3d118269dc066c14508f4228cdf2ba7a26fcfa48fde3fda3044",
+  "size": 65805,
+  "source": "gd-club.at.ua",
+  "title": "GDK - 2",
+  "author": "Бык",
+  "levels": "100/100/100",
+  "tracks": [
+   100,
+   100,
+   100
+  ],
+  "new_tracks": 16,
+  "page": "https://gd-club.at.ua/load/2-1-0-194",
+  "found_in": [
+   "files/194_194_GDK-21.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/194.png"
+ },
+ {
+  "file": "mrg/197.mrg",
+  "sha256": "c349c5990833d7d22d3a4505e4e99146228a00aa88880182d5bfbce9a6dc84c3",
+  "size": 30111,
+  "source": "gd-club.at.ua",
+  "title": "GD-Buchasty mod",
+  "author": "Andr@y15",
+  "levels": "30/30/90",
+  "tracks": [
+   30,
+   30,
+   90
+  ],
+  "new_tracks": 150,
+  "page": "https://gd-club.at.ua/load/2-1-0-197",
+  "found_in": [
+   "files/197_197_GD-Buchasty_mod.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/197.png"
+ },
+ {
+  "file": "mrg/198.mrg",
+  "sha256": "5c5c7e1de3a4a34fa98d284f537a3f962a3240f2fc8f0dfc8e86520c181da98b",
+  "size": 4155,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Mch",
+  "author": "Mixas and Chrono",
+  "levels": "23/1/1",
+  "tracks": [
+   23,
+   1,
+   1
+  ],
+  "new_tracks": 6,
+  "page": "https://gd-club.at.ua/load/2-1-0-198",
+  "found_in": [
+   "files/198_198_GravityDefiedMc.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/198.png"
+ },
+ {
+  "file": "mrg/199.mrg",
+  "sha256": "afe0244bf5106e30bded8c75a7d87ecd99b13d67deca967e77a1bd1672cf6d0e",
+  "size": 5412,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Bill Mod 2,0",
+  "author": "Slavik Bill",
+  "levels": "20/20/20",
+  "tracks": [
+   20,
+   20,
+   20
+  ],
+  "new_tracks": 60,
+  "page": "https://gd-club.at.ua/load/2-1-0-199",
+  "found_in": [
+   "files/199_199_GravityDefiedBi.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/199.png"
+ },
+ {
+  "file": "mrg/200.mrg",
+  "sha256": "b56cda107845554b354263f003b593f5f1a72a99db60c2ce5cc94f5dac4fbfad",
+  "size": 10623,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Cup 2008",
+  "author": "shok",
+  "levels": "30/30/30",
+  "tracks": [
+   30,
+   30,
+   30
+  ],
+  "new_tracks": 90,
+  "page": "https://gd-club.at.ua/load/2-1-0-200",
+  "found_in": [
+   "files/200_200_GravitydefiedCu.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/201.mrg",
+  "sha256": "41931ebbda624b4d1f1ad95d9cf1ef1849df5f0a39a7b4cb696d70add7ce0a0f",
+  "size": 3296,
+  "source": "gd-club.at.ua",
+  "title": "GD GTA San Andres",
+  "author": "shok",
+  "levels": "5/5/5",
+  "tracks": [
+   5,
+   5,
+   5
+  ],
+  "new_tracks": 15,
+  "page": "https://gd-club.at.ua/load/2-1-0-201",
+  "found_in": [
+   "files/201_201_GravitydefiedGT.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/201.jpg"
+ },
+ {
+  "file": "mrg/204.mrg",
+  "sha256": "d8eb411c3c4eddd5634c150cc8aef091b4b5f6ad1cfebc7ec4b6a4bf29a85b0e",
+  "size": 5702,
+  "source": "gd-club.at.ua",
+  "title": "GD 30 mod by GLyk",
+  "author": "GLyk",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-204",
+  "found_in": [
+   "files/204_204_GD30modbyGLyk.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/204.jpg"
+ },
+ {
+  "file": "mrg/205.mrg",
+  "sha256": "ce4404589590964730b830e199eb7c4b1abb74e0a56d7bfe132112de266a02e1",
+  "size": 5245,
+  "source": "gd-club.at.ua",
+  "title": "GD Yu-Key v1.3: The beginning of the beginnings",
+  "author": "Кондря Юрий",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-205",
+  "found_in": [
+   "files/205_205_gd_the_beginnin.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/205.png"
+ },
+ {
+  "file": "mrg/206.mrg",
+  "sha256": "0154cde3e10a2d8433ca9f717a20c226f40c284ae3de13e36a4906fe500aa099",
+  "size": 7544,
+  "source": "gd-club.at.ua",
+  "title": "GD Yu-Key v2.1: Color Wheels",
+  "author": "Кондря Юрий",
+  "levels": "12/15/12",
+  "tracks": [
+   12,
+   15,
+   12
+  ],
+  "new_tracks": 38,
+  "page": "https://gd-club.at.ua/load/2-1-0-206",
+  "found_in": [
+   "files/206_206_gd_2_color_whee.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/206.png"
+ },
+ {
+  "file": "mrg/207.mrg",
+  "sha256": "0407656baf224cb64f90c84880f88aedefb22d740f6945b86048d9a0c1e37917",
+  "size": 30409,
+  "source": "gd-club.at.ua",
+  "title": "GD Yu-Key v3.2: The First Adrenaline",
+  "author": "Кондря Юрий",
+  "levels": "56/55/56",
+  "tracks": [
+   56,
+   55,
+   56
+  ],
+  "new_tracks": 7,
+  "page": "https://gd-club.at.ua/load/2-1-0-207",
+  "found_in": [
+   "files/207_207_gd_3_the_first_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/207.png"
+ },
+ {
+  "file": "mrg/208.mrg",
+  "sha256": "afec9ed7f25a391f632e0717127aba6d7a05ca7eb802bdeb22f801ddaf7a3d24",
+  "size": 27451,
+  "source": "gd-club.at.ua",
+  "title": "GD Yu-Key v4.1: Quite good adrenaline",
+  "author": "Кондря Юрий",
+  "levels": "8/60/68",
+  "tracks": [
+   8,
+   60,
+   68
+  ],
+  "new_tracks": 12,
+  "page": "https://gd-club.at.ua/load/2-1-0-208",
+  "found_in": [
+   "files/208_208_gd_4_quite_good.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/208.png"
+ },
+ {
+  "file": "mrg/209.mrg",
+  "sha256": "42ec2c7252d4075ec40889faec961f7f3192c70852deacc4d325ad5d00f58b01",
+  "size": 6149,
+  "source": "gd-club.at.ua",
+  "title": "GD Yu-Key v5.0: Fools on the Olympus",
+  "author": "Кондря Юрий",
+  "levels": "5/11/12",
+  "tracks": [
+   5,
+   11,
+   12
+  ],
+  "new_tracks": 5,
+  "page": "https://gd-club.at.ua/load/2-1-0-209",
+  "found_in": [
+   "files/209_209_125_gd_5_fools_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/209.png"
+ },
+ {
+  "file": "mrg/211.mrg",
+  "sha256": "501645ef583b8c3550b7cc79f556282eed5509c88cb8f901cf959e232bc2e665",
+  "size": 8967,
+  "source": "gd-club.at.ua",
+  "title": "GD Yu-Key v7.0: The pro Jugglers",
+  "author": "Кондря Юрий",
+  "levels": "14/8/19",
+  "tracks": [
+   14,
+   8,
+   19
+  ],
+  "new_tracks": 19,
+  "page": "https://gd-club.at.ua/load/2-1-0-211",
+  "found_in": [
+   "files/211_211_gd_7_the_pro_ju.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/211.png"
+ },
+ {
+  "file": "mrg/212.mrg",
+  "sha256": "6dd308bcca8a023475dbb6e002aa7da9bd22d6adf22fe77dbc2b4b00398e8219",
+  "size": 34956,
+  "source": "gd-club.at.ua",
+  "title": "GD By Krys",
+  "author": "Krys",
+  "levels": "36/37/112",
+  "tracks": [
+   36,
+   37,
+   112
+  ],
+  "new_tracks": 51,
+  "page": "https://gd-club.at.ua/load/2-1-0-212",
+  "found_in": [
+   "files/212_212_1211397238_grav.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/212.png"
+ },
+ {
+  "file": "mrg/213.mrg",
+  "sha256": "fa6f9e13a7077655383ebb52a1cbd378a4909e78fea2cc38ff812d67fbd6154d",
+  "size": 4757,
+  "source": "gd-club.at.ua",
+  "title": "Gravity(car) by Gennadei",
+  "author": "Gennadei",
+  "levels": "14/7/3",
+  "tracks": [
+   14,
+   7,
+   3
+  ],
+  "new_tracks": 24,
+  "page": "https://gd-club.at.ua/load/2-1-0-213",
+  "found_in": [
+   "files/213_213_1228506910_ot-g.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/213.png"
+ },
+ {
+  "file": "mrg/214.mrg",
+  "sha256": "f9ae00620639b82f6c59b78fb1fb33d958d06cbac0eab11a710f103bd4227eef",
+  "size": 4380,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied MX",
+  "author": "MIXA",
+  "levels": "9/10/11",
+  "tracks": [
+   9,
+   10,
+   11
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-214",
+  "found_in": [
+   "files/214_214_Gravity_Defied_.jar!trek.mx"
+  ],
+  "cover": "../covers/gd_club/214.png"
+ },
+ {
+  "file": "mrg/215.mrg",
+  "sha256": "207910d353d205b2c5ab97ebe63815a959f77c1ae21a93c200af2a022b34a9c0",
+  "size": 5010,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by DEMON & B-Right",
+  "author": "DEMON & B-Right",
+  "levels": "10/10/8",
+  "tracks": [
+   10,
+   10,
+   8
+  ],
+  "new_tracks": 28,
+  "page": "https://gd-club.at.ua/load/2-1-0-215",
+  "found_in": [
+   "files/215_215_Gravity_by_DEMO.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/215.png"
+ },
+ {
+  "file": "mrg/216.mrg",
+  "sha256": "0bfb9f9e1fc61ae3dbf1e5c047335ed628c2ce047440d7416c86af25d59c86d5",
+  "size": 42805,
+  "source": "gd-club.at.ua",
+  "title": "GD HyperCUBE !3",
+  "author": "cube",
+  "levels": "32/28/40",
+  "tracks": [
+   32,
+   28,
+   40
+  ],
+  "new_tracks": 100,
+  "page": "https://gd-club.at.ua/load/2-1-0-216",
+  "found_in": [
+   "files/216_216_HyperCUBE3n.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/220.mrg",
+  "sha256": "9110d2c1e5fd3143eff6336c53f1535d0c049f77d079ebf54a8905f247a1c25b",
+  "size": 6025,
+  "source": "gd-club.at.ua",
+  "title": "GD DS Friends",
+  "author": "Naker",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   9
+  ],
+  "new_tracks": 25,
+  "page": "https://gd-club.at.ua/load/2-1-0-220",
+  "found_in": [
+   "files/220_220_Grava_by_Naker.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/220.png"
+ },
+ {
+  "file": "mrg/221.mrg",
+  "sha256": "27b6776094fd8f99008b5ff8998a6081953cf9dab23a222edc93b9675ed44f46",
+  "size": 73552,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 6",
+  "author": "NIKIB, VIRUS, STASNOKIA",
+  "levels": "52/112/83",
+  "tracks": [
+   115,
+   112,
+   83
+  ],
+  "new_tracks": 64,
+  "page": "https://gd-club.at.ua/load/2-1-0-221",
+  "found_in": [
+   "files/221_221_gravity_defied_.jar!levels.mrg.old"
+  ],
+  "cover": "../covers/gd_club/221.png"
+ },
+ {
+  "file": "mrg/231.mrg",
+  "sha256": "ca00e7d48481867fea4e68051b2f96c517ea42655a3ceb971c7fd90540e11de5",
+  "size": 7716,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied J Jump",
+  "author": "Mishany",
+  "levels": "14/7/9",
+  "tracks": [
+   14,
+   7,
+   9
+  ],
+  "new_tracks": 7,
+  "page": "https://gd-club.at.ua/load/2-1-0-231",
+  "found_in": [
+   "files/231_231_91_JumpyJumpbyM.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/231.png"
+ },
+ {
+  "file": "mrg/233.mrg",
+  "sha256": "89cd8dce6d255b65f46253b0c6485a315bf6bfac80b805f55e1efa4e1a081a47",
+  "size": 14666,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied moto 145",
+  "author": "Mishany",
+  "levels": "100/35/10",
+  "tracks": [
+   100,
+   35,
+   10
+  ],
+  "new_tracks": 6,
+  "page": "https://gd-club.at.ua/load/2-1-0-233",
+  "found_in": [
+   "files/233_233_11_GravityDefie.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/233.png"
+ },
+ {
+  "file": "mrg/235-2.mrg",
+  "sha256": "6ea096798ee97e4357b0e88abda5c12b29573ab3053e389d419c964549af8d76",
+  "size": 5350,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied EASY",
+  "author": "slava-zim",
+  "levels": "10/10/10",
+  "tracks": [
+   7,
+   15,
+   8
+  ],
+  "new_tracks": 6,
+  "page": "https://gd-club.at.ua/load/2-1-0-235",
+  "found_in": [
+   "files/235_235_Gravity_EASYmod.jar!levels.mrg.old"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/235.mrg",
+  "sha256": "3a76af6d95041873c68ff511ac9b10244c2bb150b75b96fb3a1b2b83dbe9d584",
+  "size": 5104,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied EASY",
+  "author": "slava-zim",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 26,
+  "page": "https://gd-club.at.ua/load/2-1-0-235",
+  "found_in": [
+   "files/235_235_Gravity_EASYmod.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/239.mrg",
+  "sha256": "5fc19f004d15510b241a144023d4652045b5afa6ceeaaa2ed48f93b87ba53307",
+  "size": 6847,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Charvy",
+  "author": "Charvy",
+  "levels": "9/13/22",
+  "tracks": [
+   9,
+   13,
+   22
+  ],
+  "new_tracks": 43,
+  "page": "https://gd-club.at.ua/load/2-1-0-239",
+  "found_in": [
+   "files/239_239_gravity_defied_.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/244.mrg",
+  "sha256": "84c3adba2546217b3237d68ecbcfdfa7ffedcf0902164b00cb74b899b6cc3a23",
+  "size": 5530,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied CO.UK",
+  "author": "PromoUk",
+  "levels": "9/10/11",
+  "tracks": [
+   9,
+   10,
+   11
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-244",
+  "found_in": [
+   "files/244_244_GravityDefiedCO.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/244.png"
+ },
+ {
+  "file": "mrg/245.mrg",
+  "sha256": "2bdc57c2b24c154f37b4ee7823e1c265490c815fec8b6912d999e3abc5673a03",
+  "size": 25063,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Gold Edition",
+  "author": "PromoUk",
+  "levels": "33/33/34",
+  "tracks": [
+   33,
+   33,
+   34
+  ],
+  "new_tracks": 69,
+  "page": "https://gd-club.at.ua/load/2-1-0-245",
+  "found_in": [
+   "files/245_245_GravityDefiedGo.jar!levels.mrg",
+   "files/324_324_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/245.png"
+ },
+ {
+  "file": "mrg/246.mrg",
+  "sha256": "2b69ab21a2e5fd33bc745a524c58fb14bd82f5f60cedc3d5e305597a09f5c063",
+  "size": 3256,
+  "source": "gd-club.at.ua",
+  "title": "GD Bbeni v1.0",
+  "author": "Bbeni",
+  "levels": "8/6/4",
+  "tracks": [
+   8,
+   6,
+   4
+  ],
+  "new_tracks": 18,
+  "page": "https://gd-club.at.ua/load/2-1-0-246",
+  "found_in": [
+   "files/246_246_GD-Bbeniv1.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/246.png"
+ },
+ {
+  "file": "mrg/247.mrg",
+  "sha256": "01e67856124c5040f2ae0aa3433813d34d8ec3f86ea80909e7b72944b0ee09ad",
+  "size": 11304,
+  "source": "gd-club.at.ua",
+  "title": "GD Bbeni v2.0",
+  "author": "Bbeni",
+  "levels": "16/16/16",
+  "tracks": [
+   16,
+   16,
+   16
+  ],
+  "new_tracks": 48,
+  "page": "https://gd-club.at.ua/load/2-1-0-247",
+  "found_in": [
+   "files/247_247_GD-Bbeniv2.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/247.png"
+ },
+ {
+  "file": "mrg/248.mrg",
+  "sha256": "63a91abbc2ae1e8bbc62919e44d66958742b6172b083954312d1fc7c96b6f246",
+  "size": 3916,
+  "source": "gd-club.at.ua",
+  "title": "GD Bbeni v3.0",
+  "author": "Bbeni",
+  "levels": "8/6/7",
+  "tracks": [
+   8,
+   6,
+   7
+  ],
+  "new_tracks": 21,
+  "page": "https://gd-club.at.ua/load/2-1-0-248",
+  "found_in": [
+   "files/248_248_GD-Bbeniv3.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/248.png"
+ },
+ {
+  "file": "mrg/249.mrg",
+  "sha256": "92b951dacc4d2c8444b15686de88029fc96d5daf4e19af8bd619d36c34dc2fba",
+  "size": 4107,
+  "source": "gd-club.at.ua",
+  "title": "GD Bbeni v4.0",
+  "author": "Bbeni",
+  "levels": "10/10/11",
+  "tracks": [
+   10,
+   10,
+   11
+  ],
+  "new_tracks": 31,
+  "page": "https://gd-club.at.ua/load/2-1-0-249",
+  "found_in": [
+   "files/249_249_GD-Bbeniv4.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/249.png"
+ },
+ {
+  "file": "mrg/250.mrg",
+  "sha256": "cbff5e024a5b093444b6d338c1f761ca671cfd961b0669f6206f270bb9d024cd",
+  "size": 4249,
+  "source": "gd-club.at.ua",
+  "title": "GD Bbeni v5.0",
+  "author": "Bbeni",
+  "levels": "13/7/11",
+  "tracks": [
+   13,
+   7,
+   11
+  ],
+  "new_tracks": 31,
+  "page": "https://gd-club.at.ua/load/2-1-0-250",
+  "found_in": [
+   "files/250_250_GD-Bbeniv5.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/250.png"
+ },
+ {
+  "file": "mrg/251.mrg",
+  "sha256": "0ab91fb8c6caff473d3cbcf2a992bb5778ac42a1191dc3f1f8882dfb8d3524de",
+  "size": 5117,
+  "source": "gd-club.at.ua",
+  "title": "GD Bbeni v6.0",
+  "author": "Bbeni",
+  "levels": "13/7/14",
+  "tracks": [
+   13,
+   7,
+   14
+  ],
+  "new_tracks": 7,
+  "page": "https://gd-club.at.ua/load/2-1-0-251",
+  "found_in": [
+   "files/251_251_GD-Bbeniv6.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/251.png"
+ },
+ {
+  "file": "mrg/252.mrg",
+  "sha256": "6817d438e861ac6bb05f8b2f6b38c5cace0cc6df023123eee2d6da875bb7faaf",
+  "size": 35403,
+  "source": "gd-club.at.ua",
+  "title": "GD - Bbeni v7.0",
+  "author": "Bbeni",
+  "levels": "56/55/56",
+  "tracks": [
+   56,
+   55,
+   56
+  ],
+  "new_tracks": 161,
+  "page": "https://gd-club.at.ua/load/2-1-0-252",
+  "found_in": [
+   "files/252_252_GD-Bbeniv7.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/252.png"
+ },
+ {
+  "file": "mrg/253.mrg",
+  "sha256": "7dd94fdd3fe38038c150583ea2822b1166aca677d2aa2ab18d1e4cf2bbc51a9a",
+  "size": 1984,
+  "source": "gd-club.at.ua",
+  "title": "GD - Bbeni v8.0",
+  "author": "Bbeni",
+  "levels": "7/4/6",
+  "tracks": [
+   7,
+   4,
+   6
+  ],
+  "new_tracks": 17,
+  "page": "https://gd-club.at.ua/load/2-1-0-253",
+  "found_in": [
+   "files/253_253_GD-Bbeniv8.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/253.png"
+ },
+ {
+  "file": "mrg/254.mrg",
+  "sha256": "3ac62fa26fc94da973bc9ec2c1c872534db45b4da59b387f99b82a8e3418dd9f",
+  "size": 2641,
+  "source": "gd-club.at.ua",
+  "title": "GD - Bbeni v9.0",
+  "author": "Bbeni",
+  "levels": "7/7/7",
+  "tracks": [
+   7,
+   7,
+   7
+  ],
+  "new_tracks": 21,
+  "page": "https://gd-club.at.ua/load/2-1-0-254",
+  "found_in": [
+   "files/254_254_GD-Bbeniv9.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/254.png"
+ },
+ {
+  "file": "mrg/255.mrg",
+  "sha256": "9be6ffc0ed88cedaa4b30b66cf5d5081fed7232a940597e371f143c23f61047c",
+  "size": 22454,
+  "source": "gd-club.at.ua",
+  "title": "HyperCUBE:4",
+  "author": "HyperCUBE",
+  "levels": "15/16/25",
+  "tracks": [
+   15,
+   16,
+   25
+  ],
+  "new_tracks": 56,
+  "page": "https://gd-club.at.ua/load/2-1-0-255",
+  "found_in": [
+   "files/255_255_HyperCUBE4.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/255.png"
+ },
+ {
+  "file": "mrg/257.mrg",
+  "sha256": "1f6e078a451c45e45f17218339137abba9e708f41d78c1f614ab4b62aeee538c",
+  "size": 11656,
+  "source": "gd-club.at.ua",
+  "title": "GD Extra Tankcsapda Edition",
+  "author": "Zoli Games",
+  "levels": "17/14/13",
+  "tracks": [
+   17,
+   14,
+   13
+  ],
+  "new_tracks": 44,
+  "page": "https://gd-club.at.ua/load/2-1-0-257",
+  "found_in": [
+   "files/257_257_GD-Extra-tankcs.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/257.png"
+ },
+ {
+  "file": "mrg/258.mrg",
+  "sha256": "43f39be14d4da51d4e02d5b789cd45e6edfbb7638f1762e991e588fd17ca0bca",
+  "size": 15465,
+  "source": "gd-club.at.ua",
+  "title": "GD Extra Metallic Edition",
+  "author": "Zoli Games",
+  "levels": "18/17/17",
+  "tracks": [
+   18,
+   17,
+   17
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-258",
+  "found_in": [
+   "files/258_258_GD-Extrametalli.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/258.png"
+ },
+ {
+  "file": "mrg/259.mrg",
+  "sha256": "426aa130358ee13f6a053377de1d562afe23e5c25aac84f94b116f66c1e27ec7",
+  "size": 25061,
+  "source": "gd-club.at.ua",
+  "title": "GD LeNi 4.3",
+  "author": "LeNi",
+  "levels": "28/27/45",
+  "tracks": [
+   28,
+   27,
+   45
+  ],
+  "new_tracks": 48,
+  "page": "https://gd-club.at.ua/load/2-1-0-259",
+  "found_in": [
+   "files/259_259_GD-LeNi4.3.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/259.png"
+ },
+ {
+  "file": "mrg/260.mrg",
+  "sha256": "ac6e7ca2fc56606a395d6adb8c8f1cf5151598eb1c11f0a84418931b7abb1a56",
+  "size": 15863,
+  "source": "gd-club.at.ua",
+  "title": "GD - LeNi 5.0",
+  "author": "LeNi",
+  "levels": "27/17/22",
+  "tracks": [
+   27,
+   17,
+   22
+  ],
+  "new_tracks": 23,
+  "page": "https://gd-club.at.ua/load/2-1-0-260",
+  "found_in": [
+   "files/260_260_GD-LeNi5.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/260.png"
+ },
+ {
+  "file": "mrg/261.mrg",
+  "sha256": "dbecd16597d5ea358b90cd87438aaba59a68e358a28b0f9894bfe9b93d2e3d70",
+  "size": 3698,
+  "source": "gd-club.at.ua",
+  "title": "Marcall's Gravity Defied v1.3",
+  "author": "Marcall",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-261",
+  "found_in": [
+   "files/261_261_MarcallsGravity.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/261.png"
+ },
+ {
+  "file": "mrg/262.mrg",
+  "sha256": "e67b1f6e9c78421eaaa5d49f55c6be3f6b0e6df154d79382b75dc7c19cdf0d0d",
+  "size": 7987,
+  "source": "gd-club.at.ua",
+  "title": "GD - iNDELET` 9.0",
+  "author": "iNDELET",
+  "levels": "18/6/5",
+  "tracks": [
+   18,
+   6,
+   5
+  ],
+  "new_tracks": 2,
+  "page": "https://gd-club.at.ua/load/2-1-0-262",
+  "found_in": [
+   "files/262_262_GD-iNDELET9.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/262.png"
+ },
+ {
+  "file": "mrg/263.mrg",
+  "sha256": "6ac3fafc4f533942d5eb921a4bf69281f93a83047e18e323c569016c042d0f03",
+  "size": 4380,
+  "source": "gd-club.at.ua",
+  "title": "GD SportMoto",
+  "author": "TuKZaR",
+  "levels": "10/10/1",
+  "tracks": [
+   10,
+   10,
+   1
+  ],
+  "new_tracks": 21,
+  "page": "https://gd-club.at.ua/load/2-1-0-263",
+  "found_in": [
+   "files/263_263_Gravity-DefiedS.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/263.png"
+ },
+ {
+  "file": "mrg/264.mrg",
+  "sha256": "8dc6e7f7239035b0b852cc3a9b71fd0daae0169e550c43726018ef1b138ea7aa",
+  "size": 3555,
+  "source": "gd-club.at.ua",
+  "title": "GD v2.0.0.9",
+  "author": "TuKZaR",
+  "levels": "8/8/9",
+  "tracks": [
+   8,
+   8,
+   9
+  ],
+  "new_tracks": 25,
+  "page": "https://gd-club.at.ua/load/2-1-0-264",
+  "found_in": [
+   "files/264_264_GD-v2.0.0.9.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/264.png"
+ },
+ {
+  "file": "mrg/265.mrg",
+  "sha256": "e1d7871099e456c4bf7193ca12ecf0e4226b20255c7570d26fde6d22d52f139c",
+  "size": 5847,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied-Car 2MOD",
+  "author": "Smok",
+  "levels": "9/8/7",
+  "tracks": [
+   9,
+   8,
+   7
+  ],
+  "new_tracks": 24,
+  "page": "https://gd-club.at.ua/load/2-1-0-265",
+  "found_in": [
+   "files/265_265_0.2gravity-defi.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/266.mrg",
+  "sha256": "256973c59b4d4c8dfcbe49f860ba9d7219b60cccaa4be6d455c5e7c25a946e1a",
+  "size": 10526,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 61 Tracks",
+  "author": "Durin",
+  "levels": "20/20/21",
+  "tracks": [
+   20,
+   20,
+   21
+  ],
+  "new_tracks": 54,
+  "page": "https://gd-club.at.ua/load/2-1-0-266",
+  "found_in": [
+   "files/266_266_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/266.png"
+ },
+ {
+  "file": "mrg/267.mrg",
+  "sha256": "e24bb2cbd76facbec41eb317ffc76d511b0c7011426086aded6d2351a097e91e",
+  "size": 6585,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Odessa Racing",
+  "author": "Sk8erboi",
+  "levels": "24/12/7",
+  "tracks": [
+   24,
+   12,
+   7
+  ],
+  "new_tracks": 43,
+  "page": "https://gd-club.at.ua/load/2-1-0-267",
+  "found_in": [
+   "files/267_267_GDTR20Odessa.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/267.png"
+ },
+ {
+  "file": "mrg/268.mrg",
+  "sha256": "28377a28d4632886f9b9659d8636ffca8981f707583a61d8a3c9d369891d651a",
+  "size": 7634,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied: Wild Tracks pt. 1",
+  "author": "Sk8erboi",
+  "levels": "23/22/9",
+  "tracks": [
+   23,
+   22,
+   9
+  ],
+  "new_tracks": 54,
+  "page": "https://gd-club.at.ua/load/2-1-0-268",
+  "found_in": [
+   "files/268_268_GDTR20Wild20Tra.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/268.png"
+ },
+ {
+  "file": "mrg/269.mrg",
+  "sha256": "dd6a32195620eb5fe3c91c92eb7760a50c2250b6e3e39242bd30974a9af6131d",
+  "size": 4893,
+  "source": "gd-club.at.ua",
+  "title": "GD-Hard Way 1.1",
+  "author": "Maler",
+  "levels": "11/10/11",
+  "tracks": [
+   11,
+   10,
+   11
+  ],
+  "new_tracks": 32,
+  "page": "https://gd-club.at.ua/load/2-1-0-269",
+  "found_in": [
+   "files/269_269_GD-Hard_Way.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/269.png"
+ },
+ {
+  "file": "mrg/270.mrg",
+  "sha256": "7a48459cf8242225f58247f779ecb7b13f724d055dd69c236e69936e3535693b",
+  "size": 6057,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Dave Edition",
+  "author": "daveland",
+  "levels": "24/10/1",
+  "tracks": [
+   24,
+   10,
+   0
+  ],
+  "new_tracks": 34,
+  "page": "https://gd-club.at.ua/load/2-1-0-270",
+  "found_in": [
+   "files/270_270_gravity_Dave_ed.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/270.png"
+ },
+ {
+  "file": "mrg/271.mrg",
+  "sha256": "c10039457cb51e07df6df7b552e15a3d9ef522451eb3bba35c66c90f475123ef",
+  "size": 9379,
+  "source": "gd-club.at.ua",
+  "title": "GravityDefied Deas",
+  "author": "Matrix",
+  "levels": "14/10/10",
+  "tracks": [
+   14,
+   10,
+   10
+  ],
+  "new_tracks": 34,
+  "page": "https://gd-club.at.ua/load/2-1-0-271",
+  "found_in": [
+   "files/271_271_GravityDefiedDe.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/271.png"
+ },
+ {
+  "file": "mrg/272.mrg",
+  "sha256": "3861a11d88b6a7410c53f7bfa7417ee77c9e8ce6bfa417084029497d0bfc3b89",
+  "size": 5697,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Hip Hop Jumps!",
+  "author": "Matrix",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-272",
+  "found_in": [
+   "files/272_272_GravityDefiedHi.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/272.png"
+ },
+ {
+  "file": "mrg/273.mrg",
+  "sha256": "4e6af9f3a748fb88cd0859a4059ab721a10a4c36121d8a093a2205fc47981dc7",
+  "size": 8660,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Stox",
+  "author": "Stox",
+  "levels": "15/15/11",
+  "tracks": [
+   15,
+   15,
+   11
+  ],
+  "new_tracks": 40,
+  "page": "https://gd-club.at.ua/load/2-1-0-273",
+  "found_in": [
+   "files/273_273_41_levels_by_St.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/274-2.mrg",
+  "sha256": "75bf32dcff4325dfbf7dcb2da88e13b0973353ed7b0710dd48b5d79be9600525",
+  "size": 6085,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Wolf_enstane",
+  "author": "Wolf_enstane",
+  "levels": "9/9/37",
+  "tracks": [
+   9,
+   9,
+   27
+  ],
+  "new_tracks": 6,
+  "page": "https://gd-club.at.ua/load/2-1-0-274",
+  "found_in": [
+   "files/274_274_gravity_defied_.jar!levels.mrg.old"
+  ],
+  "cover": "../covers/gd_club/274.png"
+ },
+ {
+  "file": "mrg/274.mrg",
+  "sha256": "688affb7781607f5930264bf2e2ce0001b0f17433bb2b3c691a3213175c41984",
+  "size": 7586,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Wolf_enstane",
+  "author": "Wolf_enstane",
+  "levels": "9/9/37",
+  "tracks": [
+   9,
+   9,
+   37
+  ],
+  "new_tracks": 55,
+  "page": "https://gd-club.at.ua/load/2-1-0-274",
+  "found_in": [
+   "files/274_274_gravity_defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/274.png"
+ },
+ {
+  "file": "mrg/275.mrg",
+  "sha256": "56815b30f9e3c9078b4e97766b2d0781b286bf6dbe30992d5c13a1388bf77e9b",
+  "size": 8551,
+  "source": "gd-club.at.ua",
+  "title": "GravityDefied DakaR",
+  "author": "The -=KOT=-",
+  "levels": "10/12/18",
+  "tracks": [
+   10,
+   12,
+   18
+  ],
+  "new_tracks": 40,
+  "page": "https://gd-club.at.ua/load/2-1-0-275",
+  "found_in": [
+   "files/275_275_gravitydefied-d.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/275.png"
+ },
+ {
+  "file": "mrg/276-10.mrg",
+  "sha256": "4be282b04dfb9113cd9534f1ad79c583dc26c045526f934a7993ef8bb740ff20",
+  "size": 1822,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   5,
+   5,
+   8
+  ],
+  "new_tracks": 18,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied__MINI_v_5[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-11.mrg",
+  "sha256": "8e2836514762255731976c8d6aa11d540b2927769aec6a2795dcbfef96893086",
+  "size": 1935,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   5,
+   5,
+   8
+  ],
+  "new_tracks": 18,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied__MINI_v_6[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-12.mrg",
+  "sha256": "7bfb0612501d48764378610900c0f02587324d47e1ca6875a4bcd1c80699411a",
+  "size": 7310,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   25,
+   25,
+   3
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied___!53!_TRACK___[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-13.mrg",
+  "sha256": "7d4f74af4274b280c2e5888642b02fecee60e0df9e59ed76b904aa2545946783",
+  "size": 2213,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   6,
+   6,
+   8
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied__track_21___[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-14.mrg",
+  "sha256": "d1b5751508864ad3cf5639dd7b41d890c105463358941627c3f79ca4b48894d0",
+  "size": 2655,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 4,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied__track_30__RANSE____[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-15.mrg",
+  "sha256": "0a0904e5f3c40ce556ca5517c6ff13bd6ef337296abf04047321739091a036fe",
+  "size": 3799,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   11,
+   11,
+   11
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied__track_HIP-HOP_Culture____[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-16.mrg",
+  "sha256": "4d79cba9379f8cfedb0eb3176d2e50f6066ff2c431bf7f04238c65c0aa041a24",
+  "size": 4492,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   8,
+   8,
+   8
+  ],
+  "new_tracks": 2,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied_v_4est___[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-17.mrg",
+  "sha256": "71ea977ccd542b8bcc708de0e2d9a7cdbf541347bdc7d64e9893dc2135db7e68",
+  "size": 2375,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   4,
+   5,
+   9
+  ],
+  "new_tracks": 18,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Grvity_Defied_MINI_v_1[FROZT.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-18.mrg",
+  "sha256": "84a7e2b1e4c1cd9a831e1aa4b740e1cbd26edb0bc3957071202efc016483a95a",
+  "size": 2804,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   5,
+   5,
+   9
+  ],
+  "new_tracks": 19,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Grvity_Defied_MINI_v_2[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-19.mrg",
+  "sha256": "59425655213bc4a54340c02bb058ab58cd2a4570fd68cf8076e859bc051d1933",
+  "size": 2884,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   5,
+   5,
+   9
+  ],
+  "new_tracks": 19,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Grvity_Defied_MINI_v_3[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-2.mrg",
+  "sha256": "ba5544c5b16a86ff5f416e9c919d6dc74495af849779fad5c41ed08a683d8a20",
+  "size": 2035,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   5,
+   6,
+   9
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/GRAVITY_DEFIED_FROZT[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-20.mrg",
+  "sha256": "35537b4adcecdfffbcc07a133c28d89ef5dbb3df4a5cae86f1e974981bc9b21c",
+  "size": 2035,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   5,
+   6,
+   9
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/frozt[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-3.mrg",
+  "sha256": "c7512f729057a638bace11d25532205da478c065b6af89c2572f538b0d35b36a",
+  "size": 3753,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   8,
+   8,
+   8
+  ],
+  "new_tracks": 2,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/GRAVITY_DEFIED_VERY_VERY_EASY_v_KIEV_OF_FROZT___[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-4.mrg",
+  "sha256": "bfc691b11417cd8ced007701f1259411cc56480d10ad04c2882b9877b4b5785a",
+  "size": 3702,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   7,
+   7,
+   7
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied_DLYA_NA4INAYSH4UH_ENDSTATION_i_ua_OF_FROZT[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-5.mrg",
+  "sha256": "52456985a1517f1877d2cb3ec9d3928ced4a6de520ac05088d4de34b3de3967b",
+  "size": 4718,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied_VERY_VERY_EASY_OF_FROZT____[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-6.mrg",
+  "sha256": "1d91df772e272c57231c6649b4857f2c028b702eee02eda3246e4d663fd4303f",
+  "size": 2367,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   6,
+   6,
+   7
+  ],
+  "new_tracks": 19,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied__20_TRACK_of_FROZT____[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-7.mrg",
+  "sha256": "01ef6b01fc83cc4dc2739086911e42969c0b9015ec878d8d2362305260f1ca38",
+  "size": 5943,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 2,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied__30_TRACK_-http-_of_FROZT____[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-8.mrg",
+  "sha256": "5cc90f48737bcf230b5dced6717083d2f5c7168daa57c09f19e6fe5740a079ab",
+  "size": 3947,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied__30_TRACK_of_FROZT____[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276-9.mrg",
+  "sha256": "ef7a22583f053911bd184fd40dcd556ee82bc5d3c89f17c08de6276b49e42a6e",
+  "size": 1809,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   10,
+   5,
+   5
+  ],
+  "new_tracks": 20,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied__MINI_v_4[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/276.mrg",
+  "sha256": "04d747c184d673b5160e57529bb3fac6aa0c6ee093987caaaf0e2b9f2d72737c",
+  "size": 7094,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 30 mods collection by FROZT",
+  "author": "FROZT",
+  "levels": "много",
+  "tracks": [
+   20,
+   20,
+   20
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-276",
+  "found_in": [
+   "files/276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/(Gravity_Defied_of_FROZT)[FROZT].jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/276.png"
+ },
+ {
+  "file": "mrg/277.mrg",
+  "sha256": "c154da3b3e6783b312dcb30ae7789698b79dc2a30ea77ce08287dd4a1941cf17",
+  "size": 16785,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Elite",
+  "author": "Andre-V",
+  "levels": "26/26/26",
+  "tracks": [
+   26,
+   26,
+   26
+  ],
+  "new_tracks": 78,
+  "page": "https://gd-club.at.ua/load/2-1-0-277",
+  "found_in": [
+   "files/277_277_Gravi_Elite_1_2.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/277.jpg"
+ },
+ {
+  "file": "mrg/278.mrg",
+  "sha256": "5960099da35727d888651cfd2d7e3b026e8663bac1e63d539ad8f731ebb33353",
+  "size": 51188,
+  "source": "gd-club.at.ua",
+  "title": "GD Anton (Sbornik)",
+  "author": "Anton",
+  "levels": "103/101/80",
+  "tracks": [
+   103,
+   101,
+   80
+  ],
+  "new_tracks": 274,
+  "page": "https://gd-club.at.ua/load/2-1-0-278",
+  "found_in": [
+   "files/278_278_mobile_gravity-.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/278.png"
+ },
+ {
+  "file": "mrg/280-2.mrg",
+  "sha256": "5a2a6f2847d7d16a14ee3d6f936995abe47d85b349b7b9700bc5c98ff061b3d1",
+  "size": 6783,
+  "source": "gd-club.at.ua",
+  "title": "GD-Gravity Medved-PREVED Edition",
+  "author": "Smok",
+  "levels": "15/15/17",
+  "tracks": [
+   15,
+   15,
+   5
+  ],
+  "new_tracks": 5,
+  "page": "https://gd-club.at.ua/load/2-1-0-280",
+  "found_in": [
+   "files/280_280_0.4gravity-defi.jar!levels.mrg.old"
+  ],
+  "cover": "../covers/gd_club/280.png"
+ },
+ {
+  "file": "mrg/280.mrg",
+  "sha256": "e033d3bb196a38777f8ecaabf84291a263d6ad632fc67f23072e71470482bfe9",
+  "size": 10440,
+  "source": "gd-club.at.ua",
+  "title": "GD-Gravity Medved-PREVED Edition",
+  "author": "Smok",
+  "levels": "15/15/17",
+  "tracks": [
+   15,
+   15,
+   17
+  ],
+  "new_tracks": 47,
+  "page": "https://gd-club.at.ua/load/2-1-0-280",
+  "found_in": [
+   "files/280_280_0.4gravity-defi.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/280.png"
+ },
+ {
+  "file": "mrg/281.mrg",
+  "sha256": "6ef76b165ec7164ba987cd3e7bdfaba0a3cb2a0b3fcd91696ed437d81b150043",
+  "size": 47468,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied  HyperCUBE 5",
+  "author": "cube",
+  "levels": "32/42/66",
+  "tracks": [
+   32,
+   42,
+   66
+  ],
+  "new_tracks": 140,
+  "page": "https://gd-club.at.ua/load/2-1-0-281",
+  "found_in": [
+   "files/281_281_HC5n.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/282.mrg",
+  "sha256": "8a3c8d6234ccb7bc88da0e6974845196140fddf6e8361958afba55eaaae16ad4",
+  "size": 2117,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied RPS",
+  "author": "Rudvova",
+  "levels": "6/3/5",
+  "tracks": [
+   6,
+   3,
+   5
+  ],
+  "new_tracks": 14,
+  "page": "https://gd-club.at.ua/load/2-1-0-282",
+  "found_in": [
+   "files/282_282_gravitydefied_R.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/282.png"
+ },
+ {
+  "file": "mrg/285.mrg",
+  "sha256": "afd75c4550897ba42b2078f43c8820fdc44c67e421b9aa8008d9f025f897680d",
+  "size": 4636,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied uHBaJIuD MOD",
+  "author": "Smok",
+  "levels": "14/11/4",
+  "tracks": [
+   14,
+   11,
+   4
+  ],
+  "new_tracks": 29,
+  "page": "https://gd-club.at.ua/load/2-1-0-285",
+  "found_in": [
+   "files/285_285_0.3gravity-defi.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/285.png"
+ },
+ {
+  "file": "mrg/286.mrg",
+  "sha256": "5613a06146109c6ba03f91994a64c0b47b6d6e4e1658cd2cdbba157ca33b7b77",
+  "size": 107405,
+  "source": "gd-club.at.ua",
+  "title": "GDK - 3",
+  "author": "Babykin Pavel",
+  "levels": "150/150/200",
+  "tracks": [
+   150,
+   150,
+   200
+  ],
+  "new_tracks": 6,
+  "page": "https://gd-club.at.ua/load/2-1-0-286",
+  "found_in": [
+   "files/286_286_GDK-3.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/286.png"
+ },
+ {
+  "file": "mrg/287.mrg",
+  "sha256": "0453c2469b6abcfb2c72fb0bf0e99cad643ba81112407ca1f306b17f4d74f61f",
+  "size": 21938,
+  "source": "gd-club.at.ua",
+  "title": "GDK - IV",
+  "author": "Babykin Pavel",
+  "levels": "39/36/40",
+  "tracks": [
+   39,
+   36,
+   40
+  ],
+  "new_tracks": 32,
+  "page": "https://gd-club.at.ua/load/2-1-0-287",
+  "found_in": [
+   "files/287_287_GDK-IV.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/287.png"
+ },
+ {
+  "file": "mrg/291.mrg",
+  "sha256": "7559bfcfe4288156e20c70fe4613cb5576b76b7e5eaf259951abe0fc0881fd20",
+  "size": 4888,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 5",
+  "author": "Val Mc",
+  "levels": "14/15/4",
+  "tracks": [
+   14,
+   15,
+   4
+  ],
+  "new_tracks": 33,
+  "page": "https://gd-club.at.ua/load/2-1-0-291",
+  "found_in": [
+   "files/291_291__VAl_MC__gravit.jar!levels.mrg",
+   "files/297_297_Val_Mc_GRAVITY.jar!levels.mrg.old"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/293.mrg",
+  "sha256": "f9f84c529a01fe9485fb8dd87075ba35bce176b4ed1effc1e0c9ef62297fc35d",
+  "size": 5774,
+  "source": "gd-club.at.ua",
+  "title": "*GD-X 3.0*",
+  "author": "Zoli Games",
+  "levels": "12/6/5",
+  "tracks": [
+   12,
+   6,
+   5
+  ],
+  "new_tracks": 23,
+  "page": "https://gd-club.at.ua/load/2-1-0-293",
+  "found_in": [
+   "files/293_293_GD-X3.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/293.png"
+ },
+ {
+  "file": "mrg/294.mrg",
+  "sha256": "bbe5e7b125fa1aea33a8b8ababa918b1255942731f9215079808e437ff0a74e9",
+  "size": 23846,
+  "source": "gd-club.at.ua",
+  "title": "GD-X 6.0 First edition",
+  "author": "Zoli Games",
+  "levels": "14/35/36",
+  "tracks": [
+   14,
+   35,
+   36
+  ],
+  "new_tracks": 24,
+  "page": "https://gd-club.at.ua/load/2-1-0-294",
+  "found_in": [
+   "files/294_294_GD-X6.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/294.gif"
+ },
+ {
+  "file": "mrg/295.mrg",
+  "sha256": "4c4e3f48155fc3bad70b056170e337f05d54a4ec237a8635afa82304a1b55c98",
+  "size": 14754,
+  "source": "gd-club.at.ua",
+  "title": "GD flashing rider by Durin",
+  "author": "Durin",
+  "levels": "15/15/13",
+  "tracks": [
+   15,
+   15,
+   13
+  ],
+  "new_tracks": 19,
+  "page": "https://gd-club.at.ua/load/2-1-0-295",
+  "found_in": [
+   "files/295_295_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/295.png"
+ },
+ {
+  "file": "mrg/296.mrg",
+  "sha256": "8c99805cd3ea3ca4419473dcc78f7e0aa0ed2c45eb7cf9104312fac69ebb59cc",
+  "size": 10900,
+  "source": "gd-club.at.ua",
+  "title": "Scary Grava v1.1",
+  "author": "NoFeAR",
+  "levels": "30/21/29",
+  "tracks": [
+   30,
+   21,
+   29
+  ],
+  "new_tracks": 80,
+  "page": "https://gd-club.at.ua/load/2-1-0-296",
+  "found_in": [
+   "files/296_296_Scary_Grava_v_1.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/297.mrg",
+  "sha256": "27c473d5bf50a0195b89ff8c7f0586d859fdf095ee19349d3b3af30e469dc676",
+  "size": 5704,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Val_Mc",
+  "author": "Val_Mc",
+  "levels": "11/12/9",
+  "tracks": [
+   11,
+   12,
+   9
+  ],
+  "new_tracks": 32,
+  "page": "https://gd-club.at.ua/load/2-1-0-297",
+  "found_in": [
+   "files/297_297_Val_Mc_GRAVITY.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/301.mrg",
+  "sha256": "78fc4e9d85c5d7c236470e5452b98e052006ed7dae75d424897dbc566d1ec2be",
+  "size": 8017,
+  "source": "gd-club.at.ua",
+  "title": "VAL MC Hip Hop graViTy",
+  "author": "Val_Mc",
+  "levels": "5/10/14",
+  "tracks": [
+   18,
+   14,
+   17
+  ],
+  "new_tracks": 49,
+  "page": "https://gd-club.at.ua/load/2-1-0-301",
+  "found_in": [
+   "files/301_301_gravitydefied3.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/301.png"
+ },
+ {
+  "file": "mrg/307.mrg",
+  "sha256": "cd4e7a3184d0e3db4764105950f446a11d60a8a7eb320968a9904ed22c3f49d0",
+  "size": 8015,
+  "source": "gd-club.at.ua",
+  "title": "GD Romi 2.0",
+  "author": "Romi",
+  "levels": "19/22/7",
+  "tracks": [
+   19,
+   22,
+   7
+  ],
+  "new_tracks": 47,
+  "page": "https://gd-club.at.ua/load/2-1-0-307",
+  "found_in": [
+   "files/307_307_gdromi2.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/307.png"
+ },
+ {
+  "file": "mrg/308.mrg",
+  "sha256": "c54f1466f19f25bf896cd779ba9be59bfae7311fb758b2454600be2ef1a00091",
+  "size": 13868,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied High Stakes",
+  "author": "Durin",
+  "levels": "15/15/15",
+  "tracks": [
+   15,
+   15,
+   15
+  ],
+  "new_tracks": 38,
+  "page": "https://gd-club.at.ua/load/2-1-0-308",
+  "found_in": [
+   "files/308_308_Gravity_Defied_.jar!levels.mrg",
+   "files/315_315_348_SomohaDefNe.jar!levels.mrg.old"
+  ],
+  "cover": "../covers/gd_club/308.png"
+ },
+ {
+  "file": "mrg/310.mrg",
+  "sha256": "8fce405ce8f9ce490c33115f48d699dae3c40172f70422b78769860aa3d75682",
+  "size": 5973,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by O$K@r",
+  "author": "O$K@r",
+  "levels": "13/12/11",
+  "tracks": [
+   13,
+   12,
+   11
+  ],
+  "new_tracks": 2,
+  "page": "https://gd-club.at.ua/load/2-1-0-310",
+  "found_in": [
+   "files/310_310_gravity_by_oska.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/310.gif"
+ },
+ {
+  "file": "mrg/311.mrg",
+  "sha256": "e104ff67fc94c42c819a6d2984759a2990216c03be7c98100fc91a786e032ed1",
+  "size": 11307,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied AUTO mod",
+  "author": "sergei, dimon",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-311",
+  "found_in": [
+   "files/311_311_HYJ.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/311.png"
+ },
+ {
+  "file": "mrg/312.mrg",
+  "sha256": "9f9840c1b3416d3debd458b3e239e70ecf735e74519a128bef67f9b17ef95784",
+  "size": 4079,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied TOXIC Edition",
+  "author": "Vicces",
+  "levels": "10/7/7",
+  "tracks": [
+   10,
+   7,
+   7
+  ],
+  "new_tracks": 24,
+  "page": "https://gd-club.at.ua/load/2-1-0-312",
+  "found_in": [
+   "files/312_312_gravitydef_7f1r.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/312.png"
+ },
+ {
+  "file": "mrg/318.mrg",
+  "sha256": "05eafb58e1ee811dbeaed1229f3b2e1aff1b1decb48b3f4c67ab7daa2ff0aa9c",
+  "size": 5586,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied EX without music",
+  "author": "[Gun$lingeR]",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 25,
+  "page": "https://gd-club.at.ua/load/2-1-0-318",
+  "found_in": [
+   "files/318_318_GravaDofaEX.rar!GravaDofaEX.jar!levels.mrg",
+   "files/318_318_GravaDofaEX.rar!GravaDofaEXnomus.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/318.png"
+ },
+ {
+  "file": "mrg/319-2.mrg",
+  "sha256": "650bbb20833dfaf515f84b010ec5e3fec93240b7cfd0084d16421094b3361f2e",
+  "size": 154696,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 1500",
+  "author": "DEMON",
+  "levels": "45/32/32",
+  "tracks": [
+   573,
+   466,
+   525
+  ],
+  "new_tracks": 6,
+  "page": "https://gd-club.at.ua/load/2-1-0-319",
+  "found_in": [
+   "files/319_319_GravityDefied.jar!levels1.mrg"
+  ],
+  "cover": "../covers/gd_club/319.png"
+ },
+ {
+  "file": "mrg/319.mrg",
+  "sha256": "6356b2acf22953dbe6e5ec3d1574b2d275e8bd0efc8fa8a9d83fc8118caf0f39",
+  "size": 19828,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 1500",
+  "author": "DEMON",
+  "levels": "45/32/32",
+  "tracks": [
+   45,
+   32,
+   32
+  ],
+  "new_tracks": 83,
+  "page": "https://gd-club.at.ua/load/2-1-0-319",
+  "found_in": [
+   "files/319_319_GravityDefied.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/319.png"
+ },
+ {
+  "file": "mrg/320.mrg",
+  "sha256": "e7cf9b5c808e7b3197923408f28fdcc4b7e4446c9d0eea3c4fcafb30cccf2edb",
+  "size": 69310,
+  "source": "gd-club.at.ua",
+  "title": "GD by MIKE",
+  "author": "MIKE",
+  "levels": "38/37/75",
+  "tracks": [
+   38,
+   37,
+   75
+  ],
+  "new_tracks": 150,
+  "page": "https://gd-club.at.ua/load/2-1-0-320",
+  "found_in": [
+   "files/320_320_gravitymike.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/320.png"
+ },
+ {
+  "file": "mrg/321.mrg",
+  "sha256": "745f9dd734e32c6d0ab85c66bd1d578afcee07c14192de733ebb90cbbfb9e68a",
+  "size": 12692,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Galaxy",
+  "author": "~RoBiN~",
+  "levels": "22/19/31",
+  "tracks": [
+   22,
+   19,
+   31
+  ],
+  "new_tracks": 65,
+  "page": "https://gd-club.at.ua/load/2-1-0-321",
+  "found_in": [
+   "files/321_321_gravitygalaxy.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/326.mrg",
+  "sha256": "49fedc8e0adefdd499cbe4e70a2a9c3df689f906bbe29cc0d98fd92d99f4dcac",
+  "size": 5213,
+  "source": "gd-club.at.ua",
+  "title": "Black edition v 1.4",
+  "author": "InFurions",
+  "levels": "9/4/3",
+  "tracks": [
+   9,
+   4,
+   3
+  ],
+  "new_tracks": 16,
+  "page": "https://gd-club.at.ua/load/2-1-0-326",
+  "found_in": [
+   "files/326_326_blackmodv1.4.jar!levels.mrg",
+   "files/357_357_326_blackmodv1..jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/326.png"
+ },
+ {
+  "file": "mrg/330-2.mrg",
+  "sha256": "f4e3c0a2f39f3e8bea9ee39a68c49c0de52a670201cd536bc6611142a94bec7e",
+  "size": 1404,
+  "source": "gd-club.at.ua",
+  "title": "GD Log",
+  "author": "log_dog",
+  "levels": "15/7/14",
+  "tracks": [
+   7,
+   3,
+   3
+  ],
+  "new_tracks": 4,
+  "page": "https://gd-club.at.ua/load/2-1-0-330",
+  "found_in": [
+   "files/330_330_GDlog.jar!levels.mrg.old"
+  ],
+  "cover": "../covers/gd_club/330.png"
+ },
+ {
+  "file": "mrg/330.mrg",
+  "sha256": "a2f4972b3f66717410f405ffba5ce245c21d9cfa734c17e0c7445e5af3dfed5b",
+  "size": 7050,
+  "source": "gd-club.at.ua",
+  "title": "GD Log",
+  "author": "log_dog",
+  "levels": "15/7/14",
+  "tracks": [
+   15,
+   7,
+   14
+  ],
+  "new_tracks": 18,
+  "page": "https://gd-club.at.ua/load/2-1-0-330",
+  "found_in": [
+   "files/330_330_GDlog.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/330.png"
+ },
+ {
+  "file": "mrg/331.mrg",
+  "sha256": "193f3e38f5fae81288ed0603d27745d661e2eb986e8fc0e38165bc142bfe675b",
+  "size": 5454,
+  "source": "gd-club.at.ua",
+  "title": "Beta Grava for men43 v.1.0",
+  "author": "men43",
+  "levels": "22/17/11",
+  "tracks": [
+   22,
+   17,
+   11
+  ],
+  "new_tracks": 50,
+  "page": "https://gd-club.at.ua/load/2-1-0-331",
+  "found_in": [
+   "files/331_331_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/332.mrg",
+  "sha256": "ec0fdfe433a4977294d614671679be2bc983bd530525f3f685021332ead98270",
+  "size": 11306,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Squirrel Version",
+  "author": "Durin",
+  "levels": "15/15/15",
+  "tracks": [
+   15,
+   15,
+   15
+  ],
+  "new_tracks": 31,
+  "page": "https://gd-club.at.ua/load/2-1-0-332",
+  "found_in": [
+   "files/332_332_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/332.png"
+ },
+ {
+  "file": "mrg/333.mrg",
+  "sha256": "6e3acae73c31aa8235e965977e297bf158b20011ef668f5d2ad4f6a82552f40d",
+  "size": 8246,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Jump Version",
+  "author": "Durin",
+  "levels": "10/10/10",
+  "tracks": [
+   10,
+   10,
+   10
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-333",
+  "found_in": [
+   "files/333_333_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/333.png"
+ },
+ {
+  "file": "mrg/335.mrg",
+  "sha256": "cae377eaa722dba6234c89a0b137bf6f3e4fa86c4a82f71c2913c46684c8ce4c",
+  "size": 5334,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied BMX",
+  "author": "G@NG$TER",
+  "levels": "10/10/13",
+  "tracks": [
+   10,
+   10,
+   13
+  ],
+  "new_tracks": 32,
+  "page": "https://gd-club.at.ua/load/2-1-0-335",
+  "found_in": [
+   "files/335_335_3486_gravity_bm.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/335.png"
+ },
+ {
+  "file": "mrg/336.mrg",
+  "sha256": "5d08e52d8aaa6e823aa4c3f1dc3d73263312ac5349ec59f87bb13bea0ccd746c",
+  "size": 6848,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Meister",
+  "author": "Meister",
+  "levels": "10/10/7",
+  "tracks": [
+   10,
+   10,
+   7
+  ],
+  "new_tracks": 27,
+  "page": "https://gd-club.at.ua/load/2-1-0-336",
+  "found_in": [
+   "files/336_336_2974_GravityDef.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/336.png"
+ },
+ {
+  "file": "mrg/337.mrg",
+  "sha256": "5f0b5661f2d117b9a2f822e96c6680ea52e5e4f67a14292abbe5a9b09714855a",
+  "size": 9103,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied D3M0L!T!0N",
+  "author": "Lexa",
+  "levels": "15/15/15",
+  "tracks": [
+   15,
+   15,
+   15
+  ],
+  "new_tracks": 41,
+  "page": "https://gd-club.at.ua/load/2-1-0-337",
+  "found_in": [
+   "files/337_337_GDTEXLexa.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/337.png"
+ },
+ {
+  "file": "mrg/338.mrg",
+  "sha256": "505d334a6b8413f302c9ee9f406e3910d2e24a906021c6733fc96a1c47f24d02",
+  "size": 7980,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 33 track",
+  "author": "Неизвестно",
+  "levels": "10/10/13",
+  "tracks": [
+   10,
+   10,
+   13
+  ],
+  "new_tracks": 26,
+  "page": "https://gd-club.at.ua/load/2-1-0-338",
+  "found_in": [
+   "files/338_338_Gravity_defied-.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/338.png"
+ },
+ {
+  "file": "mrg/340.mrg",
+  "sha256": "761cd24f5afbc9982759a0686e6a08e99dec3fa066dd8bbbb1bc496eacf7f2e0",
+  "size": 6457,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Starter",
+  "author": "Dexter",
+  "levels": "11/10/8",
+  "tracks": [
+   11,
+   10,
+   8
+  ],
+  "new_tracks": 5,
+  "page": "https://gd-club.at.ua/load/2-1-0-340",
+  "found_in": [
+   "files/340_340_Gravity_defied-.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/340.png"
+ },
+ {
+  "file": "mrg/343.mrg",
+  "sha256": "70c35658b4ce5847bf0fc586bae9c3ddb1d6da3be9e20ba20da50ddacede9824",
+  "size": 33255,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Real Hills",
+  "author": "Неизвестно",
+  "levels": "70/50/30",
+  "tracks": [
+   70,
+   50,
+   30
+  ],
+  "new_tracks": 150,
+  "page": "https://gd-club.at.ua/load/2-1-0-343",
+  "found_in": [
+   "files/343_343_gd_real_hills.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/343.png"
+ },
+ {
+  "file": "mrg/345.mrg",
+  "sha256": "f7d4d0bb827d6fbee222a3c8933b08c849858b4a6f6a8d1c5f0e57fb9a9e3058",
+  "size": 3959,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Wiktor edition",
+  "author": "Wiktor",
+  "levels": "6/6/4",
+  "tracks": [
+   6,
+   6,
+   4
+  ],
+  "new_tracks": 13,
+  "page": "https://gd-club.at.ua/load/2-1-0-345",
+  "found_in": [
+   "files/345_345_gravity_defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/345.png"
+ },
+ {
+  "file": "mrg/346.mrg",
+  "sha256": "14c7341ded921f761ed982ce16bba43c2f25f7c8719027c05243768c8fb15cb3",
+  "size": 4096,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Tigra",
+  "author": "Tigra",
+  "levels": "5/5/5",
+  "tracks": [
+   5,
+   5,
+   5
+  ],
+  "new_tracks": 15,
+  "page": "https://gd-club.at.ua/load/2-1-0-346",
+  "found_in": [
+   "files/346_346_gravity_defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/346.png"
+ },
+ {
+  "file": "mrg/349.mrg",
+  "sha256": "d943d9fcc7890bf0c9efd912a876ee4e9d8086f5e0912dc1b4ee95867984d840",
+  "size": 5145,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Fast Death 2",
+  "author": "GANTEAM",
+  "levels": "10/8/3",
+  "tracks": [
+   10,
+   8,
+   3
+  ],
+  "new_tracks": 21,
+  "page": "https://gd-club.at.ua/load/2-1-0-349",
+  "found_in": [
+   "files/349_349_24_GDFASTDEATH2.jar!res/levels.mrg"
+  ],
+  "cover": "../covers/gd_club/349.png"
+ },
+ {
+  "file": "mrg/350.mrg",
+  "sha256": "701294841a0b339a0e336352e68b804f4ec3063b22ba5c36a8461a1253548840",
+  "size": 8592,
+  "source": "gd-club.at.ua",
+  "title": "GD by Serega T. aka Siera 2",
+  "author": "Serega T. aka Siera",
+  "levels": "10/15/12",
+  "tracks": [
+   10,
+   15,
+   12
+  ],
+  "new_tracks": 37,
+  "page": "https://gd-club.at.ua/load/2-1-0-350",
+  "found_in": [
+   "files/350_350_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/350.png"
+ },
+ {
+  "file": "mrg/351.mrg",
+  "sha256": "a58c41c36408516c12a49939d824ba5a74c9cc28bdf424cbcf4e57ceba983cfb",
+  "size": 2360,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied GANTEAM edition",
+  "author": "GANTEAM",
+  "levels": "5/5/5",
+  "tracks": [
+   5,
+   5,
+   5
+  ],
+  "new_tracks": 15,
+  "page": "https://gd-club.at.ua/load/2-1-0-351",
+  "found_in": [
+   "files/351_351_28_GD-GANTEAMed.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/351.png"
+ },
+ {
+  "file": "mrg/352.mrg",
+  "sha256": "a4639d9f94f587257b1e5da475cc59edf5893f2e5b490b95d44f2cfccffce226",
+  "size": 4886,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied GANTEAM edition 2",
+  "author": "GANTEAM",
+  "levels": "10/5/6",
+  "tracks": [
+   10,
+   5,
+   6
+  ],
+  "new_tracks": 21,
+  "page": "https://gd-club.at.ua/load/2-1-0-352",
+  "found_in": [
+   "files/352_352_33_GD-GANTEAMed.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/352.png"
+ },
+ {
+  "file": "mrg/354.mrg",
+  "sha256": "c58de9d766cc4ae55a9245b981cd4c56de8ef46ca83e61bec2f822dd311f235a",
+  "size": 19150,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Cooler",
+  "author": "BLA@CKBON, PHOTOFIX",
+  "levels": "31/33/24",
+  "tracks": [
+   31,
+   33,
+   24
+  ],
+  "new_tracks": 88,
+  "page": "https://gd-club.at.ua/load/2-1-0-354",
+  "found_in": [
+   "files/354_354_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/354.png"
+ },
+ {
+  "file": "mrg/355.mrg",
+  "sha256": "e22eeea3118c01a02de6611df2bda9ed22e95c0646b2da39cdbda464f2207c7b",
+  "size": 14940,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied The One",
+  "author": "Kichez",
+  "levels": "16/16/16",
+  "tracks": [
+   16,
+   16,
+   16
+  ],
+  "new_tracks": 48,
+  "page": "https://gd-club.at.ua/load/2-1-0-355",
+  "found_in": [
+   "files/355_355_GD-TheOne.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/355.png"
+ },
+ {
+  "file": "mrg/358.mrg",
+  "sha256": "7cb618fe70afc3ac11b71ecc035a0009d02be18a3aaacdc9009c95f4b575d7d2",
+  "size": 6070,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied BMX",
+  "author": "AGRESSOR",
+  "levels": "10/10/12",
+  "tracks": [
+   10,
+   10,
+   12
+  ],
+  "new_tracks": 32,
+  "page": "https://gd-club.at.ua/load/2-1-0-358",
+  "found_in": [
+   "files/358_358_agressorbmx.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/358.png"
+ },
+ {
+  "file": "mrg/360.mrg",
+  "sha256": "128a10a9a833130da9e3b04376bafb93df29d9f76d68cfbef639a01260c4b3f2",
+  "size": 3496,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Drive",
+  "author": "ALEXk700",
+  "levels": "5/4/3",
+  "tracks": [
+   5,
+   4,
+   3
+  ],
+  "new_tracks": 12,
+  "page": "https://gd-club.at.ua/load/2-1-0-360",
+  "found_in": [
+   "files/360_360_GravityDefied-T.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/360.png"
+ },
+ {
+  "file": "mrg/362.mrg",
+  "sha256": "cf5ebc97b9f342d55a883b02ca913be7b7ce7da842e6fd1ba1a93abddc502044",
+  "size": 9822,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Contra v.2.0",
+  "author": "Győző",
+  "levels": "15/15/15",
+  "tracks": [
+   15,
+   15,
+   15
+  ],
+  "new_tracks": 45,
+  "page": "https://gd-club.at.ua/load/2-1-0-362",
+  "found_in": [
+   "files/362_362_GravityDefiedCo.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/362.png"
+ },
+ {
+  "file": "mrg/363-2.mrg",
+  "sha256": "eacdd7e3468f61c685c7d8232270aa8a607d18e86216a63ee1bc2d1681d82e8c",
+  "size": 66270,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Contra v.3.0",
+  "author": "Győző",
+  "levels": "100/100/100",
+  "tracks": [
+   100,
+   100,
+   100
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-363",
+  "found_in": [
+   "files/363_363_GravityDefiedCo.jar!levels.mrg.old"
+  ],
+  "cover": "../covers/gd_club/363.png"
+ },
+ {
+  "file": "mrg/363.mrg",
+  "sha256": "aca35ae20489c32c52543b301135b7ec8ba96371f7308122157431e90b5e2ca3",
+  "size": 66224,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Contra v.3.0",
+  "author": "Győző",
+  "levels": "100/100/100",
+  "tracks": [
+   100,
+   100,
+   100
+  ],
+  "new_tracks": 74,
+  "page": "https://gd-club.at.ua/load/2-1-0-363",
+  "found_in": [
+   "files/363_363_GravityDefiedCo.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/363.png"
+ },
+ {
+  "file": "mrg/364.mrg",
+  "sha256": "07162161ea38648ec6c1550814d20206277e2fa7a76c415666d262824e122c49",
+  "size": 5595,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by tsquared09",
+  "author": "tsquared09",
+  "levels": "10/10/9",
+  "tracks": [
+   10,
+   11,
+   9
+  ],
+  "new_tracks": 30,
+  "page": "https://gd-club.at.ua/load/2-1-0-364",
+  "found_in": [
+   "files/364_364_Gravity_Defied_.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/365.mrg",
+  "sha256": "281163c73b74038dfc4420a1687d05808dd0c8892c698b2b15f94d1dbbbfa4a2",
+  "size": 1438,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied WarmUp",
+  "author": "Készitette Data",
+  "levels": "13/1/1",
+  "tracks": [
+   13,
+   1,
+   1
+  ],
+  "new_tracks": 15,
+  "page": "https://gd-club.at.ua/load/2-1-0-365",
+  "found_in": [
+   "files/365_365_GDWarmUp.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/365.png"
+ },
+ {
+  "file": "mrg/367.mrg",
+  "sha256": "457ed67a08d98c84463e9cfd3f7e2f39ee9e3f6ac2f6f831d1b3981cf7de4677",
+  "size": 1175,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Sziklian",
+  "author": "Sziklian",
+  "levels": "1/1/1",
+  "tracks": [
+   1,
+   1,
+   1
+  ],
+  "new_tracks": 3,
+  "page": "https://gd-club.at.ua/load/2-1-0-367",
+  "found_in": [
+   "files/367_367_GD-Sziklian-1.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/367.jpg"
+ },
+ {
+  "file": "mrg/368.mrg",
+  "sha256": "d560ed529d6e777862169331c9241f5f0548b2f4101c433aa920942ecd128ed4",
+  "size": 19323,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Sziklian 3",
+  "author": "Sziklian",
+  "levels": "20/20/21",
+  "tracks": [
+   20,
+   20,
+   21
+  ],
+  "new_tracks": 61,
+  "page": "https://gd-club.at.ua/load/2-1-0-368",
+  "found_in": [
+   "files/368_368_GD-Sziklian-3.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/368.jpg"
+ },
+ {
+  "file": "mrg/369.mrg",
+  "sha256": "cf0e54c2d11d110af211a7739e398533a1641efd6eba60f46f4bde81af9734c8",
+  "size": 17718,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Sziklian 4",
+  "author": "Sziklian",
+  "levels": "15/15/24",
+  "tracks": [
+   15,
+   15,
+   24
+  ],
+  "new_tracks": 54,
+  "page": "https://gd-club.at.ua/load/2-1-0-369",
+  "found_in": [
+   "files/369_369_GD-Sziklian-4.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/369.jpg"
+ },
+ {
+  "file": "mrg/372.mrg",
+  "sha256": "33ae225089cd512e5f6aa37ac55154199d80002476d7cac311ea457f58890124",
+  "size": 5325,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied GOLD EDITION",
+  "author": "men43",
+  "levels": "22/17/11",
+  "tracks": [
+   22,
+   15,
+   12
+  ],
+  "new_tracks": 16,
+  "page": "https://gd-club.at.ua/load/2-1-0-372",
+  "found_in": [
+   "files/372_372_GravityDefiedMe.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/372.png"
+ },
+ {
+  "file": "mrg/375-2.mrg",
+  "sha256": "200c6077e328be56fa3cd946936641859ff215187444f1a1191d57cceff839f7",
+  "size": 43952,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied HF Mod",
+  "author": "DJ_ARMO@",
+  "levels": "45/1/99",
+  "tracks": [
+   45,
+   19,
+   137
+  ],
+  "new_tracks": 60,
+  "page": "https://gd-club.at.ua/load/2-1-0-375",
+  "found_in": [
+   "files/375_375_GravityDefied.jar!levels.mrg.old"
+  ],
+  "cover": "../covers/gd_club/375.png"
+ },
+ {
+  "file": "mrg/375.mrg",
+  "sha256": "fc72ea2985dff681e81d1df9cdc0d7d3bcd9559fb7fa924d21231412deab289c",
+  "size": 31340,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied HF Mod",
+  "author": "DJ_ARMO@",
+  "levels": "45/1/99",
+  "tracks": [
+   45,
+   1,
+   99
+  ],
+  "new_tracks": 145,
+  "page": "https://gd-club.at.ua/load/2-1-0-375",
+  "found_in": [
+   "files/375_375_GravityDefied.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/375.png"
+ },
+ {
+  "file": "mrg/377.mrg",
+  "sha256": "01af1831828e7663ef3990ca4ab397fdadb5a7e46ffdb609c9c294faceae8494",
+  "size": 2425,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Smile Mod 5.0",
+  "author": "Hawk",
+  "levels": "5/13/6",
+  "tracks": [
+   5,
+   13,
+   6
+  ],
+  "new_tracks": 2,
+  "page": "https://gd-club.at.ua/load/2-1-0-377",
+  "found_in": [
+   "files/377_377_smile_gravity_b.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/377.png"
+ },
+ {
+  "file": "mrg/378.mrg",
+  "sha256": "bc335d6966a3440c8373300e9ce9a35decd9de5b97f641b71544b975f758ff1b",
+  "size": 5096,
+  "source": "gd-club.at.ua",
+  "title": "GD Citi in Ukraine",
+  "author": "Doker1996",
+  "levels": "15/13/9",
+  "tracks": [
+   15,
+   13,
+   9
+  ],
+  "new_tracks": 31,
+  "page": "https://gd-club.at.ua/load/2-1-0-378",
+  "found_in": [
+   "files/378_378_GD_Citi_in_UKra.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/378.png"
+ },
+ {
+  "file": "mrg/379.mrg",
+  "sha256": "c882f0f51b6322fb4311a4674c1803784e7cdb42fcca50bbb17464da4d1abaa8",
+  "size": 4968,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied by Doker1996",
+  "author": "Doker1996",
+  "levels": "12/12/12",
+  "tracks": [
+   12,
+   12,
+   12
+  ],
+  "new_tracks": 33,
+  "page": "https://gd-club.at.ua/load/2-1-0-379",
+  "found_in": [
+   "files/379_379_GravityDefied_B.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/379.png"
+ },
+ {
+  "file": "mrg/380.mrg",
+  "sha256": "d1fdb37a87371d6bb383b8ddd471b18b32287c60d2e87f2877a5f686a7c6733a",
+  "size": 7843,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied MCDIA Mod 2",
+  "author": "iibbrraaiimm",
+  "levels": "19/15/10",
+  "tracks": [
+   19,
+   15,
+   10
+  ],
+  "new_tracks": 2,
+  "page": "https://gd-club.at.ua/load/2-1-0-380",
+  "found_in": [
+   "files/380_380_MOD_2.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/380.png"
+ },
+ {
+  "file": "mrg/383.mrg",
+  "sha256": "7cda1a32019452a2a4c6d14879f4382d0cefd28f9f9b72fc1b78dec351d313b3",
+  "size": 2956,
+  "source": "gd-club.at.ua",
+  "title": "GD by TESTAMENT v1.2",
+  "author": "TESTAMENT",
+  "levels": "9/4/2",
+  "tracks": [
+   9,
+   4,
+   2
+  ],
+  "new_tracks": 5,
+  "page": "https://gd-club.at.ua/load/2-1-0-383",
+  "found_in": [
+   "files/383_383_436_GDbyTES_1.2.jar!levels.mrg.old"
+  ],
+  "cover": "../covers/gd_club/383.png"
+ },
+ {
+  "file": "mrg/387.mrg",
+  "sha256": "3131a5d83d73daaf79b0b09a48e1406afb43aaf9cc52da985c9173b3b2e6cb13",
+  "size": 1854,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied God's Jump",
+  "author": "Kaschey_the_immortal",
+  "levels": "6/6/6",
+  "tracks": [
+   6,
+   6,
+   6
+  ],
+  "new_tracks": 16,
+  "page": "https://gd-club.at.ua/load/2-1-0-387",
+  "found_in": [
+   "files/387_387_47_GravityDefie.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/387.png"
+ },
+ {
+  "file": "mrg/388.mrg",
+  "sha256": "59ae818b038254a09a929cced6988deca25a9feea5f9008d9820d0b0c0cc148c",
+  "size": 29914,
+  "source": "gd-club.at.ua",
+  "title": "Grava X-Style",
+  "author": "Assassin & HitMan",
+  "levels": "22/31/33",
+  "tracks": [
+   22,
+   31,
+   33
+  ],
+  "new_tracks": 84,
+  "page": "https://gd-club.at.ua/load/2-1-0-388",
+  "found_in": [
+   "files/388_388_Gd-X.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/388.png"
+ },
+ {
+  "file": "mrg/389.mrg",
+  "sha256": "bd161c0ce7c1f2c6e82570a7454ba2d80f5526573cfaa09d5f021256f7d9f281",
+  "size": 2414,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Degoo Edition",
+  "author": "Degoo",
+  "levels": "10/10/2",
+  "tracks": [
+   10,
+   10,
+   2
+  ],
+  "new_tracks": 22,
+  "page": "https://gd-club.at.ua/load/2-1-0-389",
+  "found_in": [
+   "files/389_389__Gravity_Defied.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/389.png"
+ },
+ {
+  "file": "mrg/390.mrg",
+  "sha256": "0f84ec262e7910f40fe5590a0241e72c7c9290ecea9a2bb653d7f22ce54f40b8",
+  "size": 4310,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied 15 track",
+  "author": "Snake87",
+  "levels": "5/5/5",
+  "tracks": [
+   5,
+   5,
+   5
+  ],
+  "new_tracks": 14,
+  "page": "https://gd-club.at.ua/load/2-1-0-390",
+  "found_in": [
+   "files/390_390_GD-15_track.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/390.png"
+ },
+ {
+  "file": "mrg/391.mrg",
+  "sha256": "f64fdb5c826483a980696baf6e613d55bcb57ad414cd589b69736ac9293a5f8c",
+  "size": 5042,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Extra Poker",
+  "author": "Zoli Games",
+  "levels": "11/7/2",
+  "tracks": [
+   11,
+   7,
+   2
+  ],
+  "new_tracks": 15,
+  "page": "https://gd-club.at.ua/load/2-1-0-391",
+  "found_in": [
+   "files/391_391_GD-Extra-Poker.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/391.png"
+ },
+ {
+  "file": "mrg/392.mrg",
+  "sha256": "4d29bf7be2da930ac142c162bdf77d75042a7af9a96db69f466983c8b82469a5",
+  "size": 8020,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied GHOST",
+  "author": "GHOST",
+  "levels": "23/23/12",
+  "tracks": [
+   23,
+   23,
+   12
+  ],
+  "new_tracks": 41,
+  "page": "https://gd-club.at.ua/load/2-1-0-392",
+  "found_in": [
+   "files/392_392_GD-GHOST_1.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/392.png"
+ },
+ {
+  "file": "mrg/393.mrg",
+  "sha256": "6cdef0d5f0c08b2f94c53db4a3007fd444ba728c233101cf217baab1bd74ac61",
+  "size": 3383,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Gravada",
+  "author": "Tkgy",
+  "levels": "11/9/5",
+  "tracks": [
+   11,
+   9,
+   5
+  ],
+  "new_tracks": 22,
+  "page": "https://gd-club.at.ua/load/2-1-0-393",
+  "found_in": [
+   "files/393_393_GD-Gravada.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/393.png"
+ },
+ {
+  "file": "mrg/394.mrg",
+  "sha256": "d4be709ae7248bc9a66cfab7fe0b4c6a180177e740a9957805d39198872f155e",
+  "size": 10787,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Orange",
+  "author": "Tkgy",
+  "levels": "15/15/14",
+  "tracks": [
+   15,
+   15,
+   14
+  ],
+  "new_tracks": 24,
+  "page": "https://gd-club.at.ua/load/2-1-0-394",
+  "found_in": [
+   "files/394_394_GD-orange.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/394.png"
+ },
+ {
+  "file": "mrg/395.mrg",
+  "sha256": "b7c26440ed2bb85c1be0036e12c23945eabceb677dae20d6f57f9fab68ce3a28",
+  "size": 6421,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Hungary",
+  "author": "Tkgy",
+  "levels": "10/11/18",
+  "tracks": [
+   10,
+   11,
+   18
+  ],
+  "new_tracks": 12,
+  "page": "https://gd-club.at.ua/load/2-1-0-395",
+  "found_in": [
+   "files/395_395_GD-Hungary.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/396.mrg",
+  "sha256": "efb8c01964be969a4033cd2427e5766be43fe2e72f58e868d838adf76bf9c801",
+  "size": 6346,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied Ronnie",
+  "author": "Ronnie",
+  "levels": "10/9/9",
+  "tracks": [
+   10,
+   9,
+   9
+  ],
+  "new_tracks": 25,
+  "page": "https://gd-club.at.ua/load/2-1-0-396",
+  "found_in": [
+   "files/396_396_GD-Ronnie_v1.0.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/396.jpg"
+ },
+ {
+  "file": "mrg/402.mrg",
+  "sha256": "cfd8b0dbcde7dd238137a2764091cc0a593d0c2be5c6f6642cb614dc1a87ce68",
+  "size": 9184,
+  "source": "gd-club.at.ua",
+  "title": "GD DOKER EDITION 2",
+  "author": "Doker1996",
+  "levels": "20/20/20",
+  "tracks": [
+   30,
+   20,
+   20
+  ],
+  "new_tracks": 55,
+  "page": "https://gd-club.at.ua/load/2-1-0-402",
+  "found_in": [
+   "files/402_402_GD_DOKER_EDITIO.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/402.png"
+ },
+ {
+  "file": "mrg/403-2.mrg",
+  "sha256": "7026962c2ee9503bf5a75cbf60e04e73ef91fa7184bbe04af13029fcc92bc07d",
+  "size": 6556,
+  "source": "gd-club.at.ua",
+  "title": "Gravityshka 21",
+  "author": "mishany",
+  "levels": "12/8/12",
+  "tracks": [
+   12,
+   8,
+   12
+  ],
+  "new_tracks": 1,
+  "page": "https://gd-club.at.ua/load/2-1-0-403",
+  "found_in": [
+   "files/403_403_Gravityshka_20_.jar!levels.mrg.old"
+  ],
+  "cover": "../covers/gd_club/403.png"
+ },
+ {
+  "file": "mrg/403.mrg",
+  "sha256": "0ac5495a33af427600523fa88ab0d27761a7c342b634a5e96f0252e760223414",
+  "size": 6556,
+  "source": "gd-club.at.ua",
+  "title": "Gravityshka 21",
+  "author": "mishany",
+  "levels": "12/8/12",
+  "tracks": [
+   12,
+   8,
+   12
+  ],
+  "new_tracks": 32,
+  "page": "https://gd-club.at.ua/load/2-1-0-403",
+  "found_in": [
+   "files/403_403_Gravityshka_20_.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/403.png"
+ },
+ {
+  "file": "mrg/404.mrg",
+  "sha256": "3e0677fd7bbf5f923301a074afbd58f8074a531ce4fd2ffc36d41360bcb0639a",
+  "size": 2403,
+  "source": "gd-club.at.ua",
+  "title": "Феля мод :)",
+  "author": "men43",
+  "levels": "5/5/5",
+  "tracks": [
+   5,
+   5,
+   5
+  ],
+  "new_tracks": 15,
+  "page": "https://gd-club.at.ua/load/2-1-0-404",
+  "found_in": [
+   "files/404_404_Felya_mod_by_me.jar!levels.mrg"
+  ],
+  "cover": null
+ },
+ {
+  "file": "mrg/409.mrg",
+  "sha256": "29c56ec1b5a05d28c3723a209935d3c4a253b03c20e39f05e7fd12640343d13b",
+  "size": 27214,
+  "source": "gd-club.at.ua",
+  "title": "GD GeneralMod 2",
+  "author": "Mishany / ALL",
+  "levels": "[50/50/50]",
+  "tracks": [
+   50,
+   50,
+   50
+  ],
+  "new_tracks": 51,
+  "page": "https://gd-club.at.ua/load/2-1-0-409",
+  "found_in": [
+   "files/409_409_360_GeneralMod2.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/409.png"
+ },
+ {
+  "file": "mrg/410.mrg",
+  "sha256": "7f6f12815017b9b5748cf49a7394b8ffcc0f3ba3fa40335f78b1ac8742065ae7",
+  "size": 13262,
+  "source": "gd-club.at.ua",
+  "title": "Gravity Defied - Pro Bike v1.0",
+  "author": "KrotoVDimaN",
+  "levels": "19/29/28",
+  "tracks": [
+   19,
+   29,
+   28
+  ],
+  "new_tracks": 40,
+  "page": "https://gd-club.at.ua/load/2-1-0-410",
+  "found_in": [
+   "files/410_410_GDPB.jar!levels.mrg"
+  ],
+  "cover": "../covers/gd_club/410.png"
+ }
+]

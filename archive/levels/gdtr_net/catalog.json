@@ -305,7 +305,10 @@
     "easy": 45,
     "medium": 43,
     "hard": 113,
-    "url": "https://gdtr.net/level/53/"
+    "url": "https://gdtr.net/level/53/",
+    "covers": [
+      "../covers/gd_club/138.png"
+    ]
   },
   {
     "id": 170,
@@ -338,7 +341,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 280,
-    "url": "https://gdtr.net/level/498/"
+    "url": "https://gdtr.net/level/498/",
+    "covers": [
+      "../covers/gd_club/284.jpg"
+    ]
   },
   {
     "id": 18,
@@ -349,7 +355,11 @@
     "easy": 10,
     "medium": 10,
     "hard": 30,
-    "url": "https://gdtr.net/level/18/"
+    "url": "https://gdtr.net/level/18/",
+    "covers": [
+      "../covers/gd_club/57.png",
+      "../covers/gd_club/342.png"
+    ]
   },
   {
     "id": 953,
@@ -437,7 +447,10 @@
     "easy": 200,
     "medium": 120,
     "hard": 80,
-    "url": "https://gdtr.net/level/226/"
+    "url": "https://gdtr.net/level/226/",
+    "covers": [
+      "../covers/gd_club/411.png"
+    ]
   },
   {
     "id": 20,
@@ -492,7 +505,11 @@
     "easy": 100,
     "medium": 100,
     "hard": 110,
-    "url": "https://gdtr.net/level/177/"
+    "url": "https://gdtr.net/level/177/",
+    "covers": [
+      "../covers/gd_club/134.png",
+      "../covers/gd_club/314.png"
+    ]
   },
   {
     "id": 839,
@@ -800,7 +817,10 @@
     "easy": 30,
     "medium": 30,
     "hard": 40,
-    "url": "https://gdtr.net/level/261/"
+    "url": "https://gdtr.net/level/261/",
+    "covers": [
+      "../covers/gd_club/166.png"
+    ]
   },
   {
     "id": 765,
@@ -822,7 +842,10 @@
     "easy": 16,
     "medium": 15,
     "hard": 21,
-    "url": "https://gdtr.net/level/954/"
+    "url": "https://gdtr.net/level/954/",
+    "covers": [
+      "../covers/gd_club/57.png"
+    ]
   },
   {
     "id": 12,
@@ -1394,7 +1417,10 @@
     "easy": 18,
     "medium": 13,
     "hard": 12,
-    "url": "https://gdtr.net/level/26/"
+    "url": "https://gdtr.net/level/26/",
+    "covers": [
+      "../covers/gd_club/202.png"
+    ]
   },
   {
     "id": 709,
@@ -1647,7 +1673,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 10,
-    "url": "https://gdtr.net/level/25/"
+    "url": "https://gdtr.net/level/25/",
+    "covers": [
+      "../covers/gd_club/133.png"
+    ]
   },
   {
     "id": 983,
@@ -1823,7 +1852,10 @@
     "easy": 50,
     "medium": 53,
     "hard": 60,
-    "url": "https://gdtr.net/level/193/"
+    "url": "https://gdtr.net/level/193/",
+    "covers": [
+      "../covers/gd_club/234.png"
+    ]
   },
   {
     "id": 24,
@@ -2307,7 +2339,10 @@
     "easy": 50,
     "medium": 49,
     "hard": 23,
-    "url": "https://gdtr.net/level/701/"
+    "url": "https://gdtr.net/level/701/",
+    "covers": [
+      "../covers/gd_club/361.png"
+    ]
   },
   {
     "id": 723,
@@ -2725,7 +2760,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 14,
-    "url": "https://gdtr.net/level/35/"
+    "url": "https://gdtr.net/level/35/",
+    "covers": [
+      "../covers/gd_club/339.png"
+    ]
   },
   {
     "id": 407,
@@ -3880,7 +3918,10 @@
     "easy": 10,
     "medium": 20,
     "hard": 20,
-    "url": "https://gdtr.net/level/278/"
+    "url": "https://gdtr.net/level/278/",
+    "covers": [
+      "../covers/gd_club/147.png"
+    ]
   },
   {
     "id": 936,
@@ -4155,7 +4196,10 @@
     "easy": 20,
     "medium": 20,
     "hard": 10,
-    "url": "https://gdtr.net/level/474/"
+    "url": "https://gdtr.net/level/474/",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 984,
@@ -4254,7 +4298,10 @@
     "easy": 5,
     "medium": 5,
     "hard": 40,
-    "url": "https://gdtr.net/level/700/"
+    "url": "https://gdtr.net/level/700/",
+    "covers": [
+      "../covers/gd_club/370.png"
+    ]
   },
   {
     "id": 237,
@@ -4375,7 +4422,11 @@
     "easy": 10,
     "medium": 10,
     "hard": 10,
-    "url": "https://gdtr.net/level/93/"
+    "url": "https://gdtr.net/level/93/",
+    "covers": [
+      "../covers/gd_club/245.png",
+      "../covers/gd_club/341.png"
+    ]
   },
   {
     "id": 878,
@@ -4738,7 +4789,10 @@
     "easy": 14,
     "medium": 14,
     "hard": 14,
-    "url": "https://gdtr.net/level/386/"
+    "url": "https://gdtr.net/level/386/",
+    "covers": [
+      "../covers/gd_club/256.png"
+    ]
   },
   {
     "id": 378,
@@ -4881,7 +4935,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 10,
-    "url": "https://gdtr.net/level/191/"
+    "url": "https://gdtr.net/level/191/",
+    "covers": [
+      "../covers/gd_club/232.png"
+    ]
   },
   {
     "id": 171,
@@ -5134,7 +5191,10 @@
     "easy": 12,
     "medium": 12,
     "hard": 12,
-    "url": "https://gdtr.net/level/441/"
+    "url": "https://gdtr.net/level/441/",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 429,
@@ -5299,7 +5359,10 @@
     "easy": 20,
     "medium": 12,
     "hard": 17,
-    "url": "https://gdtr.net/level/537/"
+    "url": "https://gdtr.net/level/537/",
+    "covers": [
+      "../covers/gd_club/309.png"
+    ]
   },
   {
     "id": 780,
@@ -5651,7 +5714,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 10,
-    "url": "https://gdtr.net/level/404/"
+    "url": "https://gdtr.net/level/404/",
+    "covers": [
+      "../covers/gd_club/174.png"
+    ]
   },
   {
     "id": 245,
@@ -6366,7 +6432,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 10,
-    "url": "https://gdtr.net/level/266/"
+    "url": "https://gdtr.net/level/266/",
+    "covers": [
+      "../covers/gd_club/165.png"
+    ]
   },
   {
     "id": 87,
@@ -6542,7 +6611,10 @@
     "easy": 7,
     "medium": 7,
     "hard": 7,
-    "url": "https://gdtr.net/level/486/"
+    "url": "https://gdtr.net/level/486/",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 778,
@@ -7026,7 +7098,10 @@
     "easy": 11,
     "medium": 11,
     "hard": 11,
-    "url": "https://gdtr.net/level/440/"
+    "url": "https://gdtr.net/level/440/",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 397,
@@ -7103,7 +7178,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 10,
-    "url": "https://gdtr.net/level/265/"
+    "url": "https://gdtr.net/level/265/",
+    "covers": [
+      "../covers/gd_club/164.png"
+    ]
   },
   {
     "id": 88,
@@ -8126,7 +8204,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 10,
-    "url": "https://gdtr.net/level/290/"
+    "url": "https://gdtr.net/level/290/",
+    "covers": [
+      "../covers/gd_club/164.png"
+    ]
   },
   {
     "id": 482,
@@ -8247,7 +8328,10 @@
     "easy": 14,
     "medium": 14,
     "hard": 14,
-    "url": "https://gdtr.net/level/389/"
+    "url": "https://gdtr.net/level/389/",
+    "covers": [
+      "../covers/gd_club/256.png"
+    ]
   },
   {
     "id": 445,
@@ -8357,7 +8441,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 10,
-    "url": "https://gdtr.net/level/438/"
+    "url": "https://gdtr.net/level/438/",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 188,
@@ -8511,7 +8598,11 @@
     "easy": 6,
     "medium": 5,
     "hard": 14,
-    "url": "https://gdtr.net/level/528/"
+    "url": "https://gdtr.net/level/528/",
+    "covers": [
+      "../covers/gd_club/298.png",
+      "../covers/gd_club/356.png"
+    ]
   },
   {
     "id": 213,
@@ -8610,7 +8701,10 @@
     "easy": 5,
     "medium": 9,
     "hard": 16,
-    "url": "https://gdtr.net/level/288/"
+    "url": "https://gdtr.net/level/288/",
+    "covers": [
+      "../covers/gd_club/353.png"
+    ]
   },
   {
     "id": 142,
@@ -9028,7 +9122,10 @@
     "easy": 7,
     "medium": 7,
     "hard": 7,
-    "url": "https://gdtr.net/level/463/"
+    "url": "https://gdtr.net/level/463/",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 813,
@@ -9127,7 +9224,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 10,
-    "url": "https://gdtr.net/level/359/"
+    "url": "https://gdtr.net/level/359/",
+    "covers": [
+      "../covers/gd_club/226.png"
+    ]
   },
   {
     "id": 944,
@@ -9435,7 +9535,10 @@
     "easy": 10,
     "medium": 10,
     "hard": 10,
-    "url": "https://gdtr.net/level/554/"
+    "url": "https://gdtr.net/level/554/",
+    "covers": [
+      "../covers/gd_club/374.png"
+    ]
   },
   {
     "id": 341,
@@ -10216,7 +10319,10 @@
     "easy": 7,
     "medium": 7,
     "hard": 7,
-    "url": "https://gdtr.net/level/469/"
+    "url": "https://gdtr.net/level/469/",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 742,

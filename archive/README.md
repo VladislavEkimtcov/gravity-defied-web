@@ -16,11 +16,13 @@ Master machine-readable catalog: [index.json](index.json). A plain list of every
 | **MotoFan Forum Binaries** | 2005–2010 `.rar`/`.zip` attachments & extracted `.mrg`s | **52** archived binaries (`53` manifest rows; video `Grav.wmv` linked-only), **330** `.mrg` files on disk (`331` manifest entries, **314** valid) | [forums/motofan/](forums/motofan/) |
 | **gd-club.at.ua Catalog** | uCoz file catalog with closed registration (2007–2011) | **378** entries, **379** binaries (**83.4 MiB**), **221** screenshots | [levels/gd_club_at_ua/](levels/gd_club_at_ua/) |
 | **Dinedi.ru Catalog** | Level packs, skins & mod inventory (plus the gamestyle "1966" pack) | **219** `.mrg` packs (**211** valid, `20,174` tracks), **163** skins, **409** JAR builds listed from **265** downloads | [levels/dinedi_ru/](levels/dinedi_ru/) |
+| **gd-club.at.ua Catalog** | Member-only mod catalog, only what's new to the archive | **268** new `.mrg` packs (**262** valid, **9,107** tracks found nowhere else), editors & tools | [levels/gd_club_at_ua/](levels/gd_club_at_ua/) |
+| **Cover Art** | Title screens & promo art the mods were published with | **221** covers, linked to every archive copy of their packs | [levels/covers/](levels/covers/) |
 | **XDA Android Mod Assets** | 2012 *Arty MoD* APK & JSON levels | **3** attachments (`GD_Arty_MoD.apk` + PNGs), **42** extracted APK assets | [forums/xda/](forums/xda/) |
 | **Video Links Index** | Linked-only video catalog (no video binaries downloaded) | **25** video references (YouTube, `.mp4`, `.wmv`, `.3gp`) | [forums/video_links.md](forums/video_links.md) |
 | **C99 Translator & Pre-Translations** | Suckless C99 `ru2en` + curated English translations | **548**-line `ru2en.c` (`377` phrases, `796` words) + curated `.en.md` guides | [tools/](tools/) & [translations/](translations/) |
-| **MRG Binary Deduplication** | Cross-source SHA-256 verification (`LevelLoader` rules) | **2,590** checked → **1,290** unique SHA-256 (**1,244** valid, **84,114** tracks) | [levels/mrg_verification_report.json](levels/mrg_verification_report.json) |
-| **Repaired Track Packs** | Fixed copies of packs with unfinishable or unreadable tracks (originals kept) | **482** repaired packs; **1,289** unique playable packs, **93,103** tracks in all | [levels/repaired/](levels/repaired/) |
+| **MRG Binary Deduplication** | Cross-source SHA-256 verification (`LevelLoader` rules) | **2,858** checked → **1,558** unique SHA-256 (**1,506** valid, **100,656** tracks) | [levels/mrg_verification_report.json](levels/mrg_verification_report.json) |
+| **Repaired Track Packs** | Fixed copies of packs with unfinishable or unreadable tracks (originals kept) | **560** repaired packs; **1,557** unique playable packs, **110,710** tracks in all | [levels/repaired/](levels/repaired/) |
 
 ### Cross-Source `.mrg` Deduplication (SHA-256)
 
@@ -30,11 +32,12 @@ Master machine-readable catalog: [index.json](index.json). A plain list of every
 | `gdmod_ru` (`1,045` `.mrg` files) | `1,043` |
 | `motofan` (`330` `.mrg` files on disk) | `110` |
 | `dinedi_ru` (`219` `.mrg` files, only packs not already archived) | `219` |
+| `gd_club_at_ua` (`268` `.mrg` files, only packs with tracks not already archived) | `268` |
 | Overlap between `gdtr_net` and `gdmod_ru` | `939` |
 | Exclusive to `gdtr_net` | `15` |
 | Exclusive to `gdmod_ru` | `104` |
 | Exclusive to `motofan` (not in `gdtr_net` or `gdmod_ru`) | `36` |
-| **Union across all sources** | **`1,290`** (`1,244` valid; `1,289` playable with repaired copies) |
+| **Union across all sources** | **`1,558`** (`1,506` valid; `1,557` playable with repaired copies) |
 
 ---
 
@@ -129,14 +132,15 @@ Reading the archived threads alongside WikiGD ([articles.md](levels/gdmod_ru/wik
 
 ## 4. Technical Verification Notes & Archival Limitations
 
-- **`.mrg` Binary Validation (`verify_mrg_corpus.mjs`):** All `2,590` `.mrg` files on disk (`996` GDTR.net, `1,045` GDmod.RU, `330` MotoFan extracted files, `219` Dinedi.ru) were tested using the exact header, offset, and track geometry rules from [src/LevelLoader.ts](../src/LevelLoader.ts) and [src/GameLevel.ts](../src/GameLevel.ts). Of the `1,290` unique packs, `46` fail strict validation because of authentic 2007–2009 modder and editor bugs: `pointsCount=0` on unfinished placeholder tracks (e.g., track `"3.4"` in *Grava Dofa* and `"Everes†"` in *meds.jar*), point counts that wrapped past 255, truncated files, and directories damaged by editors.
-- **Unfinishable Tracks & Repairs (`repair_mrg_corpus.mjs`):** Validation alone misses the most common fault: `1,198` tracks in `441` packs put the finish flag past the end of the track, so the finish never triggers and the rider rides off the end. The original J2ME loader behaves the same way, so these tracks were dead ends on phones too. [levels/repaired/](levels/repaired/) holds fixed copies of `482` packs (every change logged in `repairs.json`), which brings the playable corpus to `1,289` packs and `93,103` tracks. Only a 12-byte empty editor file stays unplayable. The originals are kept as found; the game keeps the original behaviour too, and offers **Fix track** in the pause menu when a loaded track has this fault.
+- **`.mrg` Binary Validation (`verify_mrg_corpus.mjs`):** All `2,858` `.mrg` files on disk (`996` GDTR.net, `1,045` GDmod.RU, `330` MotoFan extracted files, `219` Dinedi.ru, `268` gd-club.at.ua) were tested using the exact header, offset, and track geometry rules from [src/LevelLoader.ts](../src/LevelLoader.ts) and [src/GameLevel.ts](../src/GameLevel.ts). Of the `1,558` unique packs, `52` fail strict validation because of authentic 2007–2009 modder and editor bugs: `pointsCount=0` on unfinished placeholder tracks (e.g., track `"3.4"` in *Grava Dofa* and `"Everes†"` in *meds.jar*), point counts that wrapped past 255, truncated files, and directories damaged by editors.
+- **Unfinishable Tracks & Repairs (`repair_mrg_corpus.mjs`):** Validation alone misses the most common fault: `1,325` tracks in `508` packs put the finish flag past the end of the track, so the finish never triggers and the rider rides off the end. The original J2ME loader behaves the same way, so these tracks were dead ends on phones too. [levels/repaired/](levels/repaired/) holds fixed copies of `560` packs (every change logged in `repairs.json`), which brings the playable corpus to `1,557` packs and `110,710` tracks. Only a 12-byte empty editor file stays unplayable. The originals are kept as found; the game keeps the original behaviour too, and offers **Fix track** in the pause menu when a loaded track has this fault.
 - **4PDA Attachments (`dl/post/`):** All `4pda.to` forum discussions (`10` topics, `990` posts) and attachment metadata/filenames were archived, but `4pda.to/forum/dl/post/...` binary attachment endpoints return `404` for unauthenticated guest sessions (the connected Chrome profile was not logged into 4PDA). No authentication bypass was attempted.
 - **Video Links Policy:** Referenced YouTube links and forum-attached video files (e.g., `Grav.wmv` in MotoFan `158713`, `.3gp` clips on SEclub, `.mp4` screen recordings on 4PDA) are indexed by URL in [video_links.md](forums/video_links.md) without downloading video binaries.
 - **VK & Internet Archive:** `vk.ru/gdport` presented an anti-bot challenge (`vk.ru/challenge.html`) and `web.archive.org` returned `503 Temporarily Offline` during collection; both were left untouched per archival safety and access-control rules.
 - **Reproducibility Scripts & Tools:**
   - [archive/scripts/extract_nested_mrg.py](scripts/extract_nested_mrg.py) — extracts `.mrg` packs from MotoFan `.rar`/`.zip`/`.jar` files and assets from XDA's `.apk`.
   - [archive/scripts/verify_mrg_corpus.mjs](scripts/verify_mrg_corpus.mjs) — validates every `.mrg` binary and generates [mrg_verification_report.json](levels/mrg_verification_report.json).
+  - [archive/scripts/catalog_gd_club.py](scripts/catalog_gd_club.py) — keeps the gd-club.at.ua packs with tracks not already archived and files the mods' cover art in [levels/covers/](levels/covers/).
   - [archive/scripts/repair_mrg_corpus.mjs](scripts/repair_mrg_corpus.mjs) — writes the repaired copies in [levels/repaired/](levels/repaired/) and their log, `repairs.json`.
   - [archive/scripts/normalize_forums.py](scripts/normalize_forums.py) — normalizes forum threads, catalogs, and WikiGD articles, generating [index.json](index.json).
   - [archive/scripts/update_new_threads_and_videos.py](scripts/update_new_threads_and_videos.py) — incorporates MotoFan topics `47682`/`158713`, DimonVideo `388949`, linked-only [video_links.md](forums/video_links.md), and refreshes [index.json](index.json).

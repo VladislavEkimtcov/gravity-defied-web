@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Validate every .mrg pack in the archive against Gravity Defied Web's exact LevelLoader/GameLevel rules,
- * compute SHA-256 deduplication across sources (gdtr.net, gdmod.ru, motofan, dinedi.ru), and emit summary stats.
+ * compute SHA-256 deduplication across sources (gdtr.net, gdmod.ru, motofan, dinedi.ru, gd-club.at.ua), and emit summary stats.
  * Also checks the repaired copies in levels/repaired/ (see repair_mrg_corpus.mjs) and counts the playable corpus.
  */
 
@@ -158,6 +158,7 @@ const all = [
   ...scanDir('gdmod_ru', path.join(ARCHIVE_ROOT, 'levels/gdmod_ru/mrg')),
   ...scanDir('motofan', path.join(ARCHIVE_ROOT, 'forums/motofan/extracted_mrg')),
   ...scanDir('dinedi_ru', path.join(ARCHIVE_ROOT, 'levels/dinedi_ru/mrg')),
+  ...scanDir('gd_club_at_ua', path.join(ARCHIVE_ROOT, 'levels/gd_club_at_ua/mrg')),
 ]
 
 // Repaired copies made by repair_mrg_corpus.mjs, checked on their own so the per-source numbers above

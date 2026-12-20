@@ -1,31 +1,32 @@
 # Repaired track packs
 
 Playable copies of archived `.mrg` packs that had broken tracks. The originals in `gdtr_net/`, `gdmod_ru/`,
-`dinedi_ru/` and `forums/motofan/extracted_mrg/` are untouched. Each copy keeps its original file name under a folder
+`dinedi_ru/`, `gd_club_at_ua/` and `forums/motofan/extracted_mrg/` are untouched. Each copy keeps its original file name under a folder
 for its source, and `repairs.json` lists every change, track by track, with the original's SHA-256 and every
 duplicate of it in other sources.
 
 Regenerate with `node archive/scripts/repair_mrg_corpus.mjs`, then `node archive/scripts/verify_mrg_corpus.mjs`.
 
-482 of the 1,290 distinct packs needed a repair. With these copies, 1,289 packs (93,103 tracks) load in the
-game. Before the repairs it was 1,244 packs (84,114 tracks). The one left out, `193121_PeDaKTOP___levels.new.mrg`, is
+560 of the 1,558 distinct packs needed a repair. With these copies, 1,557 packs (110,710 tracks) load in the
+game. Before the repairs it was 1,506 packs (100,656 tracks). The one left out, `193121_PeDaKTOP___levels.new.mrg`, is
 a 12-byte empty file the level editor wrote.
 
 ## What was wrong
 
 | Problem | Tracks | Packs | Repair |
 |---|---|---|---|
-| Finish flag past the end of the track | 1,198 | 441 | Finish moved to the last point |
-| Finish flag at or behind the start | 5 | 3 | Finish moved to the last point |
-| Start past the end of the track | 17 | 8 | Start moved to the first point |
-| Point count in the track header is wrong (it wrapped: 257 points stored as 1) | 82 | 59 | Count recovered from the point data |
-| A 40-byte track name followed by an extra 0 byte, which shifts the engine's reading of the directory | | 14 | Directory rewritten |
-| League with no tracks (the engine needs at least one) | | 8 | Gets the tracks of the nearest non-empty league (directory entries only) |
+| Finish flag past the end of the track | 1,325 | 508 | Finish moved to the last point |
+| Finish flag at or behind the start | 12 | 4 | Finish moved to the last point |
+| Start past the end of the track | 18 | 9 | Start moved to the first point |
+| Point count in the track header is wrong (it wrapped: 257 points stored as 1) | 105 | 74 | Count recovered from the point data |
+| A 40-byte track name followed by an extra 0 byte, which shifts the engine's reading of the directory | | 15 | Directory rewritten |
+| League with no tracks (the engine needs at least one) | | 9 | Gets the tracks of the nearest non-empty league (directory entries only) |
 | Meds pack: 1,047 unnamed dummy entries pointing into a block of zeros | 1,047 | 1 | Dropped |
-| Offset into the directory (the editor wrote the directory over the first tracks' data) | 12 | 5 | Dropped |
+| Gravity Defied 1500 (gd-club #319): its second pack, `levels1.mrg`, lists 1,564 tracks and 721 of them can't be read | 721 | 1 | Dropped |
+| Offset into the directory (the editor wrote the directory over the first tracks' data) | 12 | 4 | Dropped |
 | Offset past the end of the file (the demo pack lists tracks it doesn't include) | 15 | 2 | Dropped |
-| Track data truncated or unreadable | 9 | 9 | Dropped |
-| Too short for separate start and finish flags | 21 | 10 | Dropped |
+| Track data truncated or unreadable | 10 | 10 | Dropped |
+| Too short for separate start and finish flags | 24 | 11 | Dropped |
 
 **The finish flag past the end is the common one.** The engine puts the finish line on the first track
 point past the finish flag. When no point is past it, the line goes to the first point, behind the rider, and
@@ -38,7 +39,7 @@ The game keeps this behaviour, as the original did. When a loaded track has a fi
 reach, the pause menu offers **Fix track**, which moves the flags the same way these repairs do, for that
 ride only. The pack file is left alone.
 
-**No track had its start and finish truly swapped.** In 3 packs the finish sat at or behind the start, which
+**No track had its start and finish truly swapped.** In 4 packs the finish sat at or behind the start, which
 plays the same as a dead end, and got the same repair.
 
 **The "5,203-track" Meds pack has about 4,150 tracks.** League 3 claims 2,735. From entry 1,658 on, about 1,050 have
@@ -52,10 +53,10 @@ weak, so most runs on either version end in crashes or stalls. What matters is h
 
 | | Finished | Rode off the end | Finished at once |
 |---|---|---|---|
-| Originals (437 that load) | 6,014 | 142 | 193 |
-| Repaired copies (all 482) | 7,662 | 0 | 0 |
+| Originals (509 that load) | 6,862 | 160 | 238 |
+| Repaired copies (all 560) | 8,696 | 0 | 0 |
 
-The finished counts aren't directly comparable: the repaired side also covers the 45 packs whose originals don't load
+The finished counts aren't directly comparable: the repaired side also covers the 51 packs whose originals don't load
 at all.
 
 "Finished at once" means the finish line triggered within 30 steps, which happens when the start is past the end of the

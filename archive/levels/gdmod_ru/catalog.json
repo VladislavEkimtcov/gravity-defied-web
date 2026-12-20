@@ -366,7 +366,10 @@
     "author": "KeLPo",
     "dlText": "MRG 6.44 KiBGDLVL 15.97  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=1132",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=1132"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=1132",
+    "covers": [
+      "../covers/gd_club/299.png"
+    ]
   },
   {
     "id": 1131,
@@ -528,7 +531,10 @@
     "author": "raus-a",
     "dlText": "MRG 6.55 KiBGDLVL 14.12  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=1112",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=1112"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=1112",
+    "covers": [
+      "../covers/gd_club/256.png"
+    ]
   },
   {
     "id": 1111,
@@ -573,7 +579,10 @@
     "author": "SysLik",
     "dlText": "MRG 2.57 KiBGDLVL 9.23  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=1104",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=1104"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=1104",
+    "covers": [
+      "../covers/gd_club/179.png"
+    ]
   },
   {
     "id": 1103,
@@ -3489,7 +3498,10 @@
     "author": "Abi Essola",
     "dlText": "MRG 15.97 KiBGDLVL 53.86  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=716",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=716"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=716",
+    "covers": [
+      "../covers/gd_club/361.png"
+    ]
   },
   {
     "id": 715,
@@ -3498,7 +3510,10 @@
     "author": "Abi Essola",
     "dlText": "MRG 13.22 KiBGDLVL 31.69  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=715",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=715"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=715",
+    "covers": [
+      "../covers/gd_club/370.png"
+    ]
   },
   {
     "id": 714,
@@ -4740,7 +4755,10 @@
     "author": "Jeko",
     "dlText": "MRG 11.75 KiBGDLVL 28.49  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=567",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=567"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=567",
+    "covers": [
+      "../covers/gd_club/374.png"
+    ]
   },
   {
     "id": 566,
@@ -4893,7 +4911,10 @@
     "author": "dfsdbvgf",
     "dlText": "MRG 10.95 KiBGDLVL 29.22  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=550",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=550"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=550",
+    "covers": [
+      "../covers/gd_club/309.png"
+    ]
   },
   {
     "id": 549,
@@ -4974,7 +4995,11 @@
     "author": "dfsdbvgf",
     "dlText": "MRG 3.94 KiBGDLVL 11.29  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=540",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=540"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=540",
+    "covers": [
+      "../covers/gd_club/298.png",
+      "../covers/gd_club/356.png"
+    ]
   },
   {
     "id": 539,
@@ -5217,7 +5242,10 @@
     "author": "Antoxa",
     "dlText": "MRG 71.92 KiBGDLVL 121.11  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=508",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=508"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=508",
+    "covers": [
+      "../covers/gd_club/284.jpg"
+    ]
   },
   {
     "id": 507,
@@ -5316,7 +5344,10 @@
     "author": "FROZT",
     "dlText": "MRG 2.91 KiBGDLVL 9.62  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=496",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=496"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=496",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 495,
@@ -5424,7 +5455,10 @@
     "author": "FROZT",
     "dlText": "MRG 5.20 KiBGDLVL 18.71  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=484",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=484"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=484",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 483,
@@ -5469,7 +5503,10 @@
     "author": "FROZT",
     "dlText": "MRG 2.59 KiBGDLVL 8.80  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=479",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=479"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=479",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 478,
@@ -5523,7 +5560,10 @@
     "author": "FROZT",
     "dlText": "MRG 2.98 KiBGDLVL 9.55  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=473",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=473"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=473",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 472,
@@ -5703,7 +5743,10 @@
     "author": "FROZT",
     "dlText": "MRG 3.99 KiBGDLVL 13.77  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=451",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=451"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=451",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 450,
@@ -5712,7 +5755,10 @@
     "author": "FROZT",
     "dlText": "MRG 3.42 KiBGDLVL 12.79  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=450",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=450"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=450",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 449,
@@ -5730,7 +5776,10 @@
     "author": "FROZT",
     "dlText": "MRG 3.04 KiBGDLVL 10.84  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=448",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=448"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=448",
+    "covers": [
+      "../covers/gd_club/276.png"
+    ]
   },
   {
     "id": 446,
@@ -5991,7 +6040,10 @@
     "author": "DJ ШМЯК",
     "dlText": "MRG 2.58 KiBGDLVL 10.73  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=413",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=413"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=413",
+    "covers": [
+      "../covers/gd_club/174.png"
+    ]
   },
   {
     "id": 412,
@@ -6135,7 +6187,10 @@
     "author": "raus-a",
     "dlText": "MRG 7.94 KiBGDLVL 22.19  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=395",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=395"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=395",
+    "covers": [
+      "../covers/gd_club/256.png"
+    ]
   },
   {
     "id": 394,
@@ -6369,7 +6424,10 @@
     "author": "Bogi 8b",
     "dlText": "MRG 8.66 KiBGDLVL 21.43  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=366",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=366"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=366",
+    "covers": [
+      "../covers/gd_club/226.png"
+    ]
   },
   {
     "id": 365,
@@ -6972,7 +7030,10 @@
     "author": "STALKER",
     "dlText": "MRG 6.45 KiBGDLVL 17.69  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=291",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=291"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=291",
+    "covers": [
+      "../covers/gd_club/353.png"
+    ]
   },
   {
     "id": 290,
@@ -7062,7 +7123,10 @@
     "author": "hak48",
     "dlText": "MRG 5.42 KiBGDLVL 19.01  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=281",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=281"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=281",
+    "covers": [
+      "../covers/gd_club/147.png"
+    ]
   },
   {
     "id": 280,
@@ -7170,7 +7234,10 @@
     "author": "Mishany",
     "dlText": "MRG 3.31 KiBGDLVL 12.19  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=269",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=269"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=269",
+    "covers": [
+      "../covers/gd_club/165.png"
+    ]
   },
   {
     "id": 268,
@@ -7179,7 +7246,10 @@
     "author": "Mishany",
     "dlText": "MRG 4.06 KiBGDLVL 13.82  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=268",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=268"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=268",
+    "covers": [
+      "../covers/gd_club/164.png"
+    ]
   },
   {
     "id": 267,
@@ -7215,7 +7285,10 @@
     "author": "Antoxa",
     "dlText": "MRG 14.42 KiBGDLVL 42.05  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=264",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=264"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=264",
+    "covers": [
+      "../covers/gd_club/166.png"
+    ]
   },
   {
     "id": 263,
@@ -7503,7 +7576,10 @@
     "author": "Mishany",
     "dlText": "MRG 60.90 KiBGDLVL 132.90  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=229",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=229"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=229",
+    "covers": [
+      "../covers/gd_club/411.png"
+    ]
   },
   {
     "id": 228,
@@ -7791,7 +7867,10 @@
     "author": "Den",
     "dlText": "MRG 31.65 KiBGDLVL 86.86  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=196",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=196"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=196",
+    "covers": [
+      "../covers/gd_club/234.png"
+    ]
   },
   {
     "id": 195,
@@ -7809,7 +7888,10 @@
     "author": "Mishany",
     "dlText": "MRG 4.52 KiBGDLVL 13.86  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=194",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=194"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=194",
+    "covers": [
+      "../covers/gd_club/232.png"
+    ]
   },
   {
     "id": 193,
@@ -7917,7 +7999,11 @@
     "author": "l3x",
     "dlText": "MRG 63.85 KiBGDLVL 122.64  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=180",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=180"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=180",
+    "covers": [
+      "../covers/gd_club/134.png",
+      "../covers/gd_club/314.png"
+    ]
   },
   {
     "id": 179,
@@ -8646,7 +8732,11 @@
     "author": "nik26",
     "dlText": "MRG 6.93 KiBGDLVL 18.34  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=96",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=96"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=96",
+    "covers": [
+      "../covers/gd_club/245.png",
+      "../covers/gd_club/341.png"
+    ]
   },
   {
     "id": 95,
@@ -8997,7 +9087,10 @@
     "author": "D_S",
     "dlText": "MRG 38.43 KiBGDLVL 93.72  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=56",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=56"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=56",
+    "covers": [
+      "../covers/gd_club/138.png"
+    ]
   },
   {
     "id": 55,
@@ -9150,7 +9243,10 @@
     "author": "siera",
     "dlText": "MRG 6.90 KiBGDLVL 19.44  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=38",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=38"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=38",
+    "covers": [
+      "../covers/gd_club/339.png"
+    ]
   },
   {
     "id": 37,
@@ -9231,7 +9327,10 @@
     "author": "Alexandr Budnik",
     "dlText": "MRG 6.22 KiBGDLVL 19.48  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=29",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=29"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=29",
+    "covers": [
+      "../covers/gd_club/202.png"
+    ]
   },
   {
     "id": 28,
@@ -9240,7 +9339,10 @@
     "author": "Buffalo 007",
     "dlText": "MRG 4.88 KiBGDLVL 14.57  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=28",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=28"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=28",
+    "covers": [
+      "../covers/gd_club/133.png"
+    ]
   },
   {
     "id": 27,
@@ -9303,7 +9405,11 @@
     "author": "X-Zey",
     "dlText": "MRG 10.31 KiBGDLVL 27.87  KiB",
     "mrgUrl": "https://gdmod.ru/?get=levels.mrg&id=20",
-    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=20"
+    "gdlvlUrl": "https://gdmod.ru/?get=gdlvl&id=20",
+    "covers": [
+      "../covers/gd_club/57.png",
+      "../covers/gd_club/342.png"
+    ]
   },
   {
     "id": 19,

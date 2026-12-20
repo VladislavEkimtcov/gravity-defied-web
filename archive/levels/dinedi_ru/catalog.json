@@ -49,7 +49,10 @@
    "106__106_106_meds.jar",
    "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/meds.jar"
   ],
-  "midlet": "GravityDefied Meds - 5203 tracks"
+  "midlet": "GravityDefied Meds - 5203 tracks",
+  "covers": [
+   "../covers/gd_club/140.png"
+  ]
  },
  {
   "file": "mrg/107.mrg",
@@ -67,7 +70,10 @@
    "107__107_279_1966.jar",
    "gs17__17_graviti.jar"
   ],
-  "midlet": "GravityDefied Premiere 1966 Tracks"
+  "midlet": "GravityDefied Premiere 1966 Tracks",
+  "covers": [
+   "../covers/gd_club/279.png"
+  ]
  },
  {
   "file": "mrg/111.mrg",
@@ -394,7 +400,10 @@
   "found_in": [
    "183__183_GD_FAST_DEATH.jar"
   ],
-  "midlet": "GD FAST DEATH"
+  "midlet": "GD FAST DEATH",
+  "covers": [
+   "../covers/gd_club/348.png"
+  ]
  },
  {
   "file": "mrg/184.mrg",
@@ -1219,7 +1228,10 @@
    "224__224_GDAUTOMOD.jar",
    "365__365_AUTOMOD.jar"
   ],
-  "midlet": "GravityDefied"
+  "midlet": "GravityDefied",
+  "covers": [
+   "../covers/gd_club/143.png"
+  ]
  },
  {
   "file": "mrg/227.mrg",
@@ -1406,7 +1418,10 @@
   "found_in": [
    "264__264_243_GD-ATEMRaci.jar"
   ],
-  "midlet": "GD Atem Racing 2.0"
+  "midlet": "GD Atem Racing 2.0",
+  "covers": [
+   "../covers/gd_club/243.png"
+  ]
  },
  {
   "file": "mrg/265.mrg",
@@ -1423,7 +1438,10 @@
   "found_in": [
    "265__265_242_GDSpawNMix.jar"
   ],
-  "midlet": "GD SpawN Mix"
+  "midlet": "GD SpawN Mix",
+  "covers": [
+   "../covers/gd_club/242.png"
+  ]
  },
  {
   "file": "mrg/266.mrg",
@@ -1441,7 +1459,10 @@
    "266__266_225_MaximuZ.jar",
    "274__274_225_MaximuZ.jar"
   ],
-  "midlet": "Gopnik"
+  "midlet": "Gopnik",
+  "covers": [
+   "../covers/gd_club/225.png"
+  ]
  },
  {
   "file": "mrg/267.mrg",
@@ -1458,7 +1479,10 @@
   "found_in": [
    "267__267_236_Graviti_Def.jar"
   ],
-  "midlet": "Gravity WoW"
+  "midlet": "Gravity WoW",
+  "covers": [
+   "../covers/gd_club/236.png"
+  ]
  },
  {
   "file": "mrg/272.mrg",
@@ -1476,7 +1500,10 @@
    "272__272_gravity_defied_.jar",
    "397__397_gravity_defied_.jar"
   ],
-  "midlet": "GDM-2:Mission Impossible"
+  "midlet": "GDM-2:Mission Impossible",
+  "covers": [
+   "../covers/gd_club/151.png"
+  ]
  },
  {
   "file": "mrg/273.mrg",
@@ -1493,7 +1520,10 @@
   "found_in": [
    "273__273_gd_6_unforgetta.jar"
   ],
-  "midlet": "Gravity Defied Yu-Key v6.0: Unforgettable travel"
+  "midlet": "Gravity Defied Yu-Key v6.0: Unforgettable travel",
+  "covers": [
+   "../covers/gd_club/210.png"
+  ]
  },
  {
   "file": "mrg/275.mrg",
@@ -1527,7 +1557,10 @@
   "found_in": [
    "276__276_223_Gravity_Def.jar"
   ],
-  "midlet": "GravityDefied EW version"
+  "midlet": "GravityDefied EW version",
+  "covers": [
+   "../covers/gd_club/223.png"
+  ]
  },
  {
   "file": "mrg/277.mrg",
@@ -1544,7 +1577,10 @@
   "found_in": [
    "277__277_222_Gravity_Spl.jar"
   ],
-  "midlet": "Gravity Defied Mini Edit"
+  "midlet": "Gravity Defied Mini Edit",
+  "covers": [
+   "../covers/gd_club/222.png"
+  ]
  },
  {
   "file": "mrg/278.mrg",
@@ -1561,7 +1597,10 @@
   "found_in": [
    "278__278_221_gravity_def.jar"
   ],
-  "midlet": "Gravity Defied"
+  "midlet": "Gravity Defied",
+  "covers": [
+   "../covers/gd_club/221.png"
+  ]
  },
  {
   "file": "mrg/279.mrg",
@@ -1595,7 +1634,10 @@
   "found_in": [
    "281__281_VistaGravity.jar"
   ],
-  "midlet": "Vista Gravity"
+  "midlet": "Vista Gravity",
+  "covers": [
+   "../covers/gd_club/322.png"
+  ]
  },
  {
   "file": "mrg/2822.mrg",
@@ -1680,7 +1722,10 @@
   "found_in": [
    "282__282_gravabybenderby.jar"
   ],
-  "midlet": "GD by Bender by Russia"
+  "midlet": "GD by Bender by Russia",
+  "covers": [
+   "../covers/gd_club/148.png"
+  ]
  },
  {
   "file": "mrg/2830.mrg",
@@ -1817,7 +1862,10 @@
   "found_in": [
    "283__283_grava-by-bender.jar"
   ],
-  "midlet": "GD by Bender beeline V 1.8"
+  "midlet": "GD by Bender beeline V 1.8",
+  "covers": [
+   "../covers/gd_club/146.png"
+  ]
  },
  {
   "file": "mrg/2840.mrg",
@@ -1954,7 +2002,10 @@
   "found_in": [
    "284__284_GravityXP2.jar"
   ],
-  "midlet": "Gravity XP 2"
+  "midlet": "Gravity XP 2",
+  "covers": [
+   "../covers/gd_club/323.png"
+  ]
  },
  {
   "file": "mrg/2850.mrg",
@@ -2345,7 +2396,10 @@
   "found_in": [
    "302__302_GravityDefied.jar"
   ],
-  "midlet": "GDTR 2: Reprise"
+  "midlet": "GDTR 2: Reprise",
+  "covers": [
+   "../covers/gd_club/317.png"
+  ]
  },
  {
   "file": "mrg/304.mrg",
@@ -2396,7 +2450,10 @@
   "found_in": [
    "322__322_Gravity_Defied_.jar"
   ],
-  "midlet": "GDTEX_Gravity_Defied__100_TRACK_OF_FROZT___[FROZT]_b9f4c9"
+  "midlet": "GDTEX_Gravity_Defied__100_TRACK_OF_FROZT___[FROZT]_b9f4c9",
+  "covers": [
+   "../covers/gd_club/276.png"
+  ]
  },
  {
   "file": "mrg/326.mrg",
@@ -2430,7 +2487,10 @@
   "found_in": [
    "341__341_34_Gravity_Defi.jar"
   ],
-  "midlet": "Micro"
+  "midlet": "Micro",
+  "covers": [
+   "../covers/gd_club/316.png"
+  ]
  },
  {
   "file": "mrg/348.mrg",
@@ -2549,7 +2609,10 @@
   "found_in": [
    "371__371_GDTEX_GD_1000_T.jar"
   ],
-  "midlet": "GDTEX_GD_1000_Tracks_by_Rodriguez_(Rodriguez)_1252791624"
+  "midlet": "GDTEX_GD_1000_Tracks_by_Rodriguez_(Rodriguez)_1252791624",
+  "covers": [
+   "../covers/gd_club/327.png"
+  ]
  },
  {
   "file": "mrg/373.mrg",
@@ -2583,7 +2646,10 @@
   "found_in": [
    "375__375_gravity---.jar"
   ],
-  "midlet": "Gravity for ilya"
+  "midlet": "Gravity for ilya",
+  "covers": [
+   "../covers/gd_club/292.png"
+  ]
  },
  {
   "file": "mrg/379.mrg",
@@ -2668,7 +2734,10 @@
   "found_in": [
    "393__393_GravityMedvedRu.jar"
   ],
-  "midlet": "GravityMedvedRulit>>>(mod) KrotoVDimaN"
+  "midlet": "GravityMedvedRulit>>>(mod) KrotoVDimaN",
+  "covers": [
+   "../covers/gd_club/400.png"
+  ]
  },
  {
   "file": "mrg/398.mrg",
@@ -3042,7 +3111,10 @@
   "found_in": [
    "436__436_GDbyTES_1.2.jar"
   ],
-  "midlet": "GD by TESTAMENT v.1.2"
+  "midlet": "GD by TESTAMENT v.1.2",
+  "covers": [
+   "../covers/gd_club/383.png"
+  ]
  },
  {
   "file": "mrg/437.mrg",
@@ -3059,7 +3131,10 @@
   "found_in": [
    "437__437_GD_General_Mod.jar"
   ],
-  "midlet": "GD General mod"
+  "midlet": "GD General mod",
+  "covers": [
+   "../covers/gd_club/381.png"
+  ]
  },
  {
   "file": "mrg/438.mrg",
@@ -3076,7 +3151,10 @@
   "found_in": [
    "438__438_100.jar"
   ],
-  "midlet": "GD 100"
+  "midlet": "GD 100",
+  "covers": [
+   "../covers/gd_club/382.png"
+  ]
  },
  {
   "file": "mrg/442.mrg",
@@ -3110,7 +3188,10 @@
   "found_in": [
    "443__443_GD-Planet.jar"
   ],
-  "midlet": "GD-Planet"
+  "midlet": "GD-Planet",
+  "covers": [
+   "../covers/gd_club/385.png"
+  ]
  },
  {
   "file": "mrg/445.mrg",
@@ -3127,7 +3208,10 @@
   "found_in": [
    "445__445_GD-FIFA_240_320.jar"
   ],
-  "midlet": "FIFA Defied"
+  "midlet": "FIFA Defied",
+  "covers": [
+   "../covers/gd_club/386.png"
+  ]
  },
  {
   "file": "mrg/448.mrg",
@@ -3450,7 +3534,10 @@
   "found_in": [
    "480__480_pt2.jar"
   ],
-  "midlet": "GDbyAntoz.p.2"
+  "midlet": "GDbyAntoz.p.2",
+  "covers": [
+   "../covers/gd_club/406.png"
+  ]
  },
  {
   "file": "mrg/481.mrg",
@@ -3467,7 +3554,10 @@
   "found_in": [
    "481__481_part1.jar"
   ],
-  "midlet": "GD by Antoz 10"
+  "midlet": "GD by Antoz 10",
+  "covers": [
+   "../covers/gd_club/405.png"
+  ]
  },
  {
   "file": "mrg/497.mrg",
@@ -3518,7 +3608,10 @@
   "found_in": [
    "499__499_GravityDefiedNo.jar"
   ],
-  "midlet": "Gravity Defied Men43 GOLD EDITION"
+  "midlet": "Gravity Defied Men43 GOLD EDITION",
+  "covers": [
+   "../covers/gd_club/373.png"
+  ]
  },
  {
   "file": "mrg/501.mrg",

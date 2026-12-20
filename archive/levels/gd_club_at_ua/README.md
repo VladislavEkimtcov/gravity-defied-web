@@ -6,7 +6,8 @@ hosted on uCoz, active 2007–2011. Archived December 2026.
 
 - Master manifest (per-entry metadata, download links, storage URLs, SHA-256,
   screenshots, dead-mirror provenance): [manifest.json](manifest.json)
-- Binaries: [files/](files/) — `{entryId}_{originalStorageName}`
+- Binaries: [files/](files/) — `{entryId}_{originalStorageName}` (editors and tools only; see below)
+- New track packs: [catalog.json](catalog.json), [mrg/](mrg/)
 
 ## Why this archive needed a special approach
 
@@ -41,14 +42,45 @@ Archiver: [../../scripts/archive_gd_club.mjs](../../scripts/archive_gd_club.mjs)
 | | |
 |---|---|
 | Catalog entries archived | **378** (370 mods, 2 editors, 2 programs, 4 other) |
-| Binaries downloaded | **379** files, **83.4 MiB** (`.jar`/`.zip`/`.rar`/`.exe`/`.thm`), all SHA-256-hashed in the manifest |
-| Screenshots | **221** entry screenshot PNGs (older 2007-era entries never had any) |
+| Downloads | **379** files, **83.4 MiB**, all SHA-256-hashed in [manifest.json](manifest.json) |
+| Track packs found in them | **512**, of which **268** are new to the archive, with **9,107** tracks not found anywhere else |
+| Cover screenshots | **221**, in [../covers/gd_club/](../covers/gd_club/) (older 2007-era entries never had any) |
 | Categories | `2` авторские моды, `3` редакторы, `4` программы, `5` другое |
 
 Notable content: *Gravity Defied TOXIC Edition* (#312), the *GD Yu-Key*
 v1.3–v7.0 series (#205–211), *GravityDefied Meds* with 5,203 tracks (#140),
 the *GDTrackEditor v2.4 SE* track editor (#48), *Mrg Collector 1.0* (#29),
 and every *BlackRacer/Bbeni/SpawN/Contra/Darius* release.
+
+## Only what's new is kept
+
+[../../scripts/catalog_gd_club.py](../../scripts/catalog_gd_club.py) takes every track pack out of the downloads
+(JARs, and JARs inside `.zip`/`.rar` bundles) and compares it with the rest of the archive (gdtr.net, gdmod.ru,
+dinedi.ru, motofan, and the game's own levels) twice: by the SHA-256 of the whole pack, and track by track, by
+the track's geometry (start, finish and points, ignoring its name). Besides `levels.mrg` it also finds packs
+under other names, such as the `levels.mrg.old` backups editors left inside 17 JARs, `trek.mx` in
+*Gravity Defied MX* (#214), and `d1gger17_PRO.YPOBHU`.
+
+| Packs found | |
+|---|---|
+| Already archived (same SHA-256) | 204 |
+| New file, but every track is already archived | 30 |
+| Repeats of another gd-club download | 10 |
+| **New: kept in `mrg/`** | **268** (262 load as they are; the rest have repaired copies in `../repaired/gd_club_at_ua/`) |
+
+- `catalog.json` — one entry per new pack: file, SHA-256, title, author, the site's level counts, tracks per
+  league, `new_tracks` (tracks found nowhere else), page, the JARs it was found in, and its cover.
+- `mrg/<entry id>.mrg` — the new packs (`<id>-N.mrg` when one download held several).
+- `packs.json` — every pack found in every download, and which archive copy it matched.
+- `files/` — only the non-mod downloads: the *GDTrackEditor v2.4 SE* (#48) and *Gravity Edit Mobile* (#13)
+  editors, *Mrg Collector* (#29), the PHP source of an online mod builder (#328), *Bitmap Font Editor* (#329), the SE phone
+  theme (#35), *Cheats Gravity Edition* (#38) and the Counter-Strike map (#68). The mod downloads themselves
+  aren't kept in the tree: everything worth keeping was extracted, and they are still in git history (commit
+  `af336b9`) and listed with their SHA-256 in `manifest.json`. Skins and code changes in them haven't been
+  extracted yet.
+
+The packs with the most new tracks: *GD Anton (Sbornik)* (274), *Gravity Defied Белорусские Дороги* by PIKE
+(267), *GD - Bbeni v7.0* (161), and *GD-Buchasty mod*, *GD by MIKE* and *Gravity Defied Real Hills* (150 each).
 
 ## Known losses (not recoverable from the live site)
 
