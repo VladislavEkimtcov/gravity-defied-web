@@ -10,76 +10,132 @@
     <div class="ed">
       <header class="ed-bar">
         <strong class="ed-brand">Track Builder</strong>
-        <span class="ed-pack"><span id="pack-label">untitled.mrg</span><span id="dirty" class="ed-dirty" title="Unsaved changes" hidden>●</span></span>
+        <details class="ed-menu" id="file-menu">
+          <summary>File</summary>
+          <div class="ed-menu-items" role="menu">
+            <button role="menuitem" id="btn-new">New pack</button>
+            <button role="menuitem" id="btn-open">Open…<kbd>Ctrl+O</kbd></button>
+            <label role="menuitem" class="ed-filebtn">Import file…<input id="file-import" type="file" accept=".mrg" hidden /></label>
+            <button role="menuitem" id="btn-add-from">Add tracks from a pack…</button>
+            <hr />
+            <button role="menuitem" id="btn-save-as">Save as…</button>
+            <button role="menuitem" id="btn-download">Download pack</button>
+            <button role="menuitem" id="btn-export-track">Export this track as a pack</button>
+            <hr />
+            <button role="menuitem" id="btn-repair">Repair pack…</button>
+            <button role="menuitem" id="btn-recover">Recover drafts…</button>
+            <button role="menuitem" id="btn-settings">Settings…</button>
+            <button role="menuitem" id="btn-help">Keyboard shortcuts<kbd>?</kbd></button>
+          </div>
+        </details>
+        <span class="ed-pack">
+          <span id="pack-label">untitled.mrg</span><span id="dirty" class="ed-dirty" title="Unsaved changes" hidden>●</span>
+          <small id="draft-state" class="ed-muted"></small>
+        </span>
+        <label class="ed-enc" title="How track names are shown. The bytes in the file never change unless you rename a track.">
+          Names
+          <select id="name-enc">
+            <option value="cp1252">Western</option>
+            <option value="cp1251">Cyrillic</option>
+          </select>
+        </label>
         <div class="ed-group">
-          <button id="btn-new" title="New pack">New</button>
-          <button id="btn-open" title="Open a pack from disk (Ctrl+O)">Open…</button>
-          <button id="btn-save" title="Save (Ctrl+S)">Save</button>
-          <button id="btn-save-as" title="Save a copy in My tracks">Save as…</button>
-          <label class="ed-filebtn" title="Import an .mrg file from anywhere">Import…<input id="file-import" type="file" accept=".mrg" hidden /></label>
-          <button id="btn-download" title="Download the pack">Download</button>
+          <button id="btn-save" class="ed-strong" title="Save (Ctrl+S)">Save</button>
+          <button id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+          <button id="btn-redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
         </div>
-        <div class="ed-group">
-          <button id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
-          <button id="btn-redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
-        </div>
-        <div class="ed-group ed-tools" role="radiogroup" aria-label="Tool">
-          <button data-tool="select" title="Select and drag nodes and flags (V)">Select</button>
-          <button data-tool="add" title="Insert a node where you click (A)">Add node</button>
+        <div class="ed-group" role="toolbar" aria-label="Tools">
+          <button data-tool="select" title="Select, drag, box-select (V)">Select</button>
+          <button data-tool="add" title="Insert a node where you click (A)">Add</button>
           <button data-tool="draw" title="Append nodes to the end of the track (D)">Draw</button>
-          <button data-tool="delete" title="Delete the node you click (X)">Delete node</button>
+          <button data-tool="delete" title="Delete the node you click (X)">Delete</button>
           <button data-tool="move" title="Drag the whole track (M)">Move track</button>
         </div>
         <div class="ed-group">
           <label title="Show the grid (G)"><input id="grid-on" type="checkbox" checked /> Grid</label>
           <label title="Snap to the grid (S)"><input id="grid-snap" type="checkbox" /> Snap</label>
-          <input id="grid-size" type="number" min="1" max="500" value="20" title="Grid size" />
+          <input id="grid-size" type="number" min="1" max="500" value="20" title="Grid size" aria-label="Grid size" />
+          <label title="Colour steep segments, mark dropped points (H)"><input id="hints-on" type="checkbox" checked /> Hints</label>
           <button id="btn-fit" title="Fit the track in view (F)">Fit</button>
+          <button id="btn-problems" title="Every problem in the pack">Problems <span id="problems-badge" class="ed-badge" hidden></span></button>
         </div>
         <div class="ed-group ed-right">
-          <select id="bike" title="Bike for the test ride">
+          <select id="bike" title="Bike for the test ride" aria-label="Bike">
             <option value="0">100cc</option>
             <option value="1">175cc</option>
             <option value="2">220cc</option>
             <option value="3">325cc</option>
           </select>
-          <button id="btn-test" class="ed-primary" title="Ride this track now (T)">▶ Test ride</button>
+          <label title="Ride with the game's 3D view (its default)"><input id="test-3d" type="checkbox" checked /> 3D</label>
+          <button id="btn-test" class="ed-primary" title="Ride this track now (T; Shift+T starts at the cursor)">▶ Test ride</button>
+          <button id="btn-test-level" title="Ride this whole level, starting at this track">▶▶</button>
         </div>
       </header>
 
       <aside class="ed-side">
-        <div class="ed-tabs" role="tablist">
-          <button data-level="0" role="tab">Easy</button>
-          <button data-level="1" role="tab">Medium</button>
-          <button data-level="2" role="tab">Pro</button>
+        <div class="ed-tabs" role="tablist" aria-label="Levels">
+          <button data-level="0" role="tab" id="tab-0" aria-controls="track-list">Easy</button>
+          <button data-level="1" role="tab" id="tab-1" aria-controls="track-list">Medium</button>
+          <button data-level="2" role="tab" id="tab-2" aria-controls="track-list">Pro</button>
         </div>
-        <ol id="track-list" class="ed-list"></ol>
+        <input id="track-filter" class="ed-filter" type="search" placeholder="Filter tracks" aria-label="Filter tracks" />
+        <ol id="track-list" class="ed-list" role="listbox" tabindex="0" aria-label="Tracks" aria-multiselectable="true"></ol>
         <div class="ed-list-actions">
           <button id="trk-add" title="Add a new track">Add</button>
-          <button id="trk-copy" title="Duplicate the track">Copy</button>
-          <button id="trk-up" title="Move up">↑</button>
-          <button id="trk-down" title="Move down">↓</button>
-          <button id="trk-del" title="Delete the track">Delete</button>
+          <button id="trk-copy" title="Duplicate the selected tracks">Copy</button>
+          <button id="trk-up" title="Move up" aria-label="Move up">↑</button>
+          <button id="trk-down" title="Move down" aria-label="Move down">↓</button>
+          <button id="trk-del" title="Delete the selected tracks">Delete</button>
+          <select id="trk-move" title="Move the selected tracks to another level" aria-label="Move to level">
+            <option value="">Move to…</option>
+            <option value="0">Easy</option>
+            <option value="1">Medium</option>
+            <option value="2">Pro</option>
+          </select>
         </div>
       </aside>
 
       <main class="ed-stage">
-        <canvas id="stage"></canvas>
-        <div id="banner" class="ed-banner" hidden></div>
+        <canvas id="stage" role="img" aria-label="Track drawing"></canvas>
+        <div id="drag-tip" class="ed-tip" hidden></div>
+        <div id="banner" class="ed-banner" role="status" hidden></div>
+        <canvas id="minimap" class="ed-minimap" title="Click to jump" aria-label="Overview of the whole track"></canvas>
       </main>
 
       <aside class="ed-inspector">
         <section>
           <h2>Track</h2>
-          <label>Name <input id="trk-name" maxlength="40" /></label>
-          <p id="trk-stats" class="ed-muted"></p>
+          <label>Name <input id="trk-name" maxlength="40" autocomplete="off" /></label>
+          <p id="name-warn" class="ed-warn" hidden>Some characters can't be stored and will be saved as “?”, or the name is longer than 40 bytes.</p>
+          <dl id="trk-stats" class="ed-stats"></dl>
         </section>
         <section>
-          <h2>Selected node</h2>
-          <div id="node-empty" class="ed-muted">Click a node to select it. Arrow keys nudge it, Delete removes it.</div>
-          <div id="node-fields" class="ed-row" hidden>
+          <h2 id="sel-title">Selection</h2>
+          <div id="sel-empty" class="ed-muted">Click a node, Shift-click to add more, or drag a box. Arrow keys nudge, Delete removes, [ and ] step along.</div>
+          <div id="sel-one" class="ed-row" hidden>
             <label>X <input id="node-x" type="number" step="1" /></label>
             <label>Y <input id="node-y" type="number" step="1" /></label>
+          </div>
+          <div id="sel-many" class="ed-tools-grid" hidden>
+            <button data-shape="smooth" title="Average heights with neighbours">Smooth</button>
+            <button data-shape="simplify" title="Remove nodes that barely change the shape">Simplify</button>
+            <button data-shape="subdivide" title="Add a node between each pair">Subdivide</button>
+            <button data-shape="straighten" title="Line up between the first and last">Straighten</button>
+            <button data-shape="taller" title="Make 25% taller">Taller</button>
+            <button data-shape="flatter" title="Make 20% flatter">Flatter</button>
+            <button data-shape="flip" title="Flip up-down">Flip</button>
+            <button data-shape="delete" title="Delete the selected nodes">Delete</button>
+          </div>
+        </section>
+        <section>
+          <h2>Insert</h2>
+          <div class="ed-row">
+            <select id="preset" aria-label="Shape to insert"></select>
+            <button id="btn-insert" title="Insert after the selected node, or at the end">Insert</button>
+          </div>
+          <div class="ed-row">
+            <button id="btn-copy-nodes" title="Copy the selected nodes (Ctrl+C)">Copy nodes</button>
+            <button id="btn-paste-nodes" title="Paste after the selected node, or at the end (Ctrl+V)">Paste</button>
           </div>
         </section>
         <section>
@@ -91,16 +147,25 @@
           <div class="ed-row">
             <label>Finish X <input id="finish-x" type="number" step="1" /></label>
           </div>
-          <p class="ed-muted">Drag the green rider marker and the checkered finish line on the canvas.</p>
+          <div class="ed-row">
+            <button id="btn-fix-start" title="Put the rider 16 units over the ground under the wheels">Fix start</button>
+            <label title="While you drag the rider, keep it 16 units over the ground (hold Alt to place it freely)"><input id="start-snap" type="checkbox" checked /> Snap to ground</label>
+          </div>
+          <p class="ed-muted">Drag the bike and the finish line on the canvas. The finish snaps to nodes; Alt places it freely.</p>
         </section>
         <section>
           <h2>Problems</h2>
           <ul id="issues" class="ed-issues"></ul>
-          <button id="btn-fix" hidden>Fix flags</button>
+          <button id="btn-fix-all" hidden>Fix all</button>
         </section>
-        <section class="ed-help ed-muted">
-          <h2>Mouse</h2>
-          Wheel zooms · middle button or Space+drag pans · right click goes back to Select · Alt+drag lets a node pass its neighbours · double-click a line to insert a node.
+        <section id="ghost-section" hidden>
+          <h2>Last test ride</h2>
+          <p id="ghost-info"></p>
+          <button id="btn-ghost-clear">Clear</button>
+        </section>
+        <section>
+          <h2>History</h2>
+          <ol id="history" class="ed-history"></ol>
         </section>
       </aside>
 
@@ -108,32 +173,136 @@
         <span id="st-pos">x — y —</span>
         <span id="st-tool"></span>
         <span id="st-zoom"></span>
-        <span id="st-msg"></span>
+        <span id="st-msg" role="status" aria-live="polite"></span>
       </footer>
     </div>
 
     <dialog id="dlg-open" class="ed-dialog">
       <form method="dialog">
-        <h2>Open a pack</h2>
-        <input id="open-filter" placeholder="Filter by name" autocomplete="off" />
+        <h2 id="open-title">Open a pack</h2>
+        <div class="ed-row">
+          <input id="open-filter" type="search" placeholder="Filter files, or search track names in every pack" autocomplete="off" />
+          <select id="open-sort" aria-label="Sort">
+            <option value="name">By name</option>
+            <option value="date">Newest first</option>
+          </select>
+        </div>
         <div id="open-list" class="ed-open-list"></div>
         <menu><button value="cancel">Cancel</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-pick" class="ed-dialog">
+      <form method="dialog">
+        <h2 id="pick-title">Add tracks</h2>
+        <p class="ed-muted">Ticked tracks are added to the end of the current level.</p>
+        <div class="ed-row"><button type="button" id="pick-all">All</button><button type="button" id="pick-none">None</button></div>
+        <div id="pick-list" class="ed-open-list"></div>
+        <menu><button value="cancel" formnovalidate>Cancel</button><button value="ok" class="ed-primary">Add</button></menu>
       </form>
     </dialog>
 
     <dialog id="dlg-save-as" class="ed-dialog">
       <form method="dialog">
         <h2>Save as</h2>
-        <p class="ed-muted">Saved in <code id="save-dir"></code></p>
-        <label>File name <input id="save-name" required pattern="[^/\\]+" /></label>
+        <p class="ed-muted">Saved in <code id="save-dir"></code>. The pack is written in the standard layout; earlier versions are kept in <code>.backups</code>.</p>
+        <label>File name <input id="save-name" autocomplete="off" /></label>
+        <p id="save-err" class="ed-warn" hidden></p>
         <menu><button value="cancel" formnovalidate>Cancel</button><button value="ok" class="ed-primary">Save</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-problems" class="ed-dialog ed-wide">
+      <form method="dialog">
+        <h2>Problems in this pack</h2>
+        <p id="problems-summary" class="ed-muted"></p>
+        <div id="problems-list" class="ed-open-list"></div>
+        <menu><button type="button" id="problems-repair">Repair pack…</button><button value="cancel">Close</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-repair" class="ed-dialog ed-wide">
+      <form method="dialog">
+        <h2>Repair pack</h2>
+        <p class="ed-muted">These fixes will be made. Each is checked with the game's physics; one Undo takes them all back.</p>
+        <ul id="repair-list" class="ed-open-list ed-repair-list"></ul>
+        <menu><button value="cancel" formnovalidate>Cancel</button><button value="ok" class="ed-primary" id="repair-ok">Repair</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-recover" class="ed-dialog">
+      <form method="dialog">
+        <h2>Recover unsaved work</h2>
+        <div id="recover-list" class="ed-open-list"></div>
+        <menu><button value="cancel">Close</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-settings" class="ed-dialog">
+      <form method="dialog">
+        <h2>Settings</h2>
+        <label>Autosave to <code>tracks/.autosave</code> every <input id="set-autosave" type="number" min="0" max="120" step="1" class="ed-num" /> minutes (0: off)</label>
+        <label>New tracks go
+          <select id="set-newpos">
+            <option value="after">after the selected track</option>
+            <option value="top">to the top of the list</option>
+            <option value="end">to the end of the list</option>
+          </select>
+        </label>
+        <label>Mouse wheel
+          <select id="set-wheel">
+            <option value="auto">zooms; trackpad scroll pans</option>
+            <option value="zoom">always zooms</option>
+            <option value="pan">pans (Ctrl+wheel zooms)</option>
+          </select>
+        </label>
+        <label>Show the start as
+          <select id="set-moto">
+            <option value="bike">the bike's wheels and head</option>
+            <option value="point">a point</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Colours (empty: theme default)</legend>
+          <label>Background <input id="set-c-bg" type="color" /></label>
+          <label>Line <input id="set-c-line" type="color" /></label>
+          <label>Nodes <input id="set-c-node" type="color" /></label>
+          <button type="button" id="set-c-reset">Theme defaults</button>
+        </fieldset>
+        <menu><button value="ok" class="ed-primary">Done</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-help" class="ed-dialog">
+      <form method="dialog">
+        <h2>Keyboard and mouse</h2>
+        <table class="ed-keys">
+          <tr><td>V A D X M</td><td>Select, Add, Draw, Delete, Move track</td></tr>
+          <tr><td>Click, Shift+click, drag a box</td><td>Select nodes</td></tr>
+          <tr><td>Ctrl+A</td><td>Select every node</td></tr>
+          <tr><td>[ ]</td><td>Select the previous / next node</td></tr>
+          <tr><td>Arrows (Shift: ×10)</td><td>Nudge the selection</td></tr>
+          <tr><td>Delete</td><td>Delete the selected nodes</td></tr>
+          <tr><td>Ctrl+C, Ctrl+V</td><td>Copy and paste nodes</td></tr>
+          <tr><td>Double-click a line</td><td>Insert a node on it</td></tr>
+          <tr><td>Alt+drag</td><td>Let a node pass its neighbours; place the start or finish freely</td></tr>
+          <tr><td>Wheel, pinch, Ctrl+wheel</td><td>Zoom (see Settings)</td></tr>
+          <tr><td>Trackpad scroll, middle drag, Space+drag, two fingers</td><td>Pan</td></tr>
+          <tr><td>Right click, Esc</td><td>Back to Select</td></tr>
+          <tr><td>F, G, S, H</td><td>Fit, grid, snap, hints</td></tr>
+          <tr><td>T, Shift+T</td><td>Test ride; test from the cursor</td></tr>
+          <tr><td>Page Up / Down</td><td>Previous / next track</td></tr>
+          <tr><td>Ctrl+S, Ctrl+O, Ctrl+Z, Ctrl+Shift+Z</td><td>Save, open, undo, redo</td></tr>
+        </table>
+        <menu><button value="ok">Close</button></menu>
       </form>
     </dialog>
 
     <dialog id="dlg-test" class="ed-test">
       <div class="ed-test-bar">
         <strong id="test-title">Test ride</strong>
-        <span class="ed-muted">Arrow keys ride · Esc pauses the game · close returns to the editor</span>
+        <span id="test-info" class="ed-muted">Arrow keys ride · Esc in the game pauses it · Close returns to the editor</span>
+        <span id="test-error" class="ed-warn" role="alert" hidden></span>
         <button id="test-restart">Restart</button>
         <button id="test-close">Close</button>
       </div>

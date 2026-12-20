@@ -21,6 +21,44 @@ How it was checked:
 
 Anything marked **(unverified)** was found by reading code and was not reproduced.
 
+## Status (2026-12-20)
+
+Fixed and implemented after this review (commits `22ec6b7` and the one after it):
+
+- **Faults 1-19 and the minor faults** are fixed, except the two noted below. Highlights:
+  - Spawn: the physics rides each track's first 60 steps under both 3D settings (`src/editor/engine.ts`).
+    Fix start lifts the rider 16 units over the ground under the wheels, the start marker snaps to it
+    and draws the bike's wheels and head, and the starter track rides. The game's own Fix track and
+    `repair_mrg_corpus.mjs` lift grounded starts too; the repaired archive was regenerated (1,145 starts
+    lifted, each kept only if the rider then survives).
+  - Undo keeps per-track steps (tracks are replaced, never changed in place), merges typing and nudges,
+    is capped by size, and has a clickable history list.
+  - Names keep their raw bytes; Western (cp1252) and Cyrillic (cp1251) display.
+  - The file API checks the origin, parses packs before writing, keeps 10 timestamped backups plus the
+    first original, answers create-only saves with 412 (any letter case) and uses unique temp files.
+  - Checks follow the engine exactly (wrapped coordinates, kept points); saving and testing ask the
+    game's own loader first.
+  - Drafts live in IndexedDB, one per tab, with a Recover dialog; autosave to `tracks/.autosave`.
+  - Damaged packs are recovered on open; stand-in tracks are marked; Repair pack fixes everything it
+    can in one undoable step.
+  - Test ride: bike kept on Restart, 3D toggle, records and theme kept in memory, pause on close,
+    errors shown in the test bar, base-path-aware URLs.
+- **Features:** pack-wide Problems view, multi-select and box select, shape tools (smooth, simplify,
+  subdivide, straighten, taller, flatter, flip), presets, copy and paste of nodes, slope hints and
+  dropped-point marks, the ghost of the last test ride, thumbnails, multi-select and drag-reorder in the
+  track list with Move to level, Add tracks from a pack, Export track, name search across every pack,
+  a level test, test from the cursor, a minimap, touch pinch and pan, colour settings, trackpad-aware
+  wheel, recent files, accessibility roles and keyboard navigation, and a shortcuts sheet.
+
+Not done:
+
+- Thumbnails in the Open dialog (each pack would have to be read); the track list has them.
+- A separate tree view: the level tabs, multi-select and Move to level cover the same moves.
+- `.lev` import: the format is undocumented in the archive, so it needs a clean-room format note first.
+- Interface languages and sharing (both L).
+- The Options, Load and Multiplayer menus still show in the test ride; with records, career and theme
+  kept in memory they can't touch the player's data.
+
 ## Summary
 
 The Builder already does the hard parts right: the codec round-trips every parseable pack in the
