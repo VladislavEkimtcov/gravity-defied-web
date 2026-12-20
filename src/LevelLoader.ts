@@ -206,6 +206,30 @@ export class LevelLoader {
     this.prepareLevelGeometry(this.gameLevel)
   }
 
+  /** True if the loaded track has a flag fault (see GameLevel.flagIssue) that fixCurrentTrack can repair. */
+  canFixCurrentTrack(): boolean {
+    return this.gameLevel !== null && this.gameLevel.flagIssue() !== null && this.gameLevel.repairedFlagPositions() !== null
+  }
+
+  /**
+   * Moves the loaded track's flags so it can be finished. Only the copy in memory changes: the pack is
+   * untouched, and the next load of the track brings the original flags back.
+   */
+  fixCurrentTrack(): boolean {
+    const level = this.gameLevel
+    const fixed = level?.flagIssue() ? level.repairedFlagPositions() : null
+    if (level === null || fixed === null) {
+      return false
+    }
+    level.startPosX = fixed.startPosX
+    level.startPosY = fixed.startPosY
+    level.finishPosX = fixed.finishPosX
+    level.startFlagPoint = 0
+    level.finishFlagPoint = 0
+    this.prepareLevelGeometry(level)
+    return level.flagIssue() === null
+  }
+
   cacheStartPosition(var1: number): void {
     void var1
     if (this.gameLevel === null) {

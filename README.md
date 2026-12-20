@@ -22,6 +22,7 @@ This fork extends the TypeScript/Canvas browser port with **Dark Mode**, a **Nat
 
 - **Dark Mode (`Options > Dark mode`)**: `Auto` (follows system `prefers-color-scheme`), `On`, or `Off`, theming the canvas renderer, dimmed menu backdrop, HUD, page shell, and touch controls without FOUC.
 - **Native Level Loader (`Singleplayer / Options > Load levels`)**: Switch between **Original Career**, **100% Pro Career**, or load/reload custom `.mrg` track archives directly from disk.
+- **Fix track (pause menu)**: Many fan-made tracks put the finish flag past the end of the track, so the rider rides off the end and never finishes, as on the original phones. The game keeps that, but when the loaded track has the fault, the pause menu shows **Fix track**: it moves the finish to the last point (and a start past the end to the first point) and restarts. Only the track in memory changes, not the `.mrg` file. Repaired copies of the archived packs are in [archive/levels/repaired/](archive/levels/repaired/).
 - **100% Pro Career (`src/assets/alt-career.mrg`)**: 30 new `100%`-inspired technical trials tracks across Easy, Medium, and Pro tiers (`100% Redux`, `Skyline 100`, `200% Finale`, etc.), physics-verified across `GamePhysics`.
 - **No Track Locks (`?` & Top Medals)**: All levels, tracks, and leagues (`100cc`–`325cc`) are unlocked from the start. Incomplete tracks display `?`; completed tracks display your top earned medal (Gold, Silver, or Bronze).
 

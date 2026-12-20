@@ -34,6 +34,10 @@ original game's loader in the decompiled source (`forums/motofan/attachments/553
 so these tracks were dead ends on phones too. Most are editor tracks: the author shortened the track, but left the
 finish flag where it was.
 
+The game keeps this behaviour, as the original did. When a loaded track has a finish (or start) it can't
+reach, the pause menu offers **Fix track**, which moves the flags the same way these repairs do, for that
+ride only. The pack file is left alone.
+
 **No track had its start and finish truly swapped.** In 3 packs the finish sat at or behind the start, which
 plays the same as a dead end, and got the same repair.
 

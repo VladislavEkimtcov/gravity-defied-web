@@ -35,6 +35,58 @@ export class GameLevel {
     this.unusedLevelFlag = 0
   }
 
+  /**
+   * A fault in where this track's flags land, as LevelLoader.prepareLevelGeometry places them, or null.
+   * Fan-made packs often put the finish past the last point: the finish flag then never triggers and the
+   * rider rides off the end of the track. That is kept as it was in the original game; the pause menu
+   * offers to fix it (see repairFlags).
+   */
+  flagIssue(): 'start-past-end' | 'finish-past-end' | 'finish-behind-start' | null {
+    if (this.pointsCount < 2) {
+      return null
+    }
+    if (this.startPosX >= this.pointPositions[this.pointsCount - 1][0]) {
+      return 'start-past-end'
+    }
+    if (this.finishFlagPoint === 0) {
+      return 'finish-past-end'
+    }
+    if (this.finishFlagPoint <= this.startFlagPoint) {
+      return 'finish-behind-start'
+    }
+    return null
+  }
+
+  /**
+   * The start/finish positions that fix flagIssue(), the same way archive/scripts/repair_mrg_corpus.mjs does:
+   * a start past the end moves to the first point, and a finish that can't trigger moves to the last point.
+   * Null if the track is too short for separate flags.
+   */
+  repairedFlagPositions(): { startPosX: number; startPosY: number; finishPosX: number } | null {
+    const n = this.pointsCount
+    if (n < 2) {
+      return null
+    }
+    const first = this.pointPositions[0]
+    const lastX = this.pointPositions[n - 1][0]
+    let startPosX = this.startPosX
+    let startPosY = this.startPosY
+    if (startPosX >= lastX) {
+      startPosX = first[0]
+      startPosY = first[1]
+    }
+    // Just below the last point puts the finish flag on the last point (the first point with x > finishPosX).
+    const finishPosX = lastX - 1
+    let startFlag = 0
+    for (let i = 0; i < n; ++i) {
+      if (this.pointPositions[i][0] > startPosX) {
+        startFlag = i + 1
+        break
+      }
+    }
+    return n - 1 > startFlag ? { startPosX, startPosY, finishPosX } : null
+  }
+
   setStartAndFinishPositions(var1: number, var2: number, var3: number, var4: number): void {
     this.startPosX = (var1 << 16) >> 3
     this.startPosY = (var2 << 16) >> 3

@@ -118,6 +118,7 @@ export class MenuManager implements IMenuManager {
   private settingStringGoToMain: SettingsStringRender | null = null
   private settingStringExitGame: SettingsStringRender | null = null
   private restartTrackAction: SettingsStringRender | null = null
+  private fixTrackAction: SettingsStringRender | null = null
   private nextTrackAction: SettingsStringRender | null = null
   private finishOkAction: SettingsStringRender | null = null
   private finishNameAction: SettingsStringRender | null = null
@@ -504,11 +505,8 @@ export class MenuManager implements IMenuManager {
           this.nextTrackAction = new SettingsStringRender('Track', 0, this, [], false, this.micro, this.gameMenuMain, true)
           this.restartTrackAction = new SettingsStringRender('Restart', 0, this, [], false, this.micro, this.gameMenuMain, true)
         }
-        this.gameMenuIngame?.addMenuElement(this.settingStringContinue!)
-        this.gameMenuIngame?.addMenuElement(this.restartTrackAction)
-        this.gameMenuIngame?.addMenuElement(this.taskOptions!)
-        this.gameMenuIngame?.addMenuElement(this.taskHelp!)
-        this.gameMenuIngame?.addMenuElement(this.settingStringPlayMenu!)
+        this.fixTrackAction = new SettingsStringRender('Fix track', 0, this, [], false, this.micro, this.gameMenuMain, true)
+        this.rebuildIngameMenu()
         this.finishOkAction = new SettingsStringRender('Ok', 0, this, [], false, this.micro, this.gameMenuMain, true)
         this.finishNameAction = new SettingsStringRender(`Name - ${this.makeString(this.playerNameBytes)}`, 0, this, [], false, this.micro, this.gameMenuMain, true)
         this.openMenu(this.gameMenuMain, false)
@@ -517,6 +515,23 @@ export class MenuManager implements IMenuManager {
       default:
         return
     }
+  }
+
+  /** The pause menu; it offers 'Fix track' only while the loaded track's finish (or start) is unreachable. */
+  private rebuildIngameMenu(): void {
+    const menu = this.gameMenuIngame
+    if (menu === null || this.restartTrackAction === null) {
+      return
+    }
+    menu.clearVector()
+    menu.addMenuElement(this.settingStringContinue!)
+    menu.addMenuElement(this.restartTrackAction)
+    if (this.fixTrackAction !== null && this.micro.levelLoader?.canFixCurrentTrack()) {
+      menu.addMenuElement(this.fixTrackAction)
+    }
+    menu.addMenuElement(this.taskOptions!)
+    menu.addMenuElement(this.taskHelp!)
+    menu.addMenuElement(this.settingStringPlayMenu!)
   }
 
   private addTextRender(gameMenu: GameMenu, text: string): void {
@@ -640,6 +655,7 @@ export class MenuManager implements IMenuManager {
           this.restartTrackAction.setText(`Restart: ${this.micro.levelLoader.getName(this.resumeLevelIndex, this.resumeTrackIndex)}`)
         }
         this.restartRequested = false
+        this.rebuildIngameMenu()
         this.openMenu(this.gameMenuIngame, false)
         break
       case 2: {
@@ -1228,6 +1244,18 @@ export class MenuManager implements IMenuManager {
         this.restartRequested = true
         this.micro.menuToGame()
       }
+      return
+    }
+
+    if (menuElement === this.fixTrackAction) {
+      // Repairs the track in memory and restarts it; the restart below re-reads the start position.
+      this.micro.levelLoader?.fixCurrentTrack()
+      this.rebuildIngameMenu()
+      if (this.settingsStringLeague !== null) {
+        this.micro.gamePhysics?.setMotoLeague(this.settingsStringLeague.getCurrentOptionPos())
+      }
+      this.restartRequested = true
+      this.micro.menuToGame()
       return
     }
 

@@ -1,7 +1,7 @@
 # Archive inventory
 
 As of 2026-12-20. This is a list of what the archive holds and where each part came from. The
-numbers in [README.md](README.md) are from before the December 2026 captures and are out of date.
+forum transcripts listed in [README.md](README.md) are only the first eight forums; the rest are listed here.
 
 | Collection | Size | Path |
 |---|---|---|

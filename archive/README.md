@@ -2,7 +2,7 @@
 
 An academic digital preservation archive capturing primary discussions, modding documentation, binary `.mrg` track archives, J2ME `.jar` builds, community editors, skins, and technical history from the 2000s and 2010s *Gravity Defied* (*GDTR*) fan communities.
 
-Master machine-readable catalog: [index.json](index.json)
+Master machine-readable catalog: [index.json](index.json). A plain list of everything the archive holds, kept current: [INVENTORY.md](INVENTORY.md).
 
 ---
 
@@ -10,14 +10,16 @@ Master machine-readable catalog: [index.json](index.json)
 
 | Collection Layer | Scope | Verified Totals | Storage Path |
 |---|---|---|---|
-| **Forum Discussions** | 8 forums across English & Russian communities | **31** topics, **4,185** unique posts (2004–2026) | [forums/](forums/) |
+| **Forum Discussions** | 19 sources across English & Russian communities (forums, VK, Pikabu) | **11,748** posts in **595** files (2004–2026); sections 2.1–2.5 cover the first 8 forums | [forums/](forums/) |
 | **GDTR.net Mods Archive** | Classic mod catalog, handbook & `.mrg` binaries | **996** mod packs (**963** valid), **57,191** tracks | [levels/gdtr_net/](levels/gdtr_net/) |
 | **GDmod.RU Collection** | Level packs, skins, portal intro & WikiGD | **1,049** packs (`1,045` `.mrg` + `4` `.gdlvl`), **399** skins, **117** wiki articles, portal intro | [levels/gdmod_ru/](levels/gdmod_ru/) |
 | **MotoFan Forum Binaries** | 2005–2010 `.rar`/`.zip` attachments & extracted `.mrg`s | **52** archived binaries (`53` manifest rows; video `Grav.wmv` linked-only), **330** `.mrg` files on disk (`331` manifest entries, **314** valid) | [forums/motofan/](forums/motofan/) |
+| **Dinedi.ru Catalog** | Level packs, skins & mod inventory (plus the gamestyle "1966" pack) | **219** `.mrg` packs (**211** valid, `20,174` tracks), **163** skins, **409** JAR builds listed from **265** downloads | [levels/dinedi_ru/](levels/dinedi_ru/) |
 | **XDA Android Mod Assets** | 2012 *Arty MoD* APK & JSON levels | **3** attachments (`GD_Arty_MoD.apk` + PNGs), **42** extracted APK assets | [forums/xda/](forums/xda/) |
 | **Video Links Index** | Linked-only video catalog (no video binaries downloaded) | **25** video references (YouTube, `.mp4`, `.wmv`, `.3gp`) | [forums/video_links.md](forums/video_links.md) |
 | **C99 Translator & Pre-Translations** | Suckless C99 `ru2en` + curated English translations | **548**-line `ru2en.c` (`377` phrases, `796` words) + curated `.en.md` guides | [tools/](tools/) & [translations/](translations/) |
-| **MRG Binary Deduplication** | Cross-source SHA-256 verification (`LevelLoader` rules) | **2,371** checked → **1,096** unique SHA-256 (**1,057** valid, **67,171** tracks) | [levels/mrg_verification_report.json](levels/mrg_verification_report.json) |
+| **MRG Binary Deduplication** | Cross-source SHA-256 verification (`LevelLoader` rules) | **2,590** checked → **1,290** unique SHA-256 (**1,244** valid, **84,114** tracks) | [levels/mrg_verification_report.json](levels/mrg_verification_report.json) |
+| **Repaired Track Packs** | Fixed copies of packs with unfinishable or unreadable tracks (originals kept) | **482** repaired packs; **1,289** unique playable packs, **93,103** tracks in all | [levels/repaired/](levels/repaired/) |
 
 ### Cross-Source `.mrg` Deduplication (SHA-256)
 
@@ -26,11 +28,12 @@ Master machine-readable catalog: [index.json](index.json)
 | `gdtr_net` (`996` files) | `956` |
 | `gdmod_ru` (`1,045` `.mrg` files) | `1,043` |
 | `motofan` (`330` `.mrg` files on disk) | `110` |
+| `dinedi_ru` (`219` `.mrg` files, only packs not already archived) | `219` |
 | Overlap between `gdtr_net` and `gdmod_ru` | `939` |
 | Exclusive to `gdtr_net` | `15` |
 | Exclusive to `gdmod_ru` | `104` |
 | Exclusive to `motofan` (not in `gdtr_net` or `gdmod_ru`) | `36` |
-| **Union across all sources** | **`1,096`** (`1,057` valid) |
+| **Union across all sources** | **`1,290`** (`1,244` valid; `1,289` playable with repaired copies) |
 
 ---
 
@@ -121,13 +124,15 @@ Reading the archived threads alongside WikiGD ([articles.md](levels/gdmod_ru/wik
 
 ## 4. Technical Verification Notes & Archival Limitations
 
-- **`.mrg` Binary Validation (`verify_mrg_corpus.mjs`):** All `2,371` `.mrg` files on disk (`996` GDTR.net, `1,045` GDmod.RU, `330` MotoFan extracted files on APFS out of `331` manifest entries) were tested using the exact header, offset, and track geometry rules from [src/LevelLoader.ts](../src/LevelLoader.ts) and [src/GameLevel.ts](../src/GameLevel.ts). Exactly **33** packs in `gdtr.net` (and **33** in `gdmod.ru`, **16** in MotoFan including `PeDaKTOP.rar` editor template `.mrg`s with `league 1 invalid trackCount=0`) fail strict validation due to authentic 2007–2009 modder/editor bugs—most notably `pointsCount=0` on unfinished placeholder tracks (e.g., track `"3.4"` in *Grava Dofa* and `"Everes†"` in *meds.jar*) or truncated stream EOFs.
+- **`.mrg` Binary Validation (`verify_mrg_corpus.mjs`):** All `2,590` `.mrg` files on disk (`996` GDTR.net, `1,045` GDmod.RU, `330` MotoFan extracted files, `219` Dinedi.ru) were tested using the exact header, offset, and track geometry rules from [src/LevelLoader.ts](../src/LevelLoader.ts) and [src/GameLevel.ts](../src/GameLevel.ts). Of the `1,290` unique packs, `46` fail strict validation because of authentic 2007–2009 modder and editor bugs: `pointsCount=0` on unfinished placeholder tracks (e.g., track `"3.4"` in *Grava Dofa* and `"Everes†"` in *meds.jar*), point counts that wrapped past 255, truncated files, and directories damaged by editors.
+- **Unfinishable Tracks & Repairs (`repair_mrg_corpus.mjs`):** Validation alone misses the most common fault: `1,198` tracks in `441` packs put the finish flag past the end of the track, so the finish never triggers and the rider rides off the end. The original J2ME loader behaves the same way, so these tracks were dead ends on phones too. [levels/repaired/](levels/repaired/) holds fixed copies of `482` packs (every change logged in `repairs.json`), which brings the playable corpus to `1,289` packs and `93,103` tracks. Only a 12-byte empty editor file stays unplayable. The originals are kept as found; the game keeps the original behaviour too, and offers **Fix track** in the pause menu when a loaded track has this fault.
 - **4PDA Attachments (`dl/post/`):** All `4pda.to` forum discussions (`10` topics, `990` posts) and attachment metadata/filenames were archived, but `4pda.to/forum/dl/post/...` binary attachment endpoints return `404` for unauthenticated guest sessions (the connected Chrome profile was not logged into 4PDA). No authentication bypass was attempted.
 - **Video Links Policy:** Referenced YouTube links and forum-attached video files (e.g., `Grav.wmv` in MotoFan `158713`, `.3gp` clips on SEclub, `.mp4` screen recordings on 4PDA) are indexed by URL in [video_links.md](forums/video_links.md) without downloading video binaries.
 - **VK & Internet Archive:** `vk.ru/gdport` presented an anti-bot challenge (`vk.ru/challenge.html`) and `web.archive.org` returned `503 Temporarily Offline` during collection; both were left untouched per archival safety and access-control rules.
 - **Reproducibility Scripts & Tools:**
   - [archive/scripts/extract_nested_mrg.py](scripts/extract_nested_mrg.py) — extracts `.mrg` packs from MotoFan `.rar`/`.zip`/`.jar` files and assets from XDA's `.apk`.
   - [archive/scripts/verify_mrg_corpus.mjs](scripts/verify_mrg_corpus.mjs) — validates every `.mrg` binary and generates [mrg_verification_report.json](levels/mrg_verification_report.json).
+  - [archive/scripts/repair_mrg_corpus.mjs](scripts/repair_mrg_corpus.mjs) — writes the repaired copies in [levels/repaired/](levels/repaired/) and their log, `repairs.json`.
   - [archive/scripts/normalize_forums.py](scripts/normalize_forums.py) — normalizes forum threads, catalogs, and WikiGD articles, generating [index.json](index.json).
   - [archive/scripts/update_new_threads_and_videos.py](scripts/update_new_threads_and_videos.py) — incorporates MotoFan topics `47682`/`158713`, DimonVideo `388949`, linked-only [video_links.md](forums/video_links.md), and refreshes [index.json](index.json).
   - [archive/tools/ru2en.c](tools/ru2en.c) & [archive/tools/Makefile](tools/Makefile) — builds the compact suckless native C99 Russian-to-English archive translator (`./archive/tools/ru2en`).
