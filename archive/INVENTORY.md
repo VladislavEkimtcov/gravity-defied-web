@@ -9,6 +9,7 @@ numbers in [README.md](README.md) are from before the December 2026 captures and
 | Skins | 399 from gdmod.ru, 163 from dinedi.ru | `levels/gdmod_ru/skins/`, `levels/dinedi_ru/skins/` |
 | Mod inventory | 409 JAR builds from 265 dinedi.ru downloads | `levels/dinedi_ru/mods.json` |
 | Forum and chat posts | 11,748 posts in 595 files, 19 sources | [forums/](forums/) |
+| Level editors and source | 2 GD Track Editor builds (Windows), decompiled game source | `forums/motofan/attachments/` |
 | Modding docs | gdtr.net handbook, 117 WikiGD articles | `levels/gdtr_net/handbook/`, `levels/gdmod_ru/wiki/` |
 | Translation aids | Russian→English phrase table and glossary, C99 `ru2en` | [translations/](translations/), [tools/](tools/) |
 
@@ -32,8 +33,24 @@ game's own level-loader rules. The script also deduplicates the packs by SHA-256
 - **gd-club.at.ua is in progress.** Its member-only catalog is being downloaded by
   `scripts/archive_gd_club.mjs` into `levels/gd_club_at_ua/` (190 files so far). Not yet
   verified or committed.
-- **Not found:** the 5,203-track "Meds" pack. The rozvahu.at.ua copy is deleted, and
-  thebestthere.ucoz.ua links to an outside host.
+- **The 5,203-track "Meds" pack** (`106_meds.jar`) is in two versions: motofan attachment
+  223564 and dinedi.ru download 106.
+
+## Level editors and game source
+
+All of these are forum attachments in `forums/motofan/attachments/`, kept as the original archives.
+
+| File | What it is |
+|---|---|
+| `158781_GDTrackEditor.rar` | GD Track Editor, an early Windows build (`GDTrackEditor.exe`, 248 KB), with a Russian manual (`мануал.txt`) and a sample `levels.mrg` |
+| `220935_1_gdtrackeditor.rar` | GD Track Editor, a later Windows build (`gdtrackeditor.exe`, 313 KB), with CHM help and UI language files for English, Russian, Czech, French, German and Italian |
+| `193121_PeDaKTOP.rar` | The same later build ("PeDaKTOP" is "Редактор", editor, typed in Latin letters), with its working `.mrg` files |
+| `55325_GDTR_source.rar` | Decompiled Java source of the original game: `Micro.java` and the obfuscated classes `a`–`n` |
+
+The [README](README.md) credits the desktop editor (v2.0–2.3) to `andruxin`, `BlackFan` and `X-ZeY`.
+There were also on-phone editors, *Gravity Remix* and *Gravity Edit* by `peter`, but they are not in
+the archive. Forum threads about editors include `forums/4pda/372958.md` ("Gravity Defied Editor")
+and `forums/dinedi/dn320.md` ("Вопросы по созданию модов").
 
 ## Skins and mods
 
