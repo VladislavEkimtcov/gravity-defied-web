@@ -99,7 +99,8 @@ def fake_handle(rng: random.Random) -> str:
 ADDRESS_RE = re.compile(r"(?m)^([^\s,]{2,24}),(?=\s|\S)")
 # Threads about mobile games in general: only lines that talk about Gravity Defied are kept.
 OFF_TOPIC_THREADS = {"esato/182677", "esato/118113"}
-GD_RE = re.compile(r"gravity|gdtr|\bgd\b|гравит|гравик", re.I)
+OFF_TOPIC_FORUMS = {"gdclub_lounge"}  # off-topic lounges: keep only lines about the game
+GD_RE = re.compile(r"gravity|gdtr|\bgd\b|гравит|гравик|грав[аеуыо]", re.I)
 
 
 def looks_like_handle(tok: str) -> bool:
@@ -135,6 +136,8 @@ def clean_body(lines: list[str]) -> str:
                                                     or "Группа" in s or "Регистрация" in s or "offline" in s):
             continue
         if s.startswith("> "):  # explicit quote block
+            continue
+        if s.startswith("<!--"):  # archive metadata comments (e.g. poster's phone)
             continue
         keep.append(s)
     text = "\n".join(keep).strip()
@@ -324,7 +327,7 @@ def main() -> None:
         history: list[tuple[str, str]] = []
         for r in ps:
             chunks = [c for c in split_chat(r["text"]) if usable(c)]
-            if f"{r['forum']}/{r['topic']}" in OFF_TOPIC_THREADS:
+            if f"{r['forum']}/{r['topic']}" in OFF_TOPIC_THREADS or r["forum"] in OFF_TOPIC_FORUMS:
                 chunks = [c for c in chunks if GD_RE.search(c)]
             for ci, c in enumerate(chunks[:4]):
                 events = [k for k, rx in EVENT_RES.items() if rx.search(c)]
