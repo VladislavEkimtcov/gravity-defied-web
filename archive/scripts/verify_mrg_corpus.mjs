@@ -2,6 +2,7 @@
 /**
  * Validate every .mrg pack in the archive against Gravity Defied Web's exact LevelLoader/GameLevel rules,
  * compute SHA-256 deduplication across sources (gdtr.net, gdmod.ru, motofan, dinedi.ru), and emit summary stats.
+ * Also checks the repaired copies in levels/repaired/ (see repair_mrg_corpus.mjs) and counts the playable corpus.
  */
 
 import crypto from 'node:crypto'
@@ -159,6 +160,17 @@ const all = [
   ...scanDir('dinedi_ru', path.join(ARCHIVE_ROOT, 'levels/dinedi_ru/mrg')),
 ]
 
+// Repaired copies made by repair_mrg_corpus.mjs, checked on their own so the per-source numbers above
+// still describe the files as they were found.
+const repairsPath = path.join(ARCHIVE_ROOT, 'levels/repaired/repairs.json')
+const repairs = fs.existsSync(repairsPath) ? JSON.parse(fs.readFileSync(repairsPath, 'utf8')) : []
+const repairedDir = path.join(ARCHIVE_ROOT, 'levels/repaired')
+const repaired = fs.existsSync(repairedDir)
+  ? fs.readdirSync(repairedDir, { withFileTypes: true }).filter(d => d.isDirectory())
+    .flatMap(d => scanDir('repaired', path.join(repairedDir, d.name)).map(r => ({ ...r, file: `${d.name}/${r.file}` })))
+  : []
+const repairedBySha = new Map(repaired.map(r => [r.sha256, r]))
+
 const bySource = {}
 const uniqueValid = new Map()
 const uniqueAll = new Map()
@@ -179,11 +191,26 @@ for (const r of all) {
   }
 }
 
+// Playable corpus: every distinct original pack, using its repaired copy where there is one.
+const playable = new Map()
+for (const r of all) {
+  if (playable.has(r.sha256)) continue
+  const fix = repairs.find(e => e.sha256 === r.sha256)
+  const use = fix?.repaired_sha256 ? repairedBySha.get(fix.repaired_sha256) : r
+  playable.set(r.sha256, use && use.valid ? use : null)
+}
+const playableValid = Array.from(playable.values()).filter(Boolean)
+
 const summary = {
   totalMrgFilesChecked: all.length,
   uniqueShaAll: uniqueAll.size,
   uniqueShaValid: uniqueValid.size,
   uniqueValidTotalTracks: Array.from(uniqueValid.values()).reduce((acc, x) => acc + x.totalTracks, 0),
+  playableUniquePacks: playableValid.length,
+  playableTotalTracks: playableValid.reduce((acc, x) => acc + x.totalTracks, 0),
+  repairedPacks: repaired.length,
+  repairedValid: repaired.filter(r => r.valid).length,
+  repairedErrors: repaired.filter(r => !r.valid).map(r => ({ file: r.file, error: r.error })),
   sources: Object.fromEntries(
     Object.entries(bySource).map(([k, v]) => [k, {
       total: v.total,
@@ -196,5 +223,5 @@ const summary = {
   ),
 }
 
-fs.writeFileSync(path.join(ARCHIVE_ROOT, 'levels/mrg_verification_report.json'), JSON.stringify({ summary, records: all }, null, 2))
+fs.writeFileSync(path.join(ARCHIVE_ROOT, 'levels/mrg_verification_report.json'), JSON.stringify({ summary, records: [...all, ...repaired] }, null, 2))
 console.log(JSON.stringify(summary, null, 2))

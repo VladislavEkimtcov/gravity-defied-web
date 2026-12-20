@@ -5,7 +5,7 @@ numbers in [README.md](README.md) are from before the December 2026 captures and
 
 | Collection | Size | Path |
 |---|---|---|
-| Track packs (`.mrg`) | 1,244 unique valid packs, 84,114 tracks | [levels/](levels/) |
+| Track packs (`.mrg`) | 1,289 unique playable packs, 93,103 tracks (482 of them repaired copies) | [levels/](levels/), [levels/repaired/](levels/repaired/) |
 | Skins | 399 from gdmod.ru, 163 from dinedi.ru | `levels/gdmod_ru/skins/`, `levels/dinedi_ru/skins/` |
 | Mod inventory | 409 JAR builds from 265 dinedi.ru downloads | `levels/dinedi_ru/mods.json` |
 | Forum and chat posts | 11,748 posts in 595 files, 19 sources | [forums/](forums/) |
@@ -26,6 +26,7 @@ game's own level-loader rules. The script also deduplicates the packs by SHA-256
 | motofan forum attachments | 330 | 314 | 110 | 24,903 | `forums/motofan/extracted_mrg/` |
 | dinedi.ru catalog + gamestyle "1966" | 219 | 211 | 219 | 20,174 | `levels/dinedi_ru/` |
 | **All sources, deduplicated** | 2,590 | | 1,290 (1,244 valid) | 84,114 | |
+| **Playable, with repaired copies** | | | 1,289 | 93,103 | `levels/repaired/` |
 
 - **gdtr.net and gdmod.ru overlap heavily.** 939 packs appear in both.
 - **dinedi_ru holds only packs that weren't already archived.** Its `catalog.json` lists the original
@@ -33,8 +34,12 @@ game's own level-loader rules. The script also deduplicates the packs by SHA-256
 - **gd-club.at.ua is in progress.** Its member-only catalog is being downloaded by
   `scripts/archive_gd_club.mjs` into `levels/gd_club_at_ua/` (190 files so far). Not yet
   verified or committed.
-- **The 5,203-track "Meds" pack** (`106_meds.jar`) is in two versions: motofan attachment
-  223564 and dinedi.ru download 106.
+- **482 packs have repaired copies.** The most common fault is a finish flag past the end of the track: the
+  rider rides off the end and falls forever, so the track can't be finished. That affects 1,198 tracks. Others have wrong point counts or empty
+  leagues, or their directories were damaged by an editor. The originals are kept as found. See
+  [levels/repaired/README.md](levels/repaired/README.md) and `scripts/repair_mrg_corpus.mjs`.
+- **The "5,203-track" Meds pack** (`106_meds.jar`, motofan attachments 185921 and 223564, dinedi.ru download
+  106, all with identical levels) really has about 4,150 tracks. The rest of its directory is dummy entries.
 
 ## Level editors and game source
 
