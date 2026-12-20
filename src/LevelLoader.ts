@@ -206,6 +206,46 @@ export class LevelLoader {
     this.prepareLevelGeometry(this.gameLevel)
   }
 
+  /**
+   * Appends another track's points right after the last point of the currently loaded track,
+   * shifting them so the seam connects seamlessly and marking them as Rainbow Road.
+   * Preserves the original start/finish flags so time & completion continue to apply.
+   */
+  appendTrack(level: number, track: number): boolean {
+    const base = this.gameLevel
+    if (base === null || base.pointsCount < 2) {
+      return false
+    }
+    const offsets = this.levelOffsetInFile[level]
+    if (offsets === undefined || track < 0 || track >= offsets.length) {
+      return false
+    }
+
+    const next = new GameLevel()
+    const savedPos = this.levelFileStream.getPos()
+    this.levelFileStream.setPos(offsets[track])
+    next.load(this.levelFileStream)
+    this.levelFileStream.setPos(savedPos)
+
+    if (next.pointsCount < 2) {
+      return false
+    }
+
+    const lastBase = base.pointPositions[base.pointsCount - 1]
+    const firstNext = next.pointPositions[0]
+    const offsetX = lastBase[0] - firstNext[0]
+    const offsetY = lastBase[1] - firstNext[1]
+
+    base.rainbowStartIndex = base.pointsCount - 1
+    for (let i = 1; i < next.pointsCount; ++i) {
+      const p = next.pointPositions[i]
+      base.addPoint(p[0] + offsetX, p[1] + offsetY)
+    }
+
+    this.prepareLevelGeometry(base)
+    return true
+  }
+
   /** True if the loaded track has a flag fault (see GameLevel.flagIssue) that fixCurrentTrack can repair. */
   canFixCurrentTrack(): boolean {
     return this.gameLevel !== null && this.gameLevel.flagIssue() !== null && this.gameLevel.repairedFlagPositions() !== null

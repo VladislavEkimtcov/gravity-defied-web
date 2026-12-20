@@ -5,6 +5,7 @@ import { Micro } from './Micro.ts'
 import { themeManager } from './ThemeManager.ts'
 import { Timer } from './Timer.ts'
 import { toInt } from './cpp.ts'
+import { rainbowRgb } from './utils/rainbow.ts'
 import type { GamePhysics, RenderHooks } from './GamePhysics.ts'
 import { getHudIcon, type IconName } from './mp/HudIcons.ts'
 import { Font } from './lcdui/Font.ts'
@@ -79,6 +80,7 @@ export class GameCanvas {
   private screenFont = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_MEDIUM)
   private isUiOverlayEnabled = true
   private timerMessage = ''
+  private timerRainbow = false
   private timerId = 0
   private readonly timers: Timer[] = []
   private isMenuButtonVisible = false
@@ -662,17 +664,33 @@ export class GameCanvas {
       return
     }
 
-    this.setForegroundColor()
     this.graphics.setFont(this.screenFont)
-    if (this.height2 <= 128) {
-      this.graphics.drawString(this.timerMessage, Math.trunc(this.width / 2), 1, Graphics.HCENTER | Graphics.TOP)
+    const centerX = Math.trunc(this.width / 2)
+    const isTop = this.height2 <= 128
+    const drawY = isTop ? 1 : Math.trunc(this.height2 / 4)
+    const vAnchor = isTop ? Graphics.TOP : Graphics.VCENTER
+
+    if (this.timerRainbow) {
+      const dark = themeManager.isDark()
+      const nowMs = performance.now()
+      const totalW = this.screenFont.stringWidth(this.timerMessage)
+      let charX = centerX - Math.trunc(totalW / 2)
+      for (let i = 0; i < this.timerMessage.length; ++i) {
+        const ch = this.timerMessage[i]
+        const [r, g, b] = rainbowRgb(i, dark, nowMs, 24, 0.3)
+        this.setColor(r, g, b)
+        this.graphics.drawString(ch, charX, drawY, Graphics.LEFT | vAnchor)
+        charX += this.screenFont.stringWidth(ch)
+      }
     } else {
-      this.graphics.drawString(this.timerMessage, Math.trunc(this.width / 2), Math.trunc(this.height2 / 4), Graphics.HCENTER | Graphics.VCENTER)
+      this.setForegroundColor()
+      this.graphics.drawString(this.timerMessage, centerX, drawY, Graphics.HCENTER | vAnchor)
     }
 
     if (this.timerTriggered) {
       this.timerTriggered = false
       this.timerMessage = ''
+      this.timerRainbow = false
     }
   }
 
@@ -823,10 +841,11 @@ export class GameCanvas {
     }
   }
 
-  scheduleGameTimerTask(timerMessage: string, delayMs: number): void {
+  scheduleGameTimerTask(timerMessage: string, delayMs: number, rainbow = false): void {
     this.timerTriggered = false
     ++this.timerId
     this.timerMessage = timerMessage
+    this.timerRainbow = rainbow
     this.timers.push(new Timer(this.timerId, delayMs))
   }
 

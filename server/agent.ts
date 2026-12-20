@@ -172,6 +172,8 @@ export function createAgent(): Agent {
     }
     const config = clampHostConfig(msg.config, trackCounts)
     if (config.botMode === 'neural' && !aneAvailable) delete config.botMode
+    // TODO: 'rainbow-ai' (Rainbow Road - AI builder) is not implemented yet - another agent will work on it.
+    if (config.afterFinish === 'rainbow-ai') delete config.afterFinish
     hostPending = HostedServer.start(config, bytes, {
       onStopped: () => {
         if (hosted !== null) recentlyStopped.set(hosted.serverId, Date.now())

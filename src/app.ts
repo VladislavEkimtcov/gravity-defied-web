@@ -247,9 +247,13 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
         }
 
         mpSession.onLocalFinish(micro.gameTimeMs / 10)
-        startGoalLoop(nowMs)
-        micro.isTimerRunning = true
-        return
+        if (mpSession.isActive() && mpSession.isRainbowNext()) {
+          gameCanvas.scheduleGameTimerTask('R to restart or keep going', 4000, true)
+        } else {
+          startGoalLoop(nowMs)
+          micro.isTimerRunning = true
+          return
+        }
       }
 
       micro.isTimerRunning = var5 !== 4

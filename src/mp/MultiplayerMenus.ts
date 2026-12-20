@@ -63,6 +63,7 @@ export class MultiplayerMenus implements IMenuManager {
   private timeSetting: SettingsStringRender | null = null
   private botsSetting: SettingsStringRender | null = null
   private botAiSetting: SettingsStringRender | null = null
+  private afterFinishSetting: SettingsStringRender | null = null
   private startItem: SettingsStringRender | null = null
   private rejoinItem: SettingsStringRender | null = null
   private stopItem: SettingsStringRender | null = null
@@ -312,6 +313,20 @@ export class MultiplayerMenus implements IMenuManager {
     this.timeSetting = new SettingsStringRender('Time limit', prefs.timeIdx, this, TIME_LIMIT_OPTIONS_S.map((s) => formatClock(s * 1000)), false, micro, host, false)
     this.botsSetting = new SettingsStringRender('Bots', prefs.bots, this, Array.from({ length: MAX_BOTS + 1 }, (_, i) => String(i)), false, micro, host, false)
     this.botAiSetting = new SettingsStringRender('Bot AI', prefs.botMode === 'neural' ? 1 : 0, this, ['Classic', 'Neural (ANE)'], false, micro, host, false)
+    this.botAiSetting.setAvailableOptions(this.agent.aneAvailable ? 1 : 0)
+    this.afterFinishSetting = new SettingsStringRender(
+      'After finish',
+      prefs.afterFinish === 'rainbow-next' ? 1 : 0,
+      this,
+      ['Vanilla', 'Rainbow Road - Next track', 'Rainbow Road - AI builder'],
+      false,
+      micro,
+      host,
+      false,
+    )
+    // TODO: 'Rainbow Road - AI builder' is not implemented - another agent will work on it.
+    // Keep it always locked for now; gate on ANE availability once implemented.
+    this.afterFinishSetting.setAvailableOptions(1)
     this.startItem = new SettingsStringRender('Start server>', 0, this, [], false, micro, host, true)
     this.rejoinItem = new SettingsStringRender('Rejoin server>', 0, this, [], false, micro, host, true)
     this.stopItem = new SettingsStringRender('Stop server>', 0, this, [], false, micro, host, true)
@@ -335,8 +350,17 @@ export class MultiplayerMenus implements IMenuManager {
     if (!this.hostItemsBuilt) return
     const prev = host.getSelectedIndex()
     host.clearVector()
-    const items: Array<IGameMenuElement | null> = [this.hostServerField, this.hostNameField, this.timeSetting, this.botsSetting]
-    if (this.agent.aneAvailable) items.push(this.botAiSetting)
+    this.botAiSetting?.setAvailableOptions(this.agent.aneAvailable ? 1 : 0)
+    // TODO: 'Rainbow Road - AI builder' is not implemented - another agent will work on it.
+    this.afterFinishSetting?.setAvailableOptions(1)
+    const items: Array<IGameMenuElement | null> = [
+      this.hostServerField,
+      this.hostNameField,
+      this.timeSetting,
+      this.botsSetting,
+      this.botAiSetting,
+      this.afterFinishSetting,
+    ]
     if (this.agent.hosting !== null) items.push(this.rejoinItem, this.stopItem)
     else items.push(this.startItem)
     items.push(this.hostDivider, this.levelSetting, this.trackSetting, this.leagueSetting, this.loadLevelsItem, this.back)
@@ -366,7 +390,8 @@ export class MultiplayerMenus implements IMenuManager {
       level: this.levelSetting?.getCurrentOptionPos() ?? 0,
       track: this.trackSetting?.getCurrentOptionPos() ?? 0,
       league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
-      botMode: this.botAiSetting?.getCurrentOptionPos() === 1 ? 'neural' : 'classic',
+      botMode: this.agent.aneAvailable && this.botAiSetting?.getCurrentOptionPos() === 1 ? 'neural' : 'classic',
+      afterFinish: this.afterFinishSetting?.getCurrentOptionPos() === 1 ? 'rainbow-next' : 'vanilla',
     })
   }
 
@@ -379,6 +404,7 @@ export class MultiplayerMenus implements IMenuManager {
       track: this.trackSetting?.getCurrentOptionPos() ?? 0,
       league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
       ...(this.agent.aneAvailable && this.botAiSetting?.getCurrentOptionPos() === 1 ? { botMode: 'neural' as const } : {}),
+      ...(this.afterFinishSetting?.getCurrentOptionPos() === 1 ? { afterFinish: 'rainbow-next' as const } : {}),
     }
   }
 

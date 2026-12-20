@@ -17,6 +17,7 @@ import {
   SNAPSHOT_INTERVAL_MS,
   base64ToBytes,
   bytesToBase64,
+  nextTrack,
   sanitizeChatText,
   type ChatMessage,
   type HostConfig,
@@ -114,6 +115,10 @@ export class MpSession {
 
   getServer(): ServerInfo | null {
     return this.server
+  }
+
+  isRainbowNext(): boolean {
+    return this.server?.afterFinish === 'rainbow-next'
   }
 
   getServerEndpoint(): string | null {
@@ -309,6 +314,11 @@ export class MpSession {
     this.results = null
     this.stuntRows = []
     levelLoader.loadLevel(map.level, map.track)
+    if (this.isRainbowNext()) {
+      const counts = levelLoader.levelNames.map((n) => n.length)
+      const next = nextTrack(map.level, map.track, counts)
+      levelLoader.appendTrack(next.level, next.track)
+    }
     gamePhysics.setMotoLeague(map.league)
     this.stunts = new StuntTracker(gamePhysics)
     this.deps.restart(false)
@@ -409,6 +419,9 @@ export class MpSession {
   /** The "Finished" goal loop ended: respawn instead of opening the Finished menu. */
   onGoalLoopEnded(): void {
     if (this.state === 'racing') {
+      if (this.isRainbowNext()) {
+        return
+      }
       this.deps.restart(true)
       this.onLocalRunStart()
     } else {

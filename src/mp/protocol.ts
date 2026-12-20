@@ -97,8 +97,9 @@ export function splitStandings(rows: readonly StandingRow[]): SplitStandings {
   return { completers, speed }
 }
 export type BotMode = 'classic' | 'neural'
-export type ServerInfo = { serverId: string; name: string; timeLimitS: number; maxHumans: number; bots: number; botMode?: BotMode }
-export type HostConfig = { serverName: string; timeLimitS: number; bots: number; level: number; track: number; league: number; botMode?: BotMode }
+export type AfterFinishMode = 'vanilla' | 'rainbow-next' | 'rainbow-ai'
+export type ServerInfo = { serverId: string; name: string; timeLimitS: number; maxHumans: number; bots: number; botMode?: BotMode; afterFinish?: AfterFinishMode }
+export type HostConfig = { serverName: string; timeLimitS: number; bots: number; level: number; track: number; league: number; botMode?: BotMode; afterFinish?: AfterFinishMode }
 export type Beacon = {
   proto: 'gdmp'
   v: 1
@@ -108,6 +109,7 @@ export type Beacon = {
   humans: number
   bots: number
   botMode?: BotMode
+  afterFinish?: AfterFinishMode
   maxHumans: number
   trackName: string
   level: number
@@ -388,6 +390,8 @@ export function clampHostConfig(raw: unknown, trackCounts: readonly number[], fa
     track,
     league: isInt(o.league, 0, 3) ? (o.league as number) : 0,
     ...(o.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
+    // TODO: allow 'rainbow-ai' once AI builder is implemented by another agent.
+    ...(o.afterFinish === 'rainbow-next' ? { afterFinish: 'rainbow-next' as const } : {}),
   }
 }
 
@@ -607,6 +611,7 @@ function parseStandings(x: unknown): Standings | null {
 function parseServerInfo(x: unknown): ServerInfo | null {
   if (!isObj(x) || !isId(x.serverId) || !isStr(x.name, 64) || !isInt(x.timeLimitS, 1, 3600) || !isInt(x.maxHumans, 1, 64) || !isInt(x.bots, 0, MAX_BOTS)) return null
   if (x.botMode !== undefined && x.botMode !== 'classic' && x.botMode !== 'neural') return null
+  if (x.afterFinish !== undefined && x.afterFinish !== 'vanilla' && x.afterFinish !== 'rainbow-next' && x.afterFinish !== 'rainbow-ai') return null
   return {
     serverId: x.serverId,
     name: sanitizeName(x.name, SERVER_NAME_MAX, 'LAN game'),
@@ -614,6 +619,7 @@ function parseServerInfo(x: unknown): ServerInfo | null {
     maxHumans: x.maxHumans,
     bots: x.bots,
     ...(x.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
+    ...(x.afterFinish === 'rainbow-next' || x.afterFinish === 'rainbow-ai' ? { afterFinish: x.afterFinish } : {}),
   }
 }
 
@@ -782,7 +788,8 @@ export function parseBeacon(x: unknown): Beacon | null {
     !isInt(x.level, 0, 2) ||
     !isInt(x.league, 0, 3) ||
     !isInt(x.timeLimitS, 1, 3600) ||
-    (x.botMode !== undefined && x.botMode !== 'classic' && x.botMode !== 'neural')
+    (x.botMode !== undefined && x.botMode !== 'classic' && x.botMode !== 'neural') ||
+    (x.afterFinish !== undefined && x.afterFinish !== 'vanilla' && x.afterFinish !== 'rainbow-next' && x.afterFinish !== 'rainbow-ai')
   ) {
     return null
   }
@@ -795,6 +802,7 @@ export function parseBeacon(x: unknown): Beacon | null {
     humans: x.humans,
     bots: x.bots,
     ...(x.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
+    ...(x.afterFinish === 'rainbow-next' || x.afterFinish === 'rainbow-ai' ? { afterFinish: x.afterFinish } : {}),
     maxHumans: x.maxHumans,
     trackName: sanitizeName(x.trackName, 40, '---'),
     level: x.level,

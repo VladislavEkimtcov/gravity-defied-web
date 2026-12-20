@@ -183,6 +183,7 @@ export class HostedServer {
       humans: this.humans(),
       bots: this.config.bots,
       ...(this.config.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
+      ...(this.config.afterFinish === 'rainbow-next' ? { afterFinish: 'rainbow-next' as const } : {}),
       maxHumans: MAX_HUMANS,
       trackName: m.trackName,
       level: m.level,
@@ -199,6 +200,7 @@ export class HostedServer {
       maxHumans: MAX_HUMANS,
       bots: this.config.bots,
       ...(this.config.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
+      ...(this.config.afterFinish === 'rainbow-next' ? { afterFinish: 'rainbow-next' as const } : {}),
     }
   }
 

@@ -4,6 +4,7 @@ import { GamePhysics } from './GamePhysics.ts'
 import { LevelLoader } from './LevelLoader.ts'
 import { themeManager } from './ThemeManager.ts'
 import { FileStream } from './utils/FileStream.ts'
+import { rainbowRgb } from './utils/rainbow.ts'
 
 export class GameLevel {
   private minX = 0
@@ -21,6 +22,8 @@ export class GameLevel {
   finishPosY = 0
   pointsCount = 0
   unusedLevelFlag = 0
+  /** First point index appended as Rainbow Road; segments starting at or after it shimmer rainbow. -1 when none. */
+  rainbowStartIndex = -1
   pointPositions: number[][] = []
 
   constructor() {
@@ -33,6 +36,7 @@ export class GameLevel {
     this.finishPosX = 13107200
     this.pointsCount = 0
     this.unusedLevelFlag = 0
+    this.rainbowStartIndex = -1
   }
 
   /**
@@ -260,10 +264,16 @@ export class GameLevel {
     }
   }
 
+  private setRainbowSegmentColor(gameCanvas: GameCanvas, segmentIndex: number, nowMs: number): void {
+    const [r, g, b] = rainbowRgb(segmentIndex, themeManager.isDark(), nowMs)
+    gameCanvas.setColor(r, g, b)
+  }
+
   renderLevel3D(gameCanvas: GameCanvas, xF16: number, yF16: number): void {
     let var7 = 0
     let var8 = 0
     let lineNo = 0
+    const nowMs = this.rainbowStartIndex !== -1 ? performance.now() : 0
 
     for (lineNo = 0; lineNo < this.pointsCount - 1 && this.pointPositions[lineNo][0] <= this.minX; ++lineNo) {
       /* advance */
@@ -288,6 +298,12 @@ export class GameLevel {
       var11 = GamePhysics.getSmthLikeMaxAbs(var9, var10)
       var9 = divideF16(var9, var11 >> 1 >> 1)
       var10 = divideF16(var10, var11 >> 1 >> 1)
+
+      if (this.rainbowStartIndex !== -1 && lineNo >= this.rainbowStartIndex) {
+        this.setRainbowSegmentColor(gameCanvas, lineNo - this.rainbowStartIndex, nowMs)
+      } else {
+        this.setLevel3DColor(gameCanvas)
+      }
 
       gameCanvas.drawLine(
         ((this.pointPositions[lineNo][0] + var4) << 3) >> 16,
@@ -350,6 +366,7 @@ export class GameLevel {
 
   renderTrackNearestGreenLine(gameCanvas: GameCanvas): void {
     let pointNo = 0
+    const nowMs = this.rainbowStartIndex !== -1 ? performance.now() : 0
 
     for (pointNo = 0; pointNo < this.pointsCount - 1 && this.pointPositions[pointNo][0] <= this.minX; ++pointNo) {
       /* advance */
@@ -362,6 +379,12 @@ export class GameLevel {
     this.setTrackNearestColor(gameCanvas)
 
     while (pointNo < this.pointsCount - 1) {
+      if (this.rainbowStartIndex !== -1 && pointNo >= this.rainbowStartIndex) {
+        this.setRainbowSegmentColor(gameCanvas, pointNo - this.rainbowStartIndex, nowMs)
+      } else {
+        this.setTrackNearestColor(gameCanvas)
+      }
+
       gameCanvas.drawLine(
         (this.pointPositions[pointNo][0] << 3) >> 16,
         (this.pointPositions[pointNo][1] << 3) >> 16,
