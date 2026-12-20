@@ -527,7 +527,7 @@ export class MenuManager implements IMenuManager {
     }
   }
 
-  /** The pause menu; it offers 'Fix track' only while the loaded track's finish (or start) is unreachable. */
+  /** The pause menu; it offers 'Fix track' only while the loaded track can't be finished or its start is in the ground. */
   private rebuildIngameMenu(): void {
     const menu = this.gameMenuIngame
     if (menu === null || this.restartTrackAction === null) {
@@ -1680,10 +1680,12 @@ export class MenuManager implements IMenuManager {
   }
 
   /**
-   * Track editor test ride: loads `buffer` (a pack whose first Easy track is the one under test) and
-   * starts riding it at once on the given bike (league 0-3). Returns an error message, or null.
+   * Track editor test ride: loads `buffer` (a pack whose Easy level holds the tracks under test) and
+   * starts riding Easy track `track` at once on the given bike (league 0-3). The bike goes into the
+   * League setting too, so Restart keeps it. `perspective`, when given, sets the 3D view. Returns an
+   * error message, or null.
    */
-  startEditorTest(buffer: ArrayBuffer, league: number): string | null {
+  startEditorTest(buffer: ArrayBuffer, league: number, track = 0, perspective?: boolean): string | null {
     const loader = this.micro.levelLoader
     if (loader === null) {
       return 'The game is not ready'
@@ -1698,11 +1700,22 @@ export class MenuManager implements IMenuManager {
     if (this.activePackLabel !== 'Editor test') {
       return 'The game refused the test pack'
     }
+    const bike = Math.max(0, Math.min(3, league))
+    const trackNo = Math.max(0, Math.min(loader.getTrackCount(0) - 1, track))
     this.settingStringLevel?.setCurrentOptionPos(0)
-    this.settingsStringTrack?.setCurrentOptionPos(0)
+    this.settingsStringTrack?.setCurrentOptionPos(trackNo)
+    if (this.settingsStringLeague !== null) {
+      this.settingsStringLeague.setAvailableOptions(Math.max(this.settingsStringLeague.getMaxAvailableOptionPos(), bike))
+      this.settingsStringLeague.setCurrentOptionPos(bike)
+    }
+    if (perspective !== undefined && this.perspectiveSetting !== null) {
+      this.perspectiveSetting.setCurrentOptionPos(perspective ? 0 : 1)
+      this.micro.gamePhysics?.applyPerspectiveOffset(perspective)
+      LevelLoader.isEnabledPerspective = perspective
+    }
     this.micro.gamePhysics?.disableGenerateInputAI()
-    loader.loadLevel(0, 0)
-    this.micro.gamePhysics?.setMotoLeague(Math.max(0, Math.min(3, league)))
+    loader.loadLevel(0, trackNo)
+    this.micro.gamePhysics?.setMotoLeague(bike)
     this.restartRequested = true
     this.micro.menuToGame()
     return null

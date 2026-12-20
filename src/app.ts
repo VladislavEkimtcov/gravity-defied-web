@@ -4,6 +4,7 @@ import { LevelLoader } from './LevelLoader.ts'
 import { MenuManager } from './MenuManager.ts'
 import { Micro } from './Micro.ts'
 import { themeManager } from './ThemeManager.ts'
+import { RecordStore } from './rms/RecordStore.ts'
 import { TouchControls } from './TouchControls.ts'
 import { ChatOverlay } from './mp/ChatOverlay.ts'
 import { MpSession } from './mp/MpSession.ts'
@@ -24,6 +25,18 @@ type AppState = {
 
 export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void> {
   root.className = 'app-root'
+
+  // Track editor test ride (editor.html embeds the game with ?editor-test): nothing it does may reach the
+  // player's saved career, records or theme, so storage is switched off before any of it is opened.
+  const editorTest = new URLSearchParams(window.location.search).has('editor-test') && window.parent !== window
+  if (editorTest) {
+    MenuManager.persistenceDisabled = true
+    RecordStore.memoryOnly = true
+    themeManager.persistenceDisabled = true
+  }
+  /** Rider positions (file units, x then y) along the current test ride, for the editor's ghost. */
+  const editorTrace: number[] = []
+  let editorTraceStep = 0
 
   const canvasElement = document.createElement('canvas')
   canvasElement.className = 'game-canvas'
@@ -166,6 +179,8 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   })
 
   function restart(var1: boolean): void {
+    editorTrace.length = 0
+    editorTraceStep = 0
     gamePhysics.resetSmth(true)
     micro.timeMs = 0
     micro.gameTimeMs = 0
@@ -180,6 +195,24 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       gameCanvas.scheduleGameTimerTask(trackName, 3000)
     }
     gameCanvas.resetInputState()
+  }
+
+  function sampleEditorTrace(force = false): void {
+    if (!editorTest || (!force && ++editorTraceStep % 5 !== 0)) {
+      return
+    }
+    const frame = gamePhysics.bikeParts[0].motoComponents[5]
+    editorTrace.push(Math.round(frame.xF16 / 16384), Math.round(frame.yF16 / 16384))
+  }
+
+  /** Sends the editor the ride so far and how it ended; the next ride starts a new trace. */
+  function postEditorTrace(outcome: 'crash' | 'finish'): void {
+    if (!editorTest || editorTrace.length === 0) {
+      return
+    }
+    sampleEditorTrace(true)
+    window.parent.postMessage({ type: 'gd-editor-trace', outcome, points: editorTrace.slice(), timeMs: micro.gameTimeMs }, window.location.origin)
+    editorTrace.length = 0
   }
 
   function openFinishedMenu(): void {
@@ -232,7 +265,9 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       mpSession.recordInput(gamePhysics.getInputBits())
       const var5 = gamePhysics.updatePhysics()
       mpSession.afterPhysicsStep()
+      sampleEditorTrace()
       if (var5 === 3 && micro.crashRestartDeadlineMs === 0) {
+        postEditorTrace('crash')
         mpSession.onLocalCrash()
         micro.crashRestartDeadlineMs = Date.now() + 3000
         gameCanvas.scheduleGameTimerTask('Crashed', 3000)
@@ -246,6 +281,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       }
 
       if (var5 === 5) {
+        postEditorTrace('crash')
         mpSession.onLocalCrash()
         gameCanvas.scheduleGameTimerTask('Crashed', 3000)
         gameCanvas.repaint()
@@ -270,6 +306,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
         }
 
         mpSession.onLocalFinish(micro.gameTimeMs / 10)
+        postEditorTrace('finish')
         if (mpSession.isActive() && mpSession.isRainbowNext()) {
           gameCanvas.scheduleGameTimerTask('R to restart or keep going', 4000, true)
         } else {
@@ -345,19 +382,29 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   gameCanvas.requestRepaint(0)
   restart(false)
 
-  // Track editor test ride (editor.html embeds the game with ?editor-test): the editor posts the pack to ride.
-  const editorTest = new URLSearchParams(window.location.search).has('editor-test')
+  // Track editor test ride: the editor posts the pack to ride, and asks for a pause when its dialog closes.
   if (editorTest) {
-    MenuManager.persistenceDisabled = true
     window.addEventListener('message', (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== window.parent) {
         return
       }
-      const data = event.data as { type?: unknown; pack?: unknown; league?: unknown }
+      const data = event.data as { type?: unknown; pack?: unknown; league?: unknown; track?: unknown; perspective?: unknown }
+      if (data.type === 'gd-editor-pause') {
+        if (!Micro.isInGameMenu && gameCanvas.hasMenuButton()) {
+          gameCanvas.openPauseMenu()
+          render()
+        }
+        return
+      }
       if (data.type !== 'gd-editor-test' || !(data.pack instanceof ArrayBuffer)) {
         return
       }
-      const error = menuManager.startEditorTest(data.pack, typeof data.league === 'number' ? data.league : 0)
+      const error = menuManager.startEditorTest(
+        data.pack,
+        typeof data.league === 'number' ? data.league : 0,
+        typeof data.track === 'number' ? data.track : 0,
+        typeof data.perspective === 'boolean' ? data.perspective : undefined,
+      )
       window.parent.postMessage({ type: 'gd-editor-test-result', error }, window.location.origin)
       canvasElement.focus()
       render()

@@ -11,7 +11,11 @@
  *    behind the rider, so the track is won the moment it starts. The finish moves to the last point.
  *  - finish flag at or behind the start: same instant win. If the start sits near the end of the track,
  *    start and finish are swapped; otherwise the finish moves to the last point.
- *  - start past the end of the track: the rider spawns over nothing. The start moves to the first point.
+ *  - start past the end of the track: the rider spawns over nothing. The start moves 30 units into the
+ *    track, 16 units over the highest ground under the wheels.
+ *  - start in or under the ground: the rider crashes or falls through at once. Every track is ridden
+ *    for 60 idle physics steps with the 3D view on and off (src/editor/engine.ts); a start that fails
+ *    goes 16 units over the highest ground under the wheels, kept only if the rider then survives.
  *  - track data truncated or unrecoverable: the track is dropped from the directory.
  *  - a league with no tracks: the engine needs at least one, so it gets the tracks of the nearest
  *    non-empty league (directory entries only; no track data is duplicated or invented).
@@ -21,6 +25,8 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { spawnTest } from '../../src/editor/engine.ts'
+import { ENGINE_SCALE, fixStart, groundUnderWheels } from '../../src/editor/mrg.ts'
 
 const ARCHIVE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_ROOT = path.join(ARCHIVE_ROOT, 'levels/repaired')
@@ -212,10 +218,13 @@ function repairWith(buf, { leagues, headerEnd }, note) {
       let { sx, sy, fx, fy } = tr
       const first = xs[0]
       const last = xs[xs.length - 1]
+      const asTrack = () => ({ nameBytes: entry.name, name: '', extHeader: null, startX: sx, startY: sy, finishX: fx, finishY: fy, points: tr.pts })
       if (sx >= last) {
-        fix(`start (x=${sx}) is past the end of the track (x=${last}): moved to the first point`)
-        sx = first
-        sy = scale(tr.pts[0][1])
+        fix(`start (x=${sx}) is past the end of the track (x=${last}): moved into the track, over the ground`)
+        // A little into the track, unless that leaves no room for the flags: then just before the first point.
+        const candidates = [first + 30 * ENGINE_SCALE, Math.floor((first + last) / 2), first - 1].filter(x => x < last)
+        sx = candidates.find(x => { const p = flagPoints(xs, x, last - 1); return p.f > p.s }) ?? first - 1
+        sy = groundUnderWheels(asTrack(), sx) + 16 * ENGINE_SCALE
       }
       let { s, f } = flagPoints(xs, sx, fx)
       if (f === 0 || f <= s) {
@@ -237,6 +246,18 @@ function repairWith(buf, { leagues, headerEnd }, note) {
             fix('dropped: too short for separate start and finish flags')
             continue
           }
+        }
+      }
+
+      const ok = r => r !== null && r.perspective === 'ok' && r.flat === 'ok'
+      const spawn = spawnTest(asTrack())
+      if (spawn !== null && !ok(spawn)) {
+        const lifted = fixStart(asTrack())
+        if (ok(spawnTest(lifted))) {
+          const how = spawn.perspective === 'fell' || spawn.flat === 'fell' ? 'falls through the ground' : 'crashes at once'
+          fix(`start (y=${sy}) is in the ground, the rider ${how}: lifted to ${lifted.startY}`)
+          sx = lifted.startX
+          sy = lifted.startY
         }
       }
 

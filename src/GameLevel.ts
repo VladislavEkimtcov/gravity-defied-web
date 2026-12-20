@@ -46,12 +46,13 @@ export class GameLevel {
   }
 
   /**
-   * A fault in where this track's flags land, as LevelLoader.prepareLevelGeometry places them, or null.
-   * Fan-made packs often put the finish past the last point: the finish flag then never triggers and the
-   * rider rides off the end of the track. That is kept as it was in the original game; the pause menu
-   * offers to fix it (see repairFlags).
+   * A fault that makes this track unplayable, or null: a flag where LevelLoader.prepareLevelGeometry
+   * can't use it, or a start inside the ground. Fan-made packs often put the finish past the last point
+   * (the flag never triggers and the rider rides off the end), or start the rider at or under the track
+   * line (the rider crashes or falls through at once). That is kept as it was in the original game; the
+   * pause menu offers to fix it (see repairedFlagPositions).
    */
-  flagIssue(): 'start-past-end' | 'finish-past-end' | 'finish-behind-start' | null {
+  flagIssue(): 'start-past-end' | 'finish-past-end' | 'finish-behind-start' | 'start-in-ground' | null {
     if (this.pointsCount < 2) {
       return null
     }
@@ -64,37 +65,74 @@ export class GameLevel {
     if (this.finishFlagPoint <= this.startFlagPoint) {
       return 'finish-behind-start'
     }
+    if (this.startPosY - this.surfaceYAtLevelX(this.startPosX) < GameLevel.MIN_START_HEIGHT) {
+      return 'start-in-ground'
+    }
     return null
   }
 
+  /** Below this height over the ground (level units) the rider crashes at the start with either 3D setting. */
+  static readonly MIN_START_HEIGHT = 6 * 8192
+  /** Where a repaired start goes: this far over the highest ground under the wheels (level units). */
+  static readonly FIX_START_CLEARANCE = 16 * 8192
+  /** The wheels sit 14 units either side of the start, with a 7-unit radius (level units). */
+  static readonly HALF_WHEELBASE = 21 * 8192
+
+  /** The highest ground under the bike's wheels for a start at level x. */
+  groundUnderWheels(x: number): number {
+    let max = -Infinity
+    for (let dx = -GameLevel.HALF_WHEELBASE; dx <= GameLevel.HALF_WHEELBASE; dx += 8192) {
+      max = Math.max(max, this.surfaceYAtLevelX(x + dx))
+    }
+    return max
+  }
+
   /**
-   * The start/finish positions that fix flagIssue(), the same way archive/scripts/repair_mrg_corpus.mjs does:
-   * a start past the end moves to the first point, and a finish that can't trigger moves to the last point.
-   * Null if the track is too short for separate flags.
+   * Start and finish positions that fix flagIssue(), the same way the track editor and
+   * archive/scripts/repair_mrg_corpus.mjs do: a start past the end (or in the last segment) moves a
+   * little into the track, a finish that can't trigger moves to the last point, and a start that moved
+   * or sits in the ground goes 16 units over the ground under the wheels. Null if the track is too short
+   * for separate flags.
    */
   repairedFlagPositions(): { startPosX: number; startPosY: number; finishPosX: number } | null {
     const n = this.pointsCount
     if (n < 2) {
       return null
     }
-    const first = this.pointPositions[0]
+    const firstX = this.pointPositions[0][0]
     const lastX = this.pointPositions[n - 1][0]
+    const safeX = firstX + 30 * 8192 < lastX ? firstX + 30 * 8192 : Math.floor((firstX + lastX) / 2)
+    const startFlagFor = (x: number): number => {
+      for (let i = 0; i < n; ++i) {
+        if (this.pointPositions[i][0] > x) {
+          return Math.min(i + 1, n - 1)
+        }
+      }
+      return n - 1
+    }
     let startPosX = this.startPosX
-    let startPosY = this.startPosY
+    let moved = false
     if (startPosX >= lastX) {
-      startPosX = first[0]
-      startPosY = first[1]
+      startPosX = safeX
+      moved = true
     }
     // Just below the last point puts the finish flag on the last point (the first point with x > finishPosX).
     const finishPosX = lastX - 1
-    let startFlag = 0
-    for (let i = 0; i < n; ++i) {
-      if (this.pointPositions[i][0] > startPosX) {
-        startFlag = i + 1
-        break
-      }
+    if (startFlagFor(startPosX) >= n - 1) {
+      startPosX = safeX
+      moved = true
     }
-    return n - 1 > startFlag ? { startPosX, startPosY, finishPosX } : null
+    if (startFlagFor(startPosX) >= n - 1) {
+      startPosX = firstX - 1
+    }
+    if (startFlagFor(startPosX) >= n - 1) {
+      return null
+    }
+    let startPosY = this.startPosY
+    if (moved || startPosY - this.surfaceYAtLevelX(startPosX) < GameLevel.MIN_START_HEIGHT) {
+      startPosY = this.groundUnderWheels(startPosX) + GameLevel.FIX_START_CLEARANCE
+    }
+    return { startPosX, startPosY, finishPosX }
   }
 
   setStartAndFinishPositions(var1: number, var2: number, var3: number, var4: number): void {

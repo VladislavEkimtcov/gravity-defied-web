@@ -7,7 +7,7 @@ duplicate of it in other sources.
 
 Regenerate with `node archive/scripts/repair_mrg_corpus.mjs`, then `node archive/scripts/verify_mrg_corpus.mjs`.
 
-560 of the 1,558 distinct packs needed a repair. With these copies, 1,557 packs (110,710 tracks) load in the
+734 of the 1,558 distinct packs needed a repair. With these copies, 1,557 packs (110,717 tracks) load in the
 game. Before the repairs it was 1,506 packs (100,656 tracks). The one left out, `193121_PeDaKTOP___levels.new.mrg`, is
 a 12-byte empty file the level editor wrote.
 
@@ -15,9 +15,10 @@ a 12-byte empty file the level editor wrote.
 
 | Problem | Tracks | Packs | Repair |
 |---|---|---|---|
-| Finish flag past the end of the track | 1,325 | 508 | Finish moved to the last point |
-| Finish flag at or behind the start | 12 | 4 | Finish moved to the last point |
-| Start past the end of the track | 18 | 9 | Start moved to the first point |
+| Finish flag past the end of the track | 1,331 | 508 | Finish moved to the last point |
+| Finish flag at or behind the start | 13 | 5 | Finish moved to the last point |
+| Start past the end of the track | 18 | 9 | Start moved 30 units into the track, 16 units over the ground under the wheels |
+| Start in or under the ground: the rider crashes (568) or falls through the track (577) at once | 1,145 | 396 | Start lifted to 16 units over the highest ground under the wheels |
 | Point count in the track header is wrong (it wrapped: 257 points stored as 1) | 105 | 74 | Count recovered from the point data |
 | A 40-byte track name followed by an extra 0 byte, which shifts the engine's reading of the directory | | 15 | Directory rewritten |
 | League with no tracks (the engine needs at least one) | | 9 | Gets the tracks of the nearest non-empty league (directory entries only) |
@@ -26,7 +27,7 @@ a 12-byte empty file the level editor wrote.
 | Offset into the directory (the editor wrote the directory over the first tracks' data) | 12 | 4 | Dropped |
 | Offset past the end of the file (the demo pack lists tracks it doesn't include) | 15 | 2 | Dropped |
 | Track data truncated or unreadable | 10 | 10 | Dropped |
-| Too short for separate start and finish flags | 24 | 11 | Dropped |
+| Too short for separate start and finish flags | 17 | 9 | Dropped |
 
 **The finish flag past the end is the common one.** The engine puts the finish line on the first track
 point past the finish flag. When no point is past it, the line goes to the first point, behind the rider, and
@@ -42,6 +43,15 @@ Run on every affected track in the archive, it fixes 1,386 of the 1,390 it offer
 afterwards. The other 4 also have a wrapped point count, which the in-game fix doesn't recover, so the game
 keeps only the first few points and the track finishes at once (the repaired copies here do recover them).
 
+**A start in the ground is the other dead end.** The bike's parts are placed at the start plus fixed
+offsets: wheels 14 units either side with a 7-unit radius, the head 20 units up. With the 3D view on (the
+default) the game tests collisions 8 units lower. A start under about 14 units over the ground crashes at
+once, and one 16 or more units under the track line falls straight through it. The repair rides every
+track for 60 idle physics steps with the 3D view on and off (`src/editor/engine.ts`). A start that fails
+is lifted to 16 units over the highest ground under the wheels, and the lift is kept only if the rider
+then survives both ways. The original game's 60 tracks all start 14 to 40 units up and are untouched.
+The in-game **Fix track** offers the same lift when the start is under 6 units over the ground.
+
 **No track had its start and finish truly swapped.** In 4 packs the finish sat at or behind the start, which
 plays the same as a dead end, and got the same repair.
 
@@ -50,7 +60,8 @@ no name and point one byte apart into a block of zeros: padding to reach the adv
 
 ## Checked with the engine
 
-Every repaired pack, and its original where the game can load it, was ridden track by track with the game's own
+Before the start-height repairs were added (so for the 560 packs repaired then), every repaired pack, and its
+original where the game can load it, was ridden track by track with the game's own
 physics and the built-in demo AI (`GamePhysics.isGenerateInputAI`), up to 20,000 steps per track. The demo AI is
 weak, so most runs on either version end in crashes or stalls. What matters is how runs end besides those:
 

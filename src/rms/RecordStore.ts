@@ -6,6 +6,8 @@ function toStorageKey(name: string): string {
 }
 
 export class RecordStore {
+  /** Keep every store in memory only (the track editor's test ride must not touch the player's records). */
+  static memoryOnly = false
   private static opened = new Map<string, RecordStore>()
   private readonly name: string
   private readonly records: RecordEnumerationImpl
@@ -23,7 +25,7 @@ export class RecordStore {
       return existing
     }
 
-    const item = window.localStorage.getItem(toStorageKey(name))
+    const item = RecordStore.memoryOnly ? null : window.localStorage.getItem(toStorageKey(name))
     if (item === null) {
       if (!createIfNecessary) {
         throw new Error('RecordStoreException')
@@ -44,11 +46,16 @@ export class RecordStore {
   closeRecordStore(): void {}
 
   static deleteRecordStore(name: string): void {
-    window.localStorage.removeItem(toStorageKey(name))
+    if (!RecordStore.memoryOnly) {
+      window.localStorage.removeItem(toStorageKey(name))
+    }
     RecordStore.opened.delete(name)
   }
 
   static listRecordStores(): string[] {
+    if (RecordStore.memoryOnly) {
+      return [...RecordStore.opened.keys()]
+    }
     const result: string[] = []
     for (let i = 0; i < window.localStorage.length; ++i) {
       const key = window.localStorage.key(i)
@@ -82,6 +89,9 @@ export class RecordStore {
   }
 
   private save(): void {
+    if (RecordStore.memoryOnly) {
+      return
+    }
     const payload = JSON.stringify(this.records.data.map((entry) => Array.from(entry)))
     window.localStorage.setItem(toStorageKey(this.name), payload)
   }

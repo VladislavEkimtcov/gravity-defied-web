@@ -14,6 +14,7 @@ import {
   serializePack,
   singleTrackPack,
   trackIssues,
+  withName,
 } from './mrg.ts'
 
 type Tool = 'select' | 'add' | 'draw' | 'delete' | 'move'
@@ -232,7 +233,7 @@ function draw(): void {
   const t = track()
   const pts = t.points
   const issues = trackIssues(t)
-  const bad = new Set(issues.filter((i) => i.point !== undefined).map((i) => i.point as number))
+  const bad = new Set(issues.flatMap((i) => i.points ?? []))
 
   // Ground fill under the line, then the line.
   if (pts.length > 1) {
@@ -736,7 +737,7 @@ bindNumber('finish-x', (t, v) => (t.finishX = v * ENGINE_SCALE))
 
 $<HTMLInputElement>('trk-name').addEventListener('change', (e) => {
   checkpoint()
-  track().name = (e.target as HTMLInputElement).value
+  state.pack.levels[state.level][state.track] = withName(track(), (e.target as HTMLInputElement).value)
   changed()
 })
 
@@ -762,8 +763,7 @@ $('trk-add').addEventListener('click', () => {
 })
 $('trk-copy').addEventListener('click', () => {
   checkpoint()
-  const copy = cloneTrack(track())
-  copy.name = `${copy.name} copy`.slice(0, 40)
+  const copy = withName(cloneTrack(track()), `${track().name} copy`.slice(0, 40))
   state.pack.levels[state.level].splice(state.track + 1, 0, copy)
   changed()
   selectTrack(state.level, state.track + 1)

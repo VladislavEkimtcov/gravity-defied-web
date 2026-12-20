@@ -104,7 +104,13 @@ export class ThemeManager {
     }
   }
 
+  /** Set for the track editor's test ride: theme changes there last only for that page. */
+  persistenceDisabled = false
+
   private persistMode(mode: ThemeMode): void {
+    if (this.persistenceDisabled) {
+      return
+    }
     try {
       if (typeof localStorage === 'undefined') {
         return
