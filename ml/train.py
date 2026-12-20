@@ -44,8 +44,7 @@ def encode(tok, rows, max_len):
         full = full[:max_len]
         if len(full) <= len(prompt):
             continue
-        out.append({"ids": full, "start": len(prompt), "p": PERSONAS.index(r["persona"]),
-                    "lang": r["lang"], "kind": r["kind"]})
+        out.append({"ids": full, "start": len(prompt), "p": r["mix"], "lang": r["lang"], "kind": r["kind"]})
     return out
 
 
@@ -64,14 +63,16 @@ def batches(data, bs, rng, shuffle=True):
         yield mx.array(x), mx.array(m), [c["p"] for c in chunk]
 
 
-def mix_for(pids, n, mode, rng, drop):
-    mix = np.zeros((len(pids), n), dtype=np.float32)
-    for k, p in enumerate(pids):
+def mix_for(mixes, n, mode, rng, drop):
+    """Persona weights per sample: the kid's own ("true", zeroed with prob `drop`), none ("zero"),
+    or the kid's weights rotated to other archetypes ("wrong")."""
+    mix = np.zeros((len(mixes), n), dtype=np.float32)
+    for k, p in enumerate(mixes):
         if mode == "true":
             if rng.random() >= drop:
-                mix[k, p] = 1.0
+                mix[k] = p
         elif mode == "wrong":
-            mix[k, (p + 1 + rng.randrange(n - 1)) % n] = 1.0
+            mix[k] = np.roll(p, 1 + rng.randrange(n - 1))
     return mx.array(mix)
 
 
@@ -86,6 +87,7 @@ def main() -> None:
     ap.add_argument("--max-len", type=int, default=320)
     ap.add_argument("--persona-drop", type=float, default=0.3)
     ap.add_argument("--eval-every", type=int, default=150)
+    ap.add_argument("--max-steps", type=int, default=0, help="stop early (smoke tests)")
     args = ap.parse_args()
 
     out = ML / "runs" / args.name
@@ -107,6 +109,8 @@ def main() -> None:
     print(f"train {len(train)} valid {len(valid)}", flush=True)
 
     steps = math.ceil(len(train) / args.bs * args.epochs)
+    if args.max_steps:
+        steps = min(steps, args.max_steps)
     sched = optim.join_schedules([optim.linear_schedule(1e-6, args.lr, 50),
                                   optim.cosine_decay(args.lr, max(1, steps - 50), 1e-5)], [50])
     opt = optim.AdamW(learning_rate=sched, weight_decay=0.0)

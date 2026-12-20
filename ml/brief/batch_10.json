@@ -1,0 +1,4793 @@
+[
+ {
+  "sid": "B10-001",
+  "lang": "ru",
+  "mat": false,
+  "track": "Dantes Peak",
+  "level": 2,
+  "league": 2,
+  "phase": "race",
+  "left_s": 120,
+  "players": [
+   {
+    "name": "Olezhka99",
+    "human": false,
+    "kid": "olezhka",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Vitalik",
+    "human": false,
+    "kid": "vitalik",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Lexa_W810",
+    "human": false,
+    "kid": "lexa",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "DimON",
+    "human": false,
+    "kid": "dimon",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Шумахер",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Kostya",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Dark_Knight",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "new map: Dantes Peak (Pro 3, 220cc)"
+  ],
+  "trigger": "map_start",
+  "cast": [
+   {
+    "who": "DimON",
+    "kind": "kid",
+    "task": "react to the new map"
+   },
+   {
+    "who": "Vitalik",
+    "kind": "kid",
+    "task": "react to the new map"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 3
+  }
+ },
+ {
+  "sid": "B10-002",
+  "lang": "ru",
+  "mat": true,
+  "track": "Ninety Nine",
+  "level": 1,
+  "league": 0,
+  "phase": "race",
+  "left_s": 240,
+  "players": [
+   {
+    "name": "MaksimKa",
+    "human": false,
+    "kid": "maksimka",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "AndreY_C65",
+    "human": false,
+    "kid": "andrey",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "new map: Ninety Nine (Medium 10, 100cc)"
+  ],
+  "trigger": "map_start",
+  "cast": [
+   {
+    "who": "MaksimKa",
+    "kind": "kid",
+    "task": "react to the new map"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 10
+  }
+ },
+ {
+  "sid": "B10-003",
+  "lang": "ru",
+  "mat": false,
+  "track": "Crest Flow",
+  "level": 0,
+  "league": 3,
+  "phase": "race",
+  "left_s": 240,
+  "players": [
+   {
+    "name": "Den4ik",
+    "human": false,
+    "kid": "den4ik",
+    "best_cs": null,
+    "pct": 73,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Serega_N73",
+    "human": false,
+    "kid": "serega",
+    "best_cs": 1360,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Мотобайкер",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 11,
+    "crashes": 3,
+    "stunt_pts": 120
+   },
+   {
+    "name": "КоТэ",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 13,
+    "crashes": 0,
+    "stunt_pts": 120
+   }
+  ],
+  "events": [],
+  "trigger": "human_chat",
+  "cast": [
+   {
+    "who": "КоТэ",
+    "kind": "human",
+    "task": "write first: off-topic: school, homework, his phone, it is late"
+   },
+   {
+    "who": "Den4ik",
+    "kind": "kid",
+    "task": "reply to КоТэ"
+   }
+  ],
+  "msgs": [
+   2,
+   4
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 2,
+   "topic": "offtopic"
+  }
+ },
+ {
+  "sid": "B10-004",
+  "lang": "ru",
+  "mat": false,
+  "track": "Vortex Bowl",
+  "level": 2,
+  "league": 2,
+  "phase": "race",
+  "left_s": 290,
+  "players": [
+   {
+    "name": "Pashok",
+    "human": false,
+    "kid": "pashok",
+    "best_cs": null,
+    "pct": 75,
+    "crashes": 5,
+    "stunt_pts": 0
+   },
+   {
+    "name": "nastya_e398",
+    "human": false,
+    "kid": "nastya",
+    "best_cs": null,
+    "pct": 85,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": null,
+    "pct": 30,
+    "crashes": 1,
+    "stunt_pts": 60
+   },
+   {
+    "name": "KirYxa",
+    "human": false,
+    "kid": "kirill",
+    "best_cs": null,
+    "pct": 32,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Belka",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 39,
+    "crashes": 1,
+    "stunt_pts": 250
+   }
+  ],
+  "events": [],
+  "trigger": "banter",
+  "cast": [
+   {
+    "who": "nastya_e398",
+    "kind": "kid",
+    "task": "start teasing or challenging KirYxa about the standings"
+   },
+   {
+    "who": "KirYxa",
+    "kind": "kid",
+    "task": "answer back"
+   }
+  ],
+  "msgs": [
+   2,
+   4
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 4
+  }
+ },
+ {
+  "sid": "B10-005",
+  "lang": "en",
+  "mat": false,
+  "track": "Downhill",
+  "level": 1,
+  "league": 0,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "benny",
+    "human": false,
+    "kid": "ben",
+    "best_cs": null,
+    "pct": 30,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "liam_w810",
+    "human": false,
+    "kid": "liam",
+    "best_cs": 4824,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "jake",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 23,
+    "crashes": 3,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Kayla",
+    "human": true,
+    "kid": null,
+    "best_cs": 5098,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 250
+   }
+  ],
+  "events": [
+   "jake: full flip",
+   "jake: air 6.0s",
+   "liam_w810 crashed at 7% (3rd crash this map)"
+  ],
+  "trigger": "crash_self",
+  "cast": [
+   {
+    "who": "liam_w810",
+    "kind": "kid",
+    "task": "react to your own crash"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 3
+  }
+ },
+ {
+  "sid": "B10-006",
+  "lang": "ru",
+  "mat": true,
+  "track": "Cliffhanger",
+  "level": 2,
+  "league": 2,
+  "phase": "race",
+  "left_s": 240,
+  "players": [
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": 3965,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "SaNeK_2007",
+    "human": false,
+    "kid": "sanek",
+    "best_cs": null,
+    "pct": 44,
+    "crashes": 2,
+    "stunt_pts": 310
+   },
+   {
+    "name": "Lexa_W810",
+    "human": false,
+    "kid": "lexa",
+    "best_cs": null,
+    "pct": 43,
+    "crashes": 1,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Dark_Knight",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 72,
+    "crashes": 3,
+    "stunt_pts": 250
+   }
+  ],
+  "events": [
+   "Dark_Knight: full flip",
+   "Kolyan_K750 restarted",
+   "SaNeK_2007: wheelie 5.6s, 60 pts"
+  ],
+  "trigger": "stunt",
+  "cast": [
+   {
+    "who": "SaNeK_2007",
+    "kind": "kid",
+    "task": "react to your own stunt"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 5
+  }
+ },
+ {
+  "sid": "B10-007",
+  "lang": "ru",
+  "mat": false,
+  "track": "Slope",
+  "level": 0,
+  "league": 2,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "KirYxa",
+    "human": false,
+    "kid": "kirill",
+    "best_cs": 3108,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 60
+   },
+   {
+    "name": "IlyuhA",
+    "human": false,
+    "kid": "ilyuha",
+    "best_cs": null,
+    "pct": 40,
+    "crashes": 3,
+    "stunt_pts": 60
+   },
+   {
+    "name": "nastya_e398",
+    "human": false,
+    "kid": "nastya",
+    "best_cs": 2930,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "vovan_siemens",
+    "human": false,
+    "kid": "vovan",
+    "best_cs": 2615,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "DimON",
+    "human": false,
+    "kid": "dimon",
+    "best_cs": null,
+    "pct": 15,
+    "crashes": 3,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "vovan_siemens set a new track record: 0:26.15 (old record 0:26.31)"
+  ],
+  "trigger": "record",
+  "cast": [
+   {
+    "who": "IlyuhA",
+    "kind": "kid",
+    "task": "react to vovan_siemens's record"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 3
+  }
+ },
+ {
+  "sid": "B10-008",
+  "lang": "ru",
+  "mat": false,
+  "track": "Skyline 100",
+  "level": 2,
+  "league": 2,
+  "phase": "race",
+  "left_s": 75,
+  "players": [
+   {
+    "name": "NikitoS",
+    "human": false,
+    "kid": "nikitos",
+    "best_cs": null,
+    "pct": 60,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Gosha_PRO",
+    "human": false,
+    "kid": "gosha",
+    "best_cs": null,
+    "pct": 65,
+    "crashes": 0,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": 5824,
+    "pct": 100,
+    "crashes": 5,
+    "stunt_pts": 0
+   },
+   {
+    "name": "lolkek",
+    "human": true,
+    "kid": null,
+    "best_cs": 6172,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Dark_Knight",
+    "human": true,
+    "kid": null,
+    "best_cs": 5063,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Тёма",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 81,
+    "crashes": 3,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "Dark_Knight finished in 0:50.63 (personal best)"
+  ],
+  "trigger": "finish_other",
+  "cast": [
+   {
+    "who": "Kolyan_K750",
+    "kind": "kid",
+    "task": "react to Dark_Knight's finish"
+   },
+   {
+    "who": "Dark_Knight",
+    "kind": "human",
+    "task": "may answer"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 2
+  }
+ },
+ {
+  "sid": "B10-009",
+  "lang": "ru",
+  "mat": false,
+  "track": "Trenches",
+  "level": 1,
+  "league": 1,
+  "phase": "race",
+  "left_s": 20,
+  "players": [
+   {
+    "name": "Den4ik",
+    "human": false,
+    "kid": "den4ik",
+    "best_cs": 2319,
+    "pct": 100,
+    "crashes": 5,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": null,
+    "pct": 85,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "AndreY_C65",
+    "human": false,
+    "kid": "andrey",
+    "best_cs": null,
+    "pct": 92,
+    "crashes": 5,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Serega_N73",
+    "human": false,
+    "kid": "serega",
+    "best_cs": null,
+    "pct": 27,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "StaS_X",
+    "human": false,
+    "kid": "stas",
+    "best_cs": 2722,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 250
+   },
+   {
+    "name": "КоТэ",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 6,
+    "crashes": 8,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Belka",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "Belka joined"
+  ],
+  "trigger": "join",
+  "cast": [
+   {
+    "who": "Kolyan_K750",
+    "kind": "kid",
+    "task": "react to Belka joining"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 10
+  }
+ },
+ {
+  "sid": "B10-010",
+  "lang": "ru",
+  "mat": true,
+  "track": "Apex Assault",
+  "level": 2,
+  "league": 3,
+  "phase": "race",
+  "left_s": 240,
+  "players": [
+   {
+    "name": "Mishanya",
+    "human": false,
+    "kid": "misha",
+    "best_cs": null,
+    "pct": 42,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "AndreY_C65",
+    "human": false,
+    "kid": "andrey",
+    "best_cs": 4790,
+    "pct": 100,
+    "crashes": 4,
+    "stunt_pts": 0
+   },
+   {
+    "name": "DimON",
+    "human": false,
+    "kid": "dimon",
+    "best_cs": null,
+    "pct": 42,
+    "crashes": 3,
+    "stunt_pts": 120
+   },
+   {
+    "name": "Sanya",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 8,
+    "crashes": 0,
+    "stunt_pts": 250
+   }
+  ],
+  "events": [
+   "DimON crashed at 28%",
+   "AndreY_C65 crashed at 86% (4th crash this map)"
+  ],
+  "trigger": "crash_other",
+  "cast": [
+   {
+    "who": "DimON",
+    "kind": "kid",
+    "task": "react to AndreY_C65's crash"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 8
+  }
+ },
+ {
+  "sid": "B10-011",
+  "lang": "en",
+  "mat": false,
+  "track": "Original",
+  "level": 0,
+  "league": 2,
+  "phase": "results",
+  "left_s": 0,
+  "players": [
+   {
+    "name": "liam_w810",
+    "human": false,
+    "kid": "liam",
+    "best_cs": null,
+    "pct": 24,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Tommo",
+    "human": false,
+    "kid": "tommo",
+    "best_cs": 2601,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 120
+   },
+   {
+    "name": "DanTheMan",
+    "human": false,
+    "kid": "dan",
+    "best_cs": 2163,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "mike_n73",
+    "human": false,
+    "kid": "mike",
+    "best_cs": null,
+    "pct": 53,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "ninja_kid",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 16,
+    "crashes": 8,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Ryan",
+    "human": true,
+    "kid": null,
+    "best_cs": 2297,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "ninja_kid crashed at 85%",
+   "Tommo: wheelie 2.5s",
+   "map over. Winner: DanTheMan; stunt winner: Tommo (120 pts)"
+  ],
+  "trigger": "results",
+  "cast": [
+   {
+    "who": "mike_n73",
+    "kind": "kid",
+    "task": "react to the results (your place)"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 9
+  }
+ },
+ {
+  "sid": "B10-012",
+  "lang": "ru",
+  "mat": false,
+  "track": "Skyline 100",
+  "level": 2,
+  "league": 3,
+  "phase": "race",
+  "left_s": 100,
+  "players": [
+   {
+    "name": "AndreY_C65",
+    "human": false,
+    "kid": "andrey",
+    "best_cs": null,
+    "pct": 41,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "StaS_X",
+    "human": false,
+    "kid": "stas",
+    "best_cs": null,
+    "pct": 25,
+    "crashes": 1,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": 1723,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 120
+   },
+   {
+    "name": "Ruslan",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 10,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "ghost_rider",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 18,
+    "crashes": 0,
+    "stunt_pts": 250
+   }
+  ],
+  "events": [
+   "StaS_X crashed at 21% (1st crash this map)"
+  ],
+  "trigger": "crash_other",
+  "cast": [
+   {
+    "who": "AndreY_C65",
+    "kind": "kid",
+    "task": "react to StaS_X's crash"
+   },
+   {
+    "who": "Kolyan_K750",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 2
+  }
+ },
+ {
+  "sid": "B10-013",
+  "lang": "ru",
+  "mat": false,
+  "track": "Pillar",
+  "level": 1,
+  "league": 3,
+  "phase": "race",
+  "left_s": 20,
+  "players": [
+   {
+    "name": "Gosha_PRO",
+    "human": false,
+    "kid": "gosha",
+    "best_cs": null,
+    "pct": 24,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "nastya_e398",
+    "human": false,
+    "kid": "nastya",
+    "best_cs": null,
+    "pct": 44,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": null,
+    "pct": 62,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "AndreY_C65",
+    "human": false,
+    "kid": "andrey",
+    "best_cs": null,
+    "pct": 58,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "КоТэ",
+    "human": true,
+    "kid": null,
+    "best_cs": 2368,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Kostya",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 90,
+    "crashes": 5,
+    "stunt_pts": 120
+   }
+  ],
+  "events": [
+   "AndreY_C65 crashed at 40%",
+   "nastya_e398: wheelie 6.4s + stoppy 3.7s + full flip",
+   "КоТэ set a new track record: 0:23.68 (old record 0:23.90)"
+  ],
+  "trigger": "record",
+  "cast": [
+   {
+    "who": "AndreY_C65",
+    "kind": "kid",
+    "task": "react to КоТэ's record"
+   },
+   {
+    "who": "Gosha_PRO",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 9
+  }
+ },
+ {
+  "sid": "B10-014",
+  "lang": "ru",
+  "mat": false,
+  "track": "Intense",
+  "level": 2,
+  "league": 1,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "Zhenek",
+    "human": false,
+    "kid": "zhenya",
+    "best_cs": null,
+    "pct": 82,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "artem_razr",
+    "human": false,
+    "kid": "artem",
+    "best_cs": null,
+    "pct": 75,
+    "crashes": 8,
+    "stunt_pts": 250
+   },
+   {
+    "name": "vovan_siemens",
+    "human": false,
+    "kid": "vovan",
+    "best_cs": null,
+    "pct": 52,
+    "crashes": 8,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Vitalik",
+    "human": false,
+    "kid": "vitalik",
+    "best_cs": null,
+    "pct": 59,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "xXx_Killer",
+    "human": true,
+    "kid": null,
+    "best_cs": 4996,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "xXx_Killer set a new track record: 0:49.96 (old record 0:51.18)"
+  ],
+  "trigger": "record",
+  "cast": [
+   {
+    "who": "artem_razr",
+    "kind": "kid",
+    "task": "react to xXx_Killer's record"
+   },
+   {
+    "who": "Vitalik",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 7
+  }
+ },
+ {
+  "sid": "B10-015",
+  "lang": "en",
+  "mat": true,
+  "track": "Floorboards",
+  "level": 2,
+  "league": 3,
+  "phase": "race",
+  "left_s": 140,
+  "players": [
+   {
+    "name": "Tommo",
+    "human": false,
+    "kid": "tommo",
+    "best_cs": 2665,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "liam_w810",
+    "human": false,
+    "kid": "liam",
+    "best_cs": null,
+    "pct": 69,
+    "crashes": 0,
+    "stunt_pts": 90
+   },
+   {
+    "name": "kev_modz",
+    "human": false,
+    "kid": "kev",
+    "best_cs": 3303,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "bruh",
+    "human": true,
+    "kid": null,
+    "best_cs": 2852,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Ryan",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 40,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "liam_w810: full flip + wheelie 3.3s, 90 pts"
+  ],
+  "trigger": "stunt",
+  "cast": [
+   {
+    "who": "Tommo",
+    "kind": "kid",
+    "task": "react to liam_w810's stunt"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 1
+  }
+ },
+ {
+  "sid": "B10-016",
+  "lang": "ru",
+  "mat": false,
+  "track": "Crest Flow",
+  "level": 0,
+  "league": 3,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": null,
+    "pct": 31,
+    "crashes": 2,
+    "stunt_pts": 300
+   },
+   {
+    "name": "MaksimKa",
+    "human": false,
+    "kid": "maksimka",
+    "best_cs": 1218,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 120
+   },
+   {
+    "name": "Roma_GD",
+    "human": false,
+    "kid": "roma",
+    "best_cs": null,
+    "pct": 36,
+    "crashes": 1,
+    "stunt_pts": 120
+   },
+   {
+    "name": "KirYxa",
+    "human": false,
+    "kid": "kirill",
+    "best_cs": null,
+    "pct": 15,
+    "crashes": 1,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "KirYxa restarted",
+   "MaksimKa: air 3.8s + full flip + wheelie 1.0s",
+   "Kolyan_K750: stoppy 2.6s + wheelie 1.3s, 50 pts",
+   "Stunt of the Minute: Kolyan_K750 — stoppy 2.6s + wheelie 1.3s, 50 pts"
+  ],
+  "trigger": "stunt_minute",
+  "cast": [
+   {
+    "who": "Roma_GD",
+    "kind": "kid",
+    "task": "react to Kolyan_K750's stunt"
+   },
+   {
+    "who": "KirYxa",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 2
+  }
+ },
+ {
+  "sid": "B10-017",
+  "lang": "ru",
+  "mat": true,
+  "track": "Abrupt",
+  "level": 2,
+  "league": 1,
+  "phase": "results",
+  "left_s": 0,
+  "players": [
+   {
+    "name": "IlyuhA",
+    "human": false,
+    "kid": "ilyuha",
+    "best_cs": 7300,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Katyusha_moto",
+    "human": false,
+    "kid": "katya",
+    "best_cs": null,
+    "pct": 31,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "artem_razr",
+    "human": false,
+    "kid": "artem",
+    "best_cs": null,
+    "pct": 56,
+    "crashes": 5,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Шумахер",
+    "human": true,
+    "kid": null,
+    "best_cs": 6125,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "lolkek",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 61,
+    "crashes": 0,
+    "stunt_pts": 60
+   }
+  ],
+  "events": [
+   "IlyuhA restarted",
+   "map over. Winner: Шумахер; stunt winner: artem_razr (60 pts)"
+  ],
+  "trigger": "results",
+  "cast": [
+   {
+    "who": "artem_razr",
+    "kind": "kid",
+    "task": "react to the results (your place)"
+   },
+   {
+    "who": "IlyuhA",
+    "kind": "kid",
+    "task": "react to the results (your place)"
+   },
+   {
+    "who": "Katyusha_moto",
+    "kind": "kid",
+    "task": "react to the results (your place)"
+   }
+  ],
+  "msgs": [
+   1,
+   4
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 4
+  }
+ },
+ {
+  "sid": "B10-018",
+  "lang": "ru",
+  "mat": true,
+  "track": "Hillclimb",
+  "level": 1,
+  "league": 2,
+  "phase": "race",
+  "left_s": 120,
+  "players": [
+   {
+    "name": "MaksimKa",
+    "human": false,
+    "kid": "maksimka",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Vitalik",
+    "human": false,
+    "kid": "vitalik",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "DimON",
+    "human": false,
+    "kid": "dimon",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Gosha_PRO",
+    "human": false,
+    "kid": "gosha",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Шумахер",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "player228",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "new map: Hillclimb (Medium 4, 220cc)"
+  ],
+  "trigger": "map_start",
+  "cast": [
+   {
+    "who": "Gosha_PRO",
+    "kind": "kid",
+    "task": "react to the new map"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 4
+  }
+ },
+ {
+  "sid": "B10-019",
+  "lang": "en",
+  "mat": true,
+  "track": "Razor Ridge",
+  "level": 1,
+  "league": 3,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "nate_crash",
+    "human": false,
+    "kid": "nate",
+    "best_cs": null,
+    "pct": 8,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "benny",
+    "human": false,
+    "kid": "ben",
+    "best_cs": null,
+    "pct": 95,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Chris_GD",
+    "human": false,
+    "kid": "chris",
+    "best_cs": null,
+    "pct": 33,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "MaxPower",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 47,
+    "crashes": 1,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Finn",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 5,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "nate_crash: double flip + double flip + air 1.1s",
+   "Chris_GD crashed at 53%"
+  ],
+  "trigger": "human_chat",
+  "cast": [
+   {
+    "who": "MaxPower",
+    "kind": "human",
+    "task": "write first: asks how to get past a tricky spot on this map"
+   },
+   {
+    "who": "benny",
+    "kind": "kid",
+    "task": "reply to MaxPower"
+   }
+  ],
+  "msgs": [
+   2,
+   4
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 7,
+   "topic": "track_q"
+  }
+ },
+ {
+  "sid": "B10-020",
+  "lang": "ru",
+  "mat": true,
+  "track": "Hillclimb",
+  "level": 1,
+  "league": 1,
+  "phase": "race",
+  "left_s": 200,
+  "players": [
+   {
+    "name": "vovan_siemens",
+    "human": false,
+    "kid": "vovan",
+    "best_cs": null,
+    "pct": 32,
+    "crashes": 8,
+    "stunt_pts": 60
+   },
+   {
+    "name": "DimON",
+    "human": false,
+    "kid": "dimon",
+    "best_cs": 1727,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Zhenek",
+    "human": false,
+    "kid": "zhenya",
+    "best_cs": 1479,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": 1433,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "Zhenek crashed at 47%",
+   "Kolyan_K750 restarted",
+   "Zhenek finished in 0:14.79 and took the lead from Kolyan_K750"
+  ],
+  "trigger": "lead_change",
+  "cast": [
+   {
+    "who": "Kolyan_K750",
+    "kind": "kid",
+    "task": "react to Zhenek's finish"
+   },
+   {
+    "who": "Kolyan_K750",
+    "kind": "kid",
+    "task": "you just lost the lead; respond"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 4
+  }
+ },
+ {
+  "sid": "B10-021",
+  "lang": "en",
+  "mat": false,
+  "track": "Crest Flow",
+  "level": 0,
+  "league": 1,
+  "phase": "race",
+  "left_s": 100,
+  "players": [
+   {
+    "name": "Chris_GD",
+    "human": false,
+    "kid": "chris",
+    "best_cs": 3000,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 60
+   },
+   {
+    "name": "sammy_flip",
+    "human": false,
+    "kid": "sam",
+    "best_cs": 3193,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 250
+   },
+   {
+    "name": "ninja_kid",
+    "human": true,
+    "kid": null,
+    "best_cs": 2707,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 120
+   },
+   {
+    "name": "ghost",
+    "human": true,
+    "kid": null,
+    "best_cs": 3401,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Leo",
+    "human": true,
+    "kid": null,
+    "best_cs": 3096,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "sammy_flip crashed at 63% (1st crash this map)"
+  ],
+  "trigger": "crash_self",
+  "cast": [
+   {
+    "who": "sammy_flip",
+    "kind": "kid",
+    "task": "react to your own crash"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 2
+  }
+ },
+ {
+  "sid": "B10-022",
+  "lang": "ru",
+  "mat": true,
+  "track": "Razor Ridge",
+  "level": 1,
+  "league": 0,
+  "phase": "race",
+  "left_s": 100,
+  "players": [
+   {
+    "name": "AndreY_C65",
+    "human": false,
+    "kid": "andrey",
+    "best_cs": null,
+    "pct": 62,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Olezhka99",
+    "human": false,
+    "kid": "olezhka",
+    "best_cs": null,
+    "pct": 84,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Pashok",
+    "human": false,
+    "kid": "pashok",
+    "best_cs": null,
+    "pct": 90,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [],
+  "trigger": "mods",
+  "cast": [
+   {
+    "who": "AndreY_C65",
+    "kind": "kid",
+    "task": "lull: bring up mods, track packs, skins, editors or phones"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 7
+  }
+ },
+ {
+  "sid": "B10-023",
+  "lang": "en",
+  "mat": false,
+  "track": "Savvy",
+  "level": 0,
+  "league": 3,
+  "phase": "race",
+  "left_s": 200,
+  "players": [
+   {
+    "name": "mike_n73",
+    "human": false,
+    "kid": "mike",
+    "best_cs": null,
+    "pct": 74,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Emz",
+    "human": false,
+    "kid": "emma",
+    "best_cs": 2373,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "kev_modz",
+    "human": false,
+    "kid": "kev",
+    "best_cs": 2854,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Tommo",
+    "human": false,
+    "kid": "tommo",
+    "best_cs": 2924,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 60
+   },
+   {
+    "name": "sammy_flip",
+    "human": false,
+    "kid": "sam",
+    "best_cs": null,
+    "pct": 54,
+    "crashes": 3,
+    "stunt_pts": 250
+   },
+   {
+    "name": "ghost",
+    "human": true,
+    "kid": null,
+    "best_cs": 2839,
+    "pct": 100,
+    "crashes": 5,
+    "stunt_pts": 120
+   }
+  ],
+  "events": [
+   "ghost: wheelie 5.6s + wheelie 3.8s",
+   "mike_n73: stoppy 4.4s + double flip + stoppy 5.2s",
+   "Tommo crashed at 68% (1st crash this map)"
+  ],
+  "trigger": "crash_other",
+  "cast": [
+   {
+    "who": "mike_n73",
+    "kind": "kid",
+    "task": "react to Tommo's crash"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 10
+  }
+ },
+ {
+  "sid": "B10-024",
+  "lang": "ru",
+  "mat": true,
+  "track": "Climb Trial",
+  "level": 0,
+  "league": 1,
+  "phase": "race",
+  "left_s": 20,
+  "players": [
+   {
+    "name": "nastya_e398",
+    "human": false,
+    "kid": "nastya",
+    "best_cs": null,
+    "pct": 65,
+    "crashes": 8,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Mishanya",
+    "human": false,
+    "kid": "misha",
+    "best_cs": 1918,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Шумахер",
+    "human": true,
+    "kid": null,
+    "best_cs": 2009,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 250
+   }
+  ],
+  "events": [
+   "Шумахер set a new track record: 0:20.09 (old record 0:20.67)"
+  ],
+  "trigger": "record",
+  "cast": [
+   {
+    "who": "Mishanya",
+    "kind": "kid",
+    "task": "react to Шумахер's record"
+   },
+   {
+    "who": "nastya_e398",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 9
+  }
+ },
+ {
+  "sid": "B10-025",
+  "lang": "ru",
+  "mat": false,
+  "track": "Savvy",
+  "level": 0,
+  "league": 3,
+  "phase": "race",
+  "left_s": 240,
+  "players": [
+   {
+    "name": "StaS_X",
+    "human": false,
+    "kid": "stas",
+    "best_cs": null,
+    "pct": 61,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Olezhka99",
+    "human": false,
+    "kid": "olezhka",
+    "best_cs": 2708,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Gosha_PRO",
+    "human": false,
+    "kid": "gosha",
+    "best_cs": 3116,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "MaksimKa",
+    "human": false,
+    "kid": "maksimka",
+    "best_cs": null,
+    "pct": 7,
+    "crashes": 8,
+    "stunt_pts": 300
+   },
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": 3029,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Тёма",
+    "human": true,
+    "kid": null,
+    "best_cs": 3342,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 250
+   }
+  ],
+  "events": [
+   "MaksimKa: full flip, 50 pts"
+  ],
+  "trigger": "stunt",
+  "cast": [
+   {
+    "who": "StaS_X",
+    "kind": "kid",
+    "task": "react to MaksimKa's stunt"
+   },
+   {
+    "who": "Olezhka99",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 10
+  }
+ },
+ {
+  "sid": "B10-026",
+  "lang": "ru",
+  "mat": true,
+  "track": "Hole",
+  "level": 0,
+  "league": 1,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "SaNeK_2007",
+    "human": false,
+    "kid": "sanek",
+    "best_cs": 2474,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 120
+   },
+   {
+    "name": "artem_razr",
+    "human": false,
+    "kid": "artem",
+    "best_cs": 2762,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "StaS_X",
+    "human": false,
+    "kid": "stas",
+    "best_cs": 2730,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Мотобайкер",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 19,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "StaS_X: stoppy 4.7s"
+  ],
+  "trigger": "human_chat",
+  "cast": [
+   {
+    "who": "Мотобайкер",
+    "kind": "human",
+    "task": "write first: brags about his own time"
+   },
+   {
+    "who": "SaNeK_2007",
+    "kind": "kid",
+    "task": "reply to Мотобайкер"
+   },
+   {
+    "who": "StaS_X",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   2,
+   5
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 8,
+   "topic": "brag"
+  }
+ },
+ {
+  "sid": "B10-027",
+  "lang": "ru",
+  "mat": false,
+  "track": "Abrupt",
+  "level": 2,
+  "league": 3,
+  "phase": "race",
+  "left_s": 140,
+  "players": [
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": null,
+    "pct": 51,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Serega_N73",
+    "human": false,
+    "kid": "serega",
+    "best_cs": 2248,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "IlyuhA",
+    "human": false,
+    "kid": "ilyuha",
+    "best_cs": 2077,
+    "pct": 100,
+    "crashes": 5,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Mishanya",
+    "human": false,
+    "kid": "misha",
+    "best_cs": null,
+    "pct": 60,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Sanya",
+    "human": true,
+    "kid": null,
+    "best_cs": 2048,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "ded_moroz",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 67,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Vasyan",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "Vasyan joined"
+  ],
+  "trigger": "join",
+  "cast": [
+   {
+    "who": "Kolyan_K750",
+    "kind": "kid",
+    "task": "react to Vasyan joining"
+   },
+   {
+    "who": "Vasyan",
+    "kind": "human",
+    "task": "may say hi"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 4
+  }
+ },
+ {
+  "sid": "B10-028",
+  "lang": "ru",
+  "mat": false,
+  "track": "Gravity Well",
+  "level": 2,
+  "league": 0,
+  "phase": "race",
+  "left_s": 170,
+  "players": [
+   {
+    "name": "Roma_GD",
+    "human": false,
+    "kid": "roma",
+    "best_cs": 4771,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 120
+   },
+   {
+    "name": "SaNeK_2007",
+    "human": false,
+    "kid": "sanek",
+    "best_cs": 4195,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Mishanya",
+    "human": false,
+    "kid": "misha",
+    "best_cs": 4167,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Temych",
+    "human": false,
+    "kid": "temych",
+    "best_cs": null,
+    "pct": 44,
+    "crashes": 0,
+    "stunt_pts": 250
+   },
+   {
+    "name": "KirYxa",
+    "human": false,
+    "kid": "kirill",
+    "best_cs": null,
+    "pct": 61,
+    "crashes": 5,
+    "stunt_pts": 60
+   },
+   {
+    "name": "ghost_rider",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 81,
+    "crashes": 8,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Тёма",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 75,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Мотобайкер",
+    "human": true,
+    "kid": null,
+    "best_cs": 3700,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 60
+   }
+  ],
+  "events": [
+   "Мотобайкер set a new track record: 0:37.00 (old record 0:37.24)"
+  ],
+  "trigger": "record",
+  "cast": [
+   {
+    "who": "SaNeK_2007",
+    "kind": "kid",
+    "task": "react to Мотобайкер's record"
+   },
+   {
+    "who": "Temych",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 6
+  }
+ },
+ {
+  "sid": "B10-029",
+  "lang": "en",
+  "mat": false,
+  "track": "Pillar",
+  "level": 1,
+  "league": 2,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "JayRazr",
+    "human": false,
+    "kid": "jay",
+    "best_cs": null,
+    "pct": 47,
+    "crashes": 8,
+    "stunt_pts": 120
+   },
+   {
+    "name": "Emz",
+    "human": false,
+    "kid": "emma",
+    "best_cs": 3492,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "liam_w810",
+    "human": false,
+    "kid": "liam",
+    "best_cs": null,
+    "pct": 62,
+    "crashes": 0,
+    "stunt_pts": 250
+   },
+   {
+    "name": "bruh",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 77,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [],
+  "trigger": "banter",
+  "cast": [
+   {
+    "who": "Emz",
+    "kind": "kid",
+    "task": "start teasing or challenging bruh about the standings"
+   },
+   {
+    "who": "bruh",
+    "kind": "human",
+    "task": "answer back"
+   }
+  ],
+  "msgs": [
+   2,
+   4
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 9
+  }
+ },
+ {
+  "sid": "B10-030",
+  "lang": "en",
+  "mat": false,
+  "track": "Shorty",
+  "level": 0,
+  "league": 2,
+  "phase": "race",
+  "left_s": 170,
+  "players": [
+   {
+    "name": "Tommo",
+    "human": false,
+    "kid": "tommo",
+    "best_cs": null,
+    "pct": 95,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "xXTylerXx",
+    "human": false,
+    "kid": "tyler",
+    "best_cs": 1042,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 60
+   },
+   {
+    "name": "JayRazr",
+    "human": false,
+    "kid": "jay",
+    "best_cs": 991,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 70
+   },
+   {
+    "name": "dirtbike99",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 97,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "speedy",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 65,
+    "crashes": 5,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "JayRazr restarted",
+   "JayRazr restarted",
+   "JayRazr: stoppy 6.2s, 70 pts",
+   "Stunt of the Minute: JayRazr — stoppy 6.2s, 70 pts"
+  ],
+  "trigger": "stunt_minute",
+  "cast": [
+   {
+    "who": "JayRazr",
+    "kind": "kid",
+    "task": "react to your own stunt"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 2
+  }
+ },
+ {
+  "sid": "B10-031",
+  "lang": "ru",
+  "mat": false,
+  "track": "Split Crevice",
+  "level": 1,
+  "league": 0,
+  "phase": "race",
+  "left_s": 120,
+  "players": [
+   {
+    "name": "Den4ik",
+    "human": false,
+    "kid": "den4ik",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Olezhka99",
+    "human": false,
+    "kid": "olezhka",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Roma_GD",
+    "human": false,
+    "kid": "roma",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "AndreY_C65",
+    "human": false,
+    "kid": "andrey",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "ghost_rider",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "new map: Split Crevice (Medium 2, 100cc)"
+  ],
+  "trigger": "map_start",
+  "cast": [
+   {
+    "who": "Olezhka99",
+    "kind": "kid",
+    "task": "react to the new map"
+   },
+   {
+    "who": "AndreY_C65",
+    "kind": "kid",
+    "task": "react to the new map"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 2
+  }
+ },
+ {
+  "sid": "B10-032",
+  "lang": "en",
+  "mat": false,
+  "track": "Hole",
+  "level": 0,
+  "league": 1,
+  "phase": "race",
+  "left_s": 300,
+  "players": [
+   {
+    "name": "xXTylerXx",
+    "human": false,
+    "kid": "tyler",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "liam_w810",
+    "human": false,
+    "kid": "liam",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "dirtbike99",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "ollie",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "new map: Hole (Easy 8, 175cc)"
+  ],
+  "trigger": "map_start",
+  "cast": [
+   {
+    "who": "xXTylerXx",
+    "kind": "kid",
+    "task": "react to the new map"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 8
+  }
+ },
+ {
+  "sid": "B10-033",
+  "lang": "ru",
+  "mat": false,
+  "track": "Crackle",
+  "level": 0,
+  "league": 0,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "vovan_siemens",
+    "human": false,
+    "kid": "vovan",
+    "best_cs": null,
+    "pct": 36,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "MaksimKa",
+    "human": false,
+    "kid": "maksimka",
+    "best_cs": null,
+    "pct": 5,
+    "crashes": 3,
+    "stunt_pts": 120
+   },
+   {
+    "name": "Belka",
+    "human": true,
+    "kid": null,
+    "best_cs": 1835,
+    "pct": 100,
+    "crashes": 5,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "Belka set a new track record: 0:18.35 (old record 0:19.12)"
+  ],
+  "trigger": "record",
+  "cast": [
+   {
+    "who": "vovan_siemens",
+    "kind": "kid",
+    "task": "react to Belka's record"
+   },
+   {
+    "who": "MaksimKa",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 4
+  }
+ },
+ {
+  "sid": "B10-034",
+  "lang": "ru",
+  "mat": false,
+  "track": "Drop Canyon",
+  "level": 1,
+  "league": 1,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "IlyuhA",
+    "human": false,
+    "kid": "ilyuha",
+    "best_cs": 3016,
+    "pct": 100,
+    "crashes": 5,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Vitalik",
+    "human": false,
+    "kid": "vitalik",
+    "best_cs": null,
+    "pct": 7,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Temych",
+    "human": false,
+    "kid": "temych",
+    "best_cs": null,
+    "pct": 76,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "nastya_e398",
+    "human": false,
+    "kid": "nastya",
+    "best_cs": 2964,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 250
+   }
+  ],
+  "events": [],
+  "trigger": "idle",
+  "cast": [
+   {
+    "who": "Vitalik",
+    "kind": "kid",
+    "task": "nothing is happening; say something idle (in character)"
+   },
+   {
+    "who": "IlyuhA",
+    "kind": "kid",
+    "task": "maybe answer"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 5
+  }
+ },
+ {
+  "sid": "B10-035",
+  "lang": "en",
+  "mat": false,
+  "track": "Switchback",
+  "level": 1,
+  "league": 2,
+  "phase": "race",
+  "left_s": 75,
+  "players": [
+   {
+    "name": "Tommo",
+    "human": false,
+    "kid": "tommo",
+    "best_cs": 3025,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 60
+   },
+   {
+    "name": "xXTylerXx",
+    "human": false,
+    "kid": "tyler",
+    "best_cs": null,
+    "pct": 86,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "kev_modz",
+    "human": false,
+    "kid": "kev",
+    "best_cs": 2891,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "ghost",
+    "human": true,
+    "kid": null,
+    "best_cs": 2855,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "kev_modz finished in 0:33.67"
+  ],
+  "trigger": "finish_self",
+  "cast": [
+   {
+    "who": "kev_modz",
+    "kind": "kid",
+    "task": "react to your own finish"
+   },
+   {
+    "who": "xXTylerXx",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 3
+  }
+ },
+ {
+  "sid": "B10-036",
+  "lang": "ru",
+  "mat": false,
+  "track": "Savvy",
+  "level": 0,
+  "league": 0,
+  "phase": "race",
+  "left_s": 240,
+  "players": [
+   {
+    "name": "NikitoS",
+    "human": false,
+    "kid": "nikitos",
+    "best_cs": 1833,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Mishanya",
+    "human": false,
+    "kid": "misha",
+    "best_cs": null,
+    "pct": 27,
+    "crashes": 3,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Gosha_PRO",
+    "human": false,
+    "kid": "gosha",
+    "best_cs": null,
+    "pct": 18,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "AndreY_C65",
+    "human": false,
+    "kid": "andrey",
+    "best_cs": null,
+    "pct": 75,
+    "crashes": 2,
+    "stunt_pts": 250
+   },
+   {
+    "name": "KirYxa",
+    "human": false,
+    "kid": "kirill",
+    "best_cs": null,
+    "pct": 87,
+    "crashes": 5,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Kostya",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 76,
+    "crashes": 2,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Dark_Knight",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 48,
+    "crashes": 5,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Sanya",
+    "human": true,
+    "kid": null,
+    "best_cs": 1678,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 120
+   }
+  ],
+  "events": [
+   "NikitoS restarted",
+   "Mishanya: stoppy 5.3s + air 5.2s",
+   "Kostya crashed at 70% (2nd crash this map)"
+  ],
+  "trigger": "crash_other",
+  "cast": [
+   {
+    "who": "KirYxa",
+    "kind": "kid",
+    "task": "react to Kostya's crash"
+   },
+   {
+    "who": "Gosha_PRO",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 10
+  }
+ },
+ {
+  "sid": "B10-037",
+  "lang": "ru",
+  "mat": false,
+  "track": "Liberty",
+  "level": 2,
+  "league": 1,
+  "phase": "race",
+  "left_s": 100,
+  "players": [
+   {
+    "name": "Den4ik",
+    "human": false,
+    "kid": "den4ik",
+    "best_cs": 6361,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Pashok",
+    "human": false,
+    "kid": "pashok",
+    "best_cs": null,
+    "pct": 59,
+    "crashes": 1,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Lexa_W810",
+    "human": false,
+    "kid": "lexa",
+    "best_cs": 8239,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Olezhka99",
+    "human": false,
+    "kid": "olezhka",
+    "best_cs": null,
+    "pct": 18,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Ruslan",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 28,
+    "crashes": 5,
+    "stunt_pts": 0
+   },
+   {
+    "name": "КоТэ",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 31,
+    "crashes": 1,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "Ruslan crashed at 62%",
+   "Lexa_W810: air 3.2s"
+  ],
+  "trigger": "mods",
+  "cast": [
+   {
+    "who": "Lexa_W810",
+    "kind": "kid",
+    "task": "lull: bring up mods, track packs, skins, editors or phones"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 6
+  }
+ },
+ {
+  "sid": "B10-038",
+  "lang": "ru",
+  "mat": false,
+  "track": "Blocks",
+  "level": 1,
+  "league": 1,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "Temych",
+    "human": false,
+    "kid": "temych",
+    "best_cs": null,
+    "pct": 14,
+    "crashes": 3,
+    "stunt_pts": 60
+   },
+   {
+    "name": "MaksimKa",
+    "human": false,
+    "kid": "maksimka",
+    "best_cs": 1709,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 70
+   },
+   {
+    "name": "Gosha_PRO",
+    "human": false,
+    "kid": "gosha",
+    "best_cs": null,
+    "pct": 68,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "ded_moroz",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 89,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "andrew",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 28,
+    "crashes": 0,
+    "stunt_pts": 120
+   },
+   {
+    "name": "Belka",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 15,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "MaksimKa: stoppy 1.4s + wheelie 4.7s, 70 pts",
+   "Stunt of the Minute: MaksimKa — stoppy 1.4s + wheelie 4.7s, 70 pts"
+  ],
+  "trigger": "stunt_minute",
+  "cast": [
+   {
+    "who": "MaksimKa",
+    "kind": "kid",
+    "task": "react to your own stunt"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 6
+  }
+ },
+ {
+  "sid": "B10-039",
+  "lang": "ru",
+  "mat": true,
+  "track": "Modesty",
+  "level": 1,
+  "league": 2,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "Zhenek",
+    "human": false,
+    "kid": "zhenya",
+    "best_cs": 5644,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": null,
+    "pct": 89,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Temych",
+    "human": false,
+    "kid": "temych",
+    "best_cs": null,
+    "pct": 50,
+    "crashes": 5,
+    "stunt_pts": 60
+   },
+   {
+    "name": "lolkek",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 9,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "КоТэ",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 79,
+    "crashes": 2,
+    "stunt_pts": 60
+   }
+  ],
+  "events": [
+   "КоТэ restarted",
+   "Zhenek restarted",
+   "КоТэ crashed at 76% (2nd crash this map)"
+  ],
+  "trigger": "crash_other",
+  "cast": [
+   {
+    "who": "Temych",
+    "kind": "kid",
+    "task": "react to КоТэ's crash"
+   },
+   {
+    "who": "Zhenek",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 5
+  }
+ },
+ {
+  "sid": "B10-040",
+  "lang": "ru",
+  "mat": false,
+  "track": "Blocks",
+  "level": 1,
+  "league": 0,
+  "phase": "race",
+  "left_s": 140,
+  "players": [
+   {
+    "name": "Serega_N73",
+    "human": false,
+    "kid": "serega",
+    "best_cs": 2774,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Vitalik",
+    "human": false,
+    "kid": "vitalik",
+    "best_cs": 2929,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 60
+   },
+   {
+    "name": "artem_razr",
+    "human": false,
+    "kid": "artem",
+    "best_cs": 2611,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "vovan_siemens",
+    "human": false,
+    "kid": "vovan",
+    "best_cs": 2797,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 60
+   },
+   {
+    "name": "DimON",
+    "human": false,
+    "kid": "dimon",
+    "best_cs": null,
+    "pct": 56,
+    "crashes": 1,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Dark_Knight",
+    "human": true,
+    "kid": null,
+    "best_cs": 2314,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Igor2010",
+    "human": true,
+    "kid": null,
+    "best_cs": 2654,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 120
+   },
+   {
+    "name": "ded_moroz",
+    "human": true,
+    "kid": null,
+    "best_cs": 2421,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 60
+   }
+  ],
+  "events": [
+   "DimON: air 1.3s + wheelie 1.4s + double flip",
+   "Dark_Knight crashed at 67%",
+   "vovan_siemens: air 5.8s, 60 pts",
+   "Stunt of the Minute: vovan_siemens — air 5.8s, 60 pts"
+  ],
+  "trigger": "stunt_minute",
+  "cast": [
+   {
+    "who": "vovan_siemens",
+    "kind": "kid",
+    "task": "react to your own stunt"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 6
+  }
+ },
+ {
+  "sid": "B10-041",
+  "lang": "ru",
+  "mat": false,
+  "track": "Spikehops",
+  "level": 1,
+  "league": 1,
+  "phase": "race",
+  "left_s": 75,
+  "players": [
+   {
+    "name": "Temych",
+    "human": false,
+    "kid": "temych",
+    "best_cs": null,
+    "pct": 94,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Den4ik",
+    "human": false,
+    "kid": "den4ik",
+    "best_cs": 3622,
+    "pct": 100,
+    "crashes": 4,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "Temych: full flip",
+   "Den4ik crashed at 46% (4th crash this map)"
+  ],
+  "trigger": "crash_other",
+  "cast": [
+   {
+    "who": "Temych",
+    "kind": "kid",
+    "task": "react to Den4ik's crash"
+   },
+   {
+    "who": "Den4ik",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 8
+  }
+ },
+ {
+  "sid": "B10-042",
+  "lang": "ru",
+  "mat": false,
+  "track": "Cliff",
+  "level": 0,
+  "league": 3,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "Zhenek",
+    "human": false,
+    "kid": "zhenya",
+    "best_cs": null,
+    "pct": 29,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Lexa_W810",
+    "human": false,
+    "kid": "lexa",
+    "best_cs": 1767,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Lena",
+    "human": true,
+    "kid": null,
+    "best_cs": 1926,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 360
+   }
+  ],
+  "events": [
+   "Lena: full flip + wheelie 5.3s, 110 pts"
+  ],
+  "trigger": "stunt",
+  "cast": [
+   {
+    "who": "Lexa_W810",
+    "kind": "kid",
+    "task": "react to Lena's stunt"
+   },
+   {
+    "who": "Zhenek",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 7
+  }
+ },
+ {
+  "sid": "B10-043",
+  "lang": "ru",
+  "mat": false,
+  "track": "Floorboards",
+  "level": 2,
+  "league": 0,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": null,
+    "pct": 68,
+    "crashes": 0,
+    "stunt_pts": 250
+   },
+   {
+    "name": "KirYxa",
+    "human": false,
+    "kid": "kirill",
+    "best_cs": null,
+    "pct": 93,
+    "crashes": 9,
+    "stunt_pts": 0
+   },
+   {
+    "name": "SaNeK_2007",
+    "human": false,
+    "kid": "sanek",
+    "best_cs": null,
+    "pct": 28,
+    "crashes": 1,
+    "stunt_pts": 60
+   }
+  ],
+  "events": [
+   "Kolyan_K750 restarted",
+   "Kolyan_K750: wheelie 1.4s + double flip",
+   "KirYxa crashed at 47% (9th crash this map)"
+  ],
+  "trigger": "crash_self",
+  "cast": [
+   {
+    "who": "KirYxa",
+    "kind": "kid",
+    "task": "react to your own crash"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 1
+  }
+ },
+ {
+  "sid": "B10-044",
+  "lang": "ru",
+  "mat": false,
+  "track": "Iron Ladder",
+  "level": 2,
+  "league": 1,
+  "phase": "race",
+  "left_s": 140,
+  "players": [
+   {
+    "name": "vovan_siemens",
+    "human": false,
+    "kid": "vovan",
+    "best_cs": null,
+    "pct": 42,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "DimON",
+    "human": false,
+    "kid": "dimon",
+    "best_cs": null,
+    "pct": 48,
+    "crashes": 1,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Lexa_W810",
+    "human": false,
+    "kid": "lexa",
+    "best_cs": null,
+    "pct": 15,
+    "crashes": 1,
+    "stunt_pts": 120
+   },
+   {
+    "name": "NikitoS",
+    "human": false,
+    "kid": "nikitos",
+    "best_cs": null,
+    "pct": 14,
+    "crashes": 1,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Pashok",
+    "human": false,
+    "kid": "pashok",
+    "best_cs": null,
+    "pct": 29,
+    "crashes": 8,
+    "stunt_pts": 160
+   }
+  ],
+  "events": [
+   "DimON: double flip + triple flip",
+   "Pashok: air 3.2s, 40 pts",
+   "Stunt of the Minute: Pashok — air 3.2s, 40 pts"
+  ],
+  "trigger": "stunt_minute",
+  "cast": [
+   {
+    "who": "Pashok",
+    "kind": "kid",
+    "task": "react to your own stunt"
+   },
+   {
+    "who": "DimON",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 7
+  }
+ },
+ {
+  "sid": "B10-045",
+  "lang": "ru",
+  "mat": true,
+  "track": "Slope",
+  "level": 0,
+  "league": 2,
+  "phase": "race",
+  "left_s": 20,
+  "players": [
+   {
+    "name": "Olezhka99",
+    "human": false,
+    "kid": "olezhka",
+    "best_cs": 1533,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Gosha_PRO",
+    "human": false,
+    "kid": "gosha",
+    "best_cs": null,
+    "pct": 37,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "KirYxa",
+    "human": false,
+    "kid": "kirill",
+    "best_cs": 1658,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": 1639,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "vovan_siemens",
+    "human": false,
+    "kid": "vovan",
+    "best_cs": 1880,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Igor2010",
+    "human": true,
+    "kid": null,
+    "best_cs": 1590,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 250
+   },
+   {
+    "name": "КоТэ",
+    "human": true,
+    "kid": null,
+    "best_cs": 1657,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Mops",
+    "human": true,
+    "kid": null,
+    "best_cs": 1803,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 120
+   }
+  ],
+  "events": [
+   "КоТэ restarted"
+  ],
+  "trigger": "human_chat",
+  "cast": [
+   {
+    "who": "Igor2010",
+    "kind": "human",
+    "task": "write first: complains (the map is too hard, lag, his bike flips over)"
+   },
+   {
+    "who": "KirYxa",
+    "kind": "kid",
+    "task": "reply to Igor2010"
+   }
+  ],
+  "msgs": [
+   2,
+   4
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 3,
+   "topic": "complain"
+  }
+ },
+ {
+  "sid": "B10-046",
+  "lang": "ru",
+  "mat": true,
+  "track": "Spikeholes",
+  "level": 1,
+  "league": 0,
+  "phase": "race",
+  "left_s": 200,
+  "players": [
+   {
+    "name": "Vitalik",
+    "human": false,
+    "kid": "vitalik",
+    "best_cs": 5840,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Serega_N73",
+    "human": false,
+    "kid": "serega",
+    "best_cs": null,
+    "pct": 48,
+    "crashes": 8,
+    "stunt_pts": 60
+   },
+   {
+    "name": "MaksimKa",
+    "human": false,
+    "kid": "maksimka",
+    "best_cs": null,
+    "pct": 13,
+    "crashes": 0,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Gosha_PRO",
+    "human": false,
+    "kid": "gosha",
+    "best_cs": 5179,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "Gosha_PRO restarted",
+   "MaksimKa: stoppy 6.3s + stoppy 6.2s + double flip",
+   "Gosha_PRO crashed at 45% (2nd crash this map)"
+  ],
+  "trigger": "crash_self",
+  "cast": [
+   {
+    "who": "Gosha_PRO",
+    "kind": "kid",
+    "task": "react to your own crash"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 2
+  }
+ },
+ {
+  "sid": "B10-047",
+  "lang": "ru",
+  "mat": false,
+  "track": "Switchback",
+  "level": 1,
+  "league": 1,
+  "phase": "race",
+  "left_s": 170,
+  "players": [
+   {
+    "name": "Den4ik",
+    "human": false,
+    "kid": "den4ik",
+    "best_cs": null,
+    "pct": 79,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Serega_N73",
+    "human": false,
+    "kid": "serega",
+    "best_cs": null,
+    "pct": 47,
+    "crashes": 5,
+    "stunt_pts": 120
+   },
+   {
+    "name": "Lexa_W810",
+    "human": false,
+    "kid": "lexa",
+    "best_cs": 2932,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Тёма",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 11,
+    "crashes": 5,
+    "stunt_pts": 250
+   }
+  ],
+  "events": [
+   "Lexa_W810 restarted",
+   "Den4ik crashed at 57%"
+  ],
+  "trigger": "human_chat",
+  "cast": [
+   {
+    "who": "Тёма",
+    "kind": "human",
+    "task": "write first: off-topic: school, homework, his phone, it is late"
+   },
+   {
+    "who": "Serega_N73",
+    "kind": "kid",
+    "task": "reply to Тёма"
+   }
+  ],
+  "msgs": [
+   2,
+   4
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 3,
+   "topic": "offtopic"
+  }
+ },
+ {
+  "sid": "B10-048",
+  "lang": "ru",
+  "mat": false,
+  "track": "Dantes Peak",
+  "level": 2,
+  "league": 1,
+  "phase": "race",
+  "left_s": 60,
+  "players": [
+   {
+    "name": "nastya_e398",
+    "human": false,
+    "kid": "nastya",
+    "best_cs": null,
+    "pct": 94,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Den4ik",
+    "human": false,
+    "kid": "den4ik",
+    "best_cs": null,
+    "pct": 75,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Mops",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 47,
+    "crashes": 2,
+    "stunt_pts": 60
+   }
+  ],
+  "events": [
+   "60 seconds left"
+  ],
+  "trigger": "last_minute",
+  "cast": [
+   {
+    "who": "nastya_e398",
+    "kind": "kid",
+    "task": "react to time running out"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 3
+  }
+ },
+ {
+  "sid": "B10-049",
+  "lang": "en",
+  "mat": false,
+  "track": "Drop Canyon",
+  "level": 1,
+  "league": 2,
+  "phase": "race",
+  "left_s": 100,
+  "players": [
+   {
+    "name": "sammy_flip",
+    "human": false,
+    "kid": "sam",
+    "best_cs": 2921,
+    "pct": 100,
+    "crashes": 5,
+    "stunt_pts": 60
+   },
+   {
+    "name": "kev_modz",
+    "human": false,
+    "kid": "kev",
+    "best_cs": null,
+    "pct": 7,
+    "crashes": 0,
+    "stunt_pts": 120
+   },
+   {
+    "name": "Emz",
+    "human": false,
+    "kid": "emma",
+    "best_cs": null,
+    "pct": 15,
+    "crashes": 2,
+    "stunt_pts": 60
+   },
+   {
+    "name": "DanTheMan",
+    "human": false,
+    "kid": "dan",
+    "best_cs": 3220,
+    "pct": 100,
+    "crashes": 8,
+    "stunt_pts": 120
+   },
+   {
+    "name": "benny",
+    "human": false,
+    "kid": "ben",
+    "best_cs": null,
+    "pct": 41,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "jake",
+    "human": true,
+    "kid": null,
+    "best_cs": 2950,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Leo",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 88,
+    "crashes": 8,
+    "stunt_pts": 120
+   }
+  ],
+  "events": [
+   "benny crashed at 10% (3rd crash this map)"
+  ],
+  "trigger": "crash_other",
+  "cast": [
+   {
+    "who": "Emz",
+    "kind": "kid",
+    "task": "react to benny's crash"
+   },
+   {
+    "who": "sammy_flip",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 5
+  }
+ },
+ {
+  "sid": "B10-050",
+  "lang": "ru",
+  "mat": false,
+  "track": "Slope",
+  "level": 0,
+  "league": 1,
+  "phase": "race",
+  "left_s": 100,
+  "players": [
+   {
+    "name": "NikitoS",
+    "human": false,
+    "kid": "nikitos",
+    "best_cs": null,
+    "pct": 7,
+    "crashes": 0,
+    "stunt_pts": 250
+   },
+   {
+    "name": "vovan_siemens",
+    "human": false,
+    "kid": "vovan",
+    "best_cs": 3359,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "MaksimKa",
+    "human": false,
+    "kid": "maksimka",
+    "best_cs": null,
+    "pct": 26,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "SaNeK_2007",
+    "human": false,
+    "kid": "sanek",
+    "best_cs": null,
+    "pct": 25,
+    "crashes": 1,
+    "stunt_pts": 100
+   },
+   {
+    "name": "Kolyan_K750",
+    "human": false,
+    "kid": "kolyan",
+    "best_cs": 3180,
+    "pct": 100,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Lena",
+    "human": true,
+    "kid": null,
+    "best_cs": 3743,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Шумахер",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 25,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Kostya",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 66,
+    "crashes": 0,
+    "stunt_pts": 60
+   }
+  ],
+  "events": [
+   "SaNeK_2007: air 2.1s + wheelie 6.4s, 100 pts"
+  ],
+  "trigger": "stunt",
+  "cast": [
+   {
+    "who": "SaNeK_2007",
+    "kind": "kid",
+    "task": "react to your own stunt"
+   },
+   {
+    "who": "vovan_siemens",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 3
+  }
+ },
+ {
+  "sid": "B10-051",
+  "lang": "ru",
+  "mat": false,
+  "track": "Tip top",
+  "level": 2,
+  "league": 3,
+  "phase": "race",
+  "left_s": 200,
+  "players": [
+   {
+    "name": "nastya_e398",
+    "human": false,
+    "kid": "nastya",
+    "best_cs": null,
+    "pct": 12,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Lexa_W810",
+    "human": false,
+    "kid": "lexa",
+    "best_cs": null,
+    "pct": 49,
+    "crashes": 0,
+    "stunt_pts": 60
+   },
+   {
+    "name": "vovan_siemens",
+    "human": false,
+    "kid": "vovan",
+    "best_cs": null,
+    "pct": 88,
+    "crashes": 0,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Sanya",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 70,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "player228",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 45,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Тёма",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 61,
+    "crashes": 0,
+    "stunt_pts": 60
+   }
+  ],
+  "events": [
+   "player228: wheelie 1.2s + air 4.3s",
+   "player228 crashed at 44%"
+  ],
+  "trigger": "human_chat",
+  "cast": [
+   {
+    "who": "Sanya",
+    "kind": "human",
+    "task": "write first: says gg / bye, about to leave"
+   },
+   {
+    "who": "Lexa_W810",
+    "kind": "kid",
+    "task": "reply to Sanya"
+   },
+   {
+    "who": "nastya_e398",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   2,
+   5
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 2,
+   "topic": "gg"
+  }
+ },
+ {
+  "sid": "B10-052",
+  "lang": "ru",
+  "mat": false,
+  "track": "Spikehops",
+  "level": 1,
+  "league": 3,
+  "phase": "race",
+  "left_s": 300,
+  "players": [
+   {
+    "name": "artem_razr",
+    "human": false,
+    "kid": "artem",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "StaS_X",
+    "human": false,
+    "kid": "stas",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Olezhka99",
+    "human": false,
+    "kid": "olezhka",
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "КоТэ",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Kostya",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "lolkek",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 0,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "new map: Spikehops (Medium 8, 325cc)"
+  ],
+  "trigger": "map_start",
+  "cast": [
+   {
+    "who": "Olezhka99",
+    "kind": "kid",
+    "task": "react to the new map"
+   },
+   {
+    "who": "artem_razr",
+    "kind": "kid",
+    "task": "react to the new map"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 8
+  }
+ },
+ {
+  "sid": "B10-053",
+  "lang": "en",
+  "mat": true,
+  "track": "Cliff",
+  "level": 0,
+  "league": 3,
+  "phase": "race",
+  "left_s": 140,
+  "players": [
+   {
+    "name": "xXTylerXx",
+    "human": false,
+    "kid": "tyler",
+    "best_cs": 946,
+    "pct": 100,
+    "crashes": 5,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Emz",
+    "human": false,
+    "kid": "emma",
+    "best_cs": 1160,
+    "pct": 100,
+    "crashes": 5,
+    "stunt_pts": 0
+   },
+   {
+    "name": "liam_w810",
+    "human": false,
+    "kid": "liam",
+    "best_cs": 1150,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 60
+   },
+   {
+    "name": "Tommo",
+    "human": false,
+    "kid": "tommo",
+    "best_cs": null,
+    "pct": 25,
+    "crashes": 1,
+    "stunt_pts": 250
+   },
+   {
+    "name": "sk8r",
+    "human": true,
+    "kid": null,
+    "best_cs": 984,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 120
+   }
+  ],
+  "events": [
+   "Emz crashed at 95%",
+   "sk8r restarted"
+  ],
+  "trigger": "idle",
+  "cast": [
+   {
+    "who": "xXTylerXx",
+    "kind": "kid",
+    "task": "nothing is happening; say something idle (in character)"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 7
+  }
+ },
+ {
+  "sid": "B10-054",
+  "lang": "ru",
+  "mat": false,
+  "track": "Vortex Bowl",
+  "level": 2,
+  "league": 3,
+  "phase": "race",
+  "left_s": 240,
+  "players": [
+   {
+    "name": "Lexa_W810",
+    "human": false,
+    "kid": "lexa",
+    "best_cs": null,
+    "pct": 59,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Den4ik",
+    "human": false,
+    "kid": "den4ik",
+    "best_cs": null,
+    "pct": 87,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "MaksimKa",
+    "human": false,
+    "kid": "maksimka",
+    "best_cs": null,
+    "pct": 86,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Katyusha_moto",
+    "human": false,
+    "kid": "katya",
+    "best_cs": null,
+    "pct": 82,
+    "crashes": 2,
+    "stunt_pts": 120
+   },
+   {
+    "name": "Sanya",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 81,
+    "crashes": 2,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "Katyusha_moto: stoppy 6.2s + double flip + double flip",
+   "MaksimKa: stoppy 4.9s + stoppy 5.8s + full flip",
+   "Katyusha_moto crashed at 82% (2nd crash this map)"
+  ],
+  "trigger": "crash_self",
+  "cast": [
+   {
+    "who": "Katyusha_moto",
+    "kind": "kid",
+    "task": "react to your own crash"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 4
+  }
+ },
+ {
+  "sid": "B10-055",
+  "lang": "en",
+  "mat": true,
+  "track": "Bumps",
+  "level": 1,
+  "league": 3,
+  "phase": "race",
+  "left_s": 140,
+  "players": [
+   {
+    "name": "xXTylerXx",
+    "human": false,
+    "kid": "tyler",
+    "best_cs": null,
+    "pct": 81,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "Tommo",
+    "human": false,
+    "kid": "tommo",
+    "best_cs": null,
+    "pct": 72,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "liam_w810",
+    "human": false,
+    "kid": "liam",
+    "best_cs": null,
+    "pct": 80,
+    "crashes": 8,
+    "stunt_pts": 250
+   },
+   {
+    "name": "bruh",
+    "human": true,
+    "kid": null,
+    "best_cs": 2933,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 120
+   }
+  ],
+  "events": [
+   "bruh finished in 0:30.27"
+  ],
+  "trigger": "lead_change",
+  "cast": [
+   {
+    "who": "Tommo",
+    "kind": "kid",
+    "task": "react to bruh's finish"
+   },
+   {
+    "who": "liam_w810",
+    "kind": "kid",
+    "task": "maybe chime in"
+   },
+   {
+    "who": "bruh",
+    "kind": "human",
+    "task": "may answer"
+   }
+  ],
+  "msgs": [
+   1,
+   4
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 7
+  }
+ },
+ {
+  "sid": "B10-056",
+  "lang": "ru",
+  "mat": false,
+  "track": "Switchback",
+  "level": 1,
+  "league": 1,
+  "phase": "race",
+  "left_s": 40,
+  "players": [
+   {
+    "name": "MaksimKa",
+    "human": false,
+    "kid": "maksimka",
+    "best_cs": null,
+    "pct": 95,
+    "crashes": 2,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Serega_N73",
+    "human": false,
+    "kid": "serega",
+    "best_cs": null,
+    "pct": 89,
+    "crashes": 1,
+    "stunt_pts": 120
+   },
+   {
+    "name": "Den4ik",
+    "human": false,
+    "kid": "den4ik",
+    "best_cs": null,
+    "pct": 88,
+    "crashes": 5,
+    "stunt_pts": 100
+   },
+   {
+    "name": "Mishanya",
+    "human": false,
+    "kid": "misha",
+    "best_cs": null,
+    "pct": 39,
+    "crashes": 5,
+    "stunt_pts": 250
+   },
+   {
+    "name": "Lena",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 87,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "ProstoDima",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 92,
+    "crashes": 0,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "Mishanya restarted",
+   "Den4ik: wheelie 6.2s + air 2.9s, 100 pts",
+   "Stunt of the Minute: Den4ik — wheelie 6.2s + air 2.9s, 100 pts"
+  ],
+  "trigger": "stunt_minute",
+  "cast": [
+   {
+    "who": "MaksimKa",
+    "kind": "kid",
+    "task": "react to Den4ik's stunt"
+   },
+   {
+    "who": "Serega_N73",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 3
+  }
+ },
+ {
+  "sid": "B10-057",
+  "lang": "en",
+  "mat": false,
+  "track": "Undertaker",
+  "level": 2,
+  "league": 0,
+  "phase": "race",
+  "left_s": 100,
+  "players": [
+   {
+    "name": "mike_n73",
+    "human": false,
+    "kid": "mike",
+    "best_cs": null,
+    "pct": 51,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "JayRazr",
+    "human": false,
+    "kid": "jay",
+    "best_cs": null,
+    "pct": 62,
+    "crashes": 8,
+    "stunt_pts": 0
+   },
+   {
+    "name": "ghost",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 77,
+    "crashes": 1,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [],
+  "trigger": "banter",
+  "cast": [
+   {
+    "who": "mike_n73",
+    "kind": "kid",
+    "task": "start teasing or challenging JayRazr about the standings"
+   },
+   {
+    "who": "JayRazr",
+    "kind": "kid",
+    "task": "answer back"
+   }
+  ],
+  "msgs": [
+   2,
+   4
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 5
+  }
+ },
+ {
+  "sid": "B10-058",
+  "lang": "en",
+  "mat": false,
+  "track": "Seventy Five",
+  "level": 1,
+  "league": 1,
+  "phase": "race",
+  "left_s": 75,
+  "players": [
+   {
+    "name": "kev_modz",
+    "human": false,
+    "kid": "kev",
+    "best_cs": 2025,
+    "pct": 100,
+    "crashes": 1,
+    "stunt_pts": 60
+   },
+   {
+    "name": "benny",
+    "human": false,
+    "kid": "ben",
+    "best_cs": 2139,
+    "pct": 100,
+    "crashes": 5,
+    "stunt_pts": 0
+   },
+   {
+    "name": "mike_n73",
+    "human": false,
+    "kid": "mike",
+    "best_cs": null,
+    "pct": 68,
+    "crashes": 2,
+    "stunt_pts": 0
+   },
+   {
+    "name": "ollie",
+    "human": true,
+    "kid": null,
+    "best_cs": 2648,
+    "pct": 100,
+    "crashes": 3,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "kev_modz finished in 0:20.25 (personal best)"
+  ],
+  "trigger": "finish_self",
+  "cast": [
+   {
+    "who": "kev_modz",
+    "kind": "kid",
+    "task": "react to your own finish"
+   },
+   {
+    "who": "mike_n73",
+    "kind": "kid",
+    "task": "maybe chime in"
+   }
+  ],
+  "msgs": [
+   1,
+   3
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 1
+  }
+ },
+ {
+  "sid": "B10-059",
+  "lang": "ru",
+  "mat": false,
+  "track": "Ledge Hook",
+  "level": 1,
+  "league": 1,
+  "phase": "race",
+  "left_s": 30,
+  "players": [
+   {
+    "name": "DimON",
+    "human": false,
+    "kid": "dimon",
+    "best_cs": null,
+    "pct": 86,
+    "crashes": 0,
+    "stunt_pts": 0
+   },
+   {
+    "name": "nastya_e398",
+    "human": false,
+    "kid": "nastya",
+    "best_cs": 4504,
+    "pct": 100,
+    "crashes": 2,
+    "stunt_pts": 250
+   },
+   {
+    "name": "xXx_Killer",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 81,
+    "crashes": 1,
+    "stunt_pts": 0
+   },
+   {
+    "name": "lolkek",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 31,
+    "crashes": 1,
+    "stunt_pts": 0
+   }
+  ],
+  "events": [
+   "30 seconds left"
+  ],
+  "trigger": "last_minute",
+  "cast": [
+   {
+    "who": "DimON",
+    "kind": "kid",
+    "task": "react to time running out"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "alt",
+   "track_no": 4
+  }
+ },
+ {
+  "sid": "B10-060",
+  "lang": "en",
+  "mat": true,
+  "track": "Downhill",
+  "level": 1,
+  "league": 3,
+  "phase": "race",
+  "left_s": 20,
+  "players": [
+   {
+    "name": "xXTylerXx",
+    "human": false,
+    "kid": "tyler",
+    "best_cs": null,
+    "pct": 31,
+    "crashes": 0,
+    "stunt_pts": 60
+   },
+   {
+    "name": "liam_w810",
+    "human": false,
+    "kid": "liam",
+    "best_cs": null,
+    "pct": 13,
+    "crashes": 1,
+    "stunt_pts": 120
+   },
+   {
+    "name": "benny",
+    "human": false,
+    "kid": "ben",
+    "best_cs": null,
+    "pct": 27,
+    "crashes": 5,
+    "stunt_pts": 0
+   },
+   {
+    "name": "nate_crash",
+    "human": false,
+    "kid": "nate",
+    "best_cs": null,
+    "pct": 52,
+    "crashes": 0,
+    "stunt_pts": 120
+   },
+   {
+    "name": "DanTheMan",
+    "human": false,
+    "kid": "dan",
+    "best_cs": null,
+    "pct": 76,
+    "crashes": 1,
+    "stunt_pts": 120
+   },
+   {
+    "name": "jake",
+    "human": true,
+    "kid": null,
+    "best_cs": null,
+    "pct": 14,
+    "crashes": 0,
+    "stunt_pts": 250
+   }
+  ],
+  "events": [
+   "xXTylerXx crashed at 80%",
+   "xXTylerXx restarted",
+   "Marco left"
+  ],
+  "trigger": "leave",
+  "cast": [
+   {
+    "who": "liam_w810",
+    "kind": "kid",
+    "task": "react to Marco leaving"
+   }
+  ],
+  "msgs": [
+   1,
+   2
+  ],
+  "extra": {
+   "pack": "original",
+   "track_no": 3
+  }
+ }
+]
