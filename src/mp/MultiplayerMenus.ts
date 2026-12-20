@@ -75,6 +75,7 @@ export class MultiplayerMenus implements IMenuManager {
 
   private readonly continueItem: SettingsStringRender
   private readonly retryItem: SettingsStringRender
+  private readonly spectateItem: SettingsStringRender
   private readonly leaveItem: SettingsStringRender
   private readonly pauseStopItem: SettingsStringRender
 
@@ -122,6 +123,7 @@ export class MultiplayerMenus implements IMenuManager {
 
     this.continueItem = new SettingsStringRender('Continue', 0, this, [], false, micro, this.pauseMenu, true)
     this.retryItem = new SettingsStringRender('Retry', 0, this, [], false, micro, this.pauseMenu, true)
+    this.spectateItem = new SettingsStringRender('Spectate', 0, this, [], false, micro, this.pauseMenu, true)
     this.leaveItem = new SettingsStringRender('Leave game', 0, this, [], false, micro, this.pauseMenu, true)
     this.pauseStopItem = new SettingsStringRender('Stop server', 0, this, [], false, micro, this.pauseMenu, true)
 
@@ -182,8 +184,18 @@ export class MultiplayerMenus implements IMenuManager {
       this.menuManager.showAlert('Server stopped', 'Server stopped', null)
       return
     }
-    if (el === this.continueItem || el === this.retryItem) {
+    if (el === this.continueItem) {
       this.resumeFromPause()
+      return
+    }
+    if (el === this.retryItem) {
+      this.micro.menuToGame()
+      this.session.retryNow()
+      return
+    }
+    if (el === this.spectateItem) {
+      this.micro.menuToGame()
+      this.session.enterSpectate()
       return
     }
     if (el === this.leaveItem) {
@@ -434,6 +446,7 @@ export class MultiplayerMenus implements IMenuManager {
     m.clearVector()
     m.addMenuElement(this.continueItem)
     m.addMenuElement(this.retryItem)
+    if (!this.session.isSpectating()) m.addMenuElement(this.spectateItem)
     m.addMenuElement(this.leaveItem)
     if (this.session.isHost()) m.addMenuElement(this.pauseStopItem)
 

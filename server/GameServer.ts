@@ -434,6 +434,9 @@ export class HostedServer {
       case 'stunt':
         this.match.reportStunt(id, msg.runId, msg.s, now)
         return
+      case 'spectate':
+        this.match.reportSpectate(id, msg.on)
+        return
       case 'chat':
         this.onChat(conn, id, msg.text, now)
         return

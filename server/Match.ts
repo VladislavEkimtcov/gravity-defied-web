@@ -45,6 +45,7 @@ export type PlayerRecord = {
   lastSnap: GhostSnap | null
   lastSnapAt: number
   lastSnapRunId: number
+  spectating: boolean
   /** Stunt points this map. */
   stuntPoints: number
   /** The combo still open for chat updates: its event id, run, parts, points and when it last grew. */
@@ -181,6 +182,7 @@ export class Match {
       lastSnap: null,
       lastSnapAt: 0,
       lastSnapRunId: -1,
+      spectating: false,
       stuntPoints: 0,
     }
     this.players.set(id, rec)
@@ -274,12 +276,26 @@ export class Match {
 
   reportRunStart(id: string, runId: number): void {
     const p = this.players.get(id)
-    if (p !== undefined) this.acceptRun(p, runId)
+    if (p !== undefined) {
+      p.spectating = false
+      this.acceptRun(p, runId)
+    }
+  }
+
+  reportSpectate(id: string, on: boolean): void {
+    const p = this.players.get(id)
+    if (p === undefined) return
+    p.spectating = on
+    if (on) {
+      p.lastSnap = null
+      p.lastSnapAt = 0
+      p.lastSnapRunId = -1
+    }
   }
 
   reportState(id: string, runId: number, progressF16: number, snap: GhostSnap, now: number): void {
     const p = this.players.get(id)
-    if (p === undefined || this.phase(now) !== 'racing' || !this.acceptRun(p, runId)) return
+    if (p === undefined || p.spectating || this.phase(now) !== 'racing' || !this.acceptRun(p, runId)) return
     p.lastSnap = snap
     p.lastSnapAt = now
     p.lastSnapRunId = runId

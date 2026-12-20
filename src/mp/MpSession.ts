@@ -13,6 +13,7 @@ import { StuntTracker } from './StuntTracker.ts'
 import {
   CHAT_HISTORY_LIMIT,
   COUNTDOWN_MS,
+  GHOST_INTERP_DELAY_MS,
   MAX_INPUT_CHUNK,
   SNAPSHOT_INTERVAL_MS,
   base64ToBytes,
@@ -46,6 +47,8 @@ export type MpSessionDeps = {
 
 export type ResultsView = { winner: ResultsMsg['winner']; rows: ResultsMsg['rows']; nextAt: number; stuntWinner: StuntWinner }
 
+const SPECTATE_BANNER_MS = 2000
+
 const LEAVE_ALERTS: Partial<Record<LeaveReason, string>> = {
   stopped: 'Server closed',
   idle: 'Server stopped (idle)',
@@ -71,6 +74,8 @@ export class MpSession {
   private runId = 0
   private lastStateSentAt = 0
   private runVoided = false
+  private spectating = false
+  private spectateTargetId: string | null = null
   /** Input bits of the current run not yet sent (one hex digit per physics step). */
   private pendingInputs = ''
   /** Local stunt detection for the current run. */
@@ -182,8 +187,16 @@ export class MpSession {
     return Math.max(0, m.endsAt - this.serverNow())
   }
 
+  isSpectating(): boolean {
+    return this.spectating
+  }
+
+  getSpectateTargetId(): string | null {
+    return this.spectating ? this.spectateTargetId : null
+  }
+
   shouldStepPhysics(): boolean {
-    return this.state === 'racing' && !Micro.isInGameMenu
+    return this.state === 'racing' && !Micro.isInGameMenu && !this.spectating
   }
 
   // --- joining / hosting ---------------------------------------------------------
@@ -302,6 +315,8 @@ export class MpSession {
     if (w.chat !== undefined) this.setChatHistory(w.chat)
     if (this.map === null || this.map.mapSeq !== w.map.mapSeq) {
       this.applyMap(w.map)
+    } else if (this.spectating) {
+      this.client?.send({ t: 'spectate', on: true })
     } else if (this.state === 'racing') {
       this.client?.send({ t: 'runStart', runId: this.runId, persp: LevelLoader.isEnabledPerspective ? 1 : 0 })
     }
@@ -312,6 +327,7 @@ export class MpSession {
     this.map = map
     this.results = null
     this.stuntRows = []
+    this.spectateTargetId = null
     levelLoader.loadLevel(map.level, map.track)
     if (this.isRainbowNext()) {
       levelLoader.appendNextTrack()
@@ -341,6 +357,8 @@ export class MpSession {
       // Freeze the local run; the authoritative winner arrives in the results message.
       this.state = 'results'
       if (this.results === null) this.results = { winner: this.standings.leader, rows: this.standings.rows, nextAt: this.map.resultsUntil, stuntWinner: this.stuntWinnerOf() }
+    } else if (this.state === 'racing' && this.spectating) {
+      this.updateSpectateTarget()
     } else if (this.state === 'racing' && this.isRainbowNext()) {
       this.updateRainbowRoad(sn)
     }
@@ -355,9 +373,12 @@ export class MpSession {
         level.rainbowRevealActive = true
       }
     }
-    const front = gamePhysics.bikeParts[1].motoComponents[5].xF16
-    const rear = gamePhysics.bikeParts[2].motoComponents[5].xF16
-    let leaderX = Math.max(front, rear) >> 1
+    let leaderX = 0
+    if (!this.spectating) {
+      const front = gamePhysics.bikeParts[1].motoComponents[5].xF16
+      const rear = gamePhysics.bikeParts[2].motoComponents[5].xF16
+      leaderX = Math.max(front, rear) >> 1
+    }
     for (const r of this.standings.rows) {
       if (r.bestProgressF16 > 0) {
         const rx = level.progressToLevelX(r.bestProgressF16)
@@ -387,8 +408,89 @@ export class MpSession {
   }
 
   private startLocalRun(): void {
+    if (this.spectating) {
+      this.runVoided = true
+      this.client?.send({ t: 'spectate', on: true })
+      this.updateSpectateTarget()
+      return
+    }
     this.deps.restart(false)
     this.onLocalRunStart()
+  }
+
+  enterSpectate(): void {
+    if (!this.isActive()) return
+    this.spectating = true
+    this.runVoided = true
+    this.spectateTargetId = null
+    this.client?.send({ t: 'spectate', on: true })
+    this.updateSpectateTarget()
+  }
+
+  exitSpectate(): void {
+    if (!this.spectating) return
+    this.spectating = false
+    this.spectateTargetId = null
+    this.client?.send({ t: 'spectate', on: false })
+  }
+
+  cycleSpectate(dir: -1 | 1): void {
+    if (!this.spectating) return
+    const active = this.getSpectateCandidates(false)
+    const pool = active.length > 0 ? active : this.getSpectateCandidates(true)
+    if (pool.length === 0) {
+      this.setSpectateTarget(null, false)
+      return
+    }
+    const curIdx = pool.findIndex((e) => e.id === this.spectateTargetId)
+    const nextIdx = curIdx === -1 ? (dir > 0 ? 0 : pool.length - 1) : (curIdx + dir + pool.length) % pool.length
+    this.setSpectateTarget(pool[nextIdx], true)
+  }
+
+  private getSpectateCandidates(includeCrashed: boolean): RosterEntry[] {
+    const sn = this.serverNow()
+    const renderAt = sn - GHOST_INTERP_DELAY_MS
+    const out: RosterEntry[] = []
+    for (const entry of this.roster) {
+      if (entry.id === this.playerId || !entry.connected) continue
+      const snap = this.ghosts.sample(entry.id, renderAt, sn)
+      if (snap !== null && (includeCrashed || snap.c === 0)) {
+        out.push(entry)
+      }
+    }
+    return out
+  }
+
+  private setSpectateTarget(entry: RosterEntry | null, announce: boolean): void {
+    const nextId = entry?.id ?? null
+    if (nextId === this.spectateTargetId && !announce) return
+    this.spectateTargetId = nextId
+    if (announce && entry !== null) {
+      this.deps.gameCanvas.scheduleGameTimerTask(`Spectating: ${entry.name}`, SPECTATE_BANNER_MS)
+    }
+  }
+
+  private updateSpectateTarget(): void {
+    const sn = this.serverNow()
+    const renderAt = sn - GHOST_INTERP_DELAY_MS
+    const curId = this.spectateTargetId
+    const curEntry = curId === null ? undefined : this.roster.find((e) => e.id === curId && e.connected && e.id !== this.playerId)
+    const curSnap = curEntry === undefined ? null : this.ghosts.sample(curEntry.id, renderAt, sn)
+
+    // Still actively riding: keep watching.
+    if (curEntry !== undefined && curSnap !== null && curSnap.c === 0) return
+
+    // Pick a different actively riding player if one is available.
+    const active = this.getSpectateCandidates(false).filter((e) => e.id !== curId)
+    if (active.length > 0) {
+      this.setSpectateTarget(active[0], true)
+      return
+    }
+
+    // No other actively riding player: keep watching current if still visible, else fall back to any visible rider.
+    if (curEntry !== undefined && curSnap !== null) return
+    const anyVisible = this.getSpectateCandidates(true)
+    this.setSpectateTarget(anyVisible[0] ?? null, anyVisible.length > 0)
   }
 
   onLocalRunStart(): void {
@@ -425,7 +527,7 @@ export class MpSession {
   }
 
   afterPhysics(now: number): void {
-    if (this.state !== 'racing' || Micro.isInGameMenu || this.runVoided) return
+    if (this.state !== 'racing' || Micro.isInGameMenu || this.runVoided || this.spectating) return
     if (now - this.lastStateSentAt < SNAPSHOT_INTERVAL_MS) return
     this.lastStateSentAt = now
     const { gamePhysics, micro } = this.deps
@@ -473,6 +575,7 @@ export class MpSession {
 
   retryNow(): void {
     if (this.state !== 'racing') return
+    this.exitSpectate()
     this.deps.restart(true)
     this.onLocalRunStart()
   }
@@ -482,6 +585,7 @@ export class MpSession {
   }
 
   onPauseResumed(): void {
+    if (this.spectating) return
     if (this.state === 'racing') this.retryNow()
   }
 
@@ -491,6 +595,8 @@ export class MpSession {
     if (this.state === 'idle') return
     const wasActive = this.isActive()
     this.state = 'idle'
+    this.spectating = false
+    this.spectateTargetId = null
     for (const u of this.unsubscribers) u()
     this.unsubscribers = []
     if (this.client !== null) {

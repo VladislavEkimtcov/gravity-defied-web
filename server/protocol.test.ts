@@ -22,6 +22,8 @@ test('parseC2S accepts good frames', () => {
   assert.equal(parseC2S(j({ t: 'runStart', runId: 4, persp: 2 })), null)
   assert.equal(parseC2S(j({ t: 'finish', runId: 1, timeCs: 1, in: '0'.repeat(5000) })), null)
   assert.deepEqual(parseC2S(j({ t: 'admin', op: 'stop' })), { t: 'admin', op: 'stop' })
+  assert.deepEqual(parseC2S(j({ t: 'spectate', on: true })), { t: 'spectate', on: true })
+  assert.deepEqual(parseC2S(j({ t: 'spectate', on: false })), { t: 'spectate', on: false })
   assert.deepEqual(parseC2S(j({ t: 'chat', text: '  Привет 🏍️\n日本語 مرحبا  ' })), { t: 'chat', text: 'Привет 🏍️ 日本語 مرحبا' })
   assert.deepEqual(parseC2S(j({ t: 'bye' })), { t: 'bye' })
 })
@@ -55,6 +57,7 @@ test('parseC2S rejects malformed, out-of-range, unknown and oversized frames', (
     j({ t: 'stunt', runId: 1, s: { kind: 'endo', count: 100, airMs: 0 } }),
     j({ t: 'stunt', runId: 1, s: { kind: 'flip' } }),
     j({ t: 'admin', op: 'shutdown' }),
+    j({ t: 'spectate', on: 'yes' }),
     j({ t: 'bye', pad: 'x'.repeat(70000) }),
   ]) {
     assert.equal(parseC2S(raw), null, raw.slice(0, 80))

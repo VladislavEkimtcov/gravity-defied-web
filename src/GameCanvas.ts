@@ -30,6 +30,8 @@ export type MpRenderHooks = {
   drawWorldOverlays(): void
   drawHud(): void
   drawScreenOverlays(): void
+  isSpectating(): boolean
+  getCameraPhysics(): GamePhysics | null
 }
 
 type GameCanvasAssetCaches = {
@@ -727,10 +729,10 @@ export class GameCanvas {
       return
     }
 
-    this.gamePhysics.setMotoComponents()
-    this.setViewPosition(-this.gamePhysics.getCamPosX() + this.cameraOffsetX + (this.width >> 1), this.gamePhysics.getCamPosY() + this.cameraOffsetY + (this.height2 >> 1))
     const r = this.mpRenderer
     if (r === null) {
+      this.gamePhysics.setMotoComponents()
+      this.setViewPosition(-this.gamePhysics.getCamPosX() + this.cameraOffsetX + (this.width >> 1), this.gamePhysics.getCamPosY() + this.cameraOffsetY + (this.height2 >> 1))
       this.gamePhysics.renderGame(this)
       if (this.isDrawingTime) {
         this.drawTime(this.micro.gameTimeMs / 10)
@@ -740,13 +742,25 @@ export class GameCanvas {
       return
     }
 
-    this.gamePhysics.renderGame(this, this.mpRenderHooks ?? undefined)
+    const spectating = r.isSpectating()
+    const spectateCam = spectating ? r.getCameraPhysics() : null
+    const camPhysics = spectateCam ?? this.gamePhysics
+    camPhysics.setMotoComponents()
+    this.setViewPosition(-camPhysics.getCamPosX() + this.cameraOffsetX + (this.width >> 1), camPhysics.getCamPosY() + this.cameraOffsetY + (this.height2 >> 1))
+    const hooks = this.mpRenderHooks
+    if (spectating && spectateCam === null) {
+      this.gamePhysics.renderGame(this, hooks === null ? undefined : { ...hooks, skipLocalBike: true })
+    } else {
+      camPhysics.renderGame(this, hooks ?? undefined)
+    }
     if (this.isDrawingTime) {
-      this.drawTime(this.micro.gameTimeMs / 10)
+      if (!spectating) {
+        this.drawTime(this.micro.gameTimeMs / 10)
+      }
       r.drawHud()
     }
     this.drawTimerMessage()
-    this.drawProgressBar(this.gamePhysics.getProgressF16(), false)
+    this.drawProgressBar(spectateCam !== null ? spectateCam.getRunProgressF16() : spectating ? 0 : this.gamePhysics.getProgressF16(), false)
     if (!Micro.isInGameMenu) {
       r.drawScreenOverlays()
     }

@@ -30,6 +30,7 @@ export class MpRenderer implements MpRenderHooks {
   private readonly levelLoader: LevelLoader
   private readonly primary: GamePhysics
   private readonly puppet: GamePhysics
+  private readonly spectatePuppet: GamePhysics
 
   constructor(session: MpSession, gameCanvas: GameCanvas, levelLoader: LevelLoader, primary: GamePhysics) {
     this.session = session
@@ -37,6 +38,22 @@ export class MpRenderer implements MpRenderHooks {
     this.levelLoader = levelLoader
     this.primary = primary
     this.puppet = new GamePhysics(levelLoader, 'puppet')
+    this.spectatePuppet = new GamePhysics(levelLoader, 'puppet')
+  }
+
+  isSpectating(): boolean {
+    return this.session.isSpectating()
+  }
+
+  getCameraPhysics(): GamePhysics | null {
+    const targetId = this.session.getSpectateTargetId()
+    if (targetId === null) return null
+    const sn = this.session.serverNow()
+    const snap = this.session.ghosts.sample(targetId, sn - GHOST_INTERP_DELAY_MS, sn)
+    if (snap === null) return null
+    this.spectatePuppet.copyDisplaySettingsFrom(this.primary)
+    this.spectatePuppet.applyRenderSnapshot(snap)
+    return this.spectatePuppet
   }
 
   private tint(hue: number): string {
@@ -51,10 +68,11 @@ export class MpRenderer implements MpRenderHooks {
   drawGhosts(): void {
     const c = this.gameCanvas
     const self = this.session.getPlayerId()
+    const spectateTarget = this.session.getSpectateTargetId()
     const sn = this.session.serverNow()
     const renderAt = sn - GHOST_INTERP_DELAY_MS
     for (const entry of this.session.getRoster()) {
-      if (entry.id === self) continue
+      if (entry.id === self || entry.id === spectateTarget) continue
       const snap = this.session.ghosts.sample(entry.id, renderAt, sn)
       if (snap === null) continue
       this.puppet.copyDisplaySettingsFrom(this.primary)
@@ -137,9 +155,11 @@ export class MpRenderer implements MpRenderHooks {
     const iconY = baseline - ICON_H + 1
 
     // Bottom right: stopwatch left of the existing run timer (m:ss.cc).
-    const run = formatRunTime(c.getMicro().gameTimeMs / 10)
-    const prefix = run.slice(0, run.indexOf('.') + 1)
-    c.drawHudIcon('stopwatch', c.width - 25 - font.stringWidth(prefix) - 4 - 11, iconY)
+    if (!this.session.isSpectating()) {
+      const run = formatRunTime(c.getMicro().gameTimeMs / 10)
+      const prefix = run.slice(0, run.indexOf('.') + 1)
+      c.drawHudIcon('stopwatch', c.width - 25 - font.stringWidth(prefix) - 4 - 11, iconY)
+    }
 
     // Bottom left: time left on the map, then the hourglass.
     const left = this.session.getTimeLeftMs()

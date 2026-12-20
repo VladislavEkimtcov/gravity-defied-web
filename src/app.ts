@@ -86,6 +86,18 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
 
   const touchControls = new TouchControls(root, {
     keyPressed: (keyCode) => {
+      if (mpSession.isActive() && mpSession.isSpectating() && !Micro.isInGameMenu) {
+        if (keyCode === 2) {
+          mpSession.cycleSpectate(-1)
+          render()
+          return
+        }
+        if (keyCode === 5) {
+          mpSession.cycleSpectate(1)
+          render()
+          return
+        }
+      }
       gameCanvas.keyPressed(keyCode)
       render()
     },
@@ -469,6 +481,12 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       if (event.code === 'Backspace') {
         event.preventDefault()
         mpSession.retryNow()
+        render()
+        return
+      }
+      if (mpSession.isSpectating() && !event.repeat && (event.code === 'ArrowLeft' || event.code === 'ArrowRight')) {
+        event.preventDefault()
+        mpSession.cycleSpectate(event.code === 'ArrowLeft' ? -1 : 1)
         render()
         return
       }

@@ -21,6 +21,7 @@ export type PhysicsRole = 'primary' | 'sim' | 'puppet'
 export type RenderHooks = {
   beforeLocalBike?(): void
   afterForeground?(): void
+  skipLocalBike?: boolean
 }
 
 function max3(a: number, b: number, c: number): number {
@@ -1286,7 +1287,9 @@ export class GamePhysics {
     }
 
     hooks?.beforeLocalBike?.()
-    this.renderBikeOnly(gameCanvas)
+    if (!hooks?.skipLocalBike) {
+      this.renderBikeOnly(gameCanvas)
+    }
     this.levelLoader.renderTrackNearestLine(gameCanvas)
     hooks?.afterForeground?.()
   }

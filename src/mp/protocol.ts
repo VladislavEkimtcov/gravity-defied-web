@@ -257,6 +257,7 @@ export type C2S =
   | { t: 'crash'; runId: number; progressF16: number; in?: string }
   | { t: 'finish'; runId: number; timeCs: number; in?: string }
   | { t: 'stunt'; runId: number; s: StuntReport }
+  | { t: 'spectate'; on: boolean }
   | { t: 'chat'; text: string }
   | { t: 'admin'; op: 'stop' }
   | { t: 'bye' }
@@ -520,6 +521,8 @@ export function parseC2S(raw: string): C2S | null {
       if (s === null) return null
       return { t: 'stunt', runId: o.runId, s }
     }
+    case 'spectate':
+      return isBool(o.on) ? { t: 'spectate', on: o.on } : null
     case 'chat': {
       if (!isStr(o.text, CHAT_MESSAGE_MAX * 12)) return null
       const text = sanitizeChatText(o.text)

@@ -351,3 +351,30 @@ test('splitStandings separates completers (first to 100%, then progress) from sp
   assert.equal(split.speed[0].bestTimeCs, 1200)
 })
 
+test('reportSpectate removes player from ghost pool and ignores state until exit', () => {
+  const m = new Match(cfg(), NAMES, 0)
+  const s = m.getMap().startsAt
+  const p = m.addHuman({ clientId: 'c1', name: 'Alice', hue: 10 })
+
+  m.reportRunStart(p.id, 1)
+  m.reportState(p.id, 1, 1000, SNAP, s + 100)
+  assert.notEqual(p.lastSnap, null)
+
+  m.reportSpectate(p.id, true)
+  assert.equal(p.spectating, true)
+  assert.equal(p.lastSnap, null)
+  assert.equal(p.lastSnapAt, 0)
+  assert.equal(p.lastSnapRunId, -1)
+
+  // State updates are ignored while spectating.
+  m.reportState(p.id, 1, 2000, SNAP, s + 200)
+  assert.equal(p.lastSnap, null)
+
+  // Starting a new run exits spectating and restores snapshots.
+  m.reportRunStart(p.id, 2)
+  assert.equal(p.spectating, false)
+  m.reportState(p.id, 2, 3000, SNAP, s + 300)
+  assert.notEqual(p.lastSnap, null)
+  assert.equal(p.lastSnapRunId, 2)
+})
+
