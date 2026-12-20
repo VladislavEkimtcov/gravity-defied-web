@@ -1,18 +1,46 @@
 // Runs the server's bots headlessly and feeds them into the match (multi.md §10.1).
 import type { GamePhysics } from '../../src/GamePhysics.ts'
 import { LevelLoader } from '../../src/LevelLoader.ts'
-import type { GhostSnap, HostConfig, MapInfo } from '../../src/mp/protocol.ts'
+import type { GhostFx, GhostSnap, HostConfig, MapInfo } from '../../src/mp/protocol.ts'
+import { StuntTracker } from '../../src/mp/StuntTracker.ts'
 import type { Match, PlayerRecord } from '../Match.ts'
 import { hueForSkill } from '../names.ts'
 import { RiderSim, type BotPolicy, type RiderEvent } from '../RiderSim.ts'
 import { AneInferenceClient } from './AneClient.ts'
-import { NeuralBatcher } from './NeuralPolicy.ts'
+import { NeuralBatcher, NeuralPolicy, STYLE_CODES, type Personality } from './NeuralPolicy.ts'
 import { readPose } from './HeuristicPolicy.ts'
 import { Mimic, TeacherBoard, type TeacherRun } from './Mimic.ts'
 import { photoFinishJob, withPerspective, type PhotoFinish, type PhotoFinishOutcome, type ReplayPlan } from './PhotoFinish.ts'
 import { assignSkills, policyFor } from './skill.ts'
 
 export const BOT_NAMES = ['Rusty', 'Sprocket', 'Throttle', 'Wheelie', 'Nitro', 'Flux', 'Apex'] as const
+
+/** A neural flavor bot's character: its reward blend, and whether it shows off (stunt reports, rainbow). */
+export type BotFlavor = { personality: Personality; stunts: boolean; fx?: GhostFx }
+
+/** Flavors by bot slot, matching the names: Rusty rides safe, Wheelie is the stuntman, and so on. */
+export function flavorForBot(index: number, rand: () => number = Math.random): BotFlavor {
+  const p = (speed: number, safe: number, stunt: number, human: number): Personality => ({ speed, safe, stunt, human })
+  switch (index % BOT_NAMES.length) {
+    case 0:
+      return { personality: p(0, 1, 0, 0), stunts: false }
+    case 1:
+      return { personality: p(0, 0, 0, 1), stunts: false }
+    case 2:
+      return { personality: p(1, 0, 0, 0), stunts: false }
+    case 3:
+      return { personality: p(0, 0, 1, 0), stunts: true, fx: 'rainbow' }
+    case 4:
+      return { personality: p(0.5, 0, 0.5, 0), stunts: true }
+    case 5: {
+      const w = [0, 0, 0, 0].map(() => -Math.log(Math.max(1e-6, rand())))
+      const s = w.reduce((a, b) => a + b, 0)
+      return { personality: p(w[0] / s, w[1] / s, w[2] / s, w[3] / s), stunts: false }
+    }
+    default:
+      return { personality: p(0.7, 0, 0, 0.3), stunts: false }
+  }
+}
 export const BOT_CPU_BUDGET_MS = 8
 /** A bot whose run has not improved its progress for this long gives up and respawns. */
 const STUCK_RESPAWN_MS = 15000
@@ -55,6 +83,14 @@ export class ReplayGate implements BotPolicy {
 
   prepare(p: GamePhysics): boolean {
     return this.plan === null && this.inner.prepare !== undefined && this.inner.prepare(p)
+  }
+
+  /** Called after each physics step (stunt tracking for show-off bots). */
+  stepHook: (() => void) | null = null
+
+  afterStep(p: GamePhysics): void {
+    this.inner.afterStep?.(p)
+    this.stepHook?.()
   }
 
   apply(p: GamePhysics): void {
@@ -109,6 +145,8 @@ type Bot = {
   /** Furthest front-wheel x this run, and the last run already judged against the teacher. */
   runMaxX: number
   judgedRunId: number
+  /** Stunt-minded flavor bots report their stunts like players do. */
+  stunts: StuntTracker | null
 }
 
 export class BotDriver {
@@ -139,14 +177,19 @@ export class BotDriver {
     try {
       for (let i = 0; i < skills.length; i++) {
         const hue = hueForSkill(skills[i])
-        const rec = match.addBot({ name: `Bot ${BOT_NAMES[i % BOT_NAMES.length]}`, hue })
+        const flavor = this.ane?.flavors ? flavorForBot(i) : null
+        const rec = match.addBot({ name: `Bot ${BOT_NAMES[i % BOT_NAMES.length]}`, hue, ...(flavor?.fx ? { fx: flavor.fx } : {}) })
         const sim = new RiderSim(loader)
         sim.physics.setMode(1)
         const mimic = new Mimic(this.board)
         if (neural) mimic.forcedW = 0
         const index = i
-        const policy = new ReplayGate(policyFor(skills[i], this.scheduler, Math.random, mimic, this.ane, this.batcher), () => this.planFor(index, mimic))
-        this.bots.push({ rec, skill: skills[i], sim, policy, index, runBestProgress: 0, lastImproveAt: 0, mimic, runMaxX: -Infinity, judgedRunId: 0 })
+        const inner = policyFor(skills[i], this.scheduler, Math.random, mimic, this.ane, this.batcher)
+        if (flavor !== null && inner instanceof NeuralPolicy) inner.setFlavor(flavor.personality, Math.floor(Math.random() * STYLE_CODES))
+        const policy = new ReplayGate(inner, () => this.planFor(index, mimic))
+        const stunts = flavor?.stunts ? new StuntTracker(sim.physics) : null
+        if (stunts !== null) policy.stepHook = () => stunts.step()
+        this.bots.push({ rec, skill: skills[i], sim, policy, index, runBestProgress: 0, lastImproveAt: 0, mimic, runMaxX: -Infinity, judgedRunId: 0, stunts })
       }
     } catch (err) {
       this.ane?.close()
@@ -260,6 +303,7 @@ export class BotDriver {
       return
     }
     this.scheduler.beginTick()
+    this.updateUrgency()
     const n = this.bots.length
     this.rr = (this.rr + 1) % Math.max(1, n)
     const basePersp = LevelLoader.isEnabledPerspective
@@ -278,6 +322,22 @@ export class BotDriver {
       LevelLoader.isEnabledPerspective = basePersp
     }
     this.runPhotoJob(Math.min(PHOTO_JOB_MS, Math.max(0.5, BOT_CPU_BUDGET_MS - this.scheduler.spent())))
+  }
+
+  /**
+   * Race awareness for flavor bots: a bot behind the leader's best time (or without one while
+   * someone has finished) leans toward its speed head; the leader, or anyone while nobody has
+   * finished, rides its own personality.
+   */
+  private updateUrgency(): void {
+    let leader: number | null = null
+    for (const p of this.match.all()) if (p.bestTimeCs !== null && (leader === null || p.bestTimeCs < leader)) leader = p.bestTimeCs
+    for (const b of this.bots) {
+      const inner = b.policy.inner
+      if (!(inner instanceof NeuralPolicy)) continue
+      const own = b.rec.bestTimeCs
+      inner.setUrgency(leader !== null && (own === null || own > leader) ? 1 : 0)
+    }
   }
 
   private *tickBot(b: Bot, now: number, basePersp: boolean): Generator<void, void, void> {
@@ -319,8 +379,14 @@ export class BotDriver {
     }
     // A respawn this tick may have switched between replaying and riding.
     LevelLoader.isEnabledPerspective = b.policy.perspective(basePersp)
+    if (b.stunts !== null) {
+      // Stunts completed this tick belong to the current run, unless it was just replaced.
+      const reports = b.stunts.takeReports()
+      if (!events.some((ev) => ev.type === 'runStart')) for (const rep of reports) this.match.reportStunt(b.rec.id, b.sim.runId, rep, now)
+    }
     for (const ev of events) {
       if (ev.type === 'runStart') {
+        b.stunts?.reset()
         b.runBestProgress = 0
         b.lastImproveAt = now
         this.match.reportRunStart(b.rec.id, ev.runId)

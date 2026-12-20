@@ -4,7 +4,20 @@ import type { BotPolicy } from '../RiderSim.ts'
 import { MAX_BATCH, type AneInferenceClient } from './AneClient.ts'
 import type { BotScheduler } from './BotDriver.ts'
 import { Humanizer, type Action } from './HeuristicPolicy.ts'
-import { ACT_DIM, NEURAL_ACTIONS, OBS_DIM, ObsTracker, OUT_STRIDE, V2_OBS_DIM, V3_OBS_DIM, V4_OBS_DIM } from './obs.ts'
+import { ACT_DIM, NEURAL_ACTIONS, OBS_DIM, ObsTracker, OUT_STRIDE, V2_OBS_DIM, V3_OBS_DIM, V4_FLAVOR_OBS_DIM, V4_OBS_DIM } from './obs.ts'
+
+/** How much a flavor bot cares about each of its training rewards (blended output heads). */
+export type Personality = { speed: number; safe: number; stunt: number; human: number }
+export const STYLE_CODES = 8
+
+/** Personality after race awareness: behind the leader, weight moves from safety (and stunts) to speed. */
+export function racePersonality(p: Personality, urgency: number): number[] {
+  const u = Math.max(0, Math.min(1, urgency))
+  const moved = Math.min(p.safe, 0.5 * u) + 0.5 * u * p.stunt
+  const w = [p.speed + moved, p.safe - Math.min(p.safe, 0.5 * u), p.stunt * (1 - 0.5 * u), p.human]
+  const sum = w.reduce((a, b) => a + b, 0)
+  return sum > 0 ? w.map((x) => x / sum) : [1, 0, 0, 0]
+}
 
 export type NeuralTierConfig = {
   tier: number
@@ -87,6 +100,9 @@ export class NeuralPolicy implements BotPolicy {
   private readonly obs: Float32Array
   private readonly logits = new Float32Array(OUT_STRIDE)
   private readonly humanizer: Humanizer
+  private personality: Personality = { speed: 1, safe: 0, stunt: 0, human: 0 }
+  private style = 0
+  private urgency = 0
   /** observed: obs extracted this step; queued: waiting in the batcher; ready: logits received. */
   private stage: 'idle' | 'observed' | 'queued' | 'ready' = 'idle'
 
@@ -98,6 +114,26 @@ export class NeuralPolicy implements BotPolicy {
     this.batcher = batcher
     this.rand = rand
     this.humanizer = new Humanizer({ delayMs: this.cfg.delayMs, mistakeP: this.cfg.mistakeP, rand })
+  }
+
+  /**
+   * Sets the bot's flavor (flavor policies only; others ignore it). A bot whose skill tier has no
+   * flavor heads moves to the nearest tier that has them, so e.g. a stuntman always stunts.
+   */
+  setFlavor(personality: Personality, style: number): void {
+    this.personality = { ...personality }
+    this.style = ((Math.trunc(style) % STYLE_CODES) + STYLE_CODES) % STYLE_CODES
+    const ft = this.ane.flavorTiers
+    if (ft.length > 0 && !ft[this.cfg.tier]) {
+      let best = -1
+      for (let t = 0; t < ft.length; t++) if (ft[t] && (best < 0 || Math.abs(t - this.cfg.tier) < Math.abs(best - this.cfg.tier))) best = t
+      if (best >= 0) this.cfg.tier = best
+    }
+  }
+
+  /** Race awareness: 1 when trailing the leader, 0 when leading or nobody has finished. */
+  setUrgency(urgency: number): void {
+    this.urgency = urgency
   }
 
   reset(): void {
@@ -154,10 +190,15 @@ export class NeuralPolicy implements BotPolicy {
   }
 
   private observe(p: GamePhysics): void {
-    if (this.obs.length === V4_OBS_DIM) {
+    if (this.obs.length === V4_OBS_DIM || this.obs.length === V4_FLAVOR_OBS_DIM) {
       this.tracker.extractV4(p, this.obs, 0)
       const level = p.getLevelLoader().gameLevel
       if (level !== null) this.obs[0] = this.ane.trackSlot(level)
+      if (this.obs.length === V4_FLAVOR_OBS_DIM) {
+        const w = racePersonality(this.personality, this.urgency)
+        for (let k = 0; k < 4; k++) this.obs[V4_OBS_DIM + k] = w[k]
+        for (let k = 0; k < STYLE_CODES; k++) this.obs[V4_OBS_DIM + 4 + k] = k === this.style ? 1 : 0
+      }
     } else if (this.obs.length >= V3_OBS_DIM) this.tracker.extractV3(p, this.obs, 0)
     else if (this.obs.length >= V2_OBS_DIM) this.tracker.extractConvTemporal(p, this.obs, 0)
     else this.tracker.extract(p, this.obs, 0)

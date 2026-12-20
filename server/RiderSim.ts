@@ -13,6 +13,8 @@ export interface BotPolicy {
    * work that the caller must complete (e.g. NeuralBatcher.flush) before resuming the step.
    */
   prepare?(p: GamePhysics): boolean
+  /** Optional: called after every physics step the policy drove (e.g. stunt tracking). */
+  afterStep?(p: GamePhysics): void
 }
 
 export type RiderEvent =
@@ -88,6 +90,7 @@ export class RiderSim {
       policy.apply(this.physics)
       if (this.timerRunning) this.runMs += RUN_MS_PER_STEP
       const res = this.physics.updatePhysics()
+      policy.afterStep?.(this.physics)
       this.runSteps++
       if (res === 3 && this.crashDeadline === 0) {
         this.crashDeadline = now + 3000

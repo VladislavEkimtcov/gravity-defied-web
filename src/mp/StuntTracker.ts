@@ -1,11 +1,13 @@
 // Client-side stunt detection: watches the local rider's wheel contacts and body rotation
 // while riding, and turns wheelies, stoppies, big air and flips into stunt reports.
+import type { GameLevel } from '../GameLevel.ts'
 import type { GamePhysics } from '../GamePhysics.ts'
+import { LevelLoader } from '../LevelLoader.ts'
 import { MathF16 } from '../MathF16.ts'
 import { PERSPECTIVE_Y_OFFSET_F16, STUNT_MIN, type StuntReport } from './protocol.ts'
 
-/** One full turn in the game's angle units (MathF16 uses 65536 per turn). */
-const TURN_F16 = 65536
+/** One full turn in MathF16.atan2F16's units (radians in 16.16 fixed point: 2 * pi * 65536). */
+const TURN_F16 = 2 * 205887
 /** ms per physics step (mirrors RUN_MS_PER_STEP). */
 const STEP_MS = 20
 /**
@@ -15,6 +17,37 @@ const STEP_MS = 20
 const CONTACT_F15 = 70000
 
 type Phase = 'ground' | 'wheelie' | 'stoppy' | 'air'
+
+/** Distance from (x, y) to the nearest track segment, all in F15 level units (world x 8192). */
+export function trackDistanceF15(level: GameLevel, x: number, y: number): number {
+  const pts = level.pointPositions
+  const n = level.pointsCount
+  if (n < 2) return Infinity
+  const reach = 40 * 8192
+  let lo = 0
+  let hi = n - 1
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1
+    if (pts[mid][0] < x - reach) lo = mid
+    else hi = mid
+  }
+  let best = Infinity
+  for (let i = Math.max(0, lo - 1); i + 1 < n; i++) {
+    const x0 = pts[i][0]
+    const y0 = pts[i][1]
+    const x1 = pts[i + 1][0]
+    const y1 = pts[i + 1][1]
+    if (x0 > x + reach) break
+    const dx = x1 - x0
+    const dy = y1 - y0
+    const l2 = dx * dx + dy * dy
+    let t = l2 > 0 ? ((x - x0) * dx + (y - y0) * dy) / l2 : 0
+    t = t < 0 ? 0 : t > 1 ? 1 : t
+    const d = Math.hypot(x - (x0 + t * dx), y - (y0 + t * dy))
+    if (d < best) best = d
+  }
+  return best
+}
 
 /**
  * Tracks one run at a time. Call step() once per physics step, after the step ran; it collects
@@ -51,19 +84,18 @@ export class StuntTracker {
     this.reports = []
   }
 
-  /** Wheel centre clearance over the surface, perspective-free (F15 level units). */
+  /**
+   * Wheel centre clearance over the surface, perspective-free (F15 level units): the distance from
+   * each wheel centre to the nearest track segment, like the physics collision test.
+   * native/gd_physics.hpp (StuntDetector, used to train the stunt bots) mirrors this.
+   */
   private clearance(): { front: number; rear: number } {
-    // getRenderSnapshot() strips PERSPECTIVE_Y_OFFSET_F16 when perspective is on; the raw
-    // physics y also carries it, so strip it the same way for the comparison.
-    const off = PERSPECTIVE_Y_OFFSET_F16
-    void off
+    const level = this.physics.getLevelLoader().gameLevel
+    if (level === null) return { front: 0, rear: 0 }
+    const off = LevelLoader.isEnabledPerspective ? PERSPECTIVE_Y_OFFSET_F16 : 0
     const f = this.physics.getSimPart(1)
     const r = this.physics.getSimPart(2)
-    const p = this.physics.getRenderSnapshot()
-    void p
-    void f
-    void r
-    return { front: 0, rear: 0 }
+    return { front: trackDistanceF15(level, f.xF16 / 2, (f.yF16 - off) / 2), rear: trackDistanceF15(level, r.xF16 / 2, (r.yF16 - off) / 2) }
   }
 
   /** Chassis angle (front vs rear wheel axis) in the game's angle units. */

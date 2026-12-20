@@ -58,6 +58,47 @@ export function detectObsDim(weightsPath: string): number {
   return OBS_DIM
 }
 
+/**
+ * Per-tier input size and head count of an `ANEV` vision file (gd_vision.hpp layout), so the server
+ * knows which tiers take a personality: [] for other formats.
+ */
+export function readVisionTiers(weightsPath: string): { vec: number; heads: number }[] {
+  let buf: Buffer
+  try {
+    buf = fs.readFileSync(weightsPath)
+  } catch {
+    return []
+  }
+  if (buf.length < 36 || buf.readUInt32LE(0) !== ANEV_MAGIC) return []
+  const bytes = buf.readUInt32LE(4) === 4 ? 2 : 4
+  const wide = buf.readUInt32LE(32) >= 124
+  const tiers: { vec: number; heads: number }[] = []
+  let off = 36
+  for (let t = 0; t < buf.readUInt32LE(28); t++) {
+    const th = (i: number) => buf.readUInt32LE(off + i * 4)
+    const [c1, c2, c3, h1, h2] = [0, 1, 2, 3, 4].map(th)
+    const convs = [5, 6, 7].map((i) => th(i)).map((c) => ({ k: Math.floor(c / 100), s: Math.floor(c / 10) % 10, p: c % 10 }))
+    const vec = wide ? th(8) : 72
+    const heads = wide ? th(9) : 1
+    off += (wide ? 10 : 8) * 4
+    let h = 32
+    let w = 64
+    const cin = [4, c1, c2]
+    const cout = [c1, c2, c3]
+    let n = 0
+    for (let i = 0; i < 3; i++) {
+      const { k, s, p } = convs[i]
+      n += cout[i] * cin[i] * k * k + cout[i]
+      h = Math.floor((h + 2 * p - k) / s) + 1
+      w = Math.floor((w + 2 * p - k) / s) + 1
+    }
+    n += (c3 * h * w + vec) * h1 + h1 + h1 * h2 + h2 + h2 * heads * 10 + heads * 10
+    off += n * bytes
+    tiers.push({ vec, heads })
+  }
+  return tiers
+}
+
 export function isAppleSilicon(): boolean {
   return process.platform === 'darwin' && process.arch === 'arm64'
 }
@@ -238,6 +279,10 @@ export class AneInferenceClient {
   private closed = false
   /** Vision (`ANEV`) policies draw images from tracks registered with trackSlot(). */
   readonly vision: boolean
+  /** Flavor policies take a personality and a style per bot (see NeuralPolicy.setFlavor). */
+  readonly flavors: boolean
+  /** For each tier, whether it takes a personality (flavor head mix); plain tiers ignore it. */
+  readonly flavorTiers: boolean[]
   private readonly slots = new Map<string, number>()
   private nextSlot = 0
 
@@ -247,7 +292,9 @@ export class AneInferenceClient {
     if (!fs.existsSync(weightsPath)) throw new Error(`Neural bot weights missing at ${weightsPath} (run: npm run bots:train)`)
 
     this.obsDim = detectObsDim(weightsPath)
-    this.vision = this.obsDim === 112
+    this.vision = this.obsDim === 112 || this.obsDim === 124
+    this.flavors = this.obsDim === 124
+    this.flavorTiers = readVisionTiers(weightsPath).map((t) => t.heads > 1)
     this.sab = new SharedArrayBuffer(SAB_CTRL_BYTES + SAB_PAYLOAD_FLOATS * 4)
     this.ctrl = new Int32Array(this.sab, 0, 4)
     this.payload = new Float32Array(this.sab, SAB_CTRL_BYTES)

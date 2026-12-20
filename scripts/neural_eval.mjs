@@ -13,6 +13,8 @@ import { TICK_MS } from '../src/mp/protocol.ts'
 import { RiderSim } from '../server/RiderSim.ts'
 import { AneInferenceClient, resolveDefaultWeightsPath } from '../server/bots/AneClient.ts'
 import { NeuralBatcher, NeuralPolicy } from '../server/bots/NeuralPolicy.ts'
+import { StuntTracker } from '../src/mp/StuntTracker.ts'
+import { stuntPoints } from '../src/mp/protocol.ts'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const { values } = parseArgs({
@@ -21,8 +23,14 @@ const { values } = parseArgs({
     leagues: { type: 'string', default: '0,1,2,3' },
     weights: { type: 'string' },
     minutes: { type: 'string', default: '2' },
+    flavor: { type: 'string' },
+    style: { type: 'string', default: '0' },
   },
 })
+// Flavor policies: --flavor speed|safe|stunt|human rides every bot with that pure personality.
+const FLAVORS = { speed: [1, 0, 0, 0], safe: [0, 1, 0, 0], stunt: [0, 0, 1, 0], human: [0, 0, 0, 1] }
+const flavor = values.flavor ? FLAVORS[values.flavor] : null
+if (values.flavor && !flavor) throw new Error(`unknown flavor ${values.flavor}`)
 const SKILLS = values.skills.split(',').map(Number)
 const LEAGUES = values.leagues.split(',').map(Number)
 const MAX_TICKS = Math.round((Number(values.minutes) * 60000) / TICK_MS)
@@ -63,7 +71,7 @@ for (const skill of SKILLS) {
           const sim = new RiderSim(loader)
           sim.physics.setMode(1)
           sim.physics.setMotoLeague(league)
-          riders.push({ name: `${packId}:${'EMP'[level]}${track}`, sim, policy: null, done: false, timeCs: -1, best: 0, improvedAt: 0 })
+          riders.push({ name: `${packId}:${'EMP'[level]}${track}`, sim, policy: null, done: false, timeCs: -1, best: 0, improvedAt: 0, stunts: new StuntTracker(sim.physics), points: 0 })
         }
       }
     }
@@ -73,6 +81,18 @@ for (const skill of SKILLS) {
       const group = riders.slice(i, i + 8)
       for (const r of group) {
         r.policy = new NeuralPolicy(skill, ane, null, mulberry32(seed++), batcher)
+        if (flavor) {
+          r.policy.setFlavor({ speed: flavor[0], safe: flavor[1], stunt: flavor[2], human: flavor[3] }, Number(values.style))
+          const inner = r.policy
+          const tracker = r.stunts
+          r.policy = {
+            reset: () => inner.reset(),
+            onSpawn: (p) => inner.onSpawn(p),
+            prepare: (p) => inner.prepare(p),
+            apply: (p) => inner.apply(p),
+            afterStep: () => tracker.step(),
+          }
+        }
         r.sim.spawn(0, r.policy, [])
       }
       for (let tick = 1; tick <= MAX_TICKS; tick++) {
@@ -97,6 +117,7 @@ for (const skill of SKILLS) {
           live = next
         }
         for (const r of active) {
+          for (const rep of r.stunts.takeReports()) r.points += stuntPoints(rep.kind, rep.count)
           const p = r.sim.progressF16() / 65536
           if (p > r.best + 0.001) {
             r.best = p
@@ -121,7 +142,10 @@ for (const skill of SKILLS) {
     tsum += f.reduce((a, r) => a + r.timeCs / 100, 0)
     return `${['100cc', '175cc', '220cc', '325cc'][league]} ${f.length}/${riders.length}`
   })
-  console.log(`skill ${skill.toFixed(2)} (${tierName}): ${fins}/${total} finished (${byLeague.join(', ')}), mean finish ${fins ? fmt(tsum / fins) : '-'}`)
+  const pts = perLeague.reduce((a, { riders }) => a + riders.reduce((b, r) => b + r.points, 0), 0) / total
+  console.log(
+    `skill ${skill.toFixed(2)} (${tierName}${values.flavor ? `, ${values.flavor}` : ''}): ${fins}/${total} finished (${byLeague.join(', ')}), mean finish ${fins ? fmt(tsum / fins) : '-'}${flavor ? `, ${pts.toFixed(1)} stunt pts/run` : ''}`,
+  )
 }
 
 console.log('\nper track: finish time or best progress, columns = skills x leagues')

@@ -68,7 +68,9 @@ export type GhostSnap = {
   r: number
   c: 0 | 1
 }
-export type RosterEntry = { id: string; name: string; hue: number; isBot: boolean; connected: boolean }
+/** Ghost effect: 'rainbow' cycles the ghost's colour (the stunt-minded neural bot). */
+export type GhostFx = 'rainbow'
+export type RosterEntry = { id: string; name: string; hue: number; isBot: boolean; connected: boolean; fx?: GhostFx }
 /** All times are server ms. */
 export type MapInfo = { mapSeq: number; level: number; track: number; trackName: string; league: number; startsAt: number; endsAt: number; resultsUntil: number }
 export type StandingRow = { id: string; name: string; isBot: boolean; bestTimeCs: number | null; bestProgressF16: number; achievedAt: number }
@@ -508,7 +510,9 @@ export function parseC2S(raw: string): C2S | null {
 
 function parseRosterEntry(x: unknown): RosterEntry | null {
   if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64) || !isInt(x.hue, 0, 359) || !isBool(x.isBot) || !isBool(x.connected)) return null
-  return { id: x.id, name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'), hue: x.hue, isBot: x.isBot, connected: x.connected }
+  const entry: RosterEntry = { id: x.id, name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'), hue: x.hue, isBot: x.isBot, connected: x.connected }
+  if (x.fx === 'rainbow') entry.fx = 'rainbow'
+  return entry
 }
 
 function parseList<T>(x: unknown, max: number, item: (v: unknown) => T | null): T[] | null {

@@ -84,6 +84,10 @@ test('parseS2C validates server frames', () => {
     serverNow: 123,
   }
   assert.equal(parseS2C(j(welcome))?.t, 'welcome')
+  const rainbow = parseS2C(j({ t: 'roster', roster: [{ id: 'b1', name: 'Bot Wheelie', hue: 200, isBot: true, connected: true, fx: 'rainbow' }] }))
+  assert.ok(rainbow?.t === 'roster' && rainbow.roster[0].fx === 'rainbow', 'rainbow ghost effect survives parsing')
+  const plain = parseS2C(j({ t: 'roster', roster: [{ id: 'b1', name: 'Bot', hue: 200, isBot: true, connected: true, fx: 'sparkles' }] }))
+  assert.ok(plain?.t === 'roster' && plain.roster[0].fx === undefined, 'unknown effects are dropped')
   assert.equal(parseS2C(j({ ...welcome, pack: { hash: 'zz', b64: 'AAEC' } })), null)
   assert.equal(parseS2C(j({ ...welcome, roster: [{ id: 'p1', name: 'A', hue: 400, isBot: false, connected: true }] })), null)
   assert.equal(parseS2C(j({ t: 'map', map }))?.t, 'map')

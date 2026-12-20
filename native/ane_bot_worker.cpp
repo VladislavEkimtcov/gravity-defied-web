@@ -5,6 +5,7 @@
 //   --train <h1> <h2_or_0> <out_dim> <batch_rollout> <batch_train>
 //   --obs-trace <pack.mrg> <level> <track> <league> <steps> <seed>   (C++/TS observation parity test)
 //   --wire-trace <pack.mrg> <level> <track> <league> <steps> <seed>  (same, for the V4 vision wire)
+//   --stunt-trace <pack.mrg> <level> <track> <league> <steps> <seed> (same, stunt points per tick)
 #include "ane_policy_session.hpp"
 #include "gd_physics.hpp"
 #include "gd_vision.hpp"
@@ -366,13 +367,24 @@ int cmd_serve_vision(const char* weights_path) {
     auto tiers = V::load(weights_path);
     std::vector<std::unique_ptr<V::AneNet>> nets;
     for (const auto& t : tiers) nets.push_back(std::make_unique<V::AneNet>(t, MAX_SERVE_BATCH));
+    // Flavor policies read the 124-float wire (personality + style appended) and mix their heads by
+    // each row's personality; plain ones read 112 floats.
+    bool cond = false;
+    for (const auto& t : tiers) cond = cond || t.a.conditioned() || t.a.heads > 1;
+    const size_t WL = cond ? size_t(V::WIRE_COND) : size_t(V::WIRE);
+    size_t max_vec = 0, max_out = 0;
+    for (const auto& t : tiers) {
+        max_vec = std::max(max_vec, size_t(t.a.vec));
+        max_out = std::max(max_out, size_t(t.a.out()));
+    }
     std::vector<gd::TrackData> tracks(MAX_SLOTS);
     const uint32_t ready[2] = {READY_MAGIC, static_cast<uint32_t>(nets.size())};
     if (!write_exact(STDOUT_FILENO, ready, sizeof(ready))) return 1;
 
     std::vector<uint32_t> row_tier(MAX_SERVE_BATCH);
-    std::vector<float> wires(MAX_SERVE_BATCH * V::WIRE), img(V::IMG), reply(MAX_SERVE_BATCH * OUT_STRIDE);
-    std::vector<uint16_t> img16(MAX_SERVE_BATCH * V::IMG), vec16(MAX_SERVE_BATCH * V::VEC), out16(MAX_SERVE_BATCH * V::OUT);
+    std::vector<float> wires(MAX_SERVE_BATCH * V::WIRE_COND, 0.0f), img(V::IMG), vecf(V::VEC + V::COND), heads(max_out),
+        reply(MAX_SERVE_BATCH * OUT_STRIDE);
+    std::vector<uint16_t> img16(MAX_SERVE_BATCH * V::IMG), vec16(MAX_SERVE_BATCH * max_vec), out16(MAX_SERVE_BATCH * max_out);
     while (true) {
         uint32_t hdr[2]{};
         if (!read_exact(STDIN_FILENO, hdr, sizeof(hdr))) break;
@@ -395,9 +407,9 @@ int cmd_serve_vision(const char* weights_path) {
         } else {
             std::fill(row_tier.begin(), row_tier.begin() + batch, hdr[0]);
         }
-        if (!read_exact(STDIN_FILENO, wires.data(), size_t(batch) * V::WIRE * 4)) break;
+        if (!read_exact(STDIN_FILENO, wires.data(), size_t(batch) * WL * 4)) break;
         for (uint32_t b = 0; b < batch; ++b) {
-            const uint32_t slot = uint32_t(wires[b * V::WIRE]);
+            const uint32_t slot = uint32_t(wires[b * WL]);
             if (row_tier[b] >= nets.size() || slot >= MAX_SLOTS || tracks[slot].points.size() < 2) return 2;
         }
         std::fill(reply.begin(), reply.end(), 0.0f);
@@ -406,25 +418,31 @@ int cmd_serve_vision(const char* weights_path) {
             for (uint32_t b = 0; b < batch; ++b)
                 if (row_tier[b] == t) rows[n++] = b;
             if (n == 0) continue;
+            const V::Arch& a = tiers[t].a;
             for (uint32_t k = 0; k < n; ++k) {
-                const float* wire = wires.data() + size_t(rows[k]) * V::WIRE;
+                const float* wire = wires.data() + size_t(rows[k]) * WL;
                 V::render_view(tracks[uint32_t(wire[0])], wire, img.data());
                 for (int i = 0; i < V::IMG; ++i) {
                     _Float16 h = _Float16(img[i]);
                     std::memcpy(&img16[k * V::IMG + i], &h, 2);
                 }
-                for (int i = 0; i < V::VEC; ++i) {
-                    _Float16 h = _Float16(wire[V::VEC_OFF + i]);
-                    std::memcpy(&vec16[k * V::VEC + i], &h, 2);
+                V::vec_from_wire(wire, a.vec, vecf.data());
+                for (int i = 0; i < a.vec; ++i) {
+                    _Float16 h = _Float16(vecf[i]);
+                    std::memcpy(&vec16[k * size_t(a.vec) + i], &h, 2);
                 }
             }
             nets[t]->eval(img16.data(), vec16.data(), out16.data(), n);
-            for (uint32_t k = 0; k < n; ++k)
-                for (int j = 0; j < V::OUT && j < int(OUT_STRIDE); ++j) {
+            for (uint32_t k = 0; k < n; ++k) {
+                for (int j = 0; j < a.out(); ++j) {
                     _Float16 h;
-                    std::memcpy(&h, &out16[k * V::OUT + j], 2);
-                    reply[rows[k] * OUT_STRIDE + j] = float(h);
+                    std::memcpy(&h, &out16[k * size_t(a.out()) + j], 2);
+                    heads[j] = float(h);
                 }
+                float mixed[V::OUT];
+                V::mix_heads(heads.data(), a.heads, wires.data() + size_t(rows[k]) * WL + V::COND_OFF, mixed);
+                for (int j = 0; j < V::OUT && j < int(OUT_STRIDE); ++j) reply[rows[k] * OUT_STRIDE + j] = mixed[j];
+            }
         }
         if (!write_exact(STDOUT_FILENO, reply.data(), size_t(batch) * OUT_STRIDE * sizeof(float))) break;
     }
@@ -894,7 +912,7 @@ int cmd_train(uint32_t h1_dim, uint32_t h2_dim, uint32_t out_dim, uint32_t b_rol
 // Drives BikeSim like a live NeuralPolicy spawn (30 zero-input ticks, then a seeded pseudo-random
 // action script shared with server/bots/Neural.test.ts) and writes per tick the 456-float V3
 // observation followed by the physics result code, all as float32 to stdout.
-int cmd_obs_trace(const char* pack_path, int level, int track, int league, int steps, uint32_t seed, bool wire_mode = false) {
+int cmd_obs_trace(const char* pack_path, int level, int track, int league, int steps, uint32_t seed, bool wire_mode = false, bool stunt_mode = false) {
     gd::LevelPack pack = gd::LevelPack::load_mrg(pack_path);
     gd::BikeSim sim;
     sim.bind(&pack.tracks[level].at(size_t(track)), league);
@@ -908,12 +926,13 @@ int cmd_obs_trace(const char* pack_path, int level, int track, int league, int s
     };
     static constexpr int ACTS[9][2] = {{1, -1}, {1, 0}, {1, 1}, {0, -1}, {0, 0}, {0, 1}, {-1, -1}, {-1, 0}, {-1, 1}};
     int act = 4;
-    std::vector<float> row(wire_mode ? gd::BikeSim::WIRE + 1 : 457);
+    std::vector<float> row(stunt_mode ? 2 : (wire_mode ? gd::BikeSim::WIRE + 1 : 457));
+    gd::StuntDetector det;
     _Float16 p16[32 * 12], b16[gd::BikeSim::V3_BIKE_DIM];
     for (int s = 0; s < steps; ++s) {
         if (wire_mode) sim.extract_wire(row.data());
-        else sim.extract_v3_f16(p16, b16);
-        if (!wire_mode) {
+        else if (!stunt_mode) sim.extract_v3_f16(p16, b16);
+        if (!wire_mode && !stunt_mode) {
             for (int i = 0; i < 384; ++i) row[i] = float(p16[i]);
             for (int i = 0; i < gd::BikeSim::V3_BIKE_DIM; ++i) row[384 + i] = float(b16[i]);
         }
@@ -927,6 +946,7 @@ int cmd_obs_trace(const char* pack_path, int level, int track, int league, int s
         sim.prev_lean = float(le);
         sim.set_input(th, le);
         int res = sim.update_physics();
+        if (stunt_mode) row[0] = float(det.step(sim)); // stunt points completed this tick
         row.back() = float(res);
         if (!write_exact(STDOUT_FILENO, row.data(), row.size() * sizeof(float))) return 1;
         if (res == 1 || res == 2 || res == 3 || res == 5) break;
@@ -943,6 +963,10 @@ int main(int argc, char** argv) {
         }
         if (argc >= 3 && std::strcmp(argv[1], "--serve") == 0) {
             return cmd_serve(argv[2]);
+        }
+        if (argc >= 8 && std::strcmp(argv[1], "--stunt-trace") == 0) {
+            return cmd_obs_trace(argv[2], std::atoi(argv[3]), std::atoi(argv[4]), std::atoi(argv[5]), std::atoi(argv[6]),
+                                 static_cast<uint32_t>(std::stoul(argv[7])), false, true);
         }
         if (argc >= 8 && std::strcmp(argv[1], "--wire-trace") == 0) {
             return cmd_obs_trace(argv[2], std::atoi(argv[3]), std::atoi(argv[4]), std::atoi(argv[5]), std::atoi(argv[6]),

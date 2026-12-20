@@ -9,6 +9,8 @@ export const V2_OBS_DIM = 448 // 32x12 spatial terrain curvature patches + 64 te
 export const V3_OBS_DIM = 456 // V2 + league one-hot, distance to finish, progress, head height and head clearance
 /** V4 vision wire: track slot, 0, V3 bike vector (72), camera x/y, 6 part positions at ticks t, t-4, t-8 (see native/gd_vision.hpp). */
 export const V4_OBS_DIM = 112
+/** V4 wire + flavor conditioning: personality weights (speed, safe, stunt, human) and an 8-way style one-hot. */
+export const V4_FLAVOR_OBS_DIM = 124
 const POSE_RING = 9
 const POSE_LAGS = [0, 4, 8] as const
 export const ACT_DIM = 9

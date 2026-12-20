@@ -111,6 +111,30 @@ struct TrackData {
     }
 };
 
+// Distance (world units) from a point to the track polyline, scanning segments near x.
+inline double track_distance(const TrackData& td, double x, double y) {
+    const int n = int(td.points.size());
+    if (n < 2) return 1e9;
+    const double target = (x - 40.0) * 8192.0;
+    int lo = 0, hi = n - 1;
+    while (hi - lo > 1) {
+        const int mid = (lo + hi) >> 1;
+        if (td.points[mid].x < target) lo = mid;
+        else hi = mid;
+    }
+    double best = 1e9;
+    for (int i = std::max(0, lo - 1); i + 1 < n; ++i) {
+        const double x0 = td.points[i].x / 8192.0, y0 = td.points[i].y / 8192.0;
+        const double x1 = td.points[i + 1].x / 8192.0, y1 = td.points[i + 1].y / 8192.0;
+        if (x0 > x + 40.0) break;
+        const double dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy;
+        double t = L2 > 1e-12 ? ((x - x0) * dx + (y - y0) * dy) / L2 : 0.0;
+        t = t < 0 ? 0 : (t > 1 ? 1 : t);
+        best = std::min(best, std::hypot(x - (x0 + t * dx), y - (y0 + t * dy)));
+    }
+    return best;
+}
+
 class LevelPack {
 public:
     std::vector<TrackData> tracks[3]; // 0=Easy, 1=Medium, 2=Pro
@@ -1101,6 +1125,114 @@ private:
         mc.omega = v14;
         mc.vx = multiply_f16(-v15, -col_ny) + multiply_f16(-v16, col_nx);
         mc.vy = multiply_f16(-v15, col_nx) + multiply_f16(-v16, col_ny);
+    }
+};
+
+
+// MathF16.atan2F16 (src/MathF16.ts): angle of (dx, dy) in radians, 16.16 fixed point.
+inline int32_t atan2_f16(int32_t dx, int32_t dy) {
+    if (abs32(dy) < 3) return (dx > 0 ? 1 : -1) * 102944;
+    const int32_t a = roundf_to_int(std::atan(double(divide_f16(dx, dy)) / 65535.0) * 65536.0);
+    if (dx > 0) return dy > 0 ? a : 205887 + a;
+    return dy > 0 ? a : a - 205887;
+}
+
+// Mirror of src/mp/StuntTracker.ts (same phases, thresholds and points; see STUNT_* in
+// src/mp/protocol.ts): wheelies, stoppies, long air and flips, scored when they complete.
+struct StuntDetector {
+    static constexpr int STEP_MS = 20;
+    // A wheel touches while its centre, perspective offset removed, is within this many world
+    // units of the track line: wheel radius plus suspension sag (StuntTracker CONTACT_F15 / 8192).
+    static constexpr double CONTACT = 70000.0 / 8192.0;
+    enum Phase { GROUND, WHEELIE, STOPPY, AIR };
+    Phase phase = GROUND;
+    int phase_steps = 0, flip_counted = 0, air_steps = 0;
+    double spin = 0, spin_start = 0, last_angle = 0;
+    bool has_last = false;
+
+    void reset() { *this = StuntDetector{}; }
+
+    static int points(int kind, int count) { // 0 flip, 1 wheelie, 2 stoppy, 3 air
+        static constexpr int BASE[4] = {40, 10, 15, 10}, MIN[4] = {1, 400, 300, 1000}, PER_S[4] = {0, 2, 3, 1};
+        if (kind == 0) return BASE[0] + (std::max(1, count) - 1) * 20;
+        return BASE[kind] + std::max(0, count - MIN[kind]) / 1000 * PER_S[kind];
+    }
+
+    // Call after each physics step; returns the stunt points completed on this step.
+    int step(const BikeSim& sim) {
+        const auto& f = sim.parts[1].c[sim.index01];
+        const auto& r = sim.parts[2].c[sim.index01];
+        // Same fixed-point angle as StuntTracker (MathF16.atan2F16), in turns.
+        const double ang = double(atan2_f16(f.x - r.x, f.y - r.y)) / (2.0 * 205887.0);
+        if (!has_last) {
+            last_angle = ang;
+            has_last = true;
+        } else {
+            double d = ang - last_angle;
+            if (d > 0.5) d -= 1;
+            else if (d < -0.5) d += 1;
+            spin += d;
+            last_angle = ang;
+        }
+        if (sim.is_crashed || sim.is_rider_down) {
+            phase = GROUND;
+            phase_steps = 0;
+            spin_start = spin;
+            flip_counted = 0;
+            air_steps = 0;
+            return 0;
+        }
+        const double off = sim.perspective ? 8.0 : 0.0;
+        const bool front_down = track_distance(*sim.track, f.x / 16384.0, f.y / 16384.0 - off) < CONTACT;
+        const bool rear_down = track_distance(*sim.track, r.x / 16384.0, r.y / 16384.0 - off) < CONTACT;
+        int pts = 0;
+        if (!front_down && !rear_down) {
+            pts += enter(AIR);
+            air_steps++;
+            phase_steps++;
+            const int turns = int(std::fabs(spin - spin_start));
+            if (turns > flip_counted) flip_counted = turns;
+            return pts;
+        }
+        if (phase == AIR) pts += finish_air();
+        if (!front_down && rear_down) pts += enter(WHEELIE);
+        else if (front_down && !rear_down) pts += enter(STOPPY);
+        else pts += enter(GROUND);
+        return pts;
+    }
+
+private:
+    int enter(Phase to) {
+        int pts = 0;
+        if (phase != to) {
+            pts += close();
+            phase = to;
+            phase_steps = 0;
+            if (to == GROUND) {
+                spin_start = spin;
+                flip_counted = 0;
+                air_steps = 0;
+            }
+        }
+        phase_steps++;
+        return pts;
+    }
+    int close() {
+        const int ms = phase_steps * STEP_MS;
+        if (phase == WHEELIE && ms >= 400) return points(1, ms);
+        if (phase == STOPPY && ms >= 300) return points(2, ms);
+        if (phase == AIR) return finish_air();
+        return 0;
+    }
+    int finish_air() {
+        if (phase != AIR) return 0;
+        int pts = 0;
+        const int air_ms = air_steps * STEP_MS;
+        if (flip_counted >= 1) pts += points(0, flip_counted);
+        if (air_ms >= 1000) pts += points(3, air_ms);
+        flip_counted = 0;
+        air_steps = 0;
+        return pts;
     }
 };
 

@@ -13,6 +13,15 @@ import { GHOST_INTERP_DELAY_MS, nextTrack } from './protocol.ts'
 import type { MpSession } from './MpSession.ts'
 
 const GHOST_MARGIN_PX = 24
+/** Milliseconds for a rainbow ghost to cycle through every hue. */
+const RAINBOW_PERIOD_MS = 1200
+
+/** The current hue of a rainbow ghost; each one starts at its own offset. */
+function rainbowHue(id: string): number {
+  let offset = 0
+  for (let i = 0; i < id.length; i++) offset = (offset * 31 + id.charCodeAt(i)) % 360
+  return Math.floor(offset + (performance.now() % RAINBOW_PERIOD_MS) * (360 / RAINBOW_PERIOD_MS)) % 360
+}
 const ICON_H = 13
 
 export class MpRenderer implements MpRenderHooks {
@@ -56,7 +65,7 @@ export class MpRenderer implements MpRenderHooks {
       try {
         this.puppet.renderBikeOnly(c)
       } finally {
-        c.endGhostLayer(this.tint(entry.hue), 0.5)
+        c.endGhostLayer(this.tint(entry.fx === 'rainbow' ? rainbowHue(entry.id) : entry.hue), 0.5)
       }
     }
   }

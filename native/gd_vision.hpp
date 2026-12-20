@@ -42,10 +42,16 @@ constexpr double PX = 3.0, VX0 = -40.0, VY1 = 48.0;
 // resting wheel centre sits ~20.5 units above the polyline. The terrain is drawn lifted so the
 // drawn wheels (radius 7) touch it exactly when the physics wheels do.
 constexpr double GROUND_LIFT = 13.5;
-constexpr int VEC = BikeSim::V3_BIKE_DIM; // 72
-constexpr int WIRE = BikeSim::WIRE;       // 112
+constexpr int VEC = BikeSim::V3_BIKE_DIM; // 72: the body-sense vector
+constexpr int WIRE = BikeSim::WIRE;       // 112: wire of a policy without conditioning inputs
 constexpr int VEC_OFF = 2, CAM_OFF = 74, POSE_OFF = 76;
-constexpr int OUT = 10, NA = 9;
+constexpr int OUT = 10, NA = 9;           // per head: 9 logits + value
+// Conditioning (flavor policies): the wire grows to 124 floats, [112..115] personality weights over the
+// flavor heads (speed, safe, stunt, human), [116..123] style code one-hot. The net's vector input is
+// then the 72 body-sense floats followed by these 12.
+constexpr int NP = 4, NZ = 8, COND = NP + NZ, COND_OFF = WIRE;
+constexpr int WIRE_COND = WIRE + COND;    // 124
+enum Flavor { SPEED = 0, SAFE = 1, STUNT = 2, HUMAN = 3 };
 
 // ------------------------------------------------------------------ rendering
 
@@ -116,6 +122,10 @@ struct Conv {
 
 struct Arch {
     int c1 = 32, c2 = 64, c3 = 64, h1 = 256, h2 = 256;
+    int vec = VEC;  // VEC, or VEC + COND for flavor policies
+    int heads = 1;  // output heads, mixed by the personality weights
+    int out() const { return heads * OUT; }
+    bool conditioned() const { return vec > VEC; }
     Conv l[3] = {{4, 4, 0}, {2, 2, 0}, {2, 2, 0}};
     int cin(int i) const { return i == 0 ? IC : (i == 1 ? c1 : c2); }
     int cout(int i) const { return i == 0 ? c1 : (i == 1 ? c2 : c3); }
@@ -123,7 +133,7 @@ struct Arch {
     int w(int i) const { return i == 0 ? IW : l[i - 1].out(w(i - 1)); }
     int kc(int i) const { return cin(i) * l[i].k * l[i].k; }
     int flat() const { return c3 * h(3) * w(3); }
-    int fc_in() const { return flat() + VEC; }
+    int fc_in() const { return flat() + vec; }
 };
 
 struct Weights {
@@ -146,7 +156,7 @@ struct Weights {
         wc3.assign(size_t(a.c3) * a.kc(2), 0); bc3.assign(a.c3, 0);
         w1.assign(size_t(a.fc_in()) * a.h1, 0); b1.assign(a.h1, 0);
         w2.assign(size_t(a.h1) * a.h2, 0); b2.assign(a.h2, 0);
-        wo.assign(size_t(a.h2) * OUT, 0); bo.assign(OUT, 0);
+        wo.assign(size_t(a.h2) * a.out(), 0); bo.assign(a.out(), 0);
     }
 
     void init(const Arch& arch, uint32_t seed) {
@@ -168,9 +178,11 @@ struct Weights {
         fill(wo, a.h2, 0.1f);
     }
 
-    void write(FILE* f, uint32_t fmt) const {
-        uint32_t th[8] = {uint32_t(a.c1), uint32_t(a.c2), uint32_t(a.c3), uint32_t(a.h1), uint32_t(a.h2), a.l[0].code(), a.l[1].code(), a.l[2].code()};
-        std::fwrite(th, 4, 8, f);
+    // `wide` tier headers (files whose wire is WIRE_COND) also carry the vector size and head count.
+    void write(FILE* f, uint32_t fmt, bool wide) const {
+        uint32_t th[10] = {uint32_t(a.c1), uint32_t(a.c2), uint32_t(a.c3), uint32_t(a.h1), uint32_t(a.h2), a.l[0].code(), a.l[1].code(), a.l[2].code(),
+                           uint32_t(a.vec), uint32_t(a.heads)};
+        std::fwrite(th, 4, wide ? 10 : 8, f);
         for (auto* t : tensors()) {
             if (fmt == FMT_F16) {
                 std::vector<_Float16> h(t->begin(), t->end());
@@ -181,12 +193,14 @@ struct Weights {
         }
     }
 
-    bool read(FILE* f, uint32_t fmt) {
-        uint32_t th[8]{};
-        if (std::fread(th, 4, 8, f) != 8) return false;
+    bool read(FILE* f, uint32_t fmt, bool wide) {
+        uint32_t th[10] = {0, 0, 0, 0, 0, 0, 0, 0, uint32_t(VEC), 1};
+        if (std::fread(th, 4, wide ? 10 : 8, f) != (wide ? 10u : 8u)) return false;
         Arch arch;
         arch.c1 = int(th[0]); arch.c2 = int(th[1]); arch.c3 = int(th[2]); arch.h1 = int(th[3]); arch.h2 = int(th[4]);
         for (int i = 0; i < 3; ++i) arch.l[i] = Conv::from(th[5 + i]);
+        arch.vec = int(th[8]);
+        arch.heads = int(th[9]);
         allocate(arch);
         for (auto* t : tensors()) {
             if (fmt == FMT_F16) {
@@ -214,9 +228,13 @@ inline void save(const std::string& path, const std::vector<const Weights*>& tie
     const std::string tmp = path + ".tmp";
     FILE* f = std::fopen(tmp.c_str(), "wb");
     if (!f) throw std::runtime_error("Cannot write " + tmp);
-    uint32_t hdr[9] = {MAGIC, fmt, IC, IH, IW, VEC, OUT, uint32_t(tiers.size()), uint32_t(WIRE)};
+    // Plain and flavor tiers may share a file: the wire then carries the conditioning floats,
+    // which plain tiers ignore.
+    bool wide = false;
+    for (auto* w : tiers) wide = wide || w->a.conditioned() || w->a.heads > 1;
+    uint32_t hdr[9] = {MAGIC, fmt, IC, IH, IW, VEC, OUT, uint32_t(tiers.size()), uint32_t(wide ? WIRE_COND : WIRE)};
     std::fwrite(hdr, 4, 9, f);
-    for (auto* w : tiers) w->write(f, fmt);
+    for (auto* w : tiers) w->write(f, fmt, wide);
     std::fclose(f);
     std::rename(tmp.c_str(), path.c_str());
 }
@@ -231,7 +249,7 @@ inline std::vector<Weights> load(const std::string& path) {
     }
     std::vector<Weights> tiers(hdr[7]);
     for (auto& t : tiers)
-        if (!t.read(f, hdr[1])) {
+        if (!t.read(f, hdr[1], hdr[8] >= uint32_t(WIRE_COND))) {
             std::fclose(f);
             throw std::runtime_error("Truncated " + path);
         }
@@ -286,7 +304,7 @@ inline std::string unique_salt() {
 // One compiled ANE model with the weights baked in as constants; batch B images per evaluation.
 class AneNet {
 public:
-    AneNet(const Weights& w, size_t batch) : B_(batch) {
+    AneNet(const Weights& w, size_t batch) : B_(batch), vecd_(size_t(w.a.vec)), outd_(size_t(w.a.out())) {
         const Arch& a = w.a;
         MilBlob blob;
         size_t iwc1 = blob.add(w.wc1), ibc1 = blob.add(w.bc1), iwc2 = blob.add(w.wc2), ibc2 = blob.add(w.bc2);
@@ -305,13 +323,13 @@ public:
         const size_t H1 = a.h(1), W1 = a.w(1), H2 = a.h(2), W2 = a.w(2), H3 = a.h(3), W3 = a.w(3);
         const size_t F = size_t(a.flat()), FI = size_t(a.fc_in());
         std::ostringstream m;
-        m << "program(1.3) {\nfunc main<ios18>(" << t4(1, B * IC, IH, IW) << " img, " << t4(1, 1, B, VEC) << " vec) {\n"
+        m << "program(1.3) {\nfunc main<ios18>(" << t4(1, B * IC, IH, IW) << " img, " << t4(1, 1, B, a.vec) << " vec) {\n"
           << cst("wc1", t4(a.c1, IC, a.l[0].k, a.l[0].k), iwc1) << cst("bc1", t1(a.c1), ibc1)
           << cst("wc2", t4(a.c2, a.c1, a.l[1].k, a.l[1].k), iwc2) << cst("bc2", t1(a.c2), ibc2)
           << cst("wc3", t4(a.c3, a.c2, a.l[2].k, a.l[2].k), iwc3) << cst("bc3", t1(a.c3), ibc3)
           << cst("w1", t4(1, 1, FI, a.h1), iw1) << cst("b1", t4(1, 1, 1, a.h1), ib1)
           << cst("w2", t4(1, 1, a.h1, a.h2), iw2) << cst("b2", t4(1, 1, 1, a.h2), ib2)
-          << cst("wo", t4(1, 1, a.h2, OUT), iwo) << cst("bo", t4(1, 1, 1, OUT), ibo)
+          << cst("wo", t4(1, 1, a.h2, a.out()), iwo) << cst("bo", t4(1, 1, 1, a.out()), ibo)
           << "  bool f = const()[name=string(\"f\"),val=bool(false)];\n"
           << "  fp16 alpha = const()[name=string(\"alpha\"),val=fp16(0.1)];\n"
           << "  tensor<int32,[2]> dl = const()[name=string(\"dl\"),val=tensor<int32,[2]>([1,1])];\n"
@@ -336,8 +354,8 @@ public:
           << "  " << t4(1, 1, B, a.h2) << " f2 = matmul(transpose_x=f,transpose_y=f,x=h1,y=w2)[name=string(\"f2\")];\n"
           << "  " << t4(1, 1, B, a.h2) << " f2b = add(x=f2,y=b2)[name=string(\"f2b\")];\n"
           << "  " << t4(1, 1, B, a.h2) << " h2 = leaky_relu(alpha=alpha,x=f2b)[name=string(\"h2\")];\n"
-          << "  " << t4(1, 1, B, OUT) << " lo = matmul(transpose_x=f,transpose_y=f,x=h2,y=wo)[name=string(\"lo\")];\n"
-          << "  " << t4(1, 1, B, OUT) << " out = add(x=lo,y=bo)[name=string(\"out\")];\n"
+          << "  " << t4(1, 1, B, a.out()) << " lo = matmul(transpose_x=f,transpose_y=f,x=h2,y=wo)[name=string(\"lo\")];\n"
+          << "  " << t4(1, 1, B, a.out()) << " out = add(x=lo,y=bo)[name=string(\"out\")];\n"
           << "} -> (out); }";
         const std::string mil = m.str();
         ane_weight wt{"w.bin", blob.bytes.data(), blob.bytes.size()};
@@ -347,11 +365,13 @@ public:
         vec_ = sess_->tensor_index(ANE_INPUT, "vec");
         out_ = 0; // a raw MIL program's single output is bound at slot 0 (renamed "out@output")
         pad_img_.assign(B * IMG, 0);
-        pad_vec_.assign(B * VEC, 0);
-        pad_out_.assign(B * OUT, 0);
+        pad_vec_.assign(B * vecd_, 0);
+        pad_out_.assign(B * outd_, 0);
     }
 
     size_t batch() const { return B_; }
+    size_t vec() const { return vecd_; }
+    size_t outs() const { return outd_; }
 
     static std::string conv_params(const Arch& a) {
         std::ostringstream os;
@@ -363,26 +383,26 @@ public:
         return os.str();
     }
 
-    // n <= batch rows: img fp16 [n][IMG], vec fp16 [n][VEC] -> out fp16 [n][OUT]
+    // n <= batch rows: img fp16 [n][IMG], vec fp16 [n][vec] -> out fp16 [n][heads * OUT] (unmixed heads)
     void eval(const uint16_t* img, const uint16_t* vec, uint16_t* out, size_t n) {
         if (n == B_) {
             sess_->write_f16(img_, img, B_ * IMG);
-            sess_->write_f16(vec_, vec, B_ * VEC);
+            sess_->write_f16(vec_, vec, B_ * vecd_);
             sess_->evaluate();
-            sess_->read_f16(out_, out, B_ * OUT);
+            sess_->read_f16(out_, out, B_ * outd_);
             return;
         }
         std::memcpy(pad_img_.data(), img, n * IMG * 2);
-        std::memcpy(pad_vec_.data(), vec, n * VEC * 2);
+        std::memcpy(pad_vec_.data(), vec, n * vecd_ * 2);
         sess_->write_f16(img_, pad_img_.data(), B_ * IMG);
-        sess_->write_f16(vec_, pad_vec_.data(), B_ * VEC);
+        sess_->write_f16(vec_, pad_vec_.data(), B_ * vecd_);
         sess_->evaluate();
-        sess_->read_f16(out_, pad_out_.data(), B_ * OUT);
-        std::memcpy(out, pad_out_.data(), n * OUT * 2);
+        sess_->read_f16(out_, pad_out_.data(), B_ * outd_);
+        std::memcpy(out, pad_out_.data(), n * outd_ * 2);
     }
 
 private:
-    size_t B_;
+    size_t B_, vecd_, outd_;
     std::unique_ptr<ane::session> sess_;
     size_t img_ = 0, vec_ = 0, out_ = 0;
     std::vector<uint16_t> pad_img_, pad_vec_, pad_out_;
@@ -473,7 +493,7 @@ inline void gemm(bool ta, bool tb, size_t M, size_t N, size_t Kd, const float* A
                 int(ta ? M : Kd), Bm, int(tb ? Kd : N), beta, C, int(N));
 }
 
-// img: [B][IMG] CHW, vec: [B][VEC]
+// img: [B][IMG] CHW, vec: [B][a.vec]
 inline void forward(const Weights& w, const float* img, const float* vec, size_t B, Acts& a, const ParFor& par) {
     const Arch& A = w.a;
     a.B = B;
@@ -502,7 +522,7 @@ inline void forward(const Weights& w, const float* img, const float* vec, size_t
             const float* src = a.a3.data() + b * HW3 * A.c3;
             for (size_t p = 0; p < HW3; ++p)
                 for (int c = 0; c < A.c3; ++c) dst[size_t(c) * HW3 + p] = src[p * A.c3 + c];
-            std::memcpy(dst + A.flat(), vec + b * VEC, VEC * sizeof(float));
+            std::memcpy(dst + A.flat(), vec + b * A.vec, A.vec * sizeof(float));
         }
     });
     a.h1.resize(B * A.h1);
@@ -511,10 +531,10 @@ inline void forward(const Weights& w, const float* img, const float* vec, size_t
     a.h2.resize(B * A.h2);
     gemm(false, false, B, A.h2, A.h1, a.h1.data(), w.w2.data(), a.h2.data(), 0);
     bias_leaky(a.h2.data(), w.b2.data(), B, A.h2, par);
-    a.out.resize(B * OUT);
-    gemm(false, false, B, OUT, A.h2, a.h2.data(), w.wo.data(), a.out.data(), 0);
+    a.out.resize(B * A.out());
+    gemm(false, false, B, A.out(), A.h2, a.h2.data(), w.wo.data(), a.out.data(), 0);
     for (size_t b = 0; b < B; ++b)
-        for (int j = 0; j < OUT; ++j) a.out[b * OUT + j] += w.bo[j];
+        for (int j = 0; j < A.out(); ++j) a.out[b * A.out() + j] += w.bo[j];
 }
 
 inline void col_sums(float* g, const float* d, size_t rows, size_t cols) {
@@ -535,11 +555,11 @@ inline void backward(const Weights& w, Acts& a, const float* dOut, Weights& g, c
     const Arch& A = w.a;
     const size_t B = a.B, FI = A.fc_in(), HW3 = size_t(A.h(3)) * A.w(3);
     const size_t r1 = B * A.h(1) * A.w(1), r2 = B * A.h(2) * A.w(2), r3 = B * HW3;
-    gemm(true, false, A.h2, OUT, B, a.h2.data(), dOut, g.wo.data(), 1);
-    col_sums(g.bo.data(), dOut, B, OUT);
+    gemm(true, false, A.h2, A.out(), B, a.h2.data(), dOut, g.wo.data(), 1);
+    col_sums(g.bo.data(), dOut, B, A.out());
     grow(a.dH2, B * A.h2);
     float* dH2 = a.dH2.data();
-    gemm(false, true, B, A.h2, OUT, dOut, w.wo.data(), dH2, 0);
+    gemm(false, true, B, A.h2, A.out(), dOut, w.wo.data(), dH2, 0);
     leaky_grad(dH2, a.h2.data(), B, A.h2, par);
     gemm(true, false, A.h1, A.h2, B, a.h1.data(), dH2, g.w2.data(), 1);
     col_sums(g.b2.data(), dH2, B, A.h2);
@@ -580,6 +600,67 @@ inline void backward(const Weights& w, Acts& a, const float* dOut, Weights& g, c
     leaky_grad(dA1, a.a1.data(), r1, A.c1, par);
     gemm(true, false, A.c1, k1, r1, dA1, a.col1.data(), g.wc1.data(), 1);
     col_sums(g.bc1.data(), dA1, r1, A.c1);
+}
+
+// ------------------------------------------------------------------ flavor conditioning
+
+// The net's vector input for a wire: body-sense floats, then (conditioned nets) personality + style.
+inline void vec_from_wire(const float* wire, int vec, float* out) {
+    for (int i = 0; i < VEC; ++i) out[i] = wire[VEC_OFF + i];
+    for (int i = VEC; i < vec; ++i) out[i] = wire[COND_OFF + (i - VEC)];
+}
+
+// Blends the heads' outputs (9 logits + value each) with the personality weights into one OUT row.
+inline void mix_heads(const float* heads_out, int heads, const float* personality, float* out10) {
+    if (heads == 1) {
+        for (int j = 0; j < OUT; ++j) out10[j] = heads_out[j];
+        return;
+    }
+    float wsum = 0;
+    for (int k = 0; k < heads; ++k) wsum += std::max(0.0f, personality[k]);
+    for (int j = 0; j < OUT; ++j) out10[j] = 0;
+    for (int k = 0; k < heads; ++k) {
+        const float wk = wsum > 0 ? std::max(0.0f, personality[k]) / wsum : 1.0f / float(heads);
+        for (int j = 0; j < OUT; ++j) out10[j] += wk * heads_out[k * OUT + j];
+    }
+}
+
+// Function-preserving growth (net2net): copies `src` into a larger arch; new inputs and units get
+// zero outgoing weights and every new head starts as a copy of the old head, so the grown net
+// computes exactly what `src` did until training moves the new weights.
+inline Weights grow(const Weights& src, const Arch& to, uint32_t seed) {
+    const Arch& a = src.a;
+    if (to.c1 != a.c1 || to.c2 != a.c2 || to.c3 != a.c3 || to.h1 < a.h1 || to.h2 < a.h2 || to.vec < a.vec || a.heads != 1)
+        throw std::runtime_error("grow: convs must match; fc sizes, vec and heads may only grow from a 1-head net");
+    for (int i = 0; i < 3; ++i)
+        if (to.l[i].code() != a.l[i].code()) throw std::runtime_error("grow: conv kernels differ");
+    Weights w;
+    w.init(to, seed);
+    w.wc1 = src.wc1; w.bc1 = src.bc1; w.wc2 = src.wc2; w.bc2 = src.bc2; w.wc3 = src.wc3; w.bc3 = src.bc3;
+    const int F = a.flat();
+    // w1 [fc_in][h1]: old rows (flat + old vec) copied into the left block; new input rows 0; new
+    // units keep their random incoming weights.
+    for (int r = 0; r < to.fc_in(); ++r)
+        for (int c = 0; c < to.h1; ++c) {
+            const bool old_row = r < F + a.vec;
+            if (old_row && c < a.h1) w.w1[size_t(r) * to.h1 + c] = src.w1[size_t(r) * a.h1 + c];
+            else if (!old_row) w.w1[size_t(r) * to.h1 + c] = 0;
+        }
+    for (int c = 0; c < to.h1; ++c) w.b1[c] = c < a.h1 ? src.b1[c] : 0;
+    // w2 [h1][h2]: rows of new h1 units are 0 (they do not reach h2 yet)
+    for (int r = 0; r < to.h1; ++r)
+        for (int c = 0; c < to.h2; ++c) {
+            if (r < a.h1 && c < a.h2) w.w2[size_t(r) * to.h2 + c] = src.w2[size_t(r) * a.h2 + c];
+            else if (r >= a.h1) w.w2[size_t(r) * to.h2 + c] = 0;
+        }
+    for (int c = 0; c < to.h2; ++c) w.b2[c] = c < a.h2 ? src.b2[c] : 0;
+    // heads: each a copy of the old head; rows of new h2 units 0
+    for (int r = 0; r < to.h2; ++r)
+        for (int k = 0; k < to.heads; ++k)
+            for (int j = 0; j < OUT; ++j) w.wo[size_t(r) * to.out() + k * OUT + j] = r < a.h2 ? src.wo[size_t(r) * OUT + j] : 0;
+    for (int k = 0; k < to.heads; ++k)
+        for (int j = 0; j < OUT; ++j) w.bo[k * OUT + j] = src.bo[j];
+    return w;
 }
 
 } // namespace vision

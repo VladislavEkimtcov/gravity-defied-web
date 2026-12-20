@@ -12,9 +12,11 @@ import { HostedServer } from '../GameServer.ts'
 import { Match } from '../Match.ts'
 import { repoRoot } from '../testUtil.ts'
 import { RiderSim } from '../RiderSim.ts'
-import { ANE_WORKER_PATH, AneInferenceClient, probeAne } from './AneClient.ts'
-import { BotDriver } from './BotDriver.ts'
-import { NeuralBatcher, NeuralPolicy, neuralConfigForSkill } from './NeuralPolicy.ts'
+import { StuntTracker } from '../../src/mp/StuntTracker.ts'
+import { stuntPoints } from '../../src/mp/protocol.ts'
+import { ANE_WORKER_PATH, AneInferenceClient, probeAne, readVisionTiers, resolveDefaultWeightsPath } from './AneClient.ts'
+import { BotDriver, flavorForBot } from './BotDriver.ts'
+import { NeuralBatcher, NeuralPolicy, neuralConfigForSkill, racePersonality } from './NeuralPolicy.ts'
 import { ACT_DIM, NEURAL_ACTIONS, OBS_DIM, ObsTracker, OUT_STRIDE, V3_OBS_DIM, V4_OBS_DIM, actionToIndex } from './obs.ts'
 
 const packBytes = new Uint8Array(fs.readFileSync(path.join(repoRoot, 'src/assets/levels.mrg')))
@@ -183,6 +185,61 @@ for (const mode of ['V3 observations', 'V4 vision wires'] as const) {
     }
   })
 }
+
+// The flavor trainer rewards stunts with native/gd_physics.hpp's StuntDetector; live stunts are
+// scored by src/mp/StuntTracker.ts. Same random riding, same points (to within threshold rounding).
+test('C++ and TS score the same stunts', { skip: fs.existsSync(ANE_WORKER_PATH) ? false : 'ane_bot_worker not built' }, () => {
+  let cpp = 0
+  let ts = 0
+  for (const [level, track, league] of [
+    [0, 0, 2],
+    [1, 5, 3],
+    [2, 7, 0],
+    [0, 3, 1],
+  ]) {
+    const seed = 1000 + level * 100 + track * 7 + league
+    const raw = execFileSync(ANE_WORKER_PATH, ['--stunt-trace', path.join(repoRoot, 'src/assets/levels.mrg'), String(level), String(track), String(league), '1500', String(seed)])
+    const trace = new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4)
+    const loader = openLoader()
+    loader.loadLevel(level, track)
+    const sim = new RiderSim(loader)
+    sim.physics.setMode(1)
+    sim.physics.setMotoLeague(league)
+    const p = sim.physics
+    p.resetSmth(true)
+    const tracker = new StuntTracker(p)
+    const rnd = mulberry32(seed)
+    let act = 4
+    for (let s = 0; s < trace.length / 2; s++) {
+      let th = 0
+      let le = 0
+      if (s >= 30) {
+        if ((s - 30) % 8 === 0) act = rnd() < 0.55 ? Math.floor(rnd() * 3) : Math.floor(rnd() * 9)
+        ;[th, le] = NEURAL_ACTIONS[act]
+      }
+      p.setInputDirection(th, le)
+      p.updatePhysics()
+      tracker.step()
+      cpp += trace[s * 2]
+      ts += tracker.takeReports().reduce((a, r) => a + stuntPoints(r.kind, r.count), 0)
+    }
+  }
+  assert.ok(cpp > 0, 'the random riding script performs stunts')
+  assert.ok(Math.abs(cpp - ts) <= 0.05 * cpp, `stunt points C++ ${cpp} vs TS ${ts}`)
+})
+
+test('flavor helpers: race personality, bot flavors, tier headers', () => {
+  const calm = { speed: 0.2, safe: 0.6, stunt: 0.2, human: 0 }
+  assert.deepEqual(racePersonality(calm, 0), [0.2, 0.6, 0.2, 0])
+  const chasing = racePersonality(calm, 1)
+  assert.ok(chasing[0] > 0.5 && chasing[1] < 0.2 && Math.abs(chasing.reduce((a, b) => a + b, 0) - 1) < 1e-9)
+  const stuntman = flavorForBot(3)
+  assert.equal(stuntman.fx, 'rainbow')
+  assert.equal(stuntman.personality.stunt, 1)
+  assert.equal(flavorForBot(0).personality.safe, 1)
+  const tiers = readVisionTiers(resolveDefaultWeightsPath())
+  if (tiers.length > 0) for (const t of tiers) assert.ok(t.vec === 72 || t.vec === 84)
+})
 
 const aneProbe = probeAne()
 

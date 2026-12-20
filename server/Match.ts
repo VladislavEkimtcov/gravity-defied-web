@@ -10,6 +10,7 @@ import {
   nextTrack,
   stuntComboText,
   stuntPoints,
+  type GhostFx,
   type GhostSnap,
   type HostConfig,
   type Leader,
@@ -47,6 +48,8 @@ export type PlayerRecord = {
   stuntPoints: number
   /** The combo still open for chat updates: its event id, run, parts, points and when it last grew. */
   combo?: StuntCombo
+  /** Ghost effect shown to clients (the stunt bot's rainbow). */
+  fx?: GhostFx
 }
 
 type StuntCombo = { id: string; runId: number; parts: StuntComboPart[]; points: number; endAt: number }
@@ -188,8 +191,10 @@ export class Match {
     return this.newRecord(o.name, o.hue, false, o.clientId)
   }
 
-  addBot(o: { name: string; hue: number }): PlayerRecord {
-    return this.newRecord(o.name, o.hue, true, null)
+  addBot(o: { name: string; hue: number; fx?: GhostFx }): PlayerRecord {
+    const rec = this.newRecord(o.name, o.hue, true, null)
+    if (o.fx !== undefined) rec.fx = o.fx
+    return rec
   }
 
   get(id: string): PlayerRecord | undefined {
@@ -246,7 +251,7 @@ export class Match {
   }
 
   rosterEntries(): RosterEntry[] {
-    return this.all().map((p) => ({ id: p.id, name: p.name, hue: p.hue, isBot: p.isBot, connected: p.connected }))
+    return this.all().map((p) => ({ id: p.id, name: p.name, hue: p.hue, isBot: p.isBot, connected: p.connected, ...(p.fx ? { fx: p.fx } : {}) }))
   }
 
   // --- reports ---------------------------------------------------------------

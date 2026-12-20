@@ -179,6 +179,46 @@ likeliest cause is the restarts from planner states: aggressive, often mid-air s
 which also fill the PPO batch. That is not yet confirmed. Next experiment: imitation loss only (`--demo-spawn 0`), and
 only on the pairs the policy fails.
 
+## 3.5 Flavor bots and style finding (training)
+
+One network, grown from the Apex without changing its behaviour (`vision::grow`: new inputs and units start with zero
+outgoing weights, new heads are copies), with:
+
+- **Four flavor heads**, blended by a per-bot personality that is also an input: **speed** (per-tick time cost, record
+  bonus), **safe** (crash penalty grows with progress), **stunt** (points from wheelies, stoppies, air and flips, scored by
+  `StuntDetector`, a C++ mirror of `src/mp/StuntTracker.ts`), and **human**, which chases the best verified human time on
+  each track and league.
+- **Style codes**: an 8-way code input. A small discriminator learns to recognise the code from how the bike moves
+  (body features of two frames, never the action), and a recognisable style earns a small reward (DIAYN-style), so
+  distinct riding styles emerge without being defined.
+- **EMA weights** (decay 0.99 per iteration) for evaluation and checkpoints; each flavor is evaluated separately.
+- **Training:** `native/build/vision_trainer --flavors --grow-from runs/vision/ckpt_06122.bin --arch 32,64,64,384,384
+  --human runs/human/human_runs.bin --style-alpha 0.002 --style-kick 0.1 --bc 0 ...` (run in `runs/flavors2`).
+
+**Human runs.** `scripts/human_runs.mjs` downloads published runs that carry per-tick inputs from Gravity Defied Online
+(gravity.atmel-tech.com, a sibling MIT project); 536 runs, 119 of the 120 original track/league cells. Their physics is
+bit-compatible with ours: every run replays in C++ to its recorded positions (within 0.05 units) and finishes on the
+same tick. The records are far faster than our bots (Intro in 4.0 s), so they now set the **target time** for the
+speed and human flavors.
+
+**Lessons from the first attempts (keep them):**
+
+| Attempt | What happened |
+| :--- | :--- |
+| Imitating the planner (all pairs, or only the 9 it alone finishes) | Eval fell from 211 to 63–159 within 10 minutes |
+| Imitating human records on the human head | Human flavor fell from 211 to 0–56; the records' fast lines need exact timing the bot can't reproduce |
+| Style discriminator that saw the actions, style reward 0.01 | Styles became 94% recognisable by pressing different buttons, and every flavor's style-0 eval fell to 0–95 |
+| Fixed: state-only discriminator, reward 0.002, kick 0.1, no imitation, human head reset from the speed head | All flavors stable at about 192–205 |
+
+**Live:** bots get flavors by name (Rusty safe, Sprocket human, Throttle speed, **Wheelie the stuntman with a rainbow
+ghost**, Nitro show-off, Flux random, Apex speed + human), a random style code, and race awareness. Stunt-minded bots
+report their stunts to the match like players do. A weights file may mix plain tiers (Rookie, Club from the first
+vision run) with flavor tiers; a flavor bot moves onto a flavor-capable tier.
+
+**Stunt scoring fixes in `StuntTracker`** (it also scores human players): wheel contact was a stub that never detected
+anything, and a "flip" was counted every radian (it assumed 65536 units per turn; `MathF16.atan2F16` uses
+2π × 65536). The C++ mirror and the TS tracker agree on 177 of 180 random-riding cells (total points within 0.4%).
+
 ## 4. Review of the original handoff (2026-12-17)
 
 What the original plan got wrong or missed, and what changed:
