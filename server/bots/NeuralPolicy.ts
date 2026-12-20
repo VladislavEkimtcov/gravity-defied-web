@@ -117,18 +117,12 @@ export class NeuralPolicy implements BotPolicy {
   }
 
   /**
-   * Sets the bot's flavor (flavor policies only; others ignore it). A bot whose skill tier has no
-   * flavor heads moves to the nearest tier that has them, so e.g. a stuntman always stunts.
+   * Sets the bot's flavor. Only tiers with flavor heads use it; a bot on a plain tier keeps its
+   * skill tier and rides as before (moving it up to a flavor tier would flatten the skill ladder).
    */
   setFlavor(personality: Personality, style: number): void {
     this.personality = { ...personality }
     this.style = ((Math.trunc(style) % STYLE_CODES) + STYLE_CODES) % STYLE_CODES
-    const ft = this.ane.flavorTiers
-    if (ft.length > 0 && !ft[this.cfg.tier]) {
-      let best = -1
-      for (let t = 0; t < ft.length; t++) if (ft[t] && (best < 0 || Math.abs(t - this.cfg.tier) < Math.abs(best - this.cfg.tier))) best = t
-      if (best >= 0) this.cfg.tier = best
-    }
   }
 
   /** Race awareness: 1 when trailing the leader, 0 when leading or nobody has finished. */

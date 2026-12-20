@@ -21,30 +21,36 @@ finishes within 2 simulated minutes on its first attempt.
 | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0.10 | Rookie (10 min) | 138 | 36 | 28 | 33 | 41 | 16.8 s |
 | 0.40 | Club (30 min) | 162 | 42 | 37 | 41 | 42 | 16.7 s |
-| 0.70 | Pro (3 h) | 180 | 43 | 38 | 48 | 51 | 17.1 s |
-| 1.00 | Apex (11 h 25 min) | **211** | 52 | 50 | 52 | 57 | 17.4 s |
+| 0.70 | Pro (flavor run, 48 min), speed / safe / stunt / human | 199 / 204 / 201 / 195 | | | | | 16.6–16.9 s |
+| 1.00 | Apex (flavor run, 10 h 40 min), speed | **214** | 53 | 50 | 55 | 56 | 16.5 s |
+| 1.00 | Apex, safe | 212 | 49 | 49 | 56 | 58 | 16.9 s |
+| 1.00 | Apex, stunt | 212 | 48 | 52 | 54 | 58 | 16.7 s |
+| 1.00 | Apex, human | 210 | 51 | 54 | 51 | 54 | 16.9 s |
 
-The trainer's own fp32/C++ evaluation of the Apex checkpoint also gives 211/240, so nothing is lost moving to the live path.
+Rookie and Club are the plain tiers of the first vision run; Pro and Apex come from the flavor run (§3.5) and are
+evaluated per flavor (`--flavor`). Before the flavor run Pro scored 180 and Apex 211 (17.4 s mean finish). The trainer's
+own fp32/C++ evaluation gives the same counts as the live path, flavor by flavor.
 
 ### 1.2 Bot ladder, 220cc (`npm run bots:ladder -- --neural`, against the classic bots)
 
 | Track | Neural s=1.00 (finishes/runs, best) | Classic s=1.00 (planner) |
 | :--- | :--- | :--- |
-| original E2 Slope | 8/9, 0:16.65 | 6/8, 0:17.81 |
-| original M2 Downhill | 7/8, 0:18.21 | 4/13, 0:13.19 |
-| original P2 Dantes Peak | **4/5, 0:30.45** | 0/10 (best 42%) |
-| alt E2 Notch Intro | 13/14, 0:08.65 | 10/15, 0:08.44 |
-| alt M2 Switchback | 10/11, 0:12.05 | 10/11, 0:11.76 |
-| alt P2 Needle Crest | 8/9, 0:15.43 | 6/9, 0:15.63 |
+| original E2 Slope | 7/8, 0:18.44 | 6/8, 0:17.81 |
+| original M2 Downhill | **0/15 (best 62%)** | 4/13, 0:13.19 |
+| original P2 Dantes Peak | **5/6, 0:28.22** | 0/10 (best 42%) |
+| alt E2 Notch Intro | 13/14, 0:08.75 | 10/15, 0:08.44 |
+| alt M2 Switchback | 10/11, 0:11.93 | 10/11, 0:11.76 |
+| alt P2 Needle Crest | 9/9, 0:14.82 | 6/9, 0:15.63 |
 
 | Check | Neural | Classic |
 | :--- | :--- | :--- |
 | Median best progress non-decreasing with skill | PASS | PASS |
-| s=1 tracks finished vs `verify_career` heuristic | 6 vs 4 | 5 vs 4 |
-| 7 bots via `BotDriver`, mean / p95 / max ms per 30 ms tick | **1.89 / 2.29 / 3.84** | 2.45 / 7.41 / 46.1 |
+| s=1 tracks finished vs `verify_career` heuristic | 5 vs 4 | 5 vs 4 |
+| 7 bots via `BotDriver`, mean / p95 / max ms per 30 ms tick | **2.16 / 2.76 / 6.88** | 2.45 / 7.41 / 46.1 |
 
-The neural bots finish more reliably. The planner still has the faster best time on some tracks (M2 Downhill by 5 s),
-because it searches with the exact physics while the network acts on what it sees.
+Ladder bots ride the default speed personality. **Known hole:** the speed head never finishes M2 Downhill at 220cc
+(0/15; every late flavor checkpoint fails it, while the safe, stunt and human heads finish it). The plain Apex it
+replaced finished it 7/8. Overall the speed head finishes more (214 vs 211 of 240) and faster.
 
 ### 1.3 Training curve (12 h, `runs/vision/evals.jsonl`)
 
@@ -144,7 +150,7 @@ into the run directory first, as the runs above did.
 
 | File | Format | Used when |
 | :--- | :--- | :--- |
-| `neural_bots_vision.bin` | `ANEV` fp16, 4 tiers × 245k params | default (preferred) |
+| `neural_bots_vision.bin` | `ANEV` fp16, mixed: Rookie and Club plain (245k params, 112-float wire), Pro and Apex with flavor heads (124-float wire) | default (preferred) |
 | `neural_bots_v3.bin` | `ANE2` V3 features (not shipped; `native/ane_trainer_cpp.cpp` trains it) | if present and no vision file |
 | `neural_bots_v2.bin`, `neural_bots.bin`, `world_model.bin` | earlier experiments, still loadable | fallback only |
 
@@ -213,7 +219,21 @@ speed and human flavors.
 **Live:** bots get flavors by name (Rusty safe, Sprocket human, Throttle speed, **Wheelie the stuntman with a rainbow
 ghost**, Nitro show-off, Flux random, Apex speed + human), a random style code, and race awareness. Stunt-minded bots
 report their stunts to the match like players do. A weights file may mix plain tiers (Rookie, Club from the first
-vision run) with flavor tiers; a flavor bot moves onto a flavor-capable tier.
+vision run) with flavor tiers. A bot keeps its skill tier: on a plain tier its flavor is ignored (moving flavored bots
+up to a flavor tier made Rookies ride at Pro level, 193/240).
+
+**Results of the 12 h run** (`runs/flavors2`, 720 min). Final flavor evaluations 214 / 214 / 217 / 206 (speed / safe /
+stunt / human); late checkpoints are all within noise of each other (sum over flavors 843–853). Shipped Apex is
+`ckpt_05826` (10 h 40 min): every flavor at least 210, chosen by that criterion rather than by the ladder. Pro is
+`ckpt_00388` (48 min). What did **not** work:
+
+- **Style finding failed.** The discriminator stayed at 13–14% accuracy for the whole run (chance is 12.5%): the 8
+  style codes ride the same. A next attempt needs a stronger signal than reward 0.002, or a style input that changes
+  something the network can't ignore.
+- **The flavors barely differ.** Measured live, every flavor scores 94–101 stunt points per run, the stunt head 101;
+  finish times differ by under half a second. The trainer only counts stunts for the stunt flavor, which hid this
+  (its logs print 0 for the others). The flavor heads mainly add capacity; personality comes from the names, the
+  rainbow ghost and the stunt reporting.
 
 **Stunt scoring fixes in `StuntTracker`** (it also scores human players): wheel contact was a stub that never detected
 anything, and a "flip" was counted every radian (it assumed 65536 units per turn; `MathF16.atan2F16` uses
@@ -245,8 +265,10 @@ What the original plan got wrong or missed, and what changed:
 
 - Make planner demonstrations help (§3.4): try imitation without demo restarts, restricted to failing pairs, and ship
   only if Apex beats 211/240 or picks up the 9 planner-solvable cells.
-- Speed: train with a small time bonus or against the planner's finish times, to close the best-time gap on tracks
-  like M2 Downhill.
+- Speed: the speed head fails M2 Downhill at 220cc (§1.2); racing bots lean toward that head when trailing. A short
+  fine-tune weighted to that cell, or capping the urgency shift, would cover it.
+- Flavors: make them differ, e.g. larger stunt reward for the stunt head, a stunt-points eval for every flavor, and a
+  stronger style signal.
 - Tiers: Rookie is still strong (138/240). If players find it too hard, raise its temperature or pick an even
   earlier checkpoint.
 - `scripts/train_neural_bots.mjs` / `train_neural_campaign.mjs` and the worker's `--train` mode train the old 64-dim
