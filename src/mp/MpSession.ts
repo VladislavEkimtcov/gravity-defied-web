@@ -40,9 +40,9 @@ export type SpectateMode = 'normal' | 'frontier' | 'speedster'
 
 const SPECTATE_MODES: readonly SpectateMode[] = ['normal', 'frontier', 'speedster']
 const SPECTATE_MODE_LABELS: Record<SpectateMode, string> = {
-  normal: 'Normal',
-  frontier: 'Furthest frontier',
-  speedster: 'Speedster',
+  normal: 'normal',
+  frontier: 'furthest',
+  speedster: 'fastest',
 }
 const SPECTATE_BANNER_MS = 2000
 const SPEEDSTER_SWITCH_COOLDOWN_MS = 750
@@ -364,10 +364,12 @@ export class MpSession {
     const next = SPECTATE_MODES[(idx + dir + SPECTATE_MODES.length) % SPECTATE_MODES.length]
     this.spectateMode = next
     this.lastSpeedsterSwitchAt = 0
-    this.deps.gameCanvas.scheduleGameTimerTask(`Spectate: ${SPECTATE_MODE_LABELS[next]}`, SPECTATE_BANNER_MS)
     if (this.state === 'racing') {
       this.updateSpectateTarget()
     }
+    const target = this.spectateTargetId === null ? undefined : this.roster.find((e) => e.id === this.spectateTargetId)
+    const label = SPECTATE_MODE_LABELS[next]
+    this.deps.gameCanvas.scheduleGameTimerTask(target === undefined ? `Spectating: ${label}` : `Spectating: ${target.name} (${label})`, SPECTATE_BANNER_MS)
   }
 
   cycleSpectate(dir: -1 | 1): void {
@@ -568,7 +570,7 @@ export class MpSession {
     if (nextId === this.spectateTargetId && !announce) return
     this.spectateTargetId = nextId
     if (announce && entry !== null) {
-      this.deps.gameCanvas.scheduleGameTimerTask(`Spectating: ${entry.name}`, SPECTATE_BANNER_MS)
+      this.deps.gameCanvas.scheduleGameTimerTask(`Spectating: ${entry.name} (${SPECTATE_MODE_LABELS[this.spectateMode]})`, SPECTATE_BANNER_MS)
     }
   }
 
