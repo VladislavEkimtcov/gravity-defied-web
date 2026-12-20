@@ -1,133 +1,213 @@
-# Gravity Defied Neural Bots (`ane-native`) — State, Benchmarks & 12-Hour Run Proposal
+# Gravity Defied neural bots: vision policy on the Apple Neural Engine
 
-**Date:** 2026-12-17  
-**Workspace:** `/Users/ekimtco2/gravity-defied-web`  
-**Target Hardware:** Apple Silicon `darwin/arm64` (`arch=h13g`, ANE `cores=16`, `engines=1`, `CPU threads=10`)  
-**Upstream ANE Library:** `paoloanzn/ane-native` (`GIT_TAG v0.2.0` via CMake `FetchContent`)
+**Updated:** 2026-12-19 · **Hardware:** Apple M1 Pro (10 CPU cores, 16-core ANE, `h13g`) · **ANE library:** `paoloanzn/ane-native` v0.2.0
 
----
+The neural bots ride by **looking at the track**. Each physics tick the bot's surroundings are drawn into a small
+image, and a convolutional network on the Neural Engine picks one of 9 throttle × lean actions. The shipped weights
+(`server/bots/weights/neural_bots_vision.bin`, 2.0 MB, 4 skill tiers) came from a 12-hour PPO run and finish
+**211 of 240** track × league cells (both career packs, all four bikes) from a standing start in one attempt. On the
+repo's bot ladder the top tier finishes every track, including Dantes Peak, which the classic physics planner never
+finishes.
 
-## 1. Current State of Implementation
+## 1. Results
 
-All changes below are currently **built and verified in the working tree (uncommitted)**.
+### 1.1 One attempt per track, live stack (`npm run bots:eval`)
 
-### 1.1 Native C++17 / ANE Stack (`native/`)
-- **[native/CMakeLists.txt](file:///Users/ekimtco2/gravity-defied-web/native/CMakeLists.txt):** Pulls `ane-native` `v0.2.0` via `FetchContent`, supports selectable compute backend `-DGD_BACKEND=ANE|ACCELERATE|SIMD`, links Accelerate/Foundation/CoreFoundation/IOSurface, and builds 3 binaries in `native/build/`:
-  - `ane_bot_worker` (218K): `--probe`, `--serve` (supports both V1 `ANEB` and V2 `ANE2` weights over stdin/stdout IPC), `--train`
-  - `ane_benchmark_harness` (246K): parity checks, backend sweep, dynamic weight upload timing
-  - `ane_trainer_cpp` (340K): double-buffered PPO-Clip + GAE + Go-Explore + Elite BC trainer
-- **[native/gd_physics.hpp](file:///Users/ekimtco2/gravity-defied-web/native/gd_physics.hpp) (1035 lines):** Fixed-point `GamePhysics` + `LevelPack` (`.mrg` parser) + `BikeSim` + `DomainRandConfig` + `extract_vec64_f16` (V1 64-dim) + `extract_conv_terrain_f16` (V2 `ANE2`: `32×12` K=3 terrain curvature lookahead patches + `64`-dim 4-tick temporal frame stack = **448 floats**).
-- **[native/ane_policy_session.hpp](file:///Users/ekimtco2/gravity-defied-web/native/ane_policy_session.hpp) (356 lines):** `PolicySpec`, `PolicyWeights`, `AnePolicySession`:
-  - Compiles ANE MIL graphs once and updates weights dynamically via `ane_write_f16` (**0.016 ms** average, **0 recompiles**), plus frozen constant-weight mode.
-  - Supports both `NetworkKind::Mlp` (`ane::graph`, with `2^28` MAC chunking) and `NetworkKind::Conv1dTerrain` (handwritten MIL `matmul` + `leaky_relu` + `max_pool` + `concat` + MLP, chunked at `B <= 512` and `B*W <= 16384`, slot `0` output binding).
-- **[native/cpu_backends.hpp](file:///Users/ekimtco2/gravity-defied-web/native/cpu_backends.hpp) (178 lines):** `CpuPolicyRunner` implementing `BackendKind::Accelerate` (`cblas_sgemm`) and `BackendKind::Simd` (NEON `vfmaq_f32`).
-- **[native/ane_rollout_engine.hpp](file:///Users/ekimtco2/gravity-defied-web/native/ane_rollout_engine.hpp) (305 lines):** `ThreadPool` + `DoubleBufferedRolloutEngine` (splits rollouts into Group A / Group B so CPU physics + observation packing overlaps ANE evaluation).
-- **[native/gd_procedural.hpp](file:///Users/ekimtco2/gravity-defied-web/native/gd_procedural.hpp) (193 lines):** Procedural track generator (`ProceduralTrackConfig` difficulty scaling, hills/gaps/steps/walls).
-- **[native/gd_world_model.hpp](file:///Users/ekimtco2/gravity-defied-web/native/gd_world_model.hpp) (148 lines):** `WorldModelSession` (`IN_DIM=56` = 32-dim state + 12-tick macro-action sequence, `256->128->8`) predicting horizon displacement, clearance, crash logit, and progress gain across 16 candidate sequences (`imagine_best_sequence`).
+TypeScript physics, `NeuralPolicy`, and the ANE worker drawing images and running the fp16 net, with batched
+inference as in a real match. 60 tracks (`levels.mrg` + `alt-career.mrg`) × 4 leagues; a cell counts if the bot
+finishes within 2 simulated minutes on its first attempt.
 
-### 1.2 Live Server & Game Integration (`server/bots/`, `src/mp/`)
-- `botMode: 'neural'` selectable alongside `'classic'` in multiplayer host UI (`src/mp/MultiplayerMenus.ts`, `src/mp/protocol.ts`, `server/agent.ts`, `server/GameServer.ts`, `server/dedicated.ts`).
-- Bot ghost color hints at difficulty (`hueForSkill` shifts toward red as skill increases) for both classic and neural bots (`server/names.ts`, `server/bots/BotDriver.ts`).
-- **[server/bots/AneClient.ts](file:///Users/ekimtco2/gravity-defied-web/server/bots/AneClient.ts) (267 lines):** Resolves `server/bots/weights/neural_bots_v2.bin` (`ANE2` 448-dim) by default when present, falling back to `neural_bots.bin` (`ANEB` 64-dim). Bridges `SharedArrayBuffer` + `Atomics` in a Worker thread to `ane_bot_worker --serve`.
-- **[server/bots/NeuralPolicy.ts](file:///Users/ekimtco2/gravity-defied-web/server/bots/NeuralPolicy.ts) (121 lines):** Maps `skill in [0, 1]` to 4 tiers (`Rookie`, `Club`, `Pro`, `Apex`) with per-tier softmax temperature, action delay, and mistake probability.
+| Skill | Tier (checkpoint) | Finished /240 | 100cc | 175cc | 220cc | 325cc | Mean finish time |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.10 | Rookie (10 min) | 138 | 36 | 28 | 33 | 41 | 16.8 s |
+| 0.40 | Club (30 min) | 162 | 42 | 37 | 41 | 42 | 16.7 s |
+| 0.70 | Pro (3 h) | 180 | 43 | 38 | 48 | 51 | 17.1 s |
+| 1.00 | Apex (11 h 25 min) | **211** | 52 | 50 | 52 | 57 | 17.4 s |
 
-### 1.3 Saved Weights (`server/bots/weights/`)
-- `neural_bots.bin` (347 KB): V1 `ANEB` 64-dim MLP weights (`4` tiers).
-- `neural_bots_v2.bin` (3.0 MB, `3,161,188` bytes): V2 `ANE2` `Conv1dTerrain` weights (`4` tiers: `(c1=16, h1=128, h2=64, out=10)`, `(24, 256, 128, 10)`, `(32, 384, 256, 10)`, `(48, 512, 384, 10)`). Trained in the 1h run's Stage 2 (~33m total across the 4 V2 tiers: ~18m Apex, ~8m Pro, ~4m Club, ~2m Rookie).
-- `world_model.bin` (190 KB): Auxiliary world model weights.
+The trainer's own fp32/C++ evaluation of the Apex checkpoint also gives 211/240, so nothing is lost moving to the live path.
 
----
+### 1.2 Bot ladder, 220cc (`npm run bots:ladder -- --neural`, against the classic bots)
 
-## 2. Verified Checks & Benchmark Data
-
-### 2.1 Functional Verification
-- `npm test`: **48/48 passed** (including `ANE inference client evaluates all tiers synchronously` and `BotDriver and HostedServer run neural bots on ANE end to end`).
-- `./native/build/ane_bot_worker --probe`: `{"available":true,"cores":16,"engines":1,"arch":"h13g"}`.
-- `./native/build/ane_benchmark_harness --quick`:
-  - C++ fixed-point physics vs golden (`original:L0:T0:lg1`): `codes=[2192,0,0,3,794,11] -> EXACT BIT-PARITY PASS`.
-  - ANE vs Accelerate/SIMD output parity: MLP `max_err=0.00017`, Conv1D `max_err=0.00023`.
-  - Dynamic weight upload (`512x512` MLP, `300,553` params): avg `0.016 ms`, `0` recompiles.
-
-### 2.2 ANE vs Accelerate vs SIMD Throughput Sweep (`ane_benchmark_harness --quick`, E2E double-buffered steps/sec)
-| Network | Params | Batch | ANE E2E | Accelerate E2E | SIMD E2E | Winner (E2E) |
-| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| Small MLP (`64->64->64->9`) | 8,905 | 64–4096 | 257k–9,625k | 1,460k–9,833k | 906k–1,058k | Accelerate across all batches (`0.18x–0.98x`) |
-| Med MLP (`64->256->256->9`) | 84,745 | 1024 / 4096 | 2,947k / **9,525k** | 6,475k / 6,603k | 238k / 228k | Acc (`B<=1024`), **ANE `1.44x`** at `B=4096` |
-| Large MLP (`64->512->512->9`) | 300,553 | 1024 / 4096 | **2,772k** / **4,846k** | 1,671k / 2,194k | 62k / 62k | **ANE `1.66x`** (`B=1024`), **ANE `2.21x`** (`B=4096`) |
-| XL MLP (`64->1024->1024->9`) | 1,125,385 | 1024 / 4096 | **1,735k** / **1,632k** | 1,053k / 927k | 18k / 0k | **ANE `1.65x`** (`B=1024`), **ANE `1.76x`** (`B=4096`) |
-| Conv1D Terrain (`512->256`) | 298,666 | 1024 / 4096 | 1,543k / 1,586k | **1,898k** / **1,652k** | 62k / 60k | Accelerate (`0.81x` @ 1024, `0.96x` @ 4096) |
-
-*Note on `Conv1D Terrain` E2E parity with Accelerate:* `AnePolicySession` chunks `Conv1D` into `B<=512` calls internally to keep raw MIL buffers within hardware limits, paying multiple dispatches at `B=1024/4096` while Accelerate AMX runs full GEMM in one pass.
-
-### 2.3 Classic vs Neural Bot Scaling Benchmark (220cc, 2 simulated min / 4,000 ticks per cell)
-Tested on `levels.mrg`: Easy (`E0 Intro`, `E2 Slope`), Medium (`M0 Indoor`, `M2 Downhill`), Hard (`P7 100%`) across `[0.00, 0.25, 0.50, 0.75, 1.00]`:
-
-| Skill | Classic (`Simple/Heuristic/Planner`) | Neural V2 (`Rookie/Club/Pro/Apex`) |
+| Track | Neural s=1.00 (finishes/runs, best) | Classic s=1.00 (planner) |
 | :--- | :--- | :--- |
-| `0.00` | `2/5` tracks (`22/96` fins, `53.5%` mean prog, `0.012 ms`) — stalls at `2%` on `M0`, `9%` on `100%` | **`3/5`** tracks (`28/68` fins, `85.2%` mean prog, `1.202 ms`) — finishes `M0` (`4/16`), `66%` on `100%` |
-| `0.25` | `3/5` tracks (`33/61` fins, `76.7%` mean prog, `0.013 ms`) | `3/5` tracks (`29/65` fins, `81.9%` mean prog, `1.712 ms`) — clears `E0/E2/M0`, `52%` on `100%` |
-| `0.50` | `3/5` tracks (`34/61` fins, `77.4%` mean prog, `0.012 ms`) | `3/5` tracks (`29/62` fins, `84.1%` mean prog, `1.420 ms`) — `7/7` `E2`, `0:10.77` `M0`, `63%` on `100%` |
-| `0.75` | `3/5` tracks (`28/64` fins, `78.9%` mean prog, `0.389 ms`) | `3/5` tracks (`24/74` fins, `84.0%` mean prog, `1.323 ms`) — `69%` `M2`, `51%` `100%` |
-| `1.00` | **`5/5`** tracks (`31/64` fins, **`100.0%`** mean prog, `1.111 ms`) — clears `M2` (`2/16`) & `100%` (`1/4 0:51.55`) | **`2/5`** tracks (`24/74` fins, `73.9%` mean prog, `1.590 ms`) — hits **`95%` on `100%`**, regresses to **`16%` (`0/30`) on `M0 Indoor`** |
+| original E2 Slope | 8/9, 0:16.65 | 6/8, 0:17.81 |
+| original M2 Downhill | 7/8, 0:18.21 | 4/13, 0:13.19 |
+| original P2 Dantes Peak | **4/5, 0:30.45** | 0/10 (best 42%) |
+| alt E2 Notch Intro | 13/14, 0:08.65 | 10/15, 0:08.44 |
+| alt M2 Switchback | 10/11, 0:12.05 | 10/11, 0:11.76 |
+| alt P2 Needle Crest | 8/9, 0:15.43 | 6/9, 0:15.63 |
 
-### 2.4 Multi-Bot `BotDriver` Tick Latency (`P7 100%`, 220cc, 30s sim, 30ms tick budget)
-| Bots (`N`) | Classic Mean / p95 | Neural Mean / p95 / Max |
-| ---: | :--- | :--- |
-| `N=1` | `1.55 ms` / `5.06 ms` | `3.16 ms` / `19.18 ms` / `51.73 ms` |
-| `N=4` | `1.97 ms` / `5.79 ms` | `11.22 ms` / `33.75 ms` / `78.87 ms` |
-| `N=7` | `2.06 ms` / `7.78 ms` | **`18.24 ms` / `50.04 ms` / `94.69 ms`** |
+| Check | Neural | Classic |
+| :--- | :--- | :--- |
+| Median best progress non-decreasing with skill | PASS | PASS |
+| s=1 tracks finished vs `verify_career` heuristic | 6 vs 4 | 5 vs 4 |
+| 7 bots via `BotDriver`, mean / p95 / max ms per 30 ms tick | **1.89 / 2.29 / 3.84** | 2.45 / 7.41 / 46.1 |
 
----
+The neural bots finish more reliably. The planner still has the faster best time on some tracks (M2 Downhill by 5 s),
+because it searches with the exact physics while the network acts on what it sees.
 
-## 3. Root Causes Limiting Current Neural Bots (Why Not Run Unmodified for 12h)
+### 1.3 Training curve (12 h, `runs/vision/evals.jsonl`)
 
-Inspecting [native/ane_trainer_cpp.cpp](file:///Users/ekimtco2/gravity-defied-web/native/ane_trainer_cpp.cpp) and [server/bots/NeuralPolicy.ts](file:///Users/ekimtco2/gravity-defied-web/server/bots/NeuralPolicy.ts) reveals exact reasons why V2 regressed on `M0 Indoor`, failed to scale monotonically from `Rookie` → `Apex`, and exceeded tick budgets at `N=7`:
+Greedy campaign finishes /240 (Easy/Medium/Pro of 80 each): 10 min 151 (66/46/39) · 1 h 162 · 3 h 187 (73/62/52) ·
+6 h 184–202 · 9 h 202–208 · **11 h 25 min 211 (75/71/65)** · 12 h 208. The previous feature-based (V3) policy plateaued
+at 179–188 (Medium about 62, Pro about 47) within its first 80 minutes. The vision run also had the Medium/Pro-focused
+sampling and frontier restarts (§2.3), which the V3 run never got, so the gain is image input plus curriculum together;
+the two weren't separated.
 
-1. **No V2 warm-start ([ane_trainer_cpp.cpp#L1221-L1240](file:///Users/ekimtco2/gravity-defied-web/native/ane_trainer_cpp.cpp#L1221-L1240)):** Stage 1 calls `load_v1_weights`, but Stage 2 always initializes all 4 V2 `Conv1dTerrain` tiers randomly (`allocate_and_init`) — overwriting prior `neural_bots_v2.bin` weights on launch.
-2. **League mismatch between training and eval/MP ([ane_trainer_cpp.cpp#L628-L632](file:///Users/ekimtco2/gravity-defied-web/native/ane_trainer_cpp.cpp#L628-L632), [#L572](file:///Users/ekimtco2/gravity-defied-web/native/ane_trainer_cpp.cpp#L572), [#L579](file:///Users/ekimtco2/gravity-defied-web/native/ane_trainer_cpp.cpp#L579)):** `tasks` assigns `league = lv + 1`, meaning Pro tracks (including `"100%"`, `lv=2`) are trained at **325cc (`league=3`)** and Easy tracks at **175cc (`league=1`)**, whereas `evaluate_policy` runs `"100%"` at **220cc (`league=2`)** and multiplayer / `bot_ladder` run all tracks at **220cc**.
-3. **93.75% of rollout transitions discarded per PPO epoch ([ane_trainer_cpp.cpp#L1052](file:///Users/ekimtco2/gravity-defied-web/native/ane_trainer_cpp.cpp#L1052)):** `total_steps_iter` collects `64 × 2048 = 131,072` steps (`B=2048`), but `n_batches = min(16, total_steps_iter / 512)` updates on only `8,192` samples per epoch (`6.25%` of collected rollout data).
-4. **Independent tier training + noisy `*BEST*` gate ([ane_trainer_cpp.cpp#L1102](file:///Users/ekimtco2/gravity-defied-web/native/ane_trainer_cpp.cpp#L1102), [#L1245](file:///Users/ekimtco2/gravity-defied-web/native/ane_trainer_cpp.cpp#L1245)):**
-   - All 4 tiers train separately with `champ_frac=0.28` (`28%` on `"100%"` alone) and no cross-tier distillation/elite-demo sharing, so lower tiers and `Apex` diverge unpredictably (`Club` passes `M0` `8/10`, `Apex` fails `M0` at `16%`).
-   - Checkpoint score (`ev.vanilla_avg_prog + 0.7*proc + 0.8*best_100_prog + 0.04*finishes + 0.5*finished_100`) heavily rewards pushing `"100%"` progress even when easier tracks break.
-   - `Go-Explore` snapshots (`45%`, `#L698`) reset `prev_throttle = 0; prev_lean = 0` mid-air/mid-slope and omit the 25-tick start-drop settle, biasing `elite_pool` toward non-start fragments.
-5. **Known C++ training efficiency traps:**
-   - At `Conv1D Terrain (512->256)`, `Accelerate` (`1.65M–1.90M steps/s`) actually matches or edges out `ANE` (`1.54M–1.59M steps/s`) because `Conv1D` chunks at `B<=512`; verify via `ane_benchmark_harness` which backend wins for the larger `Apex` (`c1=48, h1=512, h2=384`) vs `Rookie/Club/Pro` sizes!
-   - Remember `ANE2` raw MIL invariants (`native/ane_policy_session.hpp`): decimal floats only (`fp16(0.1)`), output slot `0`, chunked `Conv1D` (`B<=512`), cleanly destruct `ane::session` on signals so `/tmp` ANE staging dirs don't leak.
-6. **Live serving lacks per-tick batching ([NeuralPolicy.ts#L75](file:///Users/ekimtco2/gravity-defied-web/server/bots/NeuralPolicy.ts#L75)):** `BotDriver` dispatches `ane.evalBatch(tier, obs, 1)` N separate times per tick over Worker+stdio instead of batching observations once per tick, causing `N=7` latency to hit `18.24 ms` mean / `50.04 ms` p95.
+Still failing for Apex: 29 cells, nearly all original-pack Medium/Pro at particular leagues (P5, P8, P9, M6...). The
+classic planner finishes 9 of them (`orig M3@325, M5@220, M6@100, M6@220, P6@220, P8@325, P9@220, alt M1@175, P4@220`),
+which is what the planner-demonstration fine-tune (§3.4) targets.
 
----
+## 2. How it works
 
-## 4. Proposed 12-Hour Training & Engineering Plan (For XL Review)
+### 2.1 What the bot sees
 
-Goal: Make neural bots **monotonically superior across tiers**, **finish Easy/Medium reliably + clear `P7 100%` + generalize to unseen `alt-career.mrg` / procedural tracks in 220cc**, and keep `N=7` `BotDriver` CPU under `8 ms/tick`.
+`native/gd_vision.hpp` (`render_view`) draws a **4 × 32 × 64** image, 3 world units per pixel, camera on the chassis,
+world-aligned (gravity is down), 40 units behind to 152 ahead and ±48 vertically:
 
-### Phase A — Pre-Run Fixes (~20–30 min code changes before launching)
-1. **Fix `ane_trainer_cpp.cpp` before starting the clock:**
-   - Implement `load_v2_weights()` so `--mode v2` warm-starts cleanly from `neural_bots_v2.bin` (with a backup copy first) and supports resuming/check-pointing without weight loss.
-   - Fix task leagues (`#L628-L632`) and `evaluate_policy` (`#L579`) so **220cc (`league=2`)** is trained and evaluated across Easy, Medium, Pro, `"100%"`, and procedural tracks (optionally keeping a small fraction on campaign leagues `1/3` for robustness).
-   - Remove or raise the `min(16, ...)` batch cap (`#L1052`) so full PPO rollouts (or e.g. `64–128` minibatches / `mb=1024`) are utilized instead of discarding `93.75%`.
-   - Fix start-line generalization & monotonic skill ladder:
-     - Gate `elite_pool` strictly on **full start-line finishes or clean high-progress start segments** (not zero-action Go-Explore mid-track spawns), and weight checkpoints (`best_eval_score`) to **reward track completions and penalize regressions** on Easy/Medium (`M0 Indoor`, `M2 Downhill`) rather than letting `"100%"` dominate.
-     - Share solved start-line rollouts from `Apex` / `Pro` (`elite_pool` or cross-tier DAgger/BC warmup + KL/teacher anchor) down toward `Pro`/`Club`, with progressive difficulty / temperature shaping so `Rookie < Club < Pro < Apex` holds cleanly.
-   - **Benchmark-select training backend per tier** (use `ane_benchmark_harness` to check whether `Conv1D` tiers run faster on `Accelerate` or `ANE`, or switch `Conv1D` / widen MLP heads / reduce chunking overhead if needed so ANE stays ahead).
-   - Optionally wire `WorldModelSession` into rollout lookahead/reward shaping or auxiliary state-prediction loss if policy plateaus on gaps/ramps (`100%` final 5%, `M2 Downhill`, `Dantes Peak`).
-2. **Fix `BotDriver` / `AneClient` batching (`N=7` latency fix):**
-   - Collect all active neural bot observations per tick in `BotDriver.tick()`, batch same-tier bots (or pad into one batched IPC call per tick cleanly), reducing `7` sequential ANE dispatches down to `<= 4` (or `1` if mixed-tier batching is supported in `ane_bot_worker`), targeting `<= 5–8 ms/tick` at `N=7`.
+- **ch0 terrain:** the fraction of each pixel below the contact surface. The surface is the track polyline lifted 13.5
+  units, because the physics contacts parts shifted down 8 units with a ~6–8 unit radius; with the lift, the drawn
+  wheels touch the ground exactly when the physics wheels do.
+- **ch1–3 the bike** (wheels, frame, rider, head as soft discs and segments) at ticks t, t−4 and t−8, all in the
+  current camera frame, so speed and rotation are visible.
 
-### Phase B — 12-Hour Overnight Training Schedule (`720 mins`, e.g. `--mode v2`)
-Suggested phased allocation (or curriculum schedule):
-1. **Hours 0–2 (`120m`) — Generalization & Start-Line Stabilization (`Apex` & `Pro` warm-start + `220cc` mix):**
-   - Focus ~60% on full campaign (all 30 `levels.mrg` tracks in `220cc` + procedural curriculum), ~25% on held-out-style hard medium/pro bottlenecks (`M0 Indoor`, `M2 Downhill`, `Dantes Peak`, `P7 100%`), ~15% domain-randomized tracks.
-   - Target: restore `M0`/`M2` `100%` start-line reliability and hit `100%` completion consistently.
-2. **Hours 2–7 (`300m`) — Heavy `Apex` Mastery (`48ch, 512->384` Conv1D + Temporal):**
-   - Shift toward hard terrain + procedural curriculum (`difficulty 0.35 -> 1.0`) + `"100%"` `220cc` (`~20%`) with anti-forgetting replay across all 30 campaign tracks so Easy/Medium stays near `100%` finish rate while conquering `M2 Downhill`, `Dantes Peak`, and `P7 100%`.
-   - Train `WorldModelSession` in parallel on fresh on-policy transitions so lookahead rollouts remain calibrated.
-3. **Hours 7–10.5 (`210m`) — `Pro` (`32ch, 384->256`) & `Club` (`24ch, 256->128`) Distillation + RL:**
-   - Distill `Apex` elite start-line demos + run PPO on 220cc campaign + procedural tracks, tuned so `Pro` clears Medium/Easy reliably and progresses deep into Pro tracks without beating `Apex`.
-4. **Hours 10.5–12 (`90m`) — `Rookie` (`16ch, 128->64`) + Final Ladder Calibration:**
-   - Calibrate `Rookie` competence (clean Easy clears, ~40–60% Medium, below `Club`/`Pro`/`Apex`) and run final validation.
+Alongside the image goes a 72-float body-sense vector: a 4-tick stack of pitch, velocities, wheel spin, suspension and
+clearance; the previous action; and league one-hot, distance to finish, progress, rider head height and head clearance.
+Terrain comes only from the image.
 
-### Phase C — Morning Acceptance Gate (Post-Run Verification)
-1. `npm test` (`48/48` pass) + `npm run golden` (`20/20`) + `npm run build` + `eslint`.
-2. `node scripts/bot_ladder.mjs --minutes 2 --neural` (using both `levels.mrg` and `alt-career.mrg`): verify **monotonic median progress** across `s=0.00..1.00`, **`>=` classic/verify_career track finishes**, and **`7-bot mean CPU <= 8 ms/tick`**.
-3. Re-run the 5-track Classic vs Neural scaling comparison (`E0 Intro`, `E2 Slope`, `M0 Indoor`, `M2 Downhill`, `P7 100%`) at `220cc` to verify `Apex` reaches `5/5` (matching or beating `Classic Planner 1.00` latency & finish times) and clean monotonic scaling across all tiers.
+The server never renders. `ObsTracker.extractV4` (`server/bots/obs.ts`) produces a 112-float **wire** (track slot, the
+72-float vector, camera position, 6 part positions at the three lags), and the ANE worker draws the image with the same
+C++ code the trainer uses. `BikeSim::extract_wire` produces the identical wire in C++.
+
+### 2.2 Network
+
+Three non-overlapping ("patchify") convolutions: 4×4/4 → 32 ch, 2×2/2 → 64, 2×2/2 → 64. Then flatten
+(64 × 2 × 4) ++ vector → 256 → 256 → 9 logits + value, with LeakyReLU 0.1 throughout; 245k parameters. Non-overlapping
+kernels keep CPU backprop cheap: an overlapping 4×4/2 stack was about 6× slower per sample. On the ANE the net is a
+handwritten MIL program with the weights baked in as constants (`vision::AneNet`). It compiles in about 25 ms, so the
+trainer simply recompiles it after every update; ane-native rejected convolutions whose weights are runtime inputs.
+
+### 2.3 Trainer (`native/vision_trainer.cpp`)
+
+- **Rollouts:** 2048 C++ `BikeSim` envs on 8 threads, double-buffered against ANE inference (512 images in about 1.3 ms).
+- **Updates:** PPO (clip 0.2, GAE γ 0.995 λ 0.95, 2 epochs, minibatch 4096, KL early stop 0.03), with backprop in fp32
+  on Accelerate. Transitions store only the 112-float wire, and images are re-rendered for each minibatch (about 60 MB
+  instead of 2 GB). About 18k env steps/s, 0.84 billion steps in 12 h.
+- **Tasks:** all 60 campaign tracks × 4 leagues, plus 8% procedural tracks. Pairs are sampled by league weight ×
+  level weight (Easy 0.35, Medium 1.5, Pro 2.5) × (0.08 + failure rate), so training goes where the bot fails.
+- **Starts:**
+  - Live-identical start: 30 zero-input settle ticks with the observation tracker running, as `NeuralPolicy` does.
+  - Go-Explore snapshot: a state the policy reached and then survived 64+ ticks past. Failing pairs restart from
+    snapshots more often (up to 80%), and 60% of those come from the three furthest progress buckets, i.e. just before
+    where the bot crashes.
+- **Reward:** 0.01 per world unit of progress − 0.001 per tick; +3 for finishing; −(1 + 2 × progress) for crashing
+  (a crash costs the whole run live); −1 for 8 s without progress.
+- **Evaluation:** every 10 minutes, greedy on the ANE from the start line on all 240 cells plus 8 held-out procedural
+  tracks. Checkpoints go to `runs/<dir>/ckpt_*.bin` and `best.bin`; `state.bin` lets `--mins N` (total minutes)
+  resume after an interruption.
+- **Self-test at startup:** ANE vs CPU forward agree (max error 1e-4), and backward passes a finite-difference check.
+
+### 2.4 Live serving
+
+- `AneInferenceClient` reads the file header (`ANEV` → 112-float wire; `ANE2` → 448/456-float V2/V3 features). It
+  registers each map's polyline with the worker once (`trackSlot`, up to 64 slots).
+- `BotDriver` steps all bots in lockstep (`RiderSim.tickSteps` is a generator). Every neural bot queues its wire in
+  `NeuralBatcher`, and one mixed-tier round trip per physics substep answers them all: 2 per tick, instead of
+  2 × N synchronous calls before.
+- The worker salts each compiled program's name, so same-shape sessions (several tiers, or two server processes)
+  don't collide on ane-native's model-directory key.
+- Tiers are checkpoints from one run (weaker = earlier). `neuralConfigForSkill` adds the existing per-tier sampling
+  temperature, reaction delay and mistakes on top.
+
+## 3. Operating it
+
+### 3.1 Commands
+
+```sh
+npm run ane:build                         # worker only; node scripts/ane_build.mjs --all builds the trainers too
+cmake --build native/build -j             # everything (vision_trainer, ane_trainer_cpp, ane_bot_worker, harness)
+native/build/vision_trainer --mins 720 --out runs/vision            # train (resumes from runs/vision/state.bin)
+native/build/vision_trainer --eval runs/vision/best.bin             # per-track table, greedy, on the ANE
+native/build/vision_trainer --build-tiers server/bots/weights/neural_bots_vision.bin \
+    runs/vision/ckpt_00086.bin runs/vision/ckpt_00263.bin runs/vision/ckpt_01634.bin runs/vision/ckpt_06122.bin
+npm run bots:eval                         # live-stack eval, 4 skills x 240 cells (~2 min)
+npm run bots:ladder -- --neural           # ladder + 7-bot CPU check
+GD_NEURAL_WEIGHTS=path/to/file.bin ...    # any server/test/script uses another weights file
+node scripts/planner_demos.mjs --out runs/demos/planner.bin --shard 0/3   # planner demonstrations (§3.4)
+```
+
+Run long training under `caffeinate -is` (the lid must stay open or the Mac must be on power with an external display).
+Don't rebuild a trainer binary in place while it runs (macOS kills a process whose signed binary changes): copy it
+into the run directory first, as the runs above did.
+
+### 3.2 Weights files (`server/bots/weights/`)
+
+| File | Format | Used when |
+| :--- | :--- | :--- |
+| `neural_bots_vision.bin` | `ANEV` fp16, 4 tiers × 245k params | default (preferred) |
+| `neural_bots_v3.bin` | `ANE2` V3 features (not shipped; `native/ane_trainer_cpp.cpp` trains it) | if present and no vision file |
+| `neural_bots_v2.bin`, `neural_bots.bin`, `world_model.bin` | earlier experiments, still loadable | fallback only |
+
+### 3.3 Tests
+
+- `server/bots/Neural.test.ts`: C++ vs TS parity of the V3 observations and the V4 vision wire (5 tracks/leagues, 900
+  ticks each, fp16 tolerance); mixed-tier vs per-tier inference; batched vs unbatched bots riding identically; and
+  BotDriver + HostedServer end to end.
+- A wider parity sweep over all 240 cells (1500 ticks each) matched to fp16 rounding (4.9e-4).
+- `npm run golden` (20/20) checks the JS engine itself.
+
+### 3.4 Planner demonstrations
+
+The classic planner is a deterministic physics search. `scripts/planner_demos.mjs` records its finishing runs (action
+per tick). On Medium/Pro it finished 118 of 160 cells, 211 runs (`runs/demos/`). Because the C++ physics is bit-exact,
+`vision_trainer --demos file ...` replays every run (all 211 replayed to the finish, 0 rejected) and uses them two ways:
+
+- 35% of a demo pair's snapshot restarts start from states along the planner's run;
+- an imitation (cross-entropy) loss on the planner's actions, with an extra 512 samples per minibatch, weighted
+  `--bc` annealed to `--bc-final`.
+
+**Status: not working yet; the shipped weights don't use demos.** Fine-tuning the 211/240 checkpoint with demos made it worse:
+
+| Fine-tune from the best checkpoint | Eval after ~10 min |
+| :--- | ---: |
+| resume, imitation weight ≈ 0.7, demo restarts | 63/240 |
+| fresh optimizer, lr 5e-5, imitation weight 0.05, demo restarts | 132/240 |
+| control: same, **no demos** | 199–203/240 (normal eval noise) |
+
+The policy already agrees with the planner on about 70% of demo states, and per-update KL stayed tiny (7e-4), so the
+likeliest cause is the restarts from planner states: aggressive, often mid-air states the policy can't recover from,
+which also fill the PPO batch. That is not yet confirmed. Next experiment: imitation loss only (`--demo-spawn 0`), and
+only on the pairs the policy fails.
+
+## 4. Review of the original handoff (2026-12-17)
+
+What the original plan got wrong or missed, and what changed:
+
+1. **League blind spot.** Multiplayer hosts pick 100cc–325cc (the host menu defaults to 100cc), but the V2
+   observation had no league input and the trainer only used league = level + 1. Now every pair trains in all four
+   leagues, and league is part of the vector.
+2. **No check that training and live bots see the same thing.** Nothing compared the C++ observations to the TS ones.
+   Now there are parity tests (§3.3), and they pass across all tracks and leagues.
+3. **Training start ≠ live start.** The trainer settled 25 ticks without observing, while live settles 30 ticks with
+   the observation tracker running. Now they're identical.
+4. **Reward.** The speed bonus (up to 0.18 per tick) outweighed finishing; Go-Explore snapshots reset the previous
+   action; 94% of rollout data was discarded per epoch (as the original noted). The trainer was rewritten (V3,
+   `native/ane_trainer_cpp.cpp`) and then the vision trainer.
+5. **Hand-made terrain features.** On the corrected V3 trainer the feature policy plateaued at about 185/240 within an
+   hour. The image policy, trained with the Medium/Pro focus added, reached 211.
+6. **Serving.** One synchronous IPC round trip per bot per physics step: 18 ms mean / 50 ms p95 per tick at 7 bots.
+   Now there's one batched round trip per substep: 1.9 / 2.3 ms.
+7. **Same-architecture tiers couldn't load** (ane-native model-key collision). Fixed with a per-session salt.
+8. The original 12-hour schedule (per-tier stages, world model, tier-by-tier distillation) was replaced by one policy
+   plus checkpoint tiers, which gives a monotonic ladder (138 < 162 < 180 < 211) without extra training.
+
+## 5. Next steps
+
+- Make planner demonstrations help (§3.4): try imitation without demo restarts, restricted to failing pairs, and ship
+  only if Apex beats 211/240 or picks up the 9 planner-solvable cells.
+- Speed: train with a small time bonus or against the planner's finish times, to close the best-time gap on tracks
+  like M2 Downhill.
+- Tiers: Rookie is still strong (138/240). If players find it too hard, raise its temperature or pick an even
+  earlier checkpoint.
+- `scripts/train_neural_bots.mjs` / `train_neural_campaign.mjs` and the worker's `--train` mode train the old 64-dim
+  V1 policy and are superseded by `vision_trainer`.

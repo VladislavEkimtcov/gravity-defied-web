@@ -25,12 +25,13 @@ export const ANE_WORKER_PATH = path.join(ANE_REPO_ROOT, 'native/build/ane_bot_wo
 export const ANE_WEIGHTS_PATH = path.join(botsDir, 'weights/neural_bots.bin')
 export const ANE_V2_WEIGHTS_PATH = path.join(botsDir, 'weights/neural_bots_v2.bin')
 export const ANE_V3_WEIGHTS_PATH = path.join(botsDir, 'weights/neural_bots_v3.bin')
+export const ANE_VISION_WEIGHTS_PATH = path.join(botsDir, 'weights/neural_bots_vision.bin')
 
-/** GD_NEURAL_WEIGHTS if set, else the newest weights file present (V3, V2, then V1). */
+/** GD_NEURAL_WEIGHTS if set, else the newest weights file present (vision, V3, V2, then V1). */
 export function resolveDefaultWeightsPath(): string {
   const override = process.env.GD_NEURAL_WEIGHTS
   if (override) return path.resolve(override)
-  for (const p of [ANE_V3_WEIGHTS_PATH, ANE_V2_WEIGHTS_PATH]) if (fs.existsSync(p)) return p
+  for (const p of [ANE_VISION_WEIGHTS_PATH, ANE_V3_WEIGHTS_PATH, ANE_V2_WEIGHTS_PATH]) if (fs.existsSync(p)) return p
   return ANE_WEIGHTS_PATH
 }
 

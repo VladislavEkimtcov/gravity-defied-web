@@ -186,12 +186,27 @@ for (const mode of ['V3 observations', 'V4 vision wires'] as const) {
 
 const aneProbe = probeAne()
 
+/** Random-ish observations; vision policies need each row's track slot to name a registered track. */
+function testObs(client: AneInferenceClient, rows: number, scale: number, freq: number): Float32Array {
+  const obs = new Float32Array(rows * client.obsDim)
+  for (let i = 0; i < obs.length; i++) obs[i] = Math.sin(i * freq) * scale
+  if (client.vision) {
+    const level = openLoader().gameLevel
+    assert.ok(level !== null)
+    const slot = client.trackSlot(level)
+    for (let b = 0; b < rows; b++) {
+      obs[b * client.obsDim] = slot
+      obs[b * client.obsDim + 1] = 0
+    }
+  }
+  return obs
+}
+
 test('ANE inference client evaluates all tiers synchronously on Apple Silicon', { skip: !aneProbe.available ? aneProbe.reason : false }, () => {
   const client = new AneInferenceClient()
   try {
     assert.equal(client.numTiers, 4)
-    const obs = new Float32Array(7 * client.obsDim)
-    for (let i = 0; i < obs.length; i++) obs[i] = Math.sin(i * 0.13)
+    const obs = testObs(client, 7, 1, 0.13)
     for (let tier = 0; tier < client.numTiers; tier++) {
       const out = client.evalBatch(tier, obs, 7)
       assert.equal(out.length, 7 * 10)
@@ -207,8 +222,7 @@ test('mixed-tier batches match per-tier evaluation', { skip: !aneProbe.available
   try {
     const n = Math.min(7, client.numTiers * 2)
     const tiers = Array.from({ length: n }, (_, i) => i % client.numTiers)
-    const obs = new Float32Array(n * client.obsDim)
-    for (let i = 0; i < obs.length; i++) obs[i] = Math.sin(i * 0.37) * 1.5
+    const obs = testObs(client, n, 1.5, 0.37)
     const mixed = Float32Array.from(client.evalMixed(tiers, obs, n))
     for (let b = 0; b < n; b++) {
       const one = client.evalBatch(tiers[b], obs.subarray(b * client.obsDim, (b + 1) * client.obsDim), 1)
