@@ -147,6 +147,8 @@ type Bot = {
   judgedRunId: number
   /** Stunt-minded flavor bots report their stunts like players do. */
   stunts: StuntTracker | null
+  /** Whether this bot continues onto Rainbow Road after finishing the current map. */
+  continueAfterFinish: boolean
 }
 
 export class BotDriver {
@@ -183,9 +185,6 @@ export class BotDriver {
         const rec = match.addBot({ name: `Bot ${BOT_NAMES[i % BOT_NAMES.length]}`, hue, ...(flavor?.fx ? { fx: flavor.fx } : {}) })
         const sim = new RiderSim(loader)
         sim.physics.setMode(1)
-        if (this.rainbowNext) {
-          sim.continueOnFinish = () => Math.random() < 0.5
-        }
         const mimic = new Mimic(this.board)
         if (neural) mimic.forcedW = 0
         const index = i
@@ -194,7 +193,11 @@ export class BotDriver {
         const policy = new ReplayGate(inner, () => this.planFor(index, mimic))
         const stunts = flavor?.stunts ? new StuntTracker(sim.physics) : null
         if (stunts !== null) policy.stepHook = () => stunts.step()
-        this.bots.push({ rec, skill: skills[i], sim, policy, index, runBestProgress: 0, lastImproveAt: 0, mimic, runMaxX: -Infinity, judgedRunId: 0, stunts })
+        const bot: Bot = { rec, skill: skills[i], sim, policy, index, runBestProgress: 0, lastImproveAt: 0, mimic, runMaxX: -Infinity, judgedRunId: 0, stunts, continueAfterFinish: false }
+        if (this.rainbowNext) {
+          sim.continueOnFinish = () => bot.continueAfterFinish
+        }
+        this.bots.push(bot)
       }
     } catch (err) {
       this.ane?.close()
@@ -299,6 +302,15 @@ export class BotDriver {
       b.runBestProgress = 0
       b.mimic.reset()
       b.runMaxX = -Infinity
+      b.continueAfterFinish = this.rainbowNext && Math.random() < 0.5
+    }
+    if (this.rainbowNext && this.bots.length >= 2) {
+      const continuers = this.bots.filter((b) => b.continueAfterFinish).length
+      if (continuers === 0) {
+        this.bots[Math.floor(Math.random() * this.bots.length)].continueAfterFinish = true
+      } else if (continuers === this.bots.length) {
+        this.bots[Math.floor(Math.random() * this.bots.length)].continueAfterFinish = false
+      }
     }
     this.board.reset()
   }
