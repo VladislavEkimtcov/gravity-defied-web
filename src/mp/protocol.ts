@@ -100,8 +100,23 @@ export function splitStandings(rows: readonly StandingRow[]): SplitStandings {
 }
 export type BotMode = 'classic' | 'neural'
 export type AfterFinishMode = 'vanilla' | 'rainbow-next' | 'rainbow-ai'
+/** Whether the bots chat, and in which language. */
+export type BotTalk = 'off' | 'ru' | 'en'
 export type ServerInfo = { serverId: string; name: string; timeLimitS: number; maxHumans: number; bots: number; botMode?: BotMode; afterFinish?: AfterFinishMode }
-export type HostConfig = { serverName: string; timeLimitS: number; bots: number; level: number; track: number; league: number; botMode?: BotMode; afterFinish?: AfterFinishMode }
+export type HostConfig = {
+  serverName: string
+  timeLimitS: number
+  bots: number
+  level: number
+  track: number
+  league: number
+  botMode?: BotMode
+  afterFinish?: AfterFinishMode
+  /** Bots chat in this language (absent = off). */
+  botTalk?: BotTalk
+  /** Chatting bots may swear. */
+  botSwear?: boolean
+}
 export type Beacon = {
   proto: 'gdmp'
   v: 1
@@ -395,6 +410,8 @@ export function clampHostConfig(raw: unknown, trackCounts: readonly number[], fa
     ...(o.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
     // TODO: allow 'rainbow-ai' once AI builder is implemented by another agent.
     ...(o.afterFinish === 'rainbow-next' ? { afterFinish: 'rainbow-next' as const } : {}),
+    ...(o.botTalk === 'ru' || o.botTalk === 'en' ? { botTalk: o.botTalk } : {}),
+    ...(o.botSwear === true ? { botSwear: true } : {}),
   }
 }
 

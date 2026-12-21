@@ -15,13 +15,15 @@ import type { AgentClient } from './AgentClient.ts'
 import { getHostPrefs, getPlayerName, getServerName, setHostPrefs, setPlayerName, setServerName } from './Cookies.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { MpSession } from './MpSession.ts'
-import { DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, splitStandings, type DiscoveredServer, type HostConfig } from './protocol.ts'
+import { DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, splitStandings, type BotTalk, type DiscoveredServer, type HostConfig } from './protocol.ts'
 import { DividerRow } from './DividerRow.ts'
 import { SpinnerRow } from './SpinnerRow.ts'
 import { TextEntryMenu } from './TextEntryMenu.ts'
 import { TextFieldItem } from './TextFieldItem.ts'
 
 const NO_GAMES_AFTER_MS = 3000
+/** 'Bots talk' menu options, in order. */
+const BOT_TALK_OPTIONS: readonly BotTalk[] = ['off', 'en', 'ru']
 const NO_LAUNCHER_TEXT = 'LAN play needs the desktop launcher (run.sh / run.ps1)'
 
 export class MultiplayerMenus implements IMenuManager {
@@ -64,6 +66,8 @@ export class MultiplayerMenus implements IMenuManager {
   private botsSetting: SettingsStringRender | null = null
   private botAiSetting: SettingsStringRender | null = null
   private afterFinishSetting: SettingsStringRender | null = null
+  private botTalkSetting: SettingsStringRender | null = null
+  private botSwearSetting: SettingsStringRender | null = null
   private startItem: SettingsStringRender | null = null
   private rejoinItem: SettingsStringRender | null = null
   private stopItem: SettingsStringRender | null = null
@@ -344,6 +348,8 @@ export class MultiplayerMenus implements IMenuManager {
     // TODO: 'Rainbow Road - AI builder' is not implemented - another agent will work on it.
     // Keep it always locked for now; gate on ANE availability once implemented.
     this.afterFinishSetting.setAvailableOptions(1)
+    this.botTalkSetting = new SettingsStringRender('Bots talk', BOT_TALK_OPTIONS.indexOf(prefs.botTalk ?? 'ru'), this, ['Off', 'English', 'Russian'], false, micro, host, false)
+    this.botSwearSetting = new SettingsStringRender('Bot swearing', prefs.botSwear === true ? 1 : 0, this, ['Off', 'On'], false, micro, host, false)
     this.startItem = new SettingsStringRender('Start server>', 0, this, [], false, micro, host, true)
     this.rejoinItem = new SettingsStringRender('Rejoin server>', 0, this, [], false, micro, host, true)
     this.stopItem = new SettingsStringRender('Stop server>', 0, this, [], false, micro, host, true)
@@ -392,6 +398,8 @@ export class MultiplayerMenus implements IMenuManager {
       this.botsSetting,
       this.botAiSetting,
       this.afterFinishSetting,
+      this.botTalkSetting,
+      this.botSwearSetting,
     ]
     if (this.agent.hosting !== null) items.push(this.rejoinItem, this.stopItem)
     else items.push(this.startItem)
@@ -425,7 +433,13 @@ export class MultiplayerMenus implements IMenuManager {
       league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
       botMode: this.agent.aneAvailable && this.botAiSetting?.getCurrentOptionPos() === 1 ? 'neural' : 'classic',
       afterFinish: this.afterFinishSetting?.getCurrentOptionPos() === 1 ? 'rainbow-next' : 'vanilla',
+      botTalk: this.botTalk(),
+      botSwear: this.botSwearSetting?.getCurrentOptionPos() === 1,
     })
+  }
+
+  private botTalk(): BotTalk {
+    return BOT_TALK_OPTIONS[this.botTalkSetting?.getCurrentOptionPos() ?? 2] ?? 'ru'
   }
 
   readHostConfig(): HostConfig {
@@ -438,6 +452,8 @@ export class MultiplayerMenus implements IMenuManager {
       league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
       ...(this.agent.aneAvailable && this.botAiSetting?.getCurrentOptionPos() === 1 ? { botMode: 'neural' as const } : {}),
       ...(this.afterFinishSetting?.getCurrentOptionPos() === 1 ? { afterFinish: 'rainbow-next' as const } : {}),
+      ...(this.botTalk() !== 'off' ? { botTalk: this.botTalk() } : {}),
+      ...(this.botSwearSetting?.getCurrentOptionPos() === 1 ? { botSwear: true } : {}),
     }
   }
 

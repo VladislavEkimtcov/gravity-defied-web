@@ -1,5 +1,5 @@
 // Small cookie helpers for multiplayer preferences (multi.md §7.1).
-import { MAX_BOTS, PLAYER_NAME_MAX, SERVER_NAME_MAX, DEFAULT_TIME_LIMIT_INDEX, TIME_LIMIT_OPTIONS_S, sanitizeName, type AfterFinishMode, type BotMode } from './protocol.ts'
+import { MAX_BOTS, PLAYER_NAME_MAX, SERVER_NAME_MAX, DEFAULT_TIME_LIMIT_INDEX, TIME_LIMIT_OPTIONS_S, sanitizeName, type AfterFinishMode, type BotMode, type BotTalk } from './protocol.ts'
 
 export const COOKIE_NAME = 'gd_mp_name'
 export const COOKIE_SERVER = 'gd_mp_server'
@@ -48,10 +48,20 @@ export function setServerName(name: string): void {
   setCookie(COOKIE_SERVER, sanitizeName(name, SERVER_NAME_MAX, 'LAN game'))
 }
 
-export type HostPrefs = { timeIdx: number; bots: number; level: number; track: number; league: number; botMode?: BotMode; afterFinish?: AfterFinishMode }
+export type HostPrefs = {
+  timeIdx: number
+  bots: number
+  level: number
+  track: number
+  league: number
+  botMode?: BotMode
+  afterFinish?: AfterFinishMode
+  botTalk?: BotTalk
+  botSwear?: boolean
+}
 
 export function getHostPrefs(): HostPrefs {
-  const def: HostPrefs = { timeIdx: DEFAULT_TIME_LIMIT_INDEX, bots: 0, level: 0, track: 0, league: 0, botMode: 'classic', afterFinish: 'vanilla' }
+  const def: HostPrefs = { timeIdx: DEFAULT_TIME_LIMIT_INDEX, bots: 0, level: 0, track: 0, league: 0, botMode: 'classic', afterFinish: 'vanilla', botTalk: 'ru', botSwear: false }
   const raw = getCookie(COOKIE_HOST)
   if (raw === null) return def
   try {
@@ -65,6 +75,8 @@ export function getHostPrefs(): HostPrefs {
       league: int(o.league, 0, 3, 0),
       botMode: o.botMode === 'neural' ? 'neural' : 'classic',
       afterFinish: o.afterFinish === 'rainbow-next' ? 'rainbow-next' : 'vanilla',
+      botTalk: o.botTalk === 'off' || o.botTalk === 'en' ? o.botTalk : 'ru',
+      botSwear: o.botSwear === true,
     }
   } catch {
     return def

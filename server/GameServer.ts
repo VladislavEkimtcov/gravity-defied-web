@@ -31,6 +31,9 @@ import { Beacon } from './beacon.ts'
 import { Match, type MatchEvent } from './Match.ts'
 import { assignHue, uniqueName } from './names.ts'
 import { BotDriver } from './bots/BotDriver.ts'
+import { ChatDirector } from './bots/chat/ChatDirector.ts'
+import { ChatGovernor } from './bots/chat/Governor.ts'
+import { LineBank } from './bots/chat/LineBank.ts'
 
 export { assignHue, uniqueName } from './names.ts'
 
@@ -100,6 +103,9 @@ export class HostedServer {
   private readonly loader: LevelLoader
   private readonly match: Match
   private readonly bots: BotDriver | null
+  /** The talking bots' chat (config.botTalk), or null. */
+  readonly chat: ChatDirector | null = null
+  private readonly chatGovernor: ChatGovernor | null = null
   private readonly pack: PackPayload
   private readonly http: http.Server
   private readonly wss: WebSocketServer
@@ -132,6 +138,22 @@ export class HostedServer {
     this.match.takeEvents()
     this.bots = config.bots > 0 ? new BotDriver(this.loader, this.match, config) : null
     this.bots?.onMap(this.match.getMap())
+    if (this.bots !== null && this.bots.kids.size > 0 && (config.botTalk === 'ru' || config.botTalk === 'en')) {
+      this.chatGovernor = new ChatGovernor()
+      this.chat = new ChatDirector({
+        match: this.match,
+        talkers: this.bots.kids,
+        lang: config.botTalk,
+        mat: config.botSwear === true,
+        governor: this.chatGovernor,
+        bank: new LineBank(),
+        post: (id, text) => this.postBotChat(id, text),
+        log: (l) => this.log(l),
+      })
+      const chat = this.chat
+      this.match.onChatter = (ev, now) => chat.onEvent(ev, now)
+      this.log(`bots talk ${config.botTalk}${config.botSwear === true ? ' (swearing on)' : ''}: ${[...this.bots.kids.values()].map((k) => k.handle).join(', ')}`)
+    }
     if (this.bots !== null) {
       this.bots.board.onNewTeacher = (t) =>
         this.log(`bots now studying ${t.name}'s run (${t.finished ? `finished, ${t.timeCs} cs` : `reached x=${Math.round(t.reachX)}`})`)
@@ -225,8 +247,11 @@ export class HostedServer {
   }
 
   private tick(now: number): void {
+    const t0 = performance.now()
     for (const ev of this.match.update(now)) this.onMatchEvent(ev)
     this.bots?.tick(now)
+    this.chatGovernor?.noteTick(performance.now() - t0)
+    this.chat?.tick(now)
 
     if (now - this.lastGhostsAt >= SNAPSHOT_INTERVAL_MS) {
       this.lastGhostsAt = now
@@ -385,7 +410,7 @@ export class HostedServer {
         clientId: msg.clientId,
         name: uniqueName(msg.name, all.map((p) => p.name), PLAYER_NAME_MAX),
         hue: assignHue(all.map((p) => p.hue)),
-      })
+      }, now)
       this.log(`${rec.name} joined`)
     } else {
       this.log(`${rec.name} rejoined`)
@@ -464,6 +489,15 @@ export class HostedServer {
     if (this.chatHistory.length > CHAT_HISTORY_LIMIT) this.chatHistory.shift()
     this.log(`[chat] ${rec.name}: ${text}`)
     this.broadcast({ t: 'chat', msg: entry })
+    this.chat?.onChat(id, text, now)
+  }
+
+  /** A talking bot's line. */
+  private postBotChat(id: string, text: string): void {
+    const rec = this.match.get(id)
+    if (rec === undefined) return
+    this.log(`[chat] ${rec.name}: ${text}`)
+    this.pushChatMessage({ id: rec.id, name: rec.name, hue: rec.hue, text, at: Date.now() })
   }
 
   private playerName(id: string): string {
@@ -533,6 +567,7 @@ export class HostedServer {
     if (this.tickTimer !== null) clearInterval(this.tickTimer)
     if (this.pingTimer !== null) clearInterval(this.pingTimer)
     this.bots?.dispose()
+    this.chatGovernor?.close()
     this.beacon.stop()
     // Give the close frames a moment to flush before tearing the sockets down.
     setTimeout(() => {

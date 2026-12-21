@@ -1,4 +1,4 @@
-// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--pack file.mrg]
+// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--talk ru|en|off] [--swear] [--pack file.mrg]
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,6 +18,8 @@ const { values } = parseArgs({
     time: { type: 'string', default: '120' },
     bots: { type: 'string', default: '0' },
     neural: { type: 'boolean', default: false },
+    talk: { type: 'string', default: 'ru' },
+    swear: { type: 'boolean', default: false },
     pack: { type: 'string' },
   },
 })
@@ -49,6 +51,8 @@ const config = clampHostConfig(
     timeLimitS: Number(values.time),
     bots: Number(values.bots),
     ...(values.neural ? { botMode: 'neural' } : {}),
+    botTalk: values.talk,
+    botSwear: values.swear,
   },
   trackCounts,
 )

@@ -25,6 +25,7 @@ import {
   type StandingRow,
   type Standings,
 } from '../src/mp/protocol.ts'
+import type { ChatterEvent } from './bots/chat/types.ts'
 
 export type Phase = 'countdown' | 'racing' | 'results'
 
@@ -81,6 +82,8 @@ export class Match {
   /** Best finish time seen per track (level+track) this server session. */
   private trackRecords = new Map<string, number>()
   private stuntSeq = 0
+  /** Hears what happened, for the bots' chat (ChatDirector). */
+  onChatter: ((ev: ChatterEvent, now: number) => void) | null = null
 
   constructor(config: HostConfig, trackNames: string[][], now: number) {
     this.config = config
@@ -128,6 +131,7 @@ export class Match {
     this.minuteBest = null
     this.dirty = true
     this.pendingEvents.push({ type: 'map', map: this.map })
+    this.onChatter?.({ k: 'map', map: this.map }, now)
   }
 
   phase(now: number): Phase {
@@ -143,7 +147,9 @@ export class Match {
     if (now >= this.map.endsAt + FINISH_GRACE_MS && this.resultsEmittedFor !== this.map.mapSeq) {
       this.resultsEmittedFor = this.map.mapSeq
       const s = this.standings()
-      this.pendingEvents.push({ type: 'results', mapSeq: this.map.mapSeq, winner: s.leader, rows: s.rows, nextAt: this.map.resultsUntil, stuntWinner: this.stuntWinner() })
+      const stuntWinner = this.stuntWinner()
+      this.pendingEvents.push({ type: 'results', mapSeq: this.map.mapSeq, winner: s.leader, rows: s.rows, nextAt: this.map.resultsUntil, stuntWinner })
+      this.onChatter?.({ k: 'results', winnerId: s.leader?.id ?? null, stuntWinnerId: stuntWinner?.id ?? null, stuntPoints: stuntWinner?.points ?? 0 }, now)
     }
     if (now >= this.map.resultsUntil) {
       const next = nextTrack(this.map.level, this.map.track, this.trackCounts())
@@ -190,8 +196,10 @@ export class Match {
     return rec
   }
 
-  addHuman(o: { clientId: string; name: string; hue: number }): PlayerRecord {
-    return this.newRecord(o.name, o.hue, false, o.clientId)
+  addHuman(o: { clientId: string; name: string; hue: number }, now = 0): PlayerRecord {
+    const rec = this.newRecord(o.name, o.hue, false, o.clientId)
+    this.onChatter?.({ k: 'join', id: rec.id }, now)
+    return rec
   }
 
   addBot(o: { name: string; hue: number; fx?: GhostFx }): PlayerRecord {
@@ -222,6 +230,7 @@ export class Match {
     p.connected = false
     p.disconnectedAt = now
     p.lastSnap = null
+    this.onChatter?.({ k: 'leave', id }, now)
   }
 
   /** Reattaches a held (disconnected) record for this clientId, or returns null. */
@@ -306,6 +315,7 @@ export class Match {
     const p = this.players.get(id)
     if (p === undefined || this.phase(now) !== 'racing' || !this.acceptRun(p, runId)) return
     this.updateProgress(p, progressF16, now)
+    this.onChatter?.({ k: 'crash', id, pct: Math.min(100, Math.floor((Math.max(0, progressF16) * 100) / 65536)) }, now)
   }
 
   /** Returns false when the finish is rejected (late, stale run, or before the start). */
@@ -316,6 +326,8 @@ export class Match {
     }
     p.finishedRunId = runId
     const t = Math.max(0, Math.trunc(timeCs))
+    const prevLeader = this.onChatter !== null ? this.leader() : null
+    const personalBest = p.bestTimeCs === null || t < p.bestTimeCs
     if (p.bestProgressF16 < 65536) {
       p.bestProgressF16 = 65536
       p.bestProgressAt = now
@@ -324,17 +336,23 @@ export class Match {
       p.bestTimeCs = t
       p.bestTimeAt = now
     }
-    this.noteTrackRecord(p, t, now)
+    const record = this.noteTrackRecord(p, t, now)
+    if (this.onChatter !== null) {
+      const lead = this.leader()
+      const tookLeadFrom = prevLeader !== null && prevLeader.id !== p.id && lead?.id === p.id ? prevLeader.id : null
+      this.onChatter({ k: 'finish', id, timeCs: t, personalBest, tookLeadFrom, record }, now)
+    }
     this.dirty = true
     return true
   }
 
   /** Announces a new all-time track time record (time only; distance is visible on screen). */
-  private noteTrackRecord(p: PlayerRecord, timeCs: number, now: number): void {
+  private noteTrackRecord(p: PlayerRecord, timeCs: number, now: number): boolean {
     const key = `${this.map.level}/${this.map.track}`
     const prev = this.trackRecords.get(key)
-    if (prev !== undefined && prev <= timeCs) return
+    if (prev !== undefined && prev <= timeCs) return false
     this.trackRecords.set(key, timeCs)
+    this.onChatter?.({ k: 'record', id: p.id, timeCs, prevCs: prev ?? null }, now)
     this.pendingEvents.push({
       type: 'record',
       id: p.id,
@@ -343,6 +361,7 @@ export class Match {
       text: `${p.name} set ${prev === undefined ? 'the first' : 'a new'} track record: ${stuntTimeText(timeCs)}!`,
       at: now,
     })
+    return true
   }
 
   consumeDirty(): boolean {
@@ -397,6 +416,7 @@ export class Match {
       this.minuteBest = { id: p.id, name: p.name, hue: p.hue, text: stuntComboText(combo.parts, combo.points), points: combo.points }
     }
     this.pendingEvents.push({ type: 'stunt', stunt: ev })
+    this.onChatter?.({ k: 'stunt', id: p.id, combo: combo.id, text: stuntComboText(combo.parts, combo.points), points: combo.points }, now)
     this.pendingEvents.push({ type: 'stunts', stunts: this.stuntRows() })
     return ev
   }
@@ -413,6 +433,7 @@ export class Match {
     this.minuteBest = null
     if (best === null) return
     this.pendingEvents.push({ type: 'record', id: best.id, name: STUNT_OF_MINUTE_AUTHOR, hue: best.hue, text: `${best.name} — ${best.text}`, at: now })
+    this.onChatter?.({ k: 'stuntMinute', id: best.id, text: best.text, points: best.points }, now)
   }
 
   /** Stunt points this map, most first; empty rows are omitted. */

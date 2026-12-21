@@ -12,6 +12,7 @@ import { readPose } from './HeuristicPolicy.ts'
 import { Mimic, TeacherBoard, type TeacherRun } from './Mimic.ts'
 import { photoFinishJob, withPerspective, type PhotoFinish, type PhotoFinishOutcome, type ReplayPlan } from './PhotoFinish.ts'
 import { assignSkills, policyFor } from './skill.ts'
+import { pickKids, type Kid } from './chat/kids.ts'
 
 export const BOT_NAMES = ['Rusty', 'Sprocket', 'Throttle', 'Wheelie', 'Nitro', 'Flux', 'Apex'] as const
 
@@ -168,6 +169,8 @@ export class BotDriver {
   private readonly rainbowNext: boolean
   private ane: AneInferenceClient | null = null
   private batcher: NeuralBatcher | null = null
+  /** Talking bots (config.botTalk): player id -> the kid it plays. */
+  readonly kids = new Map<string, Kid>()
 
   constructor(loader: LevelLoader, match: Match, config: HostConfig, skills = assignSkills(config.bots)) {
     this.loader = loader
@@ -178,11 +181,15 @@ export class BotDriver {
       this.ane = new AneInferenceClient()
       this.batcher = new NeuralBatcher(this.ane, this.scheduler)
     }
+    const talk = config.botTalk === 'ru' || config.botTalk === 'en' ? pickKids(config.botTalk, skills.length) : null
     try {
       for (let i = 0; i < skills.length; i++) {
         const hue = hueForSkill(skills[i])
         const flavor = this.ane?.flavors ? flavorForBot(i) : null
-        const rec = match.addBot({ name: `Bot ${BOT_NAMES[i % BOT_NAMES.length]}`, hue, ...(flavor?.fx ? { fx: flavor.fx } : {}) })
+        const kid = talk?.[i]
+        const name = `Bot ${kid?.handle ?? BOT_NAMES[i % BOT_NAMES.length]}`
+        const rec = match.addBot({ name, hue, ...(flavor?.fx ? { fx: flavor.fx } : {}) })
+        if (kid !== undefined) this.kids.set(rec.id, kid)
         const sim = new RiderSim(loader)
         sim.physics.setMode(1)
         const mimic = new Mimic(this.board)
