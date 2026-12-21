@@ -16,6 +16,9 @@ Apple Silicon Mac, the host runs a small autoregressive Transformer on the Apple
 raw tracks before geometric track-level deduplication). Once anyone finishes, the model extends
 Rainbow Road seamlessly ahead of the leader instead of appending the next track in the pack.
 
+For hosts without the Neural Engine there is a model-free sibling, `rainbow-markov`, which shares
+everything here but the generator: see [markov-track-builder.md](markov-track-builder.md).
+
 ## 2. Files Added / Modified
 
 | File | Role |

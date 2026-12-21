@@ -32,7 +32,7 @@ export class GameLevel {
   /** Furthest level-space X reached by any rider blazing the Rainbow Road trail. */
   rainbowLeaderX = 0
   /**
-   * Rainbow Road - AI builder: difficulty (0..100) of each appended segment, by segment index from
+   * Rainbow Road built by the server: difficulty (0..100) of each appended segment, by segment index from
    * rainbowStartIndex. Such segments are drawn green to red instead of shimmering.
    */
   rainbowDifficulty: number[] = []
@@ -350,7 +350,7 @@ export class GameLevel {
     const t = (dist - solidAhead) / warpZone
     const fly = t * t
     // Pieces of road fly in from alternate sides. Alternate by stretch of road, not by segment, so
-    // finely divided road (the AI builder's) flies in in pieces instead of a comb of spikes.
+    // finely divided road (a server-built one) flies in in pieces instead of a comb of spikes.
     const dir = (Math.floor(segStartX / RAINBOW_WARP_PIECE) & 1) === 0 ? 1 : -1
     return Math.round(dir * fly * (185 << 13))
   }

@@ -1,4 +1,5 @@
-// Rainbow Road - AI builder, server side: keeps the host's track builder model generating road ahead
+// Rainbow Road built by the server: keeps a road builder (the host's track builder model, or the
+// Markov-style builder, which cuts chunks out of real tracks: bots/MarkovBuilder.ts) making road ahead
 // of the frontmost rider, applies each chunk to the server's own level (which the bots ride), and
 // hands it out to broadcast. Clients append the same chunks in the same order (see src/mp/rainbowAi.ts).
 //
@@ -19,7 +20,7 @@ import {
 } from '../src/mp/rainbowAi.ts'
 import type { Judgement } from './bots/RoadJudge.ts'
 import type { JudgeRequest } from './bots/RoadJudgePool.ts'
-import type { TrackBuilderClient } from './bots/TrackBuilderClient.ts'
+import type { RoadBuilder } from './bots/TrackBuilderClient.ts'
 
 /** Segments per chunk: about 400 file units. Short chunks pass the bots far more often than long ones. */
 export const RAINBOW_AI_CHUNK_SEGS = 32
@@ -58,7 +59,14 @@ const RETRY_MS = 2000
 
 export type RainbowAiDeps = {
   loader: LevelLoader
-  client: Promise<TrackBuilderClient>
+  client: Promise<RoadBuilder>
+  /** What the log calls this road (default 'rainbow-ai'). */
+  name?: string
+  /**
+   * Stop trying candidates when the road before them is what stops the bots, since none can pass then.
+   * Off for the AI builder, whose reference numbers (docs/neural-track-builder.md §8.1) were taken without it.
+   */
+  quitIfLeadBlocks?: boolean
   /** The bot panel (RoadJudgePool). Without it, chunks go out unjudged at difficulty 50. */
   judge?: (req: JudgeRequest) => Promise<Judgement>
   broadcast: (msg: S2C) => void
@@ -86,6 +94,12 @@ export function targetDifficulty(level: number, index: number): number {
   return Math.max(0, Math.min(0.8, base + 0.15 * Math.sin(index * 0.6)))
 }
 
+/** The strongest rider never got as far as the piece: the road before it is what stops the bots. */
+function leadBlocked(v: Judgement): boolean {
+  if (v.rides.length === 0) return false
+  return !v.rides.reduce((a, b) => (b.skill > a.skill ? b : a)).entered
+}
+
 export type ChunkPick = {
   deltas: RainbowDelta[]
   /** The panel's difficulty (0..1); null when unjudged. */
@@ -109,6 +123,8 @@ export async function pickChunk(opts: {
   league: number
   target: number
   stale?: () => boolean
+  /** Lay the bridge at once when the strongest rider can't even get to the piece (see RainbowAiDeps). */
+  quitIfLeadBlocks?: boolean
 }): Promise<ChunkPick | null> {
   const stale = opts.stale ?? (() => false)
   let best: { deltas: RainbowDelta[]; difficulty: number } | null = null
@@ -137,6 +153,7 @@ export async function pickChunk(opts: {
       }
     }
     if (best !== null && Math.abs(best.difficulty - opts.target) <= TOLERANCE) break
+    if (opts.quitIfLeadBlocks && best === null && verdicts.length > 0 && verdicts.every(leadBlocked)) break
     const passed = verdicts.filter((v) => v.passable)
     if (passed.length === 0) temp = Math.max(TEMP_MIN, temp - TEMP_STEP)
     else if (passed.every((v) => v.difficulty < opts.target - TOLERANCE)) temp = Math.min(TEMP_MAX, temp + TEMP_STEP)
@@ -147,10 +164,11 @@ export async function pickChunk(opts: {
 
 export class RainbowAi {
   private readonly deps: RainbowAiDeps
-  private client: TrackBuilderClient | null = null
+  private client: RoadBuilder | null = null
   private broken = false
+  private readonly name: string
   private map: MapInfo | null = null
-  /** Every AI segment appended on the current map, in order, and its difficulty (0..100). */
+  /** Every segment appended on the current map, in order, and its difficulty (0..100). */
   private log: RainbowDelta[] = []
   private difficulty: number[] = []
   private chunks = 0
@@ -163,14 +181,15 @@ export class RainbowAi {
 
   constructor(deps: RainbowAiDeps) {
     this.deps = deps
+    this.name = deps.name ?? 'rainbow-ai'
     deps.client.then(
       (c) => {
         this.client = c
-        deps.log(`rainbow-ai: track builder ready (${c.backend}${deps.judge ? ', bot-judged' : ', unjudged'})`)
+        deps.log(`${this.name}: track builder ready (${c.backend}${deps.judge ? ', bot-judged' : ', unjudged'})`)
       },
       (err: Error) => {
         this.broken = true
-        deps.log(`rainbow-ai: track builder failed to start: ${err.message}`)
+        deps.log(`${this.name}: track builder failed to start: ${err.message}`)
       },
     )
   }
@@ -210,9 +229,9 @@ export class RainbowAi {
         }
         if (this.client?.isDead()) {
           this.broken = true
-          this.deps.log(`rainbow-ai: track builder stopped, the road stops growing: ${err.message}`)
+          this.deps.log(`${this.name}: track builder stopped, the road stops growing: ${err.message}`)
         } else {
-          this.deps.log(`rainbow-ai: chunk failed: ${err.message}`)
+          this.deps.log(`${this.name}: chunk failed: ${err.message}`)
         }
       },
     )
@@ -238,7 +257,7 @@ export class RainbowAi {
   }
 
   /** Generates candidates until one passes near the target difficulty; lays a flat bridge if none pass. */
-  private async buildChunk(client: TrackBuilderClient, map: MapInfo): Promise<void> {
+  private async buildChunk(client: RoadBuilder, map: MapInfo): Promise<void> {
     const t0 = Date.now()
     const index = this.chunks
     const level = this.deps.loader.gameLevel
@@ -263,6 +282,7 @@ export class RainbowAi {
         return reply.deltas
       },
       ...(this.deps.judge ? { judge: this.deps.judge } : {}),
+      ...(this.deps.quitIfLeadBlocks ? { quitIfLeadBlocks: true } : {}),
       lead,
       league: map.league,
       target,
@@ -299,6 +319,6 @@ export class RainbowAi {
       lo = Math.min(lo, y)
       hi = Math.max(hi, y)
     }
-    this.deps.log(`rainbow-ai: chunk ${this.chunks} (${deltas.length} segs, ${len} long, ${hi - lo} high) ${note}, ${Date.now() - t0} ms`)
+    this.deps.log(`${this.name}: chunk ${this.chunks} (${deltas.length} segs, ${len} long, ${hi - lo} high) ${note}, ${Date.now() - t0} ms`)
   }
 }

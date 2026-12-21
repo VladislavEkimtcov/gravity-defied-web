@@ -78,11 +78,21 @@ export type TrackGenRequest = {
 
 export type TrackGenReply = { deltas: RainbowDelta[]; ms: number; backend: string }
 
+/** What grows a server-built Rainbow Road: the AI builder's worker below, or MarkovBuilder.ts. */
+export type RoadBuilder = {
+  readonly backend: string
+  /** Takes a difficulty to aim for (TrackGenRequest.difficulty). */
+  readonly takesDifficulty: boolean
+  isDead(): boolean
+  gen(req: TrackGenRequest): Promise<TrackGenReply>
+  close(): void
+}
+
 const READY_TIMEOUT_MS = 20000
 const GEN_TIMEOUT_MS = 5000
 
 /** One worker process. Requests queue up and are answered in order. */
-export class TrackBuilderClient {
+export class TrackBuilderClient implements RoadBuilder {
   private readonly child: ChildProcessWithoutNullStreams
   private readonly pending = new Map<number, { resolve: (r: TrackGenReply) => void; reject: (e: Error) => void; timer: NodeJS.Timeout }>()
   private nextId = 1

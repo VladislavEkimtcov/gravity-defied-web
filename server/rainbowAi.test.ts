@@ -12,6 +12,7 @@ import {
   RAINBOW_AI_MARGIN,
   RAINBOW_AI_SERVE_SEED,
   RainbowAi,
+  pickChunk,
   targetDifficulty,
   trackStyle,
 } from './RainbowAi.ts'
@@ -157,6 +158,27 @@ test('the server never serves a chunk the strongest bot cannot pass, and bridges
   assert.equal(calls[0].league, 1)
 })
 
+test('when the road before the piece is what stops the bots, the Markov road bridges after one round', async () => {
+  for (const [quitIfLeadBlocks, judged] of [[true, 2], [false, 8]] as const) {
+    let calls = 0
+    const blocked = { skill: 1, done: false, reach: 0, attempts: 3, entered: false }
+    const pick = await pickChunk({
+      gen: async () => [[10, 0]],
+      judge: async () => {
+        calls++
+        // A weaker rider getting there doesn't count.
+        return { passable: false, difficulty: 1, rides: [{ ...blocked, skill: 0.1, entered: true }, blocked] }
+      },
+      lead: [],
+      league: 1,
+      target: 0.4,
+      quitIfLeadBlocks,
+    })
+    assert.equal(pick?.bridge, true)
+    assert.equal(calls, judged)
+  }
+})
+
 test('the server takes the passable candidate nearest its target difficulty', async () => {
   const loader = openLoader()
   loader.loadLevel(0, 0)
@@ -230,6 +252,30 @@ async function connect(port: number): Promise<Client> {
   }
   return { ws, seen, next }
 }
+
+test('the Markov-style builder grows the road from the shipped bank, with no model', { timeout: 30000 }, async () => {
+  const log: string[] = []
+  const server = await HostedServer.start(
+    { serverName: 'Markov', timeLimitS: 60, bots: 0, level: 0, track: 0, league: 1, afterFinish: 'rainbow-markov' },
+    pack,
+    { log: (l) => log.push(l), roadJudge: fakeJudge(() => ({ passable: true, difficulty: 0.25 })) },
+  )
+  try {
+    const a = await connect(server.port)
+    a.ws.send(j({ t: 'hello', v: PROTOCOL_VERSION, name: 'Alice', clientId: 'tabA' }))
+    const w = await a.next('welcome')
+    assert.ok(w.t === 'welcome')
+    assert.equal(w.server.afterFinish, 'rainbow-markov')
+    const m = await a.next('rainbowChunk')
+    assert.ok(m.t === 'rainbowChunk')
+    assert.equal(m.from, 0)
+    assert.ok(m.deltas.length > 0 && m.deltas.length <= RAINBOW_AI_CHUNK_SEGS)
+    assert.ok(log.some((l) => l.includes('rainbow-markov: track builder ready (cpu')), log.join('\n'))
+    a.ws.close()
+  } finally {
+    server.stop('stopped')
+  }
+})
 
 test('server grows the AI road ahead of the leader and replays it to late joiners', { timeout: 30000 }, async () => {
   const requests: TrackGenRequest[] = []

@@ -284,7 +284,7 @@ export class LevelLoader {
   }
 
   /**
-   * Rainbow Road - AI builder: appends generated (dx, dy) segments, in track-file units, after the last
+   * Rainbow Road built by the server: appends its (dx, dy) segments, in track-file units, after the last
    * point of the loaded track and marks them as Rainbow Road. The server and every client apply the
    * same chunks in the same order, so they all end up with identical geometry.
    */

@@ -100,7 +100,31 @@ export function splitStandings(rows: readonly StandingRow[]): SplitStandings {
   return { completers, speed }
 }
 export type BotMode = 'classic' | 'neural'
-export type AfterFinishMode = 'vanilla' | 'rainbow-next' | 'rainbow-ai'
+/**
+ * What happens past the finish: nothing, or Rainbow Road made of the pack's next tracks (every client
+ * appends them itself), of chunks of archived tracks, or by the AI builder's model (both sent by the server).
+ */
+export const AFTER_FINISH_MODES = ['vanilla', 'rainbow-next', 'rainbow-markov', 'rainbow-ai'] as const
+export type AfterFinishMode = (typeof AFTER_FINISH_MODES)[number]
+
+export function isAfterFinishMode(x: unknown): x is AfterFinishMode {
+  return (AFTER_FINISH_MODES as readonly unknown[]).includes(x)
+}
+
+/** Rainbow Road, whoever builds it. */
+export function isRainbowMode(mode: AfterFinishMode | undefined): boolean {
+  return mode !== undefined && mode !== 'vanilla'
+}
+
+/** Rainbow Road that the server builds and sends out in rainbowChunk messages. */
+export function isServerRoadMode(mode: AfterFinishMode | undefined): boolean {
+  return mode === 'rainbow-markov' || mode === 'rainbow-ai'
+}
+
+/** The afterFinish field as it goes in configs and messages: left out for vanilla (or anything unknown). */
+export function afterFinishField(mode: unknown): { afterFinish?: AfterFinishMode } {
+  return isAfterFinishMode(mode) && mode !== 'vanilla' ? { afterFinish: mode } : {}
+}
 /** Whether the bots chat, and in which language. */
 export type BotTalk = 'off' | 'ru' | 'en'
 export type ServerInfo = { serverId: string; name: string; timeLimitS: number; maxHumans: number; bots: number; botMode?: BotMode; afterFinish?: AfterFinishMode }
@@ -319,7 +343,7 @@ export type S2C =
   | ResultsMsg
   | { t: 'chat'; msg: ChatMessage }
   /**
-   * Rainbow Road - AI builder: segments the host's model generated for map `mapSeq`, in track-file
+   * Rainbow Road built by the server (AI or Markov-style builder): segments added on map `mapSeq`, in track-file
    * units, starting at AI segment index `from` (late joiners get everything so far with from = 0),
    * with each segment's difficulty `d` (0..100) as judged by the bots.
    */
@@ -415,7 +439,7 @@ export function clampHostConfig(raw: unknown, trackCounts: readonly number[], fa
     track,
     league: isInt(o.league, 0, 3) ? (o.league as number) : 0,
     ...(o.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-    ...(o.afterFinish === 'rainbow-next' || o.afterFinish === 'rainbow-ai' ? { afterFinish: o.afterFinish } : {}),
+    ...afterFinishField(o.afterFinish),
     ...(o.botTalk === 'ru' || o.botTalk === 'en' ? { botTalk: o.botTalk } : {}),
     ...(o.botSwear === true ? { botSwear: true } : {}),
   }
@@ -639,7 +663,7 @@ function parseStandings(x: unknown): Standings | null {
 function parseServerInfo(x: unknown): ServerInfo | null {
   if (!isObj(x) || !isId(x.serverId) || !isStr(x.name, 64) || !isInt(x.timeLimitS, 1, 3600) || !isInt(x.maxHumans, 1, 64) || !isInt(x.bots, 0, MAX_BOTS)) return null
   if (x.botMode !== undefined && x.botMode !== 'classic' && x.botMode !== 'neural') return null
-  if (x.afterFinish !== undefined && x.afterFinish !== 'vanilla' && x.afterFinish !== 'rainbow-next' && x.afterFinish !== 'rainbow-ai') return null
+  if (x.afterFinish !== undefined && !isAfterFinishMode(x.afterFinish)) return null
   return {
     serverId: x.serverId,
     name: sanitizeName(x.name, SERVER_NAME_MAX, 'LAN game'),
@@ -647,7 +671,7 @@ function parseServerInfo(x: unknown): ServerInfo | null {
     maxHumans: x.maxHumans,
     bots: x.bots,
     ...(x.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-    ...(x.afterFinish === 'rainbow-next' || x.afterFinish === 'rainbow-ai' ? { afterFinish: x.afterFinish } : {}),
+    ...afterFinishField(x.afterFinish),
   }
 }
 
@@ -825,7 +849,7 @@ export function parseBeacon(x: unknown): Beacon | null {
     !isInt(x.league, 0, 3) ||
     !isInt(x.timeLimitS, 1, 3600) ||
     (x.botMode !== undefined && x.botMode !== 'classic' && x.botMode !== 'neural') ||
-    (x.afterFinish !== undefined && x.afterFinish !== 'vanilla' && x.afterFinish !== 'rainbow-next' && x.afterFinish !== 'rainbow-ai')
+    (x.afterFinish !== undefined && !isAfterFinishMode(x.afterFinish))
   ) {
     return null
   }
@@ -838,7 +862,7 @@ export function parseBeacon(x: unknown): Beacon | null {
     humans: x.humans,
     bots: x.bots,
     ...(x.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-    ...(x.afterFinish === 'rainbow-next' || x.afterFinish === 'rainbow-ai' ? { afterFinish: x.afterFinish } : {}),
+    ...afterFinishField(x.afterFinish),
     maxHumans: x.maxHumans,
     trackName: sanitizeName(x.trackName, 40, '---'),
     level: x.level,

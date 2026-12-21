@@ -20,6 +20,8 @@ import {
   base64ToBytes,
   bytesToBase64,
   sanitizeChatText,
+  isRainbowMode,
+  isServerRoadMode,
   type ChatMessage,
   type GhostSnap,
   type HostConfig,
@@ -85,8 +87,8 @@ export class MpSession {
   private hostFlag = false
   private server: ServerInfo | null = null
   private map: MapInfo | null = null
-  /** Rainbow Road - AI builder: segments of the host's road applied on the current map. */
-  private rainbowAiSegments = 0
+  /** Rainbow Road built by the server: segments of it applied on the current map. */
+  private serverRoadSegments = 0
   private standings: Standings = { leader: null, rows: [] }
   private roster: RosterEntry[] = []
   private results: ResultsView | null = null
@@ -251,7 +253,7 @@ export class MpSession {
     this.spectateTargetId = null
     this.resetFrontier()
     levelLoader.loadLevel(map.level, map.track)
-    this.rainbowAiSegments = 0
+    this.serverRoadSegments = 0
     if (this.isRainbowNext()) {
       levelLoader.appendNextTrack()
     }
@@ -322,7 +324,7 @@ export class MpSession {
     if (leaderX > level.rainbowLeaderX) {
       level.rainbowLeaderX = leaderX
     }
-    // The AI builder's road arrives from the server (applyRainbowChunk) instead.
+    // A server-built road arrives from the server (applyRainbowChunk) instead.
     if (level.rainbowRevealActive && this.isRainbowNext()) {
       levelLoader.ensureRainbowAhead(level.rainbowLeaderX)
     }
@@ -708,7 +710,7 @@ export class MpSession {
 
   /** Rainbow Road after the finish: riders keep going on road appended past the flag. */
   isRainbow(): boolean {
-    return this.server?.afterFinish === 'rainbow-next' || this.server?.afterFinish === 'rainbow-ai'
+    return isRainbowMode(this.server?.afterFinish)
   }
 
   /** Rainbow Road - Next track: every client appends the pack's next tracks itself. */
@@ -717,15 +719,15 @@ export class MpSession {
   }
 
   /**
-   * Rainbow Road - AI builder: appends the host model's segments for this map. Chunks come in order;
+   * Rainbow Road built by the server (AI or Markov-style builder): appends its segments for this map. Chunks come in order;
    * a replay (after joining or reconnecting) starts at 0, so the part already applied is skipped.
    */
   private applyRainbowChunk(mapSeq: number, from: number, deltas: RainbowDelta[], difficulty: number[]): void {
-    if (this.server?.afterFinish !== 'rainbow-ai' || this.map === null || mapSeq !== this.map.mapSeq) return
-    const skip = this.rainbowAiSegments - from
+    if (!isServerRoadMode(this.server?.afterFinish) || this.map === null || mapSeq !== this.map.mapSeq) return
+    const skip = this.serverRoadSegments - from
     if (skip < 0 || skip >= deltas.length) return
     const fresh = deltas.slice(skip)
-    if (this.deps.levelLoader.appendRainbowDeltas(fresh, difficulty.slice(skip))) this.rainbowAiSegments += fresh.length
+    if (this.deps.levelLoader.appendRainbowDeltas(fresh, difficulty.slice(skip))) this.serverRoadSegments += fresh.length
   }
 
   getServerEndpoint(): string | null {

@@ -1,4 +1,4 @@
-// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--talk ru|en|off] [--swear] [--rainbow next|ai] [--pack file.mrg]
+// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--talk ru|en|off] [--swear] [--rainbow next|markov|ai] [--pack file.mrg]
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util'
 import { clampHostConfig } from '../src/mp/protocol.ts'
 import { HostedServer, loaderFromPack } from './GameServer.ts'
 import { probeAne } from './bots/AneClient.ts'
+import { MARKOV_BANK_PATH, markovBankAvailable } from './bots/MarkovBuilder.ts'
 import { probeTrackBuilder } from './bots/TrackBuilderClient.ts'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -44,8 +45,8 @@ if (values.neural) {
   }
 }
 
-if (values.rainbow !== undefined && values.rainbow !== 'next' && values.rainbow !== 'ai') {
-  console.error(`[gdmp] --rainbow takes next or ai (got ${values.rainbow})`)
+if (values.rainbow !== undefined && !['next', 'markov', 'ai'].includes(values.rainbow)) {
+  console.error(`[gdmp] --rainbow takes next, markov or ai (got ${values.rainbow})`)
   process.exit(1)
 }
 if (values.rainbow === 'ai') {
@@ -54,6 +55,11 @@ if (values.rainbow === 'ai') {
     console.error(`[gdmp] --rainbow ai requires the track builder: ${probe.reason ?? 'unavailable'}`)
     process.exit(1)
   }
+}
+
+if (values.rainbow === 'markov' && !markovBankAvailable()) {
+  console.error(`[gdmp] --rainbow markov needs the chunk bank ${path.relative(repoRoot, MARKOV_BANK_PATH)} (node scripts/build_markov_chunks.ts)`)
+  process.exit(1)
 }
 
 const config = clampHostConfig(
@@ -67,7 +73,7 @@ const config = clampHostConfig(
     ...(values.neural ? { botMode: 'neural' } : {}),
     botTalk: values.talk,
     botSwear: values.swear,
-    ...(values.rainbow !== undefined ? { afterFinish: values.rainbow === 'ai' ? 'rainbow-ai' : 'rainbow-next' } : {}),
+    ...(values.rainbow !== undefined ? { afterFinish: `rainbow-${values.rainbow}` } : {}),
   },
   trackCounts,
 )

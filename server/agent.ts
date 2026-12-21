@@ -19,6 +19,7 @@ import {
 import { DiscoveryListener } from './discovery.ts'
 import { HostedServer, loaderFromPack } from './GameServer.ts'
 import { probeAne, probeAneWithAutoBuild } from './bots/AneClient.ts'
+import { markovBankAvailable } from './bots/MarkovBuilder.ts'
 import { clearTrackBuilderProbeCache, probeTrackBuilder } from './bots/TrackBuilderClient.ts'
 
 const DISCOVERY_RELEASE_MS = 30000
@@ -180,6 +181,7 @@ export function createAgent(): Agent {
     if (config.botMode === 'neural' && !aneAvailable) delete config.botMode
     // Without the track builder (not Apple Silicon, not built, no weights) the road comes from the pack.
     if (config.afterFinish === 'rainbow-ai' && !trackAiAvailable) config.afterFinish = 'rainbow-next'
+    if (config.afterFinish === 'rainbow-markov' && !markovBankAvailable()) config.afterFinish = 'rainbow-next'
     hostPending = HostedServer.start(config, bytes, {
       onStopped: () => {
         if (hosted !== null) recentlyStopped.set(hosted.serverId, Date.now())

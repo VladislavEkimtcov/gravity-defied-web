@@ -1,5 +1,6 @@
-// Rainbow Road - AI builder: the pieces the server and the clients share.
-// The host's track builder model (native/ane_track_builder_worker) extends the road in chunks of
+// Rainbow Road built by the server: the pieces the server and the clients share.
+// The host's track builder model (native/ane_track_builder_worker) or the Markov-style builder
+// (server/bots/MarkovBuilder.ts) extends the road in chunks of
 // (dx, dy) segments in track-file units; the server applies each chunk and broadcasts it, and every
 // client appends it with LevelLoader.appendRainbowDeltas, so all riders see the same road.
 import type { GameLevel } from '../GameLevel.ts'

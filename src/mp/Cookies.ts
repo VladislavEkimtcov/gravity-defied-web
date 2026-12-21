@@ -1,5 +1,5 @@
 // Small cookie helpers for multiplayer preferences (multi.md §7.1).
-import { MAX_BOTS, PLAYER_NAME_MAX, SERVER_NAME_MAX, DEFAULT_TIME_LIMIT_INDEX, TIME_LIMIT_OPTIONS_S, sanitizeName, type AfterFinishMode, type BotMode, type BotTalk } from './protocol.ts'
+import { MAX_BOTS, PLAYER_NAME_MAX, SERVER_NAME_MAX, DEFAULT_TIME_LIMIT_INDEX, TIME_LIMIT_OPTIONS_S, isAfterFinishMode, sanitizeName, type AfterFinishMode, type BotMode, type BotTalk } from './protocol.ts'
 
 export const COOKIE_NAME = 'gd_mp_name'
 export const COOKIE_SERVER = 'gd_mp_server'
@@ -74,7 +74,7 @@ export function getHostPrefs(): HostPrefs {
       track: int(o.track, 0, 10000, 0),
       league: int(o.league, 0, 3, 0),
       botMode: o.botMode === 'neural' ? 'neural' : 'classic',
-      afterFinish: o.afterFinish === 'rainbow-next' || o.afterFinish === 'rainbow-ai' ? o.afterFinish : 'vanilla',
+      afterFinish: isAfterFinishMode(o.afterFinish) ? o.afterFinish : 'vanilla',
       botTalk: o.botTalk === 'off' || o.botTalk === 'en' ? o.botTalk : 'ru',
       botSwear: o.botSwear === true,
     }

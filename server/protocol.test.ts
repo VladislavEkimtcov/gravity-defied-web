@@ -124,6 +124,7 @@ test('beacons and agent frames', () => {
   const b = { proto: 'gdmp', v: 1, serverId: 'ab', name: 'G', port: 47900, humans: 1, bots: 0, maxHumans: 8, trackName: 'T', level: 0, league: 1, timeLimitS: 120 }
   assert.ok(parseBeacon(b))
   assert.equal(parseBeacon({ ...b, afterFinish: 'rainbow-next' })?.afterFinish, 'rainbow-next')
+  assert.equal(parseBeacon({ ...b, afterFinish: 'rainbow-markov' })?.afterFinish, 'rainbow-markov')
   assert.equal(parseBeacon({ ...b, afterFinish: 'bogus' }), null)
   assert.equal(parseBeacon({ ...b, proto: 'other' }), null)
   assert.equal(parseBeacon({ ...b, port: 70000 }), null)
@@ -144,6 +145,7 @@ test('clampHostConfig clamps to valid options', () => {
   assert.equal(clampHostConfig({ afterFinish: 'rainbow-next' }, [1, 1, 1]).afterFinish, 'rainbow-next')
   assert.equal('afterFinish' in clampHostConfig({ afterFinish: 'vanilla' }, [1, 1, 1]), false)
   assert.equal(clampHostConfig({ afterFinish: 'rainbow-ai' }, [1, 1, 1]).afterFinish, 'rainbow-ai')
+  assert.equal(clampHostConfig({ afterFinish: 'rainbow-markov' }, [1, 1, 1]).afterFinish, 'rainbow-markov')
   assert.equal('afterFinish' in clampHostConfig({ afterFinish: 'bogus' }, [1, 1, 1]), false)
   assert.equal(clampHostConfig({ level: 1, track: 9 }, [5, 2, 5]).track, 0)
   assert.equal(clampHostConfig({ timeLimitS: 600, bots: 7 }, [1, 1, 1]).timeLimitS, 600)

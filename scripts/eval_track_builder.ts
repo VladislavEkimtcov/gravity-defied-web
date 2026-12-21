@@ -23,6 +23,7 @@
 //        [--mode scratch|served] [--corpus runs/track_builder/corpus.bin] [--n 60] [--segs 128] [--seed-segs 0]
 //        [--secs 90] [--temp 0.9] [--top-p 0.92] [--skill 1] [--league 1] [--seed 1] [--threads 2] [--json out.json]
 //        [--fixed-target 0.4] [--jobs 1]
+// "--weights markov" is Rainbow Road's Markov-style builder (server/bots/MarkovBuilder.ts), no model.
 // Served mode with --jobs J rides J chunks at once (give it --threads J or so): same picks, sooner,
 // but the seconds per chunk then say nothing about the server; measure those with --jobs 1.
 import fs from 'node:fs'
@@ -32,7 +33,8 @@ import type { RainbowDelta } from '../src/mp/rainbowAi.ts'
 import { pickChunk, RAINBOW_AI_CANDIDATES, RAINBOW_AI_CHUNK_SEGS, RAINBOW_AI_SERVE_SEED, targetDifficulty } from '../server/RainbowAi.ts'
 import { buildJudgeTrack, mulberry32, rideTrack, type Judgement, type RideResult } from '../server/bots/RoadJudge.ts'
 import { RoadJudgePool } from '../server/bots/RoadJudgePool.ts'
-import { TrackBuilderClient } from '../server/bots/TrackBuilderClient.ts'
+import { MarkovBuilder } from '../server/bots/MarkovBuilder.ts'
+import { TrackBuilderClient, type RoadBuilder } from '../server/bots/TrackBuilderClient.ts'
 
 const { values } = parseArgs({
   options: {
@@ -102,7 +104,7 @@ function pickTracks(all: CorpusTrack[], minLen: number): CorpusTrack[] {
 }
 
 const mean = (xs: number[]) => (xs.length === 0 ? NaN : xs.reduce((a, b) => a + b, 0) / xs.length)
-const label = (w: string) => `${path.basename(path.dirname(w))}/${path.basename(w)}`
+const label = (w: string) => w === 'markov' ? w : `${path.basename(path.dirname(w))}/${path.basename(w)}`
 
 function style(cont: RainbowDelta[]): { slope: number; walls: number; range: number } {
   let y = 0
@@ -122,7 +124,7 @@ function style(cont: RainbowDelta[]): { slope: number; walls: number; range: num
 
 type Row = RideResult & { slope: number; walls: number; range: number }
 
-async function scratch(clients: TrackBuilderClient[]): Promise<Record<string, unknown>> {
+async function scratch(clients: RoadBuilder[]): Promise<Record<string, unknown>> {
   const picks = pickTracks(readValTracks(path.resolve(values.corpus)), SEED_SEGS + SEGS)
   const names = ['real', ...values.weights.map(label)]
   const rows: Record<string, Row[]> = Object.fromEntries(names.map((n) => [n, []]))
@@ -216,7 +218,7 @@ function compare(a: ServedRow[], b: ServedRow[]) {
   }
 }
 
-async function served(clients: TrackBuilderClient[]): Promise<Record<string, unknown>> {
+async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> {
   const all = readValTracks(path.resolve(values.corpus))
   const pool = new RoadJudgePool(Number(values.threads))
   const results: Record<string, unknown> = {}
@@ -252,6 +254,7 @@ async function served(clients: TrackBuilderClient[]): Promise<Record<string, unk
             verdicts.push(v)
             return v
           },
+          quitIfLeadBlocks: values.weights[k] === 'markov',
           lead,
           league: LEAGUE,
           target,
@@ -321,8 +324,8 @@ async function served(clients: TrackBuilderClient[]): Promise<Record<string, unk
 }
 
 async function main(): Promise<void> {
-  const clients: TrackBuilderClient[] = []
-  for (const w of values.weights) clients.push(await TrackBuilderClient.start(path.resolve(w)))
+  const clients: RoadBuilder[] = []
+  for (const w of values.weights) clients.push(w === 'markov' ? await MarkovBuilder.start() : await TrackBuilderClient.start(path.resolve(w)))
   try {
     const report = values.mode === 'served' ? await served(clients) : await scratch(clients)
     if (values.json) fs.writeFileSync(values.json, JSON.stringify(report, null, 2))

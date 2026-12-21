@@ -14,7 +14,9 @@ import {
   PROTOCOL_VERSION,
   SNAPSHOT_INTERVAL_MS,
   TICK_MS,
+  afterFinishField,
   bytesToBase64,
+  isServerRoadMode,
   parseC2S,
   type Beacon as BeaconPayload,
   type C2S,
@@ -38,7 +40,8 @@ import { LineBank } from './bots/chat/LineBank.ts'
 import { ModelClient, probeChatModel } from './bots/chat/ModelClient.ts'
 import type { Judgement } from './bots/RoadJudge.ts'
 import { RoadJudgePool, type JudgeRequest } from './bots/RoadJudgePool.ts'
-import { TrackBuilderClient } from './bots/TrackBuilderClient.ts'
+import { MarkovBuilder } from './bots/MarkovBuilder.ts'
+import { TrackBuilderClient, type RoadBuilder } from './bots/TrackBuilderClient.ts'
 import { RainbowAi } from './RainbowAi.ts'
 
 export { assignHue, uniqueName } from './names.ts'
@@ -69,9 +72,9 @@ export type HostedServerOptions = {
   log?: (line: string) => void
   /** false: talking bots use canned lines only (tests). */
   chatModel?: boolean
-  /** Rainbow Road - AI builder: how to start the track builder (tests pass a fake). */
-  trackBuilder?: () => Promise<TrackBuilderClient>
-  /** Rainbow Road - AI builder: the bot panel that judges chunks (tests pass a fake; null = unjudged). */
+  /** Rainbow Road built by the server: how to start the AI or Markov-style builder (tests pass a fake). */
+  trackBuilder?: () => Promise<RoadBuilder>
+  /** Rainbow Road built by the server: the bot panel that judges chunks (tests pass a fake; null = unjudged). */
   roadJudge?: ((req: JudgeRequest) => Promise<Judgement>) | null
 }
 
@@ -115,7 +118,7 @@ export class HostedServer {
   private readonly loader: LevelLoader
   private readonly match: Match
   private readonly bots: BotDriver | null
-  /** Rainbow Road - AI builder (config.afterFinish 'rainbow-ai'), or null. */
+  /** Rainbow Road built here (config.afterFinish 'rainbow-ai' or 'rainbow-markov'), or null. */
   private readonly rainbowAi: RainbowAi | null = null
   private readonly judgePool: RoadJudgePool | null = null
   /** The talking bots' chat (config.botTalk), or null. */
@@ -154,7 +157,8 @@ export class HostedServer {
     this.match.takeEvents()
     this.bots = config.bots > 0 ? new BotDriver(this.loader, this.match, config) : null
     this.bots?.onMap(this.match.getMap())
-    if (config.afterFinish === 'rainbow-ai') {
+    if (isServerRoadMode(config.afterFinish)) {
+      const markov = config.afterFinish === 'rainbow-markov'
       let judge = opts.roadJudge
       if (judge === undefined) {
         const pool = new RoadJudgePool(2)
@@ -163,7 +167,8 @@ export class HostedServer {
       }
       this.rainbowAi = new RainbowAi({
         loader: this.loader,
-        client: (opts.trackBuilder ?? (() => TrackBuilderClient.start()))(),
+        ...(markov ? { name: 'rainbow-markov', quitIfLeadBlocks: true } : {}),
+        client: (opts.trackBuilder ?? (() => (markov ? MarkovBuilder.start() : TrackBuilderClient.start())))(),
         ...(judge !== null ? { judge } : {}),
         broadcast: (msg) => this.broadcast(msg),
         log: (l) => this.log(l),
@@ -266,7 +271,7 @@ export class HostedServer {
       humans: this.humans(),
       bots: this.config.bots,
       ...(this.config.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-      ...(this.config.afterFinish === 'rainbow-next' || this.config.afterFinish === 'rainbow-ai' ? { afterFinish: this.config.afterFinish } : {}),
+      ...afterFinishField(this.config.afterFinish),
       maxHumans: MAX_HUMANS,
       trackName: m.trackName,
       level: m.level,
@@ -283,7 +288,7 @@ export class HostedServer {
       maxHumans: MAX_HUMANS,
       bots: this.config.bots,
       ...(this.config.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-      ...(this.config.afterFinish === 'rainbow-next' || this.config.afterFinish === 'rainbow-ai' ? { afterFinish: this.config.afterFinish } : {}),
+      ...afterFinishField(this.config.afterFinish),
     }
   }
 
@@ -358,7 +363,7 @@ export class HostedServer {
     }
   }
 
-  /** Rainbow Road - AI builder: the road restarts from the end of the new map's track. */
+  /** Rainbow Road built here: the road restarts from the end of the new map's track. */
   private onRainbowMap(map: MapInfo): void {
     // The bots' driver loads the map into the shared loader; without bots nothing else does.
     if (this.bots === null) this.loader.loadLevel(map.level, map.track)
