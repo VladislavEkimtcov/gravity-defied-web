@@ -22,6 +22,7 @@ import {
   type ClosedReason,
   type GhostFrame,
   type HostConfig,
+  type MapInfo,
   type PackPayload,
   type S2C,
   type ServerInfo,
@@ -35,6 +36,8 @@ import { ChatDirector } from './bots/chat/ChatDirector.ts'
 import { ChatGovernor, DEFAULT_LIMITS } from './bots/chat/Governor.ts'
 import { LineBank } from './bots/chat/LineBank.ts'
 import { ModelClient, probeChatModel } from './bots/chat/ModelClient.ts'
+import { TrackBuilderClient } from './bots/TrackBuilderClient.ts'
+import { RainbowAi } from './RainbowAi.ts'
 
 export { assignHue, uniqueName } from './names.ts'
 
@@ -64,6 +67,8 @@ export type HostedServerOptions = {
   log?: (line: string) => void
   /** false: talking bots use canned lines only (tests). */
   chatModel?: boolean
+  /** Rainbow Road - AI builder: how to start the track builder (tests pass a fake). */
+  trackBuilder?: () => Promise<TrackBuilderClient>
 }
 
 /** Builds a LevelLoader from raw pack bytes; throws on an invalid pack. */
@@ -106,6 +111,8 @@ export class HostedServer {
   private readonly loader: LevelLoader
   private readonly match: Match
   private readonly bots: BotDriver | null
+  /** Rainbow Road - AI builder (config.afterFinish 'rainbow-ai'), or null. */
+  private readonly rainbowAi: RainbowAi | null = null
   /** The talking bots' chat (config.botTalk), or null. */
   readonly chat: ChatDirector | null = null
   private readonly chatGovernor: ChatGovernor | null = null
@@ -142,6 +149,15 @@ export class HostedServer {
     this.match.takeEvents()
     this.bots = config.bots > 0 ? new BotDriver(this.loader, this.match, config) : null
     this.bots?.onMap(this.match.getMap())
+    if (config.afterFinish === 'rainbow-ai') {
+      this.rainbowAi = new RainbowAi({
+        loader: this.loader,
+        client: (opts.trackBuilder ?? (() => TrackBuilderClient.start()))(),
+        broadcast: (msg) => this.broadcast(msg),
+        log: (l) => this.log(l),
+      })
+      this.onRainbowMap(this.match.getMap())
+    }
     if (this.bots !== null && this.bots.kids.size > 0 && (config.botTalk === 'ru' || config.botTalk === 'en')) {
       this.chatGovernor = new ChatGovernor()
       this.chat = new ChatDirector({
@@ -238,7 +254,7 @@ export class HostedServer {
       humans: this.humans(),
       bots: this.config.bots,
       ...(this.config.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-      ...(this.config.afterFinish === 'rainbow-next' ? { afterFinish: 'rainbow-next' as const } : {}),
+      ...(this.config.afterFinish === 'rainbow-next' || this.config.afterFinish === 'rainbow-ai' ? { afterFinish: this.config.afterFinish } : {}),
       maxHumans: MAX_HUMANS,
       trackName: m.trackName,
       level: m.level,
@@ -255,7 +271,7 @@ export class HostedServer {
       maxHumans: MAX_HUMANS,
       bots: this.config.bots,
       ...(this.config.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-      ...(this.config.afterFinish === 'rainbow-next' ? { afterFinish: 'rainbow-next' as const } : {}),
+      ...(this.config.afterFinish === 'rainbow-next' || this.config.afterFinish === 'rainbow-ai' ? { afterFinish: this.config.afterFinish } : {}),
     }
   }
 
@@ -283,6 +299,7 @@ export class HostedServer {
     const t0 = performance.now()
     for (const ev of this.match.update(now)) this.onMatchEvent(ev)
     this.bots?.tick(now)
+    if (this.rainbowAi !== null && this.match.phase(now) !== 'results') this.rainbowAi.tick(this.frontierLevelX(), now)
     this.chatGovernor?.noteTick(performance.now() - t0)
     this.chat?.tick(now)
 
@@ -324,8 +341,26 @@ export class HostedServer {
       this.logMap()
       this.bots?.onMap(ev.map)
       this.broadcast({ t: 'map', map: ev.map })
+      if (this.rainbowAi !== null) this.onRainbowMap(ev.map)
       this.standingsDirty = true
     }
+  }
+
+  /** Rainbow Road - AI builder: the road restarts from the end of the new map's track. */
+  private onRainbowMap(map: MapInfo): void {
+    // The bots' driver loads the map into the shared loader; without bots nothing else does.
+    if (this.bots === null) this.loader.loadLevel(map.level, map.track)
+    this.rainbowAi?.onMap(map)
+  }
+
+  /** Level-space x (file units << 13) of the frontmost rider, human or bot, from their latest states. */
+  private frontierLevelX(): number {
+    let x = 0
+    for (const p of this.match.all()) {
+      const s = p.lastSnap
+      if (s !== null) x = Math.max(x, s.p[2] >> 1, s.p[4] >> 1)
+    }
+    return x
   }
 
   /** Broadcasts a scored stunt (chat only gets the stunt of the minute, from Match). */
@@ -465,6 +500,8 @@ export class HostedServer {
       ...(this.chatHistory.length > 0 ? { chat: this.chatHistory } : {}),
       serverNow: now,
     })
+    const road = this.rainbowAi?.replay()
+    if (road != null) this.send(conn, road)
     this.broadcastRoster()
   }
 
@@ -600,6 +637,7 @@ export class HostedServer {
     if (this.tickTimer !== null) clearInterval(this.tickTimer)
     if (this.pingTimer !== null) clearInterval(this.pingTimer)
     this.bots?.dispose()
+    this.rainbowAi?.dispose()
     this.chatGovernor?.close()
     this.chatModel?.close()
     this.beacon.stop()

@@ -1,5 +1,6 @@
 // LAN multiplayer protocol shared by the browser and the Node launcher (multi.md §5).
 // Everything here is pure (no DOM, no Node APIs) so both sides can import it.
+import { isRainbowDelta, RAINBOW_AI_MAX_FILE_X, type RainbowDelta } from './rainbowAi.ts'
 
 export const PROTOCOL_VERSION = 1
 export const DISCOVERY_PORT = 47999
@@ -317,6 +318,11 @@ export type S2C =
   | { t: 'stunts'; stunts: StuntRow[] }
   | ResultsMsg
   | { t: 'chat'; msg: ChatMessage }
+  /**
+   * Rainbow Road - AI builder: segments the host's model generated for map `mapSeq`, in track-file
+   * units, starting at AI segment index `from` (late joiners get everything so far with from = 0).
+   */
+  | { t: 'rainbowChunk'; mapSeq: number; from: number; deltas: RainbowDelta[] }
   | { t: 'closed'; reason: ClosedReason }
   | { t: 'error'; code: ErrorCode; message: string }
 
@@ -327,7 +333,7 @@ export type B2A = { t: 'discover'; on: boolean } | { t: 'host'; config: HostConf
 
 /** Local agent → browser. */
 export type A2B =
-  | { t: 'agent'; v: number; hosting: HostingInfo | null; ane?: boolean }
+  | { t: 'agent'; v: number; hosting: HostingInfo | null; ane?: boolean; trackAi?: boolean }
   | { t: 'servers'; list: DiscoveredServer[] }
   | { t: 'hosted'; serverId: string; port: number; hostToken: string }
   | { t: 'hostError'; message: string }
@@ -408,8 +414,7 @@ export function clampHostConfig(raw: unknown, trackCounts: readonly number[], fa
     track,
     league: isInt(o.league, 0, 3) ? (o.league as number) : 0,
     ...(o.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-    // TODO: allow 'rainbow-ai' once AI builder is implemented by another agent.
-    ...(o.afterFinish === 'rainbow-next' ? { afterFinish: 'rainbow-next' as const } : {}),
+    ...(o.afterFinish === 'rainbow-next' || o.afterFinish === 'rainbow-ai' ? { afterFinish: o.afterFinish } : {}),
     ...(o.botTalk === 'ru' || o.botTalk === 'en' ? { botTalk: o.botTalk } : {}),
     ...(o.botSwear === true ? { botSwear: true } : {}),
   }
@@ -785,6 +790,13 @@ export function parseS2C(raw: string): S2C | null {
       const msg = parseChatMessage(o.msg)
       return msg === null ? null : { t: 'chat', msg }
     }
+    case 'rainbowChunk': {
+      if (!isInt(o.mapSeq, 0, 1e9) || !isInt(o.from, 0, 1e7) || !Array.isArray(o.deltas)) return null
+      // Late joiners get the whole log in one message: allow up to the longest road the server builds.
+      if (o.deltas.length === 0 || o.deltas.length > RAINBOW_AI_MAX_FILE_X) return null
+      if (!o.deltas.every(isRainbowDelta)) return null
+      return { t: 'rainbowChunk', mapSeq: o.mapSeq, from: o.from, deltas: o.deltas.map(([dx, dy]) => [dx, dy]) }
+    }
     case 'closed':
       return o.reason === 'stopped' || o.reason === 'idle' || o.reason === 'error' ? { t: 'closed', reason: o.reason } : null
     case 'error':
@@ -865,7 +877,8 @@ export function parseA2B(raw: string): A2B | null {
     case 'agent': {
       if (!isInt(o.v, 0, 1e6)) return null
       if (o.ane !== undefined && !isBool(o.ane)) return null
-      const aneField = o.ane !== undefined ? { ane: o.ane } : {}
+      if (o.trackAi !== undefined && !isBool(o.trackAi)) return null
+      const aneField = { ...(o.ane !== undefined ? { ane: o.ane } : {}), ...(o.trackAi !== undefined ? { trackAi: o.trackAi } : {}) }
       if (o.hosting === null) return { t: 'agent', v: o.v, hosting: null, ...aneField }
       const h = o.hosting
       if (!isObj(h) || !isId(h.serverId) || !isInt(h.port, 1, 65535) || !isId(h.hostToken) || !isStr(h.name, 64)) return null

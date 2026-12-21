@@ -307,7 +307,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
 
         mpSession.onLocalFinish(micro.gameTimeMs / 10)
         postEditorTrace('finish')
-        if (mpSession.isActive() && mpSession.isRainbowNext()) {
+        if (mpSession.isActive() && mpSession.isRainbow()) {
           gameCanvas.scheduleGameTimerTask('R to restart or keep going', 4000, true)
         } else {
           startGoalLoop(nowMs)

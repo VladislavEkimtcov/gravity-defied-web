@@ -166,6 +166,9 @@ export class BotDriver {
   onPhotoFinish: ((t: TeacherRun, o: PhotoFinishOutcome) => void) | null = null
   private league = 0
   private rr = 0
+  /** Rainbow Road after the finish (either mode): some bots keep riding past the flag. */
+  private readonly rainbow: boolean
+  /** Rainbow Road - Next track: this driver appends the pack's next tracks itself (the AI builder's road comes from the server). */
   private readonly rainbowNext: boolean
   private ane: AneInferenceClient | null = null
   private batcher: NeuralBatcher | null = null
@@ -176,6 +179,7 @@ export class BotDriver {
     this.loader = loader
     this.match = match
     this.rainbowNext = config.afterFinish === 'rainbow-next'
+    this.rainbow = this.rainbowNext || config.afterFinish === 'rainbow-ai'
     const neural = config.botMode === 'neural'
     if (neural && skills.length > 0) {
       this.ane = new AneInferenceClient()
@@ -201,7 +205,7 @@ export class BotDriver {
         const stunts = flavor?.stunts ? new StuntTracker(sim.physics) : null
         if (stunts !== null) policy.stepHook = () => stunts.step()
         const bot: Bot = { rec, skill: skills[i], sim, policy, index, runBestProgress: 0, lastImproveAt: 0, mimic, runMaxX: -Infinity, judgedRunId: 0, stunts, continueAfterFinish: false }
-        if (this.rainbowNext) {
+        if (this.rainbow) {
           sim.continueOnFinish = () => bot.continueAfterFinish
         }
         this.bots.push(bot)
@@ -309,9 +313,9 @@ export class BotDriver {
       b.runBestProgress = 0
       b.mimic.reset()
       b.runMaxX = -Infinity
-      b.continueAfterFinish = this.rainbowNext && Math.random() < 0.5
+      b.continueAfterFinish = this.rainbow && Math.random() < 0.5
     }
-    if (this.rainbowNext && this.bots.length >= 2) {
+    if (this.rainbow && this.bots.length >= 2) {
       const continuers = this.bots.filter((b) => b.continueAfterFinish).length
       if (continuers === 0) {
         this.bots[Math.floor(Math.random() * this.bots.length)].continueAfterFinish = true

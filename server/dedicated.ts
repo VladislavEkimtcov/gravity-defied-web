@@ -1,4 +1,4 @@
-// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--talk ru|en|off] [--swear] [--pack file.mrg]
+// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--talk ru|en|off] [--swear] [--rainbow next|ai] [--pack file.mrg]
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util'
 import { clampHostConfig } from '../src/mp/protocol.ts'
 import { HostedServer, loaderFromPack } from './GameServer.ts'
 import { probeAne } from './bots/AneClient.ts'
+import { probeTrackBuilder } from './bots/TrackBuilderClient.ts'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -20,6 +21,7 @@ const { values } = parseArgs({
     neural: { type: 'boolean', default: false },
     talk: { type: 'string', default: 'ru' },
     swear: { type: 'boolean', default: false },
+    rainbow: { type: 'string' },
     pack: { type: 'string' },
   },
 })
@@ -42,6 +44,18 @@ if (values.neural) {
   }
 }
 
+if (values.rainbow !== undefined && values.rainbow !== 'next' && values.rainbow !== 'ai') {
+  console.error(`[gdmp] --rainbow takes next or ai (got ${values.rainbow})`)
+  process.exit(1)
+}
+if (values.rainbow === 'ai') {
+  const probe = probeTrackBuilder()
+  if (!probe.available) {
+    console.error(`[gdmp] --rainbow ai requires the track builder: ${probe.reason ?? 'unavailable'}`)
+    process.exit(1)
+  }
+}
+
 const config = clampHostConfig(
   {
     serverName: values.name,
@@ -53,6 +67,7 @@ const config = clampHostConfig(
     ...(values.neural ? { botMode: 'neural' } : {}),
     botTalk: values.talk,
     botSwear: values.swear,
+    ...(values.rainbow !== undefined ? { afterFinish: values.rainbow === 'ai' ? 'rainbow-ai' : 'rainbow-next' } : {}),
   },
   trackCounts,
 )

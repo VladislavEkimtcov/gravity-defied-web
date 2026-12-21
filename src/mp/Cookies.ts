@@ -74,7 +74,7 @@ export function getHostPrefs(): HostPrefs {
       track: int(o.track, 0, 10000, 0),
       league: int(o.league, 0, 3, 0),
       botMode: o.botMode === 'neural' ? 'neural' : 'classic',
-      afterFinish: o.afterFinish === 'rainbow-next' ? 'rainbow-next' : 'vanilla',
+      afterFinish: o.afterFinish === 'rainbow-next' || o.afterFinish === 'rainbow-ai' ? o.afterFinish : 'vanilla',
       botTalk: o.botTalk === 'off' || o.botTalk === 'en' ? o.botTalk : 'ru',
       botSwear: o.botSwear === true,
     }

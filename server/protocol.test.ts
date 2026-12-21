@@ -143,7 +143,7 @@ test('clampHostConfig clamps to valid options', () => {
   })
   assert.equal(clampHostConfig({ afterFinish: 'rainbow-next' }, [1, 1, 1]).afterFinish, 'rainbow-next')
   assert.equal('afterFinish' in clampHostConfig({ afterFinish: 'vanilla' }, [1, 1, 1]), false)
-  assert.equal('afterFinish' in clampHostConfig({ afterFinish: 'rainbow-ai' }, [1, 1, 1]), false)
+  assert.equal(clampHostConfig({ afterFinish: 'rainbow-ai' }, [1, 1, 1]).afterFinish, 'rainbow-ai')
   assert.equal('afterFinish' in clampHostConfig({ afterFinish: 'bogus' }, [1, 1, 1]), false)
   assert.equal(clampHostConfig({ level: 1, track: 9 }, [5, 2, 5]).track, 0)
   assert.equal(clampHostConfig({ timeLimitS: 600, bots: 7 }, [1, 1, 1]).timeLimitS, 600)

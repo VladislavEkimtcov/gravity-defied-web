@@ -283,6 +283,31 @@ export class LevelLoader {
     }
   }
 
+  /**
+   * Rainbow Road - AI builder: appends generated (dx, dy) segments, in track-file units, after the last
+   * point of the loaded track and marks them as Rainbow Road. The server and every client apply the
+   * same chunks in the same order, so they all end up with identical geometry.
+   */
+  appendRainbowDeltas(deltas: readonly (readonly [number, number])[]): boolean {
+    const base = this.gameLevel
+    if (base === null || base.pointsCount < 2 || deltas.length === 0) {
+      return false
+    }
+    if (base.rainbowStartIndex === -1) {
+      base.rainbowStartIndex = base.pointsCount - 1
+    }
+    const last = base.pointPositions[base.pointsCount - 1]
+    let x = last[0]
+    let y = last[1]
+    for (const [dx, dy] of deltas) {
+      x += dx << 13
+      y += dy << 13
+      base.addPoint(x, y)
+    }
+    this.prepareLevelGeometry(base)
+    return true
+  }
+
   /** True if the loaded track has a flag fault (see GameLevel.flagIssue) that fixCurrentTrack can repair. */
   canFixCurrentTrack(): boolean {
     return this.gameLevel !== null && this.gameLevel.flagIssue() !== null && this.gameLevel.repairedFlagPositions() !== null

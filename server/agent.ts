@@ -19,6 +19,7 @@ import {
 import { DiscoveryListener } from './discovery.ts'
 import { HostedServer, loaderFromPack } from './GameServer.ts'
 import { probeAne, probeAneWithAutoBuild } from './bots/AneClient.ts'
+import { clearTrackBuilderProbeCache, probeTrackBuilder } from './bots/TrackBuilderClient.ts'
 
 const DISCOVERY_RELEASE_MS = 30000
 const PUSH_INTERVAL_MS = 250
@@ -62,6 +63,7 @@ export function createAgent(): Agent {
   /** Our own beacons can still be in flight (or cached) right after a stop. */
   const recentlyStopped = new Map<string, number>()
   let aneAvailable = probeAne().available
+  let trackAiAvailable = probeTrackBuilder().available
 
   const send = (ws: WebSocket, msg: A2B) => {
     if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg))
@@ -121,6 +123,7 @@ export function createAgent(): Agent {
     v: PROTOCOL_VERSION,
     hosting: localBrowsers.has(ws) ? hostingInfo() : null,
     ...(localBrowsers.has(ws) && aneAvailable ? { ane: true } : {}),
+    ...(localBrowsers.has(ws) && trackAiAvailable ? { trackAi: true } : {}),
   })
 
   const broadcastAgentHello = () => {
@@ -131,6 +134,9 @@ export function createAgent(): Agent {
     void probeAneWithAutoBuild().then((res) => {
       if (res.available && !aneAvailable) {
         aneAvailable = true
+        // The same build makes the track builder worker.
+        clearTrackBuilderProbeCache()
+        trackAiAvailable = probeTrackBuilder().available
         broadcastAgentHello()
       }
     })
@@ -172,8 +178,8 @@ export function createAgent(): Agent {
     }
     const config = clampHostConfig(msg.config, trackCounts)
     if (config.botMode === 'neural' && !aneAvailable) delete config.botMode
-    // TODO: 'rainbow-ai' (Rainbow Road - AI builder) is not implemented yet - another agent will work on it.
-    if (config.afterFinish === 'rainbow-ai') delete config.afterFinish
+    // Without the track builder (not Apple Silicon, not built, no weights) the road comes from the pack.
+    if (config.afterFinish === 'rainbow-ai' && !trackAiAvailable) config.afterFinish = 'rainbow-next'
     hostPending = HostedServer.start(config, bytes, {
       onStopped: () => {
         if (hosted !== null) recentlyStopped.set(hosted.serverId, Date.now())

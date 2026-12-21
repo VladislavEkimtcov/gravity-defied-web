@@ -15,7 +15,7 @@ import type { AgentClient } from './AgentClient.ts'
 import { getHostPrefs, getPlayerName, getServerName, setHostPrefs, setPlayerName, setServerName } from './Cookies.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { MpSession } from './MpSession.ts'
-import { DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, splitStandings, type BotTalk, type DiscoveredServer, type HostConfig } from './protocol.ts'
+import { DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, splitStandings, type AfterFinishMode, type BotTalk, type DiscoveredServer, type HostConfig } from './protocol.ts'
 import { DividerRow } from './DividerRow.ts'
 import { SpinnerRow } from './SpinnerRow.ts'
 import { TextEntryMenu } from './TextEntryMenu.ts'
@@ -337,7 +337,7 @@ export class MultiplayerMenus implements IMenuManager {
     this.botAiSetting.setAvailableOptions(this.agent.aneAvailable ? 1 : 0)
     this.afterFinishSetting = new SettingsStringRender(
       'After finish',
-      prefs.afterFinish === 'rainbow-next' ? 1 : 0,
+      prefs.afterFinish === 'rainbow-ai' ? 2 : prefs.afterFinish === 'rainbow-next' ? 1 : 0,
       this,
       ['Vanilla', 'Rainbow Road - Next track', 'Rainbow Road - AI builder'],
       false,
@@ -345,9 +345,8 @@ export class MultiplayerMenus implements IMenuManager {
       host,
       false,
     )
-    // TODO: 'Rainbow Road - AI builder' is not implemented - another agent will work on it.
-    // Keep it always locked for now; gate on ANE availability once implemented.
-    this.afterFinishSetting.setAvailableOptions(1)
+    // The AI builder needs the track builder model on this Mac's Neural Engine.
+    this.afterFinishSetting.setAvailableOptions(this.agent.trackAiAvailable ? 2 : 1)
     this.botTalkSetting = new SettingsStringRender('Bots talk', BOT_TALK_OPTIONS.indexOf(prefs.botTalk ?? 'ru'), this, ['Off', 'English', 'Russian'], false, micro, host, false)
     this.botSwearSetting = new SettingsStringRender('Bot swearing', prefs.botSwear === true ? 1 : 0, this, ['Off', 'On'], false, micro, host, false)
     this.startItem = new SettingsStringRender('Start server>', 0, this, [], false, micro, host, true)
@@ -389,8 +388,7 @@ export class MultiplayerMenus implements IMenuManager {
     const prev = host.getSelectedIndex()
     host.clearVector()
     this.botAiSetting?.setAvailableOptions(this.agent.aneAvailable ? 1 : 0)
-    // TODO: 'Rainbow Road - AI builder' is not implemented - another agent will work on it.
-    this.afterFinishSetting?.setAvailableOptions(1)
+    this.afterFinishSetting?.setAvailableOptions(this.agent.trackAiAvailable ? 2 : 1)
     const items: Array<IGameMenuElement | null> = [
       this.hostServerField,
       this.hostNameField,
@@ -432,10 +430,17 @@ export class MultiplayerMenus implements IMenuManager {
       track: this.trackSetting?.getCurrentOptionPos() ?? 0,
       league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
       botMode: this.agent.aneAvailable && this.botAiSetting?.getCurrentOptionPos() === 1 ? 'neural' : 'classic',
-      afterFinish: this.afterFinishSetting?.getCurrentOptionPos() === 1 ? 'rainbow-next' : 'vanilla',
+      afterFinish: this.afterFinishMode(),
       botTalk: this.botTalk(),
       botSwear: this.botSwearSetting?.getCurrentOptionPos() === 1,
     })
+  }
+
+  /** The After finish setting; the AI builder falls back to the next track when this Mac can't run it. */
+  private afterFinishMode(): AfterFinishMode {
+    const pos = this.afterFinishSetting?.getCurrentOptionPos() ?? 0
+    if (pos === 2) return this.agent.trackAiAvailable ? 'rainbow-ai' : 'rainbow-next'
+    return pos === 1 ? 'rainbow-next' : 'vanilla'
   }
 
   private botTalk(): BotTalk {
@@ -451,7 +456,7 @@ export class MultiplayerMenus implements IMenuManager {
       track: this.trackSetting?.getCurrentOptionPos() ?? 0,
       league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
       ...(this.agent.aneAvailable && this.botAiSetting?.getCurrentOptionPos() === 1 ? { botMode: 'neural' as const } : {}),
-      ...(this.afterFinishSetting?.getCurrentOptionPos() === 1 ? { afterFinish: 'rainbow-next' as const } : {}),
+      ...(this.afterFinishMode() !== 'vanilla' ? { afterFinish: this.afterFinishMode() } : {}),
       ...(this.botTalk() !== 'off' ? { botTalk: this.botTalk() } : {}),
       ...(this.botSwearSetting?.getCurrentOptionPos() === 1 ? { botSwear: true } : {}),
     }

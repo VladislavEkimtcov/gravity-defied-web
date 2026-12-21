@@ -10,6 +10,7 @@ import { GhostStore } from './GhostStore.ts'
 import { MpClient, MpConnectError } from './MpClient.ts'
 import { MpRenderer } from './MpRenderer.ts'
 import { StuntTracker } from './StuntTracker.ts'
+import type { RainbowDelta } from './rainbowAi.ts'
 import {
   CHAT_HISTORY_LIMIT,
   COUNTDOWN_MS,
@@ -84,6 +85,8 @@ export class MpSession {
   private hostFlag = false
   private server: ServerInfo | null = null
   private map: MapInfo | null = null
+  /** Rainbow Road - AI builder: segments of the host's road applied on the current map. */
+  private rainbowAiSegments = 0
   private standings: Standings = { leader: null, rows: [] }
   private roster: RosterEntry[] = []
   private results: ResultsView | null = null
@@ -180,6 +183,7 @@ export class MpSession {
         }
       }),
       client.on('chat', (m) => this.pushChat(m.msg)),
+      client.on('rainbowChunk', (m) => this.applyRainbowChunk(m.mapSeq, m.from, m.deltas)),
       client.on('closed', (m) => this.leave(m.reason === 'idle' ? 'idle' : m.reason === 'stopped' ? 'stopped' : 'lost')),
       client.on('lost', () => this.leave('lost')),
       client.on('reconnected', (w) => this.onReconnected(w)),
@@ -247,6 +251,7 @@ export class MpSession {
     this.spectateTargetId = null
     this.resetFrontier()
     levelLoader.loadLevel(map.level, map.track)
+    this.rainbowAiSegments = 0
     if (this.isRainbowNext()) {
       levelLoader.appendNextTrack()
     }
@@ -279,7 +284,7 @@ export class MpSession {
       if (this.spectating) {
         this.updateSpectateTarget()
       }
-      if (this.isRainbowNext()) {
+      if (this.isRainbow()) {
         this.updateRainbowRoad(sn)
       }
     }
@@ -317,7 +322,8 @@ export class MpSession {
     if (leaderX > level.rainbowLeaderX) {
       level.rainbowLeaderX = leaderX
     }
-    if (level.rainbowRevealActive) {
+    // The AI builder's road arrives from the server (applyRainbowChunk) instead.
+    if (level.rainbowRevealActive && this.isRainbowNext()) {
       levelLoader.ensureRainbowAhead(level.rainbowLeaderX)
     }
   }
@@ -432,7 +438,7 @@ export class MpSession {
   private updateFrontierTarget(): void {
     const sn = this.serverNow()
     const renderAt = sn - GHOST_INTERP_DELAY_MS
-    const isRainbow = this.isRainbowNext()
+    const isRainbow = this.isRainbow()
     const hundredAlready = !isRainbow && (this.frontierReached100 || this.standings.rows.some((r) => r.bestTimeCs !== null || r.bestProgressF16 >= 65536))
 
     let bestLive: { entry: RosterEntry; snap: GhostSnap; x: number; prog: number } | null = null
@@ -629,7 +635,7 @@ export class MpSession {
 
   onLocalFinish(timeCs: number): void {
     if (this.state !== 'racing' || this.runVoided) return
-    if (this.isRainbowNext() && this.deps.levelLoader.gameLevel !== null) {
+    if (this.isRainbow() && this.deps.levelLoader.gameLevel !== null) {
       this.deps.levelLoader.gameLevel.rainbowRevealActive = true
     }
     this.client?.send({ t: 'finish', runId: this.runId, timeCs: Math.max(0, Math.trunc(timeCs)), ...this.takeInputs() })
@@ -638,7 +644,7 @@ export class MpSession {
   /** The "Finished" goal loop ended: respawn instead of opening the Finished menu. */
   onGoalLoopEnded(): void {
     if (this.state === 'racing') {
-      if (this.isRainbowNext()) {
+      if (this.isRainbow()) {
         return
       }
       this.deps.restart(true)
@@ -700,8 +706,26 @@ export class MpSession {
     return this.server
   }
 
+  /** Rainbow Road after the finish: riders keep going on road appended past the flag. */
+  isRainbow(): boolean {
+    return this.server?.afterFinish === 'rainbow-next' || this.server?.afterFinish === 'rainbow-ai'
+  }
+
+  /** Rainbow Road - Next track: every client appends the pack's next tracks itself. */
   isRainbowNext(): boolean {
     return this.server?.afterFinish === 'rainbow-next'
+  }
+
+  /**
+   * Rainbow Road - AI builder: appends the host model's segments for this map. Chunks come in order;
+   * a replay (after joining or reconnecting) starts at 0, so the part already applied is skipped.
+   */
+  private applyRainbowChunk(mapSeq: number, from: number, deltas: RainbowDelta[]): void {
+    if (this.server?.afterFinish !== 'rainbow-ai' || this.map === null || mapSeq !== this.map.mapSeq) return
+    const skip = this.rainbowAiSegments - from
+    if (skip < 0 || skip >= deltas.length) return
+    const fresh = deltas.slice(skip)
+    if (this.deps.levelLoader.appendRainbowDeltas(fresh)) this.rainbowAiSegments += fresh.length
   }
 
   getServerEndpoint(): string | null {

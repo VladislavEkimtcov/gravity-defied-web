@@ -1,10 +1,11 @@
 # ANE AI Track Builder (`rainbow-ai`) — Scaffolding & Review Guide
 
 > [!IMPORTANT]
-> **Status:** Scaffolding compiled and smoke-tested end-to-end on M1 Pro (`h13g`, macOS 15.7.7)
-> (see §7). Do **not** unlock `rainbow-ai` in `src/mp/protocol.ts`,
-> `src/mp/MultiplayerMenus.ts`, or `server/agent.ts` until a full training run passes
-> rideability evaluation and multiplayer chunk-sync integration.
+> **Status:** Multiplayer integration is wired (§4.3): `rainbow-ai` is selectable on a Mac whose
+> agent finds the built worker **and** shipped weights at `server/bots/weights/track_builder.bin`
+> (override: `GD_TRACK_WEIGHTS`). No weights are shipped until a full training run passes the
+> rideability check (`scripts/eval_track_builder.ts`, §6); until then the option stays locked and
+> a host that asks for it gets Rainbow Road - Next track.
 
 ## 1. Goal
 
@@ -24,7 +25,11 @@ Rainbow Road seamlessly ahead of the leader instead of appending the next track 
 | [native/ane_track_kernels.hpp](../native/ane_track_kernels.hpp) | Low-level ANE backend (`ane-native` v0.2.0 / `AppleNeuralEngine.framework`, zero CoreML): persistent dynamic-weight MIL kernels compiled once at startup (`AneTrackTrainEngine`, 10–11 total compiles, compile-budget guard vs macOS's ~119/process cap) + frozen-weight `BLOBFILE` deployment trunk (`AneTrackFrozenInfer`, 1 compile). |
 | [native/track_builder_trainer.cpp](../native/track_builder_trainer.cpp) | CLI trainer with `--selftest`, `--eval`, `--export-f16`, `--mins`/`--steps`, dynamic FP16 loss scaling, resumable `state.bin`, JSONL metrics, atomic `best.bin` / `best_f16.bin` / `latest_f16.bin`. |
 | [native/ane_track_builder_worker.cpp](../native/ane_track_builder_worker.cpp) | Separate inference worker (does not touch `ane_bot_worker.cpp`) with `--probe`, `--generate`, and JSONL `--serve` mode for host-side Rainbow Road generation. |
-| [native/CMakeLists.txt](../native/CMakeLists.txt) | Opt-in `option(GD_BUILD_TRACK_BUILDER ... OFF)` so existing `npm run ane:build` / `--all` stay unaffected until reviewed. |
+| [native/CMakeLists.txt](../native/CMakeLists.txt) | `option(GD_BUILD_TRACK_BUILDER ... OFF)`; [scripts/ane_build.mjs](../scripts/ane_build.mjs) turns it on and builds `ane_track_builder_worker` after `ane_bot_worker` (a failure there only leaves the AI builder off). |
+| [src/mp/rainbowAi.ts](../src/mp/rainbowAi.ts) | Shared rules: segment ranges, seed extraction (last ≤63 in-range segments of the road), the x cap. `LevelLoader.appendRainbowDeltas` applies a chunk identically on server and clients. |
+| [server/bots/TrackBuilderClient.ts](../server/bots/TrackBuilderClient.ts) | Probe (Apple Silicon, worker built, weights present, ANE up) and the `--serve` JSONL client. |
+| [server/RainbowAi.ts](../server/RainbowAi.ts) | Server-side road growth: one 64-segment chunk at a time until the road is 1600 file units ahead of the frontmost rider (humans and bots, from their latest states); applies it to the server's level (the bots ride it) and broadcasts it; replays the log to joiners. |
+| [scripts/eval_track_builder.ts](../scripts/eval_track_builder.ts) | Rideability check: the planner bot rides AI-built vs real held-out road, paired by track. |
 
 ## 3. Why This Low-Level ANE Design
 
@@ -86,7 +91,15 @@ already-linked `paoloanzn/ane-native` v0.2.0 (`_ANEInMemoryModelDescriptor` + `_
 - **Tensors:** exact order defined by `TrackWeights::tensor_refs()` in
   [native/gd_track_vocab.hpp](../native/gd_track_vocab.hpp).
 
-### 4.3 Multiplayer `rainbow-ai` Integration Plan (not wired yet)
+### 4.3 Multiplayer `rainbow-ai` Integration (wired)
+
+As built: the server owns generation (`server/RainbowAi.ts`), starting during the countdown, since
+the built-in tracks are shorter than the margin. It sends
+`{ t: 'rainbowChunk', mapSeq, from, deltas }` (`from` = AI segment index, so a reconnect replay at
+`from = 0` skips what a client already has). The drift governor's target is the seam's Y, and
+`meanDx` / `roughness` come from the raced track, so the road keeps its style. Seeds are
+deterministic per (server salt, map, chunk). If the worker dies, the road stops growing; nothing
+else changes. The original plan follows.
 
 Unlike `rainbow-next` (where every client deterministically appends local pack tracks),
 `rainbow-ai` must keep every client (including non-Mac browsers) and server bots on the **exact
@@ -151,10 +164,11 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
 - [ ] **Evaluate trained-track rideability & mode collapse** (`--temp 0` collapsed to `[1,0]`
   after only 3 minutes; check longer training + minimum-`dx` / physics rideability checks via
   `gd_physics.hpp` and Apex `neural_bots_vision.bin`).
-- [ ] **Benchmark CPU vs ANE trainer `tok/s`** (`--backend cpu` vs `--backend ane` vs
-  `--no-ane-attn`) before launching an overnight run.
-- [ ] **Wire multiplayer `rainbowChunk` sync** (§4.3) and unlock `rainbow-ai` once a longer run
-  passes rideability eval.
+- [x] **Benchmark CPU vs ANE trainer `tok/s`** (2026-12-21, 100 steps each, with an MLX job
+  sharing the machine): ANE **~9.5k**, CPU fp32 Accelerate **~9.1k**, ANE with CPU attention
+  (`--no-ane-attn`) **~8.2k**. The ANE is only ~5% ahead: host-side work (norms, softmax backward,
+  AdamW, IOSurface copies) dominates a step at this size.
+- [x] **Wire multiplayer `rainbowChunk` sync** (§4.3). Unlocking needs only the weights file.
 
 ## 7. Smoke Test Results (2026-12-20, M1 Pro `h13g`, macOS 15.7.7)
 
