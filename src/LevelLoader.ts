@@ -288,13 +288,16 @@ export class LevelLoader {
    * point of the loaded track and marks them as Rainbow Road. The server and every client apply the
    * same chunks in the same order, so they all end up with identical geometry.
    */
-  appendRainbowDeltas(deltas: readonly (readonly [number, number])[]): boolean {
+  appendRainbowDeltas(deltas: readonly (readonly [number, number])[], difficulty?: readonly number[]): boolean {
     const base = this.gameLevel
     if (base === null || base.pointsCount < 2 || deltas.length === 0) {
       return false
     }
     if (base.rainbowStartIndex === -1) {
       base.rainbowStartIndex = base.pointsCount - 1
+    }
+    if (difficulty !== undefined) {
+      for (let i = 0; i < deltas.length; i++) base.rainbowDifficulty.push(difficulty[i] ?? 50)
     }
     const last = base.pointPositions[base.pointsCount - 1]
     let x = last[0]

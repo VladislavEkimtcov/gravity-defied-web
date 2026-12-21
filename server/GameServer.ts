@@ -36,6 +36,8 @@ import { ChatDirector } from './bots/chat/ChatDirector.ts'
 import { ChatGovernor, DEFAULT_LIMITS } from './bots/chat/Governor.ts'
 import { LineBank } from './bots/chat/LineBank.ts'
 import { ModelClient, probeChatModel } from './bots/chat/ModelClient.ts'
+import type { Judgement } from './bots/RoadJudge.ts'
+import { RoadJudgePool, type JudgeRequest } from './bots/RoadJudgePool.ts'
 import { TrackBuilderClient } from './bots/TrackBuilderClient.ts'
 import { RainbowAi } from './RainbowAi.ts'
 
@@ -69,6 +71,8 @@ export type HostedServerOptions = {
   chatModel?: boolean
   /** Rainbow Road - AI builder: how to start the track builder (tests pass a fake). */
   trackBuilder?: () => Promise<TrackBuilderClient>
+  /** Rainbow Road - AI builder: the bot panel that judges chunks (tests pass a fake; null = unjudged). */
+  roadJudge?: ((req: JudgeRequest) => Promise<Judgement>) | null
 }
 
 /** Builds a LevelLoader from raw pack bytes; throws on an invalid pack. */
@@ -113,6 +117,7 @@ export class HostedServer {
   private readonly bots: BotDriver | null
   /** Rainbow Road - AI builder (config.afterFinish 'rainbow-ai'), or null. */
   private readonly rainbowAi: RainbowAi | null = null
+  private readonly judgePool: RoadJudgePool | null = null
   /** The talking bots' chat (config.botTalk), or null. */
   readonly chat: ChatDirector | null = null
   private readonly chatGovernor: ChatGovernor | null = null
@@ -150,9 +155,16 @@ export class HostedServer {
     this.bots = config.bots > 0 ? new BotDriver(this.loader, this.match, config) : null
     this.bots?.onMap(this.match.getMap())
     if (config.afterFinish === 'rainbow-ai') {
+      let judge = opts.roadJudge
+      if (judge === undefined) {
+        const pool = new RoadJudgePool(2)
+        this.judgePool = pool
+        judge = (req) => pool.judge(req)
+      }
       this.rainbowAi = new RainbowAi({
         loader: this.loader,
         client: (opts.trackBuilder ?? (() => TrackBuilderClient.start()))(),
+        ...(judge !== null ? { judge } : {}),
         broadcast: (msg) => this.broadcast(msg),
         log: (l) => this.log(l),
       })
@@ -638,6 +650,7 @@ export class HostedServer {
     if (this.pingTimer !== null) clearInterval(this.pingTimer)
     this.bots?.dispose()
     this.rainbowAi?.dispose()
+    this.judgePool?.close()
     this.chatGovernor?.close()
     this.chatModel?.close()
     this.beacon.stop()

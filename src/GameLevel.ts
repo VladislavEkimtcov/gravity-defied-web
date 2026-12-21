@@ -4,7 +4,7 @@ import { GamePhysics } from './GamePhysics.ts'
 import { LevelLoader } from './LevelLoader.ts'
 import { themeManager } from './ThemeManager.ts'
 import { FileStream } from './utils/FileStream.ts'
-import { rainbowRgb } from './utils/rainbow.ts'
+import { difficultyRgb, rainbowRgb } from './utils/rainbow.ts'
 
 /** Rainbow Road fly-in: length of road (level units, 40 file units) that flies in as one piece. */
 const RAINBOW_WARP_PIECE = 40 << 13
@@ -31,6 +31,11 @@ export class GameLevel {
   rainbowRevealActive = false
   /** Furthest level-space X reached by any rider blazing the Rainbow Road trail. */
   rainbowLeaderX = 0
+  /**
+   * Rainbow Road - AI builder: difficulty (0..100) of each appended segment, by segment index from
+   * rainbowStartIndex. Such segments are drawn green to red instead of shimmering.
+   */
+  rainbowDifficulty: number[] = []
   pointPositions: number[][] = []
 
   constructor() {
@@ -46,6 +51,7 @@ export class GameLevel {
     this.rainbowStartIndex = -1
     this.rainbowRevealActive = false
     this.rainbowLeaderX = 0
+    this.rainbowDifficulty = []
   }
 
   /**
@@ -318,7 +324,8 @@ export class GameLevel {
   }
 
   private setRainbowSegmentColor(gameCanvas: GameCanvas, segmentIndex: number, nowMs: number): void {
-    const [r, g, b] = rainbowRgb(segmentIndex, themeManager.isDark(), nowMs)
+    const d = this.rainbowDifficulty[segmentIndex]
+    const [r, g, b] = d === undefined ? rainbowRgb(segmentIndex, themeManager.isDark(), nowMs) : difficultyRgb(d, themeManager.isDark())
     gameCanvas.setColor(r, g, b)
   }
 

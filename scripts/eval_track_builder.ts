@@ -1,34 +1,35 @@
 #!/usr/bin/env node
-// Rideability check for the Rainbow Road AI builder (docs/neural-track-builder.md §6).
+// Rideability checks for the Rainbow Road AI builder (docs/neural-track-builder.md §8).
 //
-// For held-out (val split) corpus tracks, a bot rides: a flat run-up, the first --seed-segs segments
-// of the real track (the model's seed; default 0, so the model starts a track from scratch, as it
-// does for a quarter of its training windows), then --segs segments that are either the real
-// track's own ("real") or the model's ("ai", one per --weights file), conditioned on the real
-// track's level and style. Paired by track, so the only difference between rows is who built the
-// road. The bot gets --secs of simulated time with respawns; the score is how far into the built
-// road it got. --skill picks the server's bot (skill.ts: 1 = the planner, 0.5 = heuristic).
-// Style lines compare the roads themselves: mean |dy/dx|, walls (dx <= 2, |dy| >= 8), and the
-// vertical range (file units).
+// --mode scratch (default): for held-out (val split) corpus tracks, one bot (--skill; 1 = the
+// planner, 0.45 = heuristic) rides a flat run-up, the first --seed-segs segments of the real track,
+// then --segs segments that are either the real track's own ("real") or the model's (one row per
+// --weights file), conditioned on the real track's level and style. Paired by track. The bot gets
+// --secs of simulated time with respawns; the score is how far into the built road it got. Style
+// lines compare the roads: mean |dy/dx|, walls (dx <= 2, |dy| >= 8), vertical range (file units).
 //
-//   node scripts/eval_track_builder.ts --weights runs/track_builder_v1/best_f16.bin [--weights other.bin]
-//        [--corpus runs/track_builder/corpus.bin] [--n 60] [--segs 128] [--seed-segs 0] [--secs 90] [--temp 0.9] [--top-p 0.92]
-//        [--skill 1] [--league 1] [--seed 1] [--json out.json]
+// --mode served: does exactly what the server does for each chunk (server/RainbowAi.ts pickChunk):
+// seeds the model with a val track's 16-segment tail, judges candidates with the bot panel, takes
+// one near the target difficulty, or lays a gentle bridge when none pass. --temp is ignored here:
+// the server starts each chunk at RAINBOW_AI_TEMP and lets the bots' verdicts move it. Reports how many candidates
+// a chunk takes, how often the bridge is needed, and the spread of difficulty served.
+//
+//   node scripts/eval_track_builder.ts --weights server/bots/weights/track_builder.bin [--weights other.bin]
+//        [--mode scratch|served] [--corpus runs/track_builder/corpus.bin] [--n 60] [--segs 128] [--seed-segs 0]
+//        [--secs 90] [--temp 0.9] [--top-p 0.92] [--skill 1] [--league 1] [--seed 1] [--threads 2] [--json out.json]
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
-import { LevelLoader } from '../src/LevelLoader.ts'
-import { ENGINE_SCALE, fixStart, newTrack, singleTrackPack, type Track } from '../src/editor/mrg.ts'
-import { TICK_MS } from '../src/mp/protocol.ts'
 import type { RainbowDelta } from '../src/mp/rainbowAi.ts'
-import { FileStream } from '../src/utils/FileStream.ts'
-import { RiderSim } from '../server/RiderSim.ts'
-import { policyFor } from '../server/bots/skill.ts'
+import { pickChunk, RAINBOW_AI_CHUNK_SEGS, RAINBOW_AI_SERVE_SEED, targetDifficulty, type ChunkPick } from '../server/RainbowAi.ts'
+import { buildJudgeTrack, mulberry32, rideTrack, type RideResult } from '../server/bots/RoadJudge.ts'
+import { RoadJudgePool } from '../server/bots/RoadJudgePool.ts'
 import { TrackBuilderClient } from '../server/bots/TrackBuilderClient.ts'
 
 const { values } = parseArgs({
   options: {
     weights: { type: 'string', multiple: true, default: [] },
+    mode: { type: 'string', default: 'scratch' },
     corpus: { type: 'string', default: 'runs/track_builder/corpus.bin' },
     n: { type: 'string', default: '60' },
     segs: { type: 'string', default: '128' },
@@ -39,13 +40,14 @@ const { values } = parseArgs({
     skill: { type: 'string', default: '1' },
     league: { type: 'string', default: '1' },
     seed: { type: 'string', default: '1' },
+    threads: { type: 'string', default: '2' },
     json: { type: 'string' },
   },
 })
 
-const SEED_SEGS = Math.max(0, Math.min(63, Number(values['seed-segs'])))
 const N = Number(values.n)
 const SEGS = Number(values.segs)
+const SEED_SEGS = Math.max(0, Math.min(63, Number(values['seed-segs'])))
 const SECS = Number(values.secs)
 const TEMP = Number(values.temp)
 const TOP_P = Number(values['top-p'])
@@ -73,37 +75,21 @@ function readValTracks(file: string): CorpusTrack[] {
   return out
 }
 
-function mulberry32(seed: number): () => number {
-  let a = seed >>> 0
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0
-    let t = a
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+/** N tracks at least `minLen` long, an even split over Easy / Medium / Pro, the same for every run. */
+function pickTracks(all: CorpusTrack[], minLen: number): CorpusTrack[] {
+  const usable = all.filter((t) => t.segs.length >= minLen)
+  const rand = mulberry32(Number(values.seed))
+  const picks: CorpusTrack[] = []
+  for (let lv = 0; picks.length < N && lv < 3 * N; lv++) {
+    const pool = usable.filter((t) => t.level === lv % 3)
+    if (pool.length > 0) picks.push(pool[Math.floor(rand() * pool.length)])
   }
+  console.log(`[eval] ${usable.length} val tracks long enough; using ${picks.length}`)
+  return picks
 }
 
-/** Run-up, seed, continuation, then a flat run-out with the finish on it. */
-function buildTrack(seed: RainbowDelta[], cont: RainbowDelta[]): { track: Track; contStartX: number; contEndX: number } {
-  const t = newTrack('eval')
-  const pts: [number, number][] = []
-  let x = 0
-  let y = 0
-  pts.push([x, y])
-  for (let i = 0; i < 8; i++) pts.push([(x += 25), y])
-  for (const [dx, dy] of seed) pts.push([(x += dx), (y += dy)])
-  const contStartX = x
-  for (const [dx, dy] of cont) pts.push([(x += dx), (y += dy)])
-  const contEndX = x
-  for (let i = 0; i < 12; i++) pts.push([(x += 25), y])
-  t.points = pts
-  t.startX = 40 * ENGINE_SCALE
-  t.finishX = (contEndX + 20) * ENGINE_SCALE
-  return { track: fixStart(t), contStartX, contEndX }
-}
-
-type Ride = { reach: number; done: boolean; seedOk: boolean; attempts: number; slope: number; walls: number; range: number }
+const mean = (xs: number[]) => (xs.length === 0 ? NaN : xs.reduce((a, b) => a + b, 0) / xs.length)
+const label = (w: string) => `${path.basename(path.dirname(w))}/${path.basename(w)}`
 
 function style(cont: RainbowDelta[]): { slope: number; walls: number; range: number } {
   let y = 0
@@ -121,100 +107,148 @@ function style(cont: RainbowDelta[]): { slope: number; walls: number; range: num
   return { slope: slope / Math.max(1, cont.length), walls, range: hi - lo }
 }
 
-function ride(track: Track, contStartX: number, contEndX: number): Ride {
-  const bytes = singleTrackPack(track)
-  const loader = new LevelLoader(new FileStream(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer))
-  loader.loadLevel(0, 0)
-  const sim = new RiderSim(loader)
-  sim.physics.setMode(1)
-  sim.physics.setMotoLeague(LEAGUE)
-  const policy = policyFor(SKILL, null, mulberry32(contStartX ^ contEndX))
-  let now = 0
-  let maxX = -Infinity
-  let attempts = 0
-  let done = false
-  sim.spawn(now, policy, [])
-  attempts++
-  while (now < SECS * 1000 && !done) {
-    now += TICK_MS
-    for (const ev of sim.tick(now, policy)) {
-      if (ev.type === 'runStart') attempts++
-      if (ev.type === 'finish') done = true
-    }
-    const p = sim.physics.bikeParts
-    const x = Math.max(p[1].motoComponents[5].xF16, p[2].motoComponents[5].xF16) / 2 / ENGINE_SCALE
-    if (x > maxX) maxX = x
-  }
-  const reach = Math.max(0, Math.min(1, (maxX - contStartX) / (contEndX - contStartX)))
-  return { reach: done ? 1 : reach, done, seedOk: maxX >= contStartX, attempts }
-}
+type Row = RideResult & { slope: number; walls: number; range: number }
 
-async function main(): Promise<void> {
-  // 2D collision: the heuristic controller reads the ground as drawn (the 3D view lowers it 8 units).
-  LevelLoader.isEnabledPerspective = false
-  const all = readValTracks(path.resolve(values.corpus))
-  const usable = all.filter((t) => t.segs.length >= SEED_SEGS + SEGS)
-  const rand = mulberry32(Number(values.seed))
-  const picks: CorpusTrack[] = []
-  // Even split over Easy / Medium / Pro.
-  for (let lv = 0; picks.length < N && lv < 3 * N; lv++) {
-    const pool = usable.filter((t) => t.level === lv % 3)
-    if (pool.length > 0) picks.push(pool[Math.floor(rand() * pool.length)])
-  }
-  console.log(`[eval] ${usable.length} val tracks long enough; riding ${picks.length} x (${['real', ...values.weights.map((w) => path.basename(path.dirname(w)) + '/' + path.basename(w))].join(', ')})`)
-
-  const clients: TrackBuilderClient[] = []
-  for (const w of values.weights) clients.push(await TrackBuilderClient.start(path.resolve(w)))
-
-  const names = ['real', ...values.weights]
-  const rows: Record<string, Ride[]> = Object.fromEntries(names.map((n) => [n, []]))
-  const byLevel: Record<string, Ride[][]> = Object.fromEntries(names.map((n) => [n, [[], [], []]]))
+async function scratch(clients: TrackBuilderClient[]): Promise<Record<string, unknown>> {
+  const picks = pickTracks(readValTracks(path.resolve(values.corpus)), SEED_SEGS + SEGS)
+  const names = ['real', ...values.weights.map(label)]
+  const rows: Record<string, Row[]> = Object.fromEntries(names.map((n) => [n, []]))
+  const byLevel: Record<string, Row[][]> = Object.fromEntries(names.map((n) => [n, [[], [], []]]))
   for (const [i, t] of picks.entries()) {
     const seed = t.segs.slice(0, SEED_SEGS)
     const conts: RainbowDelta[][] = [t.segs.slice(SEED_SEGS, SEED_SEGS + SEGS)]
     for (const c of clients) {
-      const anchorY = seed.reduce((s, d) => s + d[1], 0)
       // targetY = anchorY: the drift governor keeps the road level overall, as the server does.
+      const anchorY = seed.reduce((s, d) => s + d[1], 0)
       const r = await c.gen({ level: t.level, count: SEGS, anchorY, targetY: anchorY, meanDx: t.meanDx, roughness: t.roughness, seed: 1000 + i, seedDeltas: seed, temp: TEMP, topP: TOP_P })
       conts.push(r.deltas)
     }
     const line: string[] = []
     for (const [k, cont] of conts.entries()) {
-      const { track, contStartX, contEndX } = buildTrack(seed, cont)
-      const r = { ...ride(track, contStartX, contEndX), ...style(cont) }
+      const { track, startX, endX } = buildJudgeTrack(cont, seed)
+      const r: Row = { ...rideTrack(track, startX, endX, SKILL, { league: LEAGUE, secs: SECS, seed: i }), ...style(cont) }
       rows[names[k]].push(r)
       byLevel[names[k]][t.level].push(r)
       line.push(`${k === 0 ? 'real' : `ai${k}`} ${(r.reach * 100).toFixed(0).padStart(3)}%${r.done ? '*' : ' '}`)
     }
     console.log(`[eval] ${String(i + 1).padStart(3)} ${['E', 'M', 'P'][t.level]}  ${line.join('  ')}`)
   }
-  for (const c of clients) c.close()
-
-  const summary = (rs: Ride[]) => {
-    const ok = rs.filter((r) => r.seedOk)
-    const mean = (xs: number[]) => (xs.length === 0 ? NaN : xs.reduce((a, b) => a + b, 0) / xs.length)
+  const summary = (rs: Row[]) => {
+    const ok = rs.filter((r) => r.entered)
     return {
       n: rs.length,
-      seedOk: ok.length,
+      entered: ok.length,
       done: rs.filter((r) => r.done).length,
       reach: mean(ok.map((r) => r.reach)),
-      median: ok.map((r) => r.reach).sort((a, b) => a - b)[Math.floor(ok.length / 2)] ?? NaN,
       slope: mean(rs.map((r) => r.slope)),
       walls: mean(rs.map((r) => r.walls)),
       range: mean(rs.map((r) => r.range)),
     }
   }
-  const report: Record<string, unknown> = { segs: SEGS, secs: SECS, temp: TEMP, topP: TOP_P, skill: SKILL, seedSegs: SEED_SEGS, results: {} }
-  console.log('\n[eval] continuation reached (mean over rides that got through the seed; * = finished)')
+  const results: Record<string, unknown> = {}
+  console.log('\n[eval] built road reached (mean over rides that got onto it; * = finished)')
   for (const n of names) {
     const s = summary(rows[n])
     const lv = byLevel[n].map((r) => summary(r))
-    ;(report.results as Record<string, unknown>)[n] = { all: s, easy: lv[0], medium: lv[1], pro: lv[2] }
+    results[n] = { all: s, easy: lv[0], medium: lv[1], pro: lv[2] }
     const f = (x: { reach: number; done: number; n: number }) => `${(x.reach * 100).toFixed(1)}% reach, ${x.done}/${x.n} finished`
     console.log(`  ${n}\n    ${f(s)}  |  E ${f(lv[0])}  M ${f(lv[1])}  P ${f(lv[2])}`)
     console.log(`    style: |dy/dx| ${s.slope.toFixed(2)}, walls ${s.walls.toFixed(1)}, vertical range ${s.range.toFixed(0)}`)
   }
-  if (values.json) fs.writeFileSync(values.json, JSON.stringify(report, null, 2))
+  return { mode: 'scratch', segs: SEGS, seedSegs: SEED_SEGS, secs: SECS, temp: TEMP, topP: TOP_P, skill: SKILL, league: LEAGUE, results }
+}
+
+/**
+ * On the server the lead-in is road the bots already rode, so here too: skip val tracks whose
+ * 16-segment tail the strongest panel rider can't get through (every candidate would fail on it).
+ */
+function rideableTails(all: CorpusTrack[]): CorpusTrack[] {
+  return all.filter((t) => {
+    if (t.segs.length < RAINBOW_AI_SERVE_SEED) return false
+    const { track, startX, endX } = buildJudgeTrack(t.segs.slice(t.segs.length - RAINBOW_AI_SERVE_SEED))
+    return rideTrack(track, startX, endX, 1, { league: LEAGUE, secs: 15 }).done
+  })
+}
+
+async function served(clients: TrackBuilderClient[]): Promise<Record<string, unknown>> {
+  const all = readValTracks(path.resolve(values.corpus))
+  // Check tails in a fixed shuffled order until there are enough per level (checking all 3k takes long).
+  const rand = mulberry32(Number(values.seed) + 99)
+  const shuffled = all.map((t) => ({ t, k: rand() })).sort((a, b) => a.k - b.k).map((x) => x.t)
+  const ok: CorpusTrack[] = []
+  for (const t of shuffled) {
+    if (ok.filter((o) => o.level === t.level).length >= Math.ceil(N / 3)) continue
+    if (rideableTails([t]).length === 1) ok.push(t)
+    if (ok.length >= N + 3) break
+  }
+  const picks = pickTracks(ok, RAINBOW_AI_SERVE_SEED)
+  const pool = new RoadJudgePool(Number(values.threads))
+  const results: Record<string, unknown> = {}
+  try {
+    for (const [k, c] of clients.entries()) {
+      const out: (ChunkPick & { target: number; ms: number })[] = []
+      for (const [i, t] of picks.entries()) {
+        const lead = t.segs.slice(t.segs.length - RAINBOW_AI_SERVE_SEED)
+        const target = targetDifficulty(t.level, i)
+        const t0 = Date.now()
+        const pick = await pickChunk({
+          gen: async (attempt, temp) =>
+            (
+              await c.gen({
+                level: t.level,
+                count: RAINBOW_AI_CHUNK_SEGS,
+                anchorY: 0,
+                targetY: 0,
+                meanDx: t.meanDx,
+                roughness: t.roughness,
+                seed: 7000 + i * 31 + attempt,
+                seedDeltas: lead,
+                temp,
+                topP: TOP_P,
+              })
+            ).deltas,
+          judge: (req) => pool.judge(req),
+          lead,
+          league: LEAGUE,
+          target,
+        })
+        if (pick === null) continue
+        out.push({ ...pick, target, ms: Date.now() - t0 })
+        const verdict = pick.bridge ? 'BRIDGE' : `d ${pick.difficulty!.toFixed(2)}`
+        console.log(`[served] ${String(i + 1).padStart(3)} ${['E', 'M', 'P'][t.level]} target ${target.toFixed(2)} -> ${verdict} (${pick.tried} tried, ${Date.now() - t0} ms)`)
+      }
+      const real = out.filter((p) => !p.bridge)
+      const s = {
+        chunks: out.length,
+        bridges: out.length - real.length,
+        triedPerChunk: mean(out.map((p) => p.tried)),
+        msPerChunk: mean(out.map((p) => p.ms)),
+        meanDifficulty: mean(real.map((p) => p.difficulty!)),
+        meanMiss: mean(real.map((p) => Math.abs(p.difficulty! - p.target))),
+        byFifths: [0, 1, 2, 3, 4].map((b) => real.filter((p) => Math.min(4, Math.floor(p.difficulty! * 5)) === b).length),
+      }
+      results[label(values.weights[k])] = s
+      console.log(
+        `\n[served] ${label(values.weights[k])}: ${s.bridges}/${s.chunks} bridges, ${s.triedPerChunk.toFixed(1)} candidates and ` +
+          `${(s.msPerChunk / 1000).toFixed(1)} s per chunk; difficulty mean ${s.meanDifficulty.toFixed(2)}, ` +
+          `off target by ${s.meanMiss.toFixed(2)}; chunks by difficulty fifth ${s.byFifths.join(' ')}`,
+      )
+    }
+  } finally {
+    pool.close()
+  }
+  return { mode: 'served', temp: TEMP, topP: TOP_P, league: LEAGUE, results }
+}
+
+async function main(): Promise<void> {
+  const clients: TrackBuilderClient[] = []
+  for (const w of values.weights) clients.push(await TrackBuilderClient.start(path.resolve(w)))
+  try {
+    const report = values.mode === 'served' ? await served(clients) : await scratch(clients)
+    if (values.json) fs.writeFileSync(values.json, JSON.stringify(report, null, 2))
+  } finally {
+    for (const c of clients) c.close()
+  }
 }
 
 await main()

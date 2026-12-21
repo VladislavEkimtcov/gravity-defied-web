@@ -183,7 +183,7 @@ export class MpSession {
         }
       }),
       client.on('chat', (m) => this.pushChat(m.msg)),
-      client.on('rainbowChunk', (m) => this.applyRainbowChunk(m.mapSeq, m.from, m.deltas)),
+      client.on('rainbowChunk', (m) => this.applyRainbowChunk(m.mapSeq, m.from, m.deltas, m.d)),
       client.on('closed', (m) => this.leave(m.reason === 'idle' ? 'idle' : m.reason === 'stopped' ? 'stopped' : 'lost')),
       client.on('lost', () => this.leave('lost')),
       client.on('reconnected', (w) => this.onReconnected(w)),
@@ -720,12 +720,12 @@ export class MpSession {
    * Rainbow Road - AI builder: appends the host model's segments for this map. Chunks come in order;
    * a replay (after joining or reconnecting) starts at 0, so the part already applied is skipped.
    */
-  private applyRainbowChunk(mapSeq: number, from: number, deltas: RainbowDelta[]): void {
+  private applyRainbowChunk(mapSeq: number, from: number, deltas: RainbowDelta[], difficulty: number[]): void {
     if (this.server?.afterFinish !== 'rainbow-ai' || this.map === null || mapSeq !== this.map.mapSeq) return
     const skip = this.rainbowAiSegments - from
     if (skip < 0 || skip >= deltas.length) return
     const fresh = deltas.slice(skip)
-    if (this.deps.levelLoader.appendRainbowDeltas(fresh)) this.rainbowAiSegments += fresh.length
+    if (this.deps.levelLoader.appendRainbowDeltas(fresh, difficulty.slice(skip))) this.rainbowAiSegments += fresh.length
   }
 
   getServerEndpoint(): string | null {

@@ -320,9 +320,10 @@ export type S2C =
   | { t: 'chat'; msg: ChatMessage }
   /**
    * Rainbow Road - AI builder: segments the host's model generated for map `mapSeq`, in track-file
-   * units, starting at AI segment index `from` (late joiners get everything so far with from = 0).
+   * units, starting at AI segment index `from` (late joiners get everything so far with from = 0),
+   * with each segment's difficulty `d` (0..100) as judged by the bots.
    */
-  | { t: 'rainbowChunk'; mapSeq: number; from: number; deltas: RainbowDelta[] }
+  | { t: 'rainbowChunk'; mapSeq: number; from: number; deltas: RainbowDelta[]; d: number[] }
   | { t: 'closed'; reason: ClosedReason }
   | { t: 'error'; code: ErrorCode; message: string }
 
@@ -795,7 +796,8 @@ export function parseS2C(raw: string): S2C | null {
       // Late joiners get the whole log in one message: allow up to the longest road the server builds.
       if (o.deltas.length === 0 || o.deltas.length > RAINBOW_AI_MAX_FILE_X) return null
       if (!o.deltas.every(isRainbowDelta)) return null
-      return { t: 'rainbowChunk', mapSeq: o.mapSeq, from: o.from, deltas: o.deltas.map(([dx, dy]) => [dx, dy]) }
+      if (!Array.isArray(o.d) || o.d.length !== o.deltas.length || !o.d.every((v) => isInt(v, 0, 100))) return null
+      return { t: 'rainbowChunk', mapSeq: o.mapSeq, from: o.from, deltas: o.deltas.map(([dx, dy]) => [dx, dy]), d: (o.d as number[]).slice() }
     }
     case 'closed':
       return o.reason === 'stopped' || o.reason === 'idle' || o.reason === 'error' ? { t: 'closed', reason: o.reason } : null

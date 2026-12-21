@@ -29,6 +29,15 @@ export function hslToRgb(hue: number, sat: number, light: number): [number, numb
   return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)]
 }
 
+/**
+ * Rainbow Road - AI builder: color for how hard a stretch of road is (0 = easy, 100 = hardest the
+ * server serves), green through yellow to red.
+ */
+export function difficultyRgb(difficulty: number, dark: boolean): [number, number, number] {
+  const t = Math.max(0, Math.min(100, difficulty)) / 100
+  return hslToRgb(120 * (1 - t), 0.85, dark ? 0.6 : 0.42)
+}
+
 /** Shimmering rainbow RGB color for a given spatial index and theme brightness. */
 export function rainbowRgb(index: number, dark: boolean, nowMs = performance.now(), stepDeg = 18, speedDegPerMs = 0.25): [number, number, number] {
   const hue = index * stepDeg - nowMs * speedDegPerMs
