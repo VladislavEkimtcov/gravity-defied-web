@@ -29,3 +29,15 @@ def has_mat(text: str) -> bool:
 
 def has_never(text: str) -> bool:
     return _hits(text, _P["never"])
+
+
+# Scripts other than Latin/Cyrillic (Qwen leaks Chinese now and then) and word loops.
+_FOREIGN = re.compile(r"[\u0590-\u08FF\u0E00-\u0FFF\u1100-\u11FF\u2E80-\u9FFF\uA000-\uD7FF\uF900-\uFAFF\uFF00-\uFFEF]")
+_LOOP = re.compile(r"(\b\w{3,}\b)(?:\W+\1\b){3,}", re.IGNORECASE)
+
+
+def usable(text: str, mat: bool) -> bool:
+    """What filter.ts screen() would let a kid say (before length clamping)."""
+    t = text.strip()
+    return bool(t) and not has_never(t) and (mat or not has_mat(t)) \
+        and not _FOREIGN.search(t) and not _LOOP.search(t)

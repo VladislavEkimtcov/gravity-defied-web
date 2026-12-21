@@ -2,7 +2,8 @@
 """Chat model worker for the game server (server/bots/chat/ModelClient.ts), on the GPU via MLX.
 
 stdin/stdout, one JSON object per line.
-  in:  {"id", "handle", "card", "lang", "mat", "ctx", "size", "max_tokens", "mix", "temp"}
+  in:  {"id", "handle", "card", "lang", "mat", "ctx", "size", "max_tokens", "mix", "temp", "n"?}
+       (n: candidates to sample, default by size: CANDIDATES)
   out: {"id", "text", "ms", "tokens"}            (text "" when nothing usable came out)
 On start it prints {"ready": true, "run", "load_ms"} or {"ready": false, "error"}.
 
@@ -51,28 +52,50 @@ def load_model(run_dir: str):
     return model, tok, ctx
 
 
-def generate(model, tok, ctx, msgs: list[dict], mix: list[float] | None, temp: float, max_tokens: int):
-    """One chat line: sampled until the first newline. Returns (text, tokens)."""
-    import mlx.core as mx
+# Candidates per reply, by prompt size: the most fluent usable one is said (more where the
+# server has headroom; the governor only allows full context when generation is fast).
+CANDIDATES = {"full": 3, "lite": 2, "min": 1}
+
+
+def sample_line(model, tok, ctx, prompt: list[int], temp: float, max_tokens: int):
+    """One sampled line, up to the first newline. Returns (text, tokens, mean token logprob)."""
     from mlx_lm import stream_generate
     from mlx_lm.sample_utils import make_sampler
 
-    prompt = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True)
-    ctx.mix = mx.array([mix], dtype=mx.float32) if mix else None
     sampler = make_sampler(temp=temp, top_p=0.92)
-    text, n, cut = "", 0, False
+    text, n, cut, lp = "", 0, False, 0.0
     for r in stream_generate(model, tok, prompt, max_tokens=max_tokens, sampler=sampler):
         text += r.text
         n += 1
         if "\n" in text:
             break
+        lp += r.logprobs[r.token].item()
         if r.finish_reason is not None:
             cut = r.finish_reason == "length"
             break
     text = text.split("\n")[0].strip()
     if cut:  # hit the token cap mid-line: drop the partial last word
         text = text.rsplit(" ", 1)[0] if " " in text else ""
-    return text.rstrip(" ,-—"), n
+    return text.rstrip(" ,-—"), n, lp / max(n, 1)
+
+
+def generate(model, tok, ctx, msgs: list[dict], mix: list[float] | None, temp: float, max_tokens: int,
+             mat: bool = False, n: int = 1):
+    """Best of n sampled lines: those a kid may say (profanity.usable), then the highest mean
+    token logprob, which favors fluent Russian over word salad. Returns (text, tokens spent);
+    text is "" when no candidate is usable, so the server falls back to its canned lines."""
+    import mlx.core as mx
+    from profanity import usable
+
+    prompt = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True)
+    ctx.mix = mx.array([mix], dtype=mx.float32) if mix else None
+    best, best_lp, spent = "", float("-inf"), 0
+    for _ in range(max(1, n)):
+        text, k, lp = sample_line(model, tok, ctx, prompt, temp, max_tokens)
+        spent += k
+        if usable(text, mat) and lp > best_lp:
+            best, best_lp = text, lp
+    return best, spent
 
 
 def main() -> None:
@@ -98,8 +121,10 @@ def main() -> None:
         text, n = "", 0
         try:
             msgs = messages(req["handle"], req["card"], req["lang"], bool(req["mat"]), req["ctx"], req.get("size", "full"))
+            size = req.get("size", "full")
             text, n = generate(model, tok, ctx, msgs, req.get("mix"), float(req.get("temp", 0.8)),
-                               int(req.get("max_tokens", 24)))
+                               int(req.get("max_tokens", 24)), bool(req["mat"]),
+                               int(req.get("n", CANDIDATES.get(size, 1))))
         except Exception as e:  # noqa: BLE001
             sys.stderr.write(f"chat_worker: {type(e).__name__}: {e}\n")
             text = ""

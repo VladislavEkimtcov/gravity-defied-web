@@ -30,8 +30,8 @@ from situations import context, load_kids, make_situation  # noqa: E402
 ML = Path(__file__).resolve().parent
 DATA = ML / "data"
 SIZE_W = {"full": 0.55, "lite": 0.3, "min": 0.15}
-FORUM_SHARE = 0.3      # forum lines at most this share of teacher + synthetic (and at least FORUM_MIN)
-FORUM_MIN = 1500
+FORUM_SHARE = 0.1      # forum lines: this share of teacher + synthetic (v2 had 0.3, min 1500: its idle talk drifted into forum noise)
+FORUM_MIN = 300
 SYNTH_REPEAT = 2
 HISTORY_P = 0.35       # prepend older, unrelated chat lines to the context
 SYNTH_TRIGGER = {"flip": "stunt", "wheelie": "stunt", "stoppy": "stunt", "air": "stunt",

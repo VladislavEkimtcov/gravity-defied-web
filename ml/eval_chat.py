@@ -22,7 +22,7 @@ from pathlib import Path
 
 ML = Path(__file__).resolve().parent
 sys.path.insert(0, str(ML))
-from chat_worker import generate, load_model  # noqa: E402
+from chat_worker import CANDIDATES, generate, load_model  # noqa: E402
 from chatfmt import persona_mix, system_prompt  # noqa: E402
 from profanity import has_mat, has_never  # noqa: E402
 
@@ -42,12 +42,16 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--n", type=int, default=0, help="limit validation prompts (0 = all)")
+    ap.add_argument("--kinds", default="teacher,synthetic,forum", help="sample kinds to score")
+    ap.add_argument("--single", action="store_true", help="one candidate per reply (no best-of)")
     ap.add_argument("--swap", type=int, default=12, help="situations per language for the swap test")
     args = ap.parse_args()
     run = Path(args.run)
     rng = random.Random(7)
     kids = {k["handle"]: k for k in json.loads((ML.parent / "server/bots/chat/kids.json").read_text())["kids"]}
-    rows = [json.loads(l) for l in (ML / "data" / "sft_valid.jsonl").open(encoding="utf-8")]
+    kinds = set(args.kinds.split(","))
+    rows = [r for r in (json.loads(l) for l in (ML / "data" / "sft_valid.jsonl").open(encoding="utf-8"))
+            if r["kind"] in kinds]
     if args.n:
         rows = rows[: args.n]
 
@@ -63,7 +67,8 @@ def main() -> None:
         handle = msgs[0]["content"].split(",")[0].removeprefix("You are ")
         talk = kids.get(handle, {}).get("talk", 0.5)
         t = time.time()
-        text, n = generate(model, tok, ctx, msgs, r["mix"], 0.7 + 0.2 * talk, CAP[r["size"]])
+        cands = 1 if args.single else CANDIDATES[r["size"]]
+        text, n = generate(model, tok, ctx, msgs, r["mix"], 0.7 + 0.2 * talk, CAP[r["size"]], r["mat"], cands)
         ms = (time.time() - t) * 1000
         ms_tok.append(ms / max(n, 1))
         gen.append({"text": text, "n": n, "lang": r["lang"], "mat": r["mat"], "size": r["size"],
@@ -78,12 +83,12 @@ def main() -> None:
     texts = Counter(g["text"].lower() for g in gen if g["text"])
     report = {
         "run": str(run), "prompts": len(gen),
-        "empty": share(lambda g: not g["text"]),
+        "no_usable_line": share(lambda g: not g["text"]),
         "wrong_language": share(lambda g: g["text"] and not lang_ok(g["text"], g["lang"])),
         "swearing_when_off": share(lambda g: has_mat(g["text"]), lambda g: not g["mat"]),
         "swearing_when_on": share(lambda g: has_mat(g["text"]), lambda g: g["mat"]),
         "slur": share(lambda g: has_never(g["text"])),
-        "hit_token_cap": share(lambda g: g["n"] >= CAP[g["size"]]),
+        "candidates": "1" if args.single else CANDIDATES,
         "over_160_chars": share(lambda g: len(g["text"]) > 160),
         "chars_mean": round(sum(len(g["text"]) for g in gen) / max(len(gen), 1), 1),
         "ref_chars_mean": round(sum(len(g["ref"]) for g in gen) / max(len(gen), 1), 1),
@@ -108,12 +113,14 @@ def main() -> None:
                 k = kids[h]
                 msgs = [{"role": "system", "content": system_prompt(h, k["card"], lang, r["mat"])},
                         {"role": "user", "content": user}]
-                text, _ = generate(model, tok, ctx, msgs, persona_mix(k["persona"]), 0.7 + 0.2 * k["talk"], CAP["full"])
+                text, _ = generate(model, tok, ctx, msgs, persona_mix(k["persona"]), 0.7 + 0.2 * k["talk"], CAP["full"],
+                                   r["mat"], 1 if args.single else CANDIDATES["full"])
                 out_lines.append(f"  {h:>14}: {text}")
 
-    (run / "eval.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    (run / "eval.txt").write_text("\n".join(out_lines) + "\n", encoding="utf-8")
-    print(f"wrote {run / 'eval.json'} and {run / 'eval.txt'}")
+    tag = "-single" if args.single else ""
+    (run / f"eval{tag}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    (run / f"eval{tag}.txt").write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    print(f"wrote {run}/eval{tag}.json and .txt")
 
 
 if __name__ == "__main__":

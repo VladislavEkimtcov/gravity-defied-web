@@ -75,6 +75,8 @@ const MAX_JOBS = 2
 const IDLE_MIN_MS = 45000
 const IDLE_SPREAD_MS = 55000
 /** Enough for nearly every Russian line (p99 of the teacher lines is ~36 tokens); a capped line is trimmed to its last whole word. */
+/** Share of idle and mods lines taken from the canned lines even when the model is up. */
+const LULL_BANK_P = 0.5
 const MAX_TOKENS: Record<'full' | 'lite' | 'min', number> = { full: 40, lite: 36, min: 28 }
 const TASK_IDLE = 'nothing is happening; say something idle (in character)'
 const TASK_MODS = 'lull: bring up mods, track packs, skins, editors or phones'
@@ -392,7 +394,10 @@ export class ChatDirector {
       size: tier === 'full' || tier === 'lite' || tier === 'min' ? tier : 'min',
       maxTokens: tier === 'full' || tier === 'lite' || tier === 'min' ? MAX_TOKENS[tier] : 0,
     }
-    const useModel = this.model !== null && req.maxTokens > 0
+    // Lull talk has nothing to anchor it, and the model drifts most there: half of it comes from
+    // the canned lines (written by the teacher models for the same kids and moments).
+    const lull = c.kind === 'idle' || c.kind === 'mods'
+    const useModel = this.model !== null && req.maxTokens > 0 && !(lull && this.rand() < LULL_BANK_P)
     void this.produce(req, useModel).then((text) => {
       job.done = true
       if (text === null) return

@@ -34,18 +34,42 @@ driving on the Neural Engine.
 ## Training data
 
 1. `ml/gen_brief.py` wrote 20 self-contained briefs (`ml/brief/batch_NN.md`): instructions, kid
-   cards, real forum lines for voice, 60 race-lobby situations each. Paste them into strong chat
-   models; save answers under `ml/gen_out/<model>/` (see `ml/brief/README.md`).
-2. `ml/import_gen.py` → `ml/data/teacher.jsonl` (validated, with drop reasons).
-3. `ml/build_sft.py` → teacher lines + hand-written reactions in generated situations + capped
-   forum voice lines; prompt sizes full / lite / min, swearing flag, persona mix.
-4. `ml/train.py --name v2` (about 8 s per step on the M1 Pro GPU: an overnight run), then
-   `ln -s v2 ml/runs/chat`. Rebuild the line bank too: `ml/build_linebank.py` adds teacher lines.
+   cards, real forum lines for voice, 60 race-lobby situations each. Two chatbots answered all of
+   them; their raw answers are in `ml/gen_out/bot1`, `ml/gen_out/bot2` (see `ml/brief/README.md`).
+2. `ml/import_gen.py` → `ml/data/teacher.jsonl`: 4742 lines kept, 3 dropped.
+3. `ml/build_sft.py` → teacher lines + hand-written reactions in generated situations + forum
+   voice lines (10% since v3; v2 had ~24%); prompt sizes full / lite / min, swearing flag, persona mix.
+4. `ml/train.py --name vN` (about 8 s per step on the M1 Pro GPU, lr 5e-5 with gradient clipping;
+   2e-4 diverged). The best checkpoint by validation loss is kept. Then `ln -sfn vN ml/runs/chat`
+   (local: `ml/runs` is not in git). `ml/build_linebank.py` rebuilds the canned lines from the
+   teacher lines.
+5. `ml/eval_chat.py --run ml/runs/vN` scores the held-out situations and voices the same
+   situations with contrasting kids (`eval.json`, `eval.txt` in the run).
+
+## Generation
+
+The worker samples 3 candidates at full context, 2 at lite and 1 at min, drops any a kid may not
+say (`profanity.usable`: slurs, swearing when it is off, Chinese and other foreign scripts, word
+loops) and keeps the one with the highest mean token logprob, which favors fluent Russian. Token
+caps are 40 / 36 / 28 (Russian lines need ~19 tokens at the median, ~36 at p99); a capped line is
+trimmed to its last whole word. Half of the idle and mods lines come from the canned lines even
+with the model up: with nothing to react to, the model drifts most there.
+
+## Results
+
+**v2** (5869 samples, best at step 600 of 1468: valid loss 4.23 → 2.58, then overfitting). On 387
+held-out prompts with best-of-n: 1.3% no usable line (canned fallback), 0.3% wrong language,
+0% swearing when off, 0% slurs, 99.5% distinct, 39 chars mean, 16–19 ms/token. English kids are
+good and clearly distinct. Russian kids are distinct in style (Kolyan's lowercase `)))`,
+MaksimKa's caps, Katyusha's `:)`, Zhenek's old-phone nostalgia) and fit events; idle talk is the
+weakest. Persona vectors barely move the loss (valid 2.58 with the right mix, 2.59 with none):
+the profile card in the prompt carries the personality. In a live game with training running on
+the same GPU, generation was 35–69 ms/token and the governor stepped down to lite as designed.
 
 ## Next
 
-- Run the briefs, train v2, judge it: does the line fit the event, can kids be told apart, does it
-  stay in the lobby language, length, repetition. Then ship it as `ml/runs/chat`.
+- v3 (forum voice cut to 10%) is meant to fix idle drift; compare with `eval_chat.py --kinds
+  teacher,synthetic` (the same held-out prompts as v2) and keep the better one as `ml/runs/chat`.
 - Shorter sequences or a quantized base for faster training and inference.
 - `ml/export_coreml.py` (uncommitted, untested) is the route to the Neural Engine. The GPU
   measurement above means it isn't needed for now.

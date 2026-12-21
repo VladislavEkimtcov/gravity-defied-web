@@ -8,6 +8,10 @@ type Lists = { mat: string[]; matExceptions: string[]; never: string[] }
 const lists = JSON.parse(fs.readFileSync(new URL('./profanity.json', import.meta.url), 'utf8')) as Lists
 const WORD = /[a-zа-я]+/g
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]|\u{FE0F}/gu
+/** Scripts other than Latin and Cyrillic (the model leaks Chinese now and then). Mirrors ml/profanity.py. */
+const FOREIGN = /[\u0590-\u08FF\u0E00-\u0FFF\u1100-\u11FF\u2E80-\u9FFF\uA000-\uD7FF\uF900-\uFAFF\uFF00-\uFFEF]/u
+/** The same word four times in a row: a generation loop. */
+const LOOP = /(?<![\p{L}\d])([\p{L}\d]{3,})(?:[^\p{L}\d]+\1(?![\p{L}\d])){3,}/iu
 
 function words(text: string): string[] {
   return text.toLowerCase().replaceAll('ё', 'е').match(WORD) ?? []
@@ -36,7 +40,7 @@ export function screen(text: string, matAllowed: boolean): string | null {
   let t = text.replace(EMOJI, '').replace(/\s+/g, ' ').trim()
   // Models sometimes prefix their own name or wrap the line in quotes.
   t = t.replace(/^["«']+|["»']+$/g, '').trim()
-  if (t.length === 0 || hasNever(t) || (!matAllowed && hasMat(t))) return null
+  if (t.length === 0 || hasNever(t) || (!matAllowed && hasMat(t)) || FOREIGN.test(t) || LOOP.test(t)) return null
   if (t.length > CHAT_MESSAGE_MAX) t = t.slice(0, CHAT_MESSAGE_MAX).replace(/\s+\S*$/, '')
   return t.length > 0 ? t : null
 }

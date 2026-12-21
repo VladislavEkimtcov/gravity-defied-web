@@ -86,6 +86,10 @@ test('filter: swearing and slurs, word-start roots with exceptions', () => {
   assert.equal(screen('пидор', true), null)
   assert.equal(screen('  "красава 🔥"  ', false), 'красава')
   assert.ok((screen('а'.repeat(400), false) ?? '').length <= 160)
+  assert.equal(screen('Всё норма, кстати我没 в телефоне', false), null)
+  assert.equal(screen('пипец гонщик гонщика гонщика гонщика гонщика', false), null)
+  assert.equal(screen('вооо вооо вооо', false), 'вооо вооо вооо')
+  assert.equal(screen('ГО ГО ГО ГО давай', false), 'ГО ГО ГО ГО давай')
 })
 
 test('quirks: lowercase, no final period, caps on joy', () => {
