@@ -10,8 +10,8 @@ const WORD = /[a-zа-я]+/g
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]|\u{FE0F}/gu
 /** Scripts other than Latin and Cyrillic (the model leaks Chinese now and then). Mirrors ml/profanity.py. */
 const FOREIGN = /[\u0590-\u08FF\u0E00-\u0FFF\u1100-\u11FF\u2E80-\u9FFF\uA000-\uD7FF\uF900-\uFAFF\uFF00-\uFFEF]/u
-/** The same word four times in a row: a generation loop. */
-const LOOP = /(?<![\p{L}\d])([\p{L}\d]{3,})(?:[^\p{L}\d]+\1(?![\p{L}\d])){3,}/iu
+/** The same word four times in a row (six for 1–2 letter words, so "го го го го" passes): a generation loop. */
+const LOOP = /(?<![\p{L}\d])([\p{L}\d]{3,})(?:[^\p{L}\d]+\1(?![\p{L}\d])){3,}|(?<![\p{L}\d])([\p{L}\d]+)(?:[^\p{L}\d]+\2(?![\p{L}\d])){5,}/iu
 
 function words(text: string): string[] {
   return text.toLowerCase().replaceAll('ё', 'е').match(WORD) ?? []

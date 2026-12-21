@@ -90,6 +90,7 @@ test('filter: swearing and slurs, word-start roots with exceptions', () => {
   assert.equal(screen('пипец гонщик гонщика гонщика гонщика гонщика', false), null)
   assert.equal(screen('вооо вооо вооо', false), 'вооо вооо вооо')
   assert.equal(screen('ГО ГО ГО ГО давай', false), 'ГО ГО ГО ГО давай')
+  assert.equal(screen('6 sec stoppy ok ok ok ok ok ok ok ok', false), null)
 })
 
 test('quirks: lowercase, no final period, caps on joy', () => {

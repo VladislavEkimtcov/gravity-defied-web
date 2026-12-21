@@ -66,10 +66,21 @@ weakest. Persona vectors barely move the loss (valid 2.58 with the right mix, 2.
 the profile card in the prompt carries the personality. In a live game with training running on
 the same GPU, generation was 35–69 ms/token and the governor stepped down to lite as designed.
 
+**v3** (live as `ml/runs/chat`): forum voice cut to 10% (4883 samples), best at step 600 of 763,
+53 min on the GPU at 5.3 GB peak. On the 292 held-out game prompts both runs share: reference loss
+2.19 vs v2's 2.26, 99.7% vs 98.3% distinct, 1.0% no usable line, 0.7% wrong language, 0% swearing
+when off. Side by side it is as fluent and loops less. Live: 19 ms/token at full context.
+
+**Memory.** On 2026-12-21 a training run and an eval ran together, reached ~21 GB each on the
+32 GB Mac, and it hung (kernel watchdog panic). Training now takes the loss only at reply
+positions and accumulates micro-batches of 4 (peak 20 → 5 GB, faster), every entry point caps
+MLX's buffer cache (`ml/mlxmem.py`; the chat worker at 256 MB / 2 GB), and a lock lets only one
+training or eval job run at a time.
+
 ## Next
 
-- v3 (forum voice cut to 10%) is meant to fix idle drift; compare with `eval_chat.py --kinds
-  teacher,synthetic` (the same held-out prompts as v2) and keep the better one as `ml/runs/chat`.
+- Answers to direct human questions are hit-and-miss ("how do you get past it?" got praise).
+  More teacher data aimed at human questions, or a stronger "answer the question" task text.
 - Shorter sequences or a quantized base for faster training and inference.
 - `ml/export_coreml.py` (uncommitted, untested) is the route to the Neural Engine. The GPU
   measurement above means it isn't needed for now.

@@ -33,7 +33,7 @@ def has_never(text: str) -> bool:
 
 # Scripts other than Latin/Cyrillic (Qwen leaks Chinese now and then) and word loops.
 _FOREIGN = re.compile(r"[\u0590-\u08FF\u0E00-\u0FFF\u1100-\u11FF\u2E80-\u9FFF\uA000-\uD7FF\uF900-\uFAFF\uFF00-\uFFEF]")
-_LOOP = re.compile(r"(\b\w{3,}\b)(?:\W+\1\b){3,}", re.IGNORECASE)
+_LOOP = re.compile(r"(\b\w{3,}\b)(?:\W+\1\b){3,}|(\b\w+\b)(?:\W+\2\b){5,}", re.IGNORECASE)  # 3+ letters x4, or any x6
 
 
 def usable(text: str, mat: bool) -> bool:
