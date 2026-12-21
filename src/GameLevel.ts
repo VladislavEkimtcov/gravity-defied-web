@@ -6,6 +6,9 @@ import { themeManager } from './ThemeManager.ts'
 import { FileStream } from './utils/FileStream.ts'
 import { rainbowRgb } from './utils/rainbow.ts'
 
+/** Rainbow Road fly-in: length of road (level units, 40 file units) that flies in as one piece. */
+const RAINBOW_WARP_PIECE = 40 << 13
+
 export class GameLevel {
   private minX = 0
   private maxX = 0
@@ -323,7 +326,7 @@ export class GameLevel {
    * Vertical warp-in offset (in level units) for a Rainbow Road segment ahead of the leader.
    * Returns null when the segment should be hidden (before anyone finishes, or far ahead of the trail frontier).
    */
-  private rainbowWarpOffsetY(segmentIndex: number, segStartX: number): number | null {
+  private rainbowWarpOffsetY(segStartX: number): number | null {
     if (!this.rainbowRevealActive) {
       return null
     }
@@ -339,7 +342,9 @@ export class GameLevel {
     }
     const t = (dist - solidAhead) / warpZone
     const fly = t * t
-    const dir = (segmentIndex & 1) === 0 ? 1 : -1
+    // Pieces of road fly in from alternate sides. Alternate by stretch of road, not by segment, so
+    // finely divided road (the AI builder's) flies in in pieces instead of a comb of spikes.
+    const dir = (Math.floor(segStartX / RAINBOW_WARP_PIECE) & 1) === 0 ? 1 : -1
     return Math.round(dir * fly * (185 << 13))
   }
 
@@ -377,7 +382,7 @@ export class GameLevel {
       let warpY = 0
       if (this.rainbowStartIndex !== -1 && lineNo >= this.rainbowStartIndex) {
         const segIdx = lineNo - this.rainbowStartIndex
-        const off = this.rainbowWarpOffsetY(segIdx, this.pointPositions[lineNo][0])
+        const off = this.rainbowWarpOffsetY(this.pointPositions[lineNo][0])
         if (off === null) {
           break
         }
@@ -467,7 +472,7 @@ export class GameLevel {
       let warpY = 0
       if (this.rainbowStartIndex !== -1 && pointNo >= this.rainbowStartIndex) {
         const segIdx = pointNo - this.rainbowStartIndex
-        const off = this.rainbowWarpOffsetY(segIdx, this.pointPositions[pointNo][0])
+        const off = this.rainbowWarpOffsetY(this.pointPositions[pointNo][0])
         if (off === null) {
           break
         }
