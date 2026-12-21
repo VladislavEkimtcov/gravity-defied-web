@@ -9,7 +9,8 @@
 // In --serve mode, reads line-delimited JSON commands on stdin and emits one JSON line per reply:
 //   {"cmd":"ping","id":1}
 //   {"cmd":"gen","id":2,"level":1,"count":64,"anchorY":0,"targetY":0,"temp":0.9,"topP":0.92,
-//    "roughness":0.55,"meanDx":16,"maxSlope":0,"seed":42,"seedDeltas":[[16,0],[12,4],...]}
+//    "roughness":0.55,"meanDx":16,"maxSlope":0,"seed":42,"seedDeltas":[[16,0],[12,4],...],
+//    "difficulty":0.4}   (0..1; only difficulty-trained weights use it, see "difficulty" in the ready line)
 //   {"cmd":"quit","id":3}
 #include "ane_track_kernels.hpp"
 #include <ane/ane.hpp>
@@ -146,6 +147,7 @@ public:
     }
 
     const char* backend_name() const { return ane_ ? "ane" : "cpu"; }
+    bool takes_difficulty() const { return w_.a.cont_dim >= CONT_DIM; }
 
     std::vector<std::pair<int, int>> generate(const std::vector<std::pair<int, int>>& seed_deltas, const GenConfig& cfg) {
         if (ane_) {
@@ -210,6 +212,7 @@ int main(int argc, char** argv) {
             else if (arg == "--target-y") cfg.target_y = std::atoi(need());
             else if (arg == "--max-slope") cfg.max_slope = std::strtof(need(), nullptr);
             else if (arg == "--seed") cfg.seed = uint32_t(std::strtoul(need(), nullptr, 10));
+            else if (arg == "--difficulty") cfg.difficulty = std::strtof(need(), nullptr);
             else throw std::runtime_error("Unknown arg: " + arg);
         }
 
@@ -224,8 +227,8 @@ int main(int argc, char** argv) {
         }
 
         if (mode == "--serve") {
-            std::printf("{\"ready\":true,\"backend\":\"%s\",\"compiles\":%u}\n",
-                        runner.backend_name(), AneCompileBudget::used());
+            std::printf("{\"ready\":true,\"backend\":\"%s\",\"compiles\":%u,\"difficulty\":%s}\n",
+                        runner.backend_name(), AneCompileBudget::used(), runner.takes_difficulty() ? "true" : "false");
             std::fflush(stdout);
             std::string line;
             while (std::getline(std::cin, line)) {
@@ -255,6 +258,7 @@ int main(int argc, char** argv) {
                     g.target_y = int(json_num(line, "targetY", g.target_y));
                     g.max_slope = float(json_num(line, "maxSlope", g.max_slope));
                     g.seed = uint32_t(json_num(line, "seed", g.seed));
+                    g.difficulty = float(json_num(line, "difficulty", -1.0));
                     const auto seed_deltas = json_deltas(line, "seedDeltas");
                     const auto t0 = Clock::now();
                     const auto deltas = runner.generate(seed_deltas, g);

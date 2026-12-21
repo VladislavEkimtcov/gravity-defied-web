@@ -5,7 +5,9 @@
 // Every chunk is ridden first by a panel of bots of different skill (server/bots/RoadJudge.ts): a
 // chunk the strongest bot can't get through is never served, and among the ones it can, the server
 // takes one near the difficulty it is aiming for. The difficulty goes out with the chunk and colors
-// the road green (easy) to red (hard).
+// the road green (easy) to red (hard): with weights trained on the bots' difficulty labels, it is the
+// difficulty the builder was asked to make (and the panel confirmed within TOLERANCE); with older
+// weights, the one the panel measured.
 import type { LevelLoader } from '../src/LevelLoader.ts'
 import type { MapInfo, S2C } from '../src/mp/protocol.ts'
 import {
@@ -247,6 +249,7 @@ export class RainbowAi {
     const pick = await pickChunk({
       gen: async (attempt, temp) => {
         const reply = await client.gen({
+          ...(client.takesDifficulty ? { difficulty: target } : {}),
           level: map.level,
           count: RAINBOW_AI_CHUNK_SEGS,
           anchorY,
@@ -266,12 +269,16 @@ export class RainbowAi {
       stale: () => this.map !== map,
     })
     if (pick === null || this.map !== map) return
+    // What the road shows: the builder's intended difficulty when it takes one and the panel agreed,
+    // else what the panel measured.
+    const onTarget = pick.difficulty !== null && Math.abs(pick.difficulty - target) <= TOLERANCE
+    const shown = pick.bridge ? 0 : client.takesDifficulty && onTarget ? target : (pick.difficulty ?? 0.5)
     const note = pick.bridge
       ? `bridge: none of ${pick.tried} passable`
       : pick.difficulty === null
         ? 'unjudged'
         : `d=${pick.difficulty.toFixed(2)} target ${target.toFixed(2)}, ${pick.tried} tried`
-    this.append(map, pick.deltas, pick.difficulty === null ? 50 : Math.round(pick.difficulty * 100), note, t0)
+    this.append(map, pick.deltas, Math.round(shown * 100), note, t0)
   }
 
   private append(map: MapInfo, deltas: RainbowDelta[], difficulty: number, note: string, t0: number): void {

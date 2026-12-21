@@ -35,7 +35,17 @@ constexpr int DY_BINS = 128;
 constexpr int DY_BOS = 128;
 constexpr int DY_VOCAB = 129;
 
-constexpr int CONT_DIM = 16;
+// Continuous + conditioning features per step. 18 since the difficulty channels (16: difficulty the
+// bots measured for the stretch being predicted, 0..1; 17: 1 when that is known). Weights trained
+// before them (v1) have 16 and simply read the first 16. Buffers always use the 18-float stride.
+constexpr int CONT_DIM = 18;
+constexpr int CONT_DIM_V1 = 16;
+// Corpus difficulty labels (scripts/label_track_difficulty.ts) cover windows of this many segments.
+constexpr int DIFF_WINDOW = 32;
+// Per-segment label values: 0..100 = difficulty in percent, IMPASSABLE = the strongest bot
+// could not get through (fed as 1.0), UNKNOWN = not labeled.
+constexpr uint8_t DIFF_IMPASSABLE = 255;
+constexpr uint8_t DIFF_UNKNOWN = 254;
 constexpr int DEFAULT_CTX = 64;
 constexpr int DEFAULT_D_MODEL = 256;
 constexpr int DEFAULT_N_LAYERS = 4;
@@ -138,7 +148,8 @@ inline void fill_cont_features(
     float mean_dx,
     float roughness,
     float vert_bias,
-    float& out_angle
+    float& out_angle,
+    float difficulty = -1.0f  // 0..1 for the stretch being predicted; < 0 = unknown
 ) {
     constexpr float HALF_PI = float(0.5 * PI_D);
     constexpr float PI_F = float(PI_D);
@@ -162,6 +173,15 @@ inline void fill_cont_features(
     dst[13] = std::clamp(curv / PI_F, -1.0f, 1.0f);
     dst[14] = std::abs(dst[13]);
     dst[15] = is_bos ? 0.0f : (dy > 0 ? 1.0f : (dy < 0 ? -1.0f : 0.0f));
+    dst[16] = difficulty >= 0.0f ? std::min(1.0f, difficulty) : 0.0f;
+    dst[17] = difficulty >= 0.0f ? 1.0f : 0.0f;
+}
+
+// Per-segment label byte (DIFF_*) to the feature value: < 0 = unknown.
+inline float diff_label_value(uint8_t label) {
+    if (label == DIFF_UNKNOWN) return -1.0f;
+    if (label == DIFF_IMPASSABLE) return 1.0f;
+    return float(std::min<uint8_t>(label, 100)) / 100.0f;
 }
 
 // ------------------------------------------------------------------ fp16 helpers
@@ -211,6 +231,8 @@ struct TrackCorpus {
     std::vector<TrackSeg> segs;
     std::vector<size_t> train_indices;
     std::vector<size_t> val_indices;
+    // Difficulty label per segment (DIFF_* values), parallel to segs; empty without labels.
+    std::vector<uint8_t> seg_label;
 
     static uint32_t rd_u32(const uint8_t* p) {
         uint32_t v;
@@ -306,6 +328,47 @@ struct TrackCorpus {
         close_f();
         return c;
     }
+
+    /**
+     * Loads difficulty labels from scripts/label_track_difficulty.ts: text, one "track window label"
+     * line per labeled window (label 0..100, or 255 = impassable), '#' lines are comments; the first
+     * one must name this corpus's track count. Returns the number of labeled windows.
+     */
+    size_t load_difficulty(const std::string& path) {
+        FILE* f = std::fopen(path.c_str(), "r");
+        if (!f) throw std::runtime_error("Cannot open difficulty labels: " + path);
+        seg_label.assign(segs.size(), DIFF_UNKNOWN);
+        char line[256];
+        size_t windows = 0;
+        bool header_ok = false;
+        while (std::fgets(line, sizeof line, f)) {
+            if (line[0] == '#') {
+                unsigned long tracks_in_file = 0;
+                const char* at = std::strstr(line, "tracks=");
+                if (at && std::sscanf(at, "tracks=%lu", &tracks_in_file) == 1) {
+                    if (tracks_in_file != tracks.size()) {
+                        std::fclose(f);
+                        throw std::runtime_error("Difficulty labels are for a corpus with " + std::to_string(tracks_in_file) +
+                                                 " tracks, this one has " + std::to_string(tracks.size()) + ": relabel it");
+                    }
+                    header_ok = true;
+                }
+                continue;
+            }
+            unsigned long t = 0, w = 0, label = 0;
+            if (std::sscanf(line, "%lu %lu %lu", &t, &w, &label) != 3) continue;
+            if (t >= tracks.size() || (label > 100 && label != DIFF_IMPASSABLE)) continue;
+            const CorpusTrack& tr = tracks[t];
+            const uint64_t from = uint64_t(w) * DIFF_WINDOW;
+            if (from >= tr.seg_len) continue;
+            const uint64_t to = std::min<uint64_t>(tr.seg_len, from + DIFF_WINDOW);
+            for (uint64_t i = from; i < to; ++i) seg_label[tr.seg_offset + i] = uint8_t(label);
+            ++windows;
+        }
+        std::fclose(f);
+        if (!header_ok) throw std::runtime_error("Difficulty labels have no '# ... tracks=N' header: " + path);
+        return windows;
+    }
 };
 
 // ------------------------------------------------------------------ ANET architecture & weights
@@ -320,7 +383,7 @@ struct TrackArch {
     int dy_bins = DY_BINS;           // 128
     int dx_emb = DEFAULT_DX_EMB;     // 32
     int dy_emb = DEFAULT_DY_EMB;     // 32
-    int cont_dim = CONT_DIM;         // 16
+    int cont_dim = CONT_DIM;         // 18 (16 in v1 weights)
     int dy_hidden = DEFAULT_DY_HIDDEN; // 128
 
     int head_dim() const { return d_model / n_heads; }
@@ -333,7 +396,7 @@ struct TrackArch {
         if (d_model < 16 || n_heads < 1 || d_model % n_heads != 0) throw std::runtime_error("d_model must be divisible by n_heads");
         if (n_layers < 1 || n_layers > 24) throw std::runtime_error("n_layers must be in [1, 24]");
         if (d_ff < d_model) throw std::runtime_error("d_ff must be >= d_model");
-        if (dx_bins != DX_BINS || dy_bins != DY_BINS || cont_dim != CONT_DIM)
+        if (dx_bins != DX_BINS || dy_bins != DY_BINS || (cont_dim != CONT_DIM && cont_dim != CONT_DIM_V1))
             throw std::runtime_error("Unsupported vocab/cont_dim in TrackArch");
     }
 };

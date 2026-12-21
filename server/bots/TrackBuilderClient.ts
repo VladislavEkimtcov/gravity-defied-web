@@ -72,6 +72,8 @@ export type TrackGenRequest = {
   temp?: number
   topP?: number
   maxSlope?: number
+  /** 0..1: ask for road this hard. Only difficulty-trained weights use it (TrackBuilderClient.takesDifficulty). */
+  difficulty?: number
 }
 
 export type TrackGenReply = { deltas: RainbowDelta[]; ms: number; backend: string }
@@ -86,10 +88,13 @@ export class TrackBuilderClient {
   private nextId = 1
   private dead: Error | null = null
   readonly backend: string
+  /** The weights were trained on the bots' difficulty labels and take a difficulty to aim for. */
+  readonly takesDifficulty: boolean
 
-  private constructor(child: ChildProcessWithoutNullStreams, backend: string) {
+  private constructor(child: ChildProcessWithoutNullStreams, backend: string, takesDifficulty: boolean) {
     this.child = child
     this.backend = backend
+    this.takesDifficulty = takesDifficulty
   }
 
   /** Spawns the worker and waits for its ready line (the ANE program compiles once, here). */
@@ -127,7 +132,7 @@ export class TrackBuilderClient {
         if (client === null) {
           if (msg.ready === true) {
             clearTimeout(timer)
-            client = new TrackBuilderClient(child, typeof msg.backend === 'string' ? msg.backend : 'unknown')
+            client = new TrackBuilderClient(child, typeof msg.backend === 'string' ? msg.backend : 'unknown', msg.difficulty === true)
             resolve(client)
           }
           return
@@ -158,6 +163,7 @@ export class TrackBuilderClient {
       topP: req.topP ?? 0.92,
       maxSlope: req.maxSlope ?? 0,
       seedDeltas: req.seedDeltas,
+      ...(req.difficulty !== undefined ? { difficulty: req.difficulty } : {}),
     })
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {

@@ -4,7 +4,9 @@
 > **Status:** Shipped. `rainbow-ai` is selectable on an Apple Silicon Mac whose agent finds the
 > built worker (`npm run ane:build`) and the weights at `server/bots/weights/track_builder.bin`
 > (v1: 90-minute ANE run, val 6.558 nats/segment; override with `GD_TRACK_WEIGHTS`). Any other
-> host that asks for it gets Rainbow Road - Next track. Rideability: §8.
+> host that asks for it gets Rainbow Road - Next track. A panel of bots rides every chunk before
+> it is served, and the road is drawn green (easy) to red (hard): §8.1. Next: v2, trained on the
+> bots' difficulty labels (§9).
 
 ## 1. Goal
 
@@ -28,7 +30,9 @@ Rainbow Road seamlessly ahead of the leader instead of appending the next track 
 | [src/mp/rainbowAi.ts](../src/mp/rainbowAi.ts) | Shared rules: segment ranges, seed extraction (last ≤63 in-range segments of the road), the x cap. `LevelLoader.appendRainbowDeltas` applies a chunk identically on server and clients. |
 | [server/bots/TrackBuilderClient.ts](../server/bots/TrackBuilderClient.ts) | Probe (Apple Silicon, worker built, weights present, ANE up) and the `--serve` JSONL client. |
 | [server/RainbowAi.ts](../server/RainbowAi.ts) | Server-side road growth: one 64-segment chunk at a time until the road is 1600 file units ahead of the frontmost rider (humans and bots, from their latest states); applies it to the server's level (the bots ride it) and broadcasts it; replays the log to joiners. |
-| [scripts/eval_track_builder.ts](../scripts/eval_track_builder.ts) | Rideability check: the planner bot rides AI-built vs real held-out road, paired by track. |
+| [scripts/eval_track_builder.ts](../scripts/eval_track_builder.ts) | Rideability checks: `--mode scratch` (a bot rides AI-built vs real held-out road, paired by track) and `--mode served` (the server's own chunk picking: bridges, candidates, difficulty hit). |
+| [server/bots/RoadJudge.ts](../server/bots/RoadJudge.ts), [RoadJudgePool.ts](../server/bots/RoadJudgePool.ts) | The bot panel that rides a piece of road and scores it (passable, difficulty 0..1), and the worker threads the server runs it on. |
+| [scripts/label_track_difficulty.ts](../scripts/label_track_difficulty.ts) | Labels every 32-segment corpus window with the panel's difficulty for training (`--difficulty` in the trainer; features 16–17, §9). |
 
 ## 3. Why This Low-Level ANE Design
 
@@ -167,7 +171,13 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   (`--no-ane-attn`) **~8.2k**. The ANE is only ~5% ahead: host-side work (norms, softmax backward,
   AdamW, IOSurface copies) dominates a step at this size.
 - [x] **Wire multiplayer `rainbowChunk` sync** (§4.3). Unlocking needs only the weights file.
-- [ ] **Large training run (v2).** Step-by-step runbook: §9.
+- [ ] **v2: train on the bots' difficulty labels, bigger model.** Step-by-step runbook: §9.
+- [ ] **Later, only if v2 is not enough: reinforcement fine-tuning.** Reward the builder for chunks
+  the panel finds passable and near the asked difficulty, while a penalty keeps it close to the
+  imitation model so the road still looks like Gravity Defied. Score each chunk on its own: an
+  averaged reward lets boring road with one impossible spike pass as "medium". Keep the bots
+  fixed (if they learn too, the two escalate). Bots are not people: calibrate the difficulty scale
+  against real players' crashes before trusting it.
 
 ## 7. Smoke Test Results (2026-12-20, M1 Pro `h13g`, macOS 15.7.7)
 
@@ -221,21 +231,55 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
 - **Seen live (browser, 7 neural bots, Medium "Modesty"):** the server built road from the
   countdown on, bots kept riding past the flag up to 167% progress, and the client drew the AI
   road in rainbow colors past the finish.
-- **Next, if wanted:** the loss flattened at 2.2M parameters, so try a wider or deeper model and a
-  longer context. A walls penalty or physics-based rejection at serving time could pull the walls
-  count toward real tracks.
+- **Next:** the loss flattened at 2.2M parameters, so v2 is bigger, and trained on the bots'
+  difficulty labels (§9).
 
-## 9. Todo: Large Training Run (v2) — Runbook
+### 8.1 Serving with the Bot Panel (2026-12-21)
 
-**Why:** v1 (2.2M parameters, context 64) stopped improving after 90 minutes (§8). A bigger model
-with a longer context should learn more of each track's shape. **Goal:** a v2 model that beats v1
-on both checks in step 5. If it doesn't, keep v1: that is a fine outcome, just report it.
+- **v1 makes impassable needles, worst with long seeds.** A "needle" is a near-vertical wall up and
+  straight back down. Real tracks have them too (0.72% of corpus segments, concentrated in a few
+  hundred comb-style and "magic spike" tracks: 597 tracks have 10 or more max-height ones), and v1
+  makes about 2.6x as many. Seeded like the server first did, with the road's last 63 segments, the
+  planner got through 1/24 64-segment chunks; with 16 segments, 8/24 (real stretches: 10/24). The
+  scratch eval above started from nothing and missed this.
+- **What the server does now (`server/RainbowAi.ts`, `server/bots/RoadJudge.ts`):** chunks of 32
+  segments, seeded with the road's last 16. Each candidate is ridden, in worker threads, by four
+  bots from the server's skill scale: demo AI 0.1, heuristic 0.45, light planner 0.75, full planner
+  1.0, with 15 simulated seconds each, coming in over the 16 seed segments. If the full planner
+  doesn't finish, the candidate is never served. Difficulty = the panel's failure share (a rider
+  that fails counts `1 - reach/2`). The server aims for a difficulty set by the map level (Easy
+  0.25, Medium 0.4, Pro 0.55) in a slow wave of ±0.15, and takes the first passable candidate
+  within 0.15 of it, two candidates per round, up to 4 rounds. Otherwise it takes the nearest
+  passable one, and if none passed, a gentle 400-unit bridge. Sampling starts at temperature 0.75:
+  a round that was all too easy raises it 0.15, a round where nothing passed lowers it (range
+  0.5..1.2). Without that, a flat stretch seeds more flat road forever. Each segment's difficulty
+  (0..100) goes out in `rainbowChunk.d`, and clients draw AI road green to red instead of
+  shimmering.
+- **The fly-in animation** alternated every segment up and down, which drew a comb of spikes over
+  the AI builder's short segments. It now alternates per 40 units of road.
+- **v1 reference, served mode** (`node scripts/eval_track_builder.ts --mode served --weights
+  server/bots/weights/track_builder.bin --n 30`): **9/30 bridges, 6.4 candidates and 3.7 s per
+  chunk, served difficulty off target by 0.21** (mean 0.56). In a live game with 7 neural bots,
+  bots reached 376% (unjudged v1: 167%).
+
+## 9. Todo: v2, Trained on the Bots' Difficulty Labels — Runbook
+
+**Why:** v1 learned only to imitate tracks, so it can't tell passable road from impassable road,
+and serving it takes many candidates and bridges (§8.1). v2 learns from the bots: each 32-segment
+stretch of the corpus gets the panel's difficulty as an extra input (two features: the difficulty,
+and a "known" flag). Asked for 0.4, the model should make road the bots find about 0.4 hard, and
+the road's color then shows the difficulty the builder intended. v2 is also bigger (v1 stopped
+improving).
+
+**Goal:** a v2 that beats v1 in served mode (step 5). If it doesn't, keep v1 and report: that is a
+fine outcome.
 
 Run every command from the repo root. Each step says what you should see. If you see something
-else, stop and report it; don't change code to make a check pass.
+else, stop and report it; don't change code to make a check pass. This takes two nights: labels on
+the first, training on the second.
 
-**The v2 config (checked on 2026-12-21 on the M1 Pro: trains, passes the startup check, and the
-worker serves it):**
+**The v2 model config (checked on 2026-12-21 on the M1 Pro: trains, passes the startup check, and
+the worker serves it):**
 
 | Flag | v1 | v2 |
 | :--- | ---: | ---: |
@@ -246,10 +290,11 @@ worker serves it):**
 | `--ctx` | 64 | 128 |
 | `--batch-seq` | 16 | 4 |
 | `--grad-accum` | 4 | 16 |
+| `--difficulty` | – | `runs/track_builder/difficulty.tsv` |
 | Parameters | 2.2M | 7.3M |
 | Weights file (fp16) | 4.4 MB | 14.5 MB |
 
-Don't change these numbers unless step 2 fails. Two limits rule them out:
+Don't change these numbers unless step 3 fails. Two limits rule them out:
 - **ANE matmul size:** every `M*N*K` must be at most `2^28`, where `M = batch-seq * ctx` (here 512).
   For example `512 * 384 * (3 * 384) = 226M`, which is OK. Too big makes the trainer stop with
   `M*N*K exceeds 2^28`.
@@ -257,33 +302,71 @@ Don't change these numbers unless step 2 fails. Two limits rule them out:
   `3.5e-2`, 768 gives `4.5e-2`, 1024 gives `5.3e-2`, which fails the `5.0e-2` limit and stops with
   `ANE vs CPU parity check failed`. Never raise the tolerance to get past this.
 
-### Step 1. Build and check the corpus
+### Step 1. Build, and check v1's reference numbers
 
 ```sh
 npm run ane:build
 ls -la runs/track_builder/corpus.bin
+node scripts/eval_track_builder.ts --mode served --weights server/bots/weights/track_builder.bin --n 30
 ```
 
-You should see the build end with `Built native/build/ane_track_builder_worker`, and `corpus.bin`
-should be about 11 MB. If `corpus.bin` is missing, build it first:
-`node scripts/build_track_corpus.mjs --out runs/track_builder/corpus.bin` (a few minutes).
+The build should end with `Built native/build/ane_track_builder_worker`, and `corpus.bin` should be
+about 11 MB. If `corpus.bin` is missing, build it first (a few minutes):
+`node scripts/build_track_corpus.mjs --out runs/track_builder/corpus.bin`.
+The eval takes about 3 minutes, and its last line should be close to the v1 reference in §8.1:
+about 9/30 bridges, off target by about 0.2. Write that line down; step 5 compares against it.
+If it's far off (for example 25/30 bridges), something else changed: stop and report.
 
-### Step 2. Two-minute trial
+### Step 2. Night 1: label the corpus with the bots
+
+```sh
+node scripts/label_track_difficulty.ts --threads 6 > runs/track_builder/label.log 2>&1
+```
+
+Run it in the background. It should first print
+`[label] 172395 windows in 61179 tracks; 0 already labeled; labeling 172395 with 6 threads`,
+then a progress line every 200 windows, with the rate (about 5–6 per second), the share judged
+impassable (about 65%: real tracks are hard for the bots, and that's expected), and an ETA (about
+8–9 hours). To check on it: `tail -2 runs/track_builder/label.log`.
+- It writes `runs/track_builder/difficulty.tsv` as it goes. You can stop it at any time (Ctrl-C or
+  kill): windows go in a shuffled order, so whatever is done is an even sample.
+- To continue later, run the **same command** again: it skips what's in the file.
+- At least **60,000** labeled windows are needed before step 3 (`wc -l
+  runs/track_builder/difficulty.tsv`). All 172,395 is better.
+- If the rate drops below 2 per second, something else is using the CPU heavily. Stop and report.
+
+### Step 3. Two-minute trial with the labels
 
 ```sh
 rm -rf runs/track_builder_v2_trial
 native/build/track_builder_trainer --corpus runs/track_builder/corpus.bin --out runs/track_builder_v2_trial \
+  --difficulty runs/track_builder/difficulty.tsv \
   --steps 30 --ctx 128 --d-model 384 --layers 6 --heads 6 --d-ff 768 --batch-seq 4 --grad-accum 16 \
   --eval-every 30 --save-every 30 --log-every 10
 ```
 
-You should see `Fresh model: ... (7265920 params)`, every `[selftest]` line ending in `PASS`, three
-`[step ...]` lines with the loss going down (about 9.0 → 8.3), and `[done]`. Write down the
-`tok/s` number from the step lines (about 2000 on the M1 Pro; less if other jobs are running).
+You should see:
+- `[labels] ... windows from runs/track_builder/difficulty.tsv: X% of segments labeled, about 65% of
+  labeled ones impassable`, where X roughly matches the share of windows you labeled.
+- `Fresh model: ... (7266688 params)`.
+- Every `[selftest]` line ending in `PASS`.
+- Three `[step ...]` lines with the loss going down (about 9.0 → 8.3), then `[done]`.
+
+Write down the `tok/s` number from the step lines (about 2000 on the M1 Pro).
 - If `ffn_fwd` fails, rerun with `--d-ff 512` and use 512 from here on.
+- If it says the labels are `for a corpus with N tracks`, the corpus was rebuilt after labeling:
+  move `difficulty.tsv` away and redo step 2.
 - Anything else failing: stop and report.
 
-### Step 3. Overnight run
+Then check the trial weights take a difficulty:
+
+```sh
+echo '{"cmd":"quit","id":1}' | native/build/ane_track_builder_worker --serve runs/track_builder_v2_trial/best_f16.bin
+```
+
+The first line must end in `"difficulty":true}`. If it says `false`, stop and report.
+
+### Step 4. Night 2: train v2
 
 Work out the number of steps. One step is `4 * 128 * 16 = 8192` tokens, so
 `total_steps = minutes * 60 * tok_s / 8192`. At 2000 tok/s, an 8-hour run (480 minutes) gives
@@ -292,58 +375,56 @@ Work out the number of steps. One step is `4 * 128 * 16 = 8192` tokens, so
 ```sh
 mkdir -p runs/track_builder_v2
 native/build/track_builder_trainer --corpus runs/track_builder/corpus.bin --out runs/track_builder_v2 \
+  --difficulty runs/track_builder/difficulty.tsv \
   --mins 480 --total-steps 7000 --ctx 128 --d-model 384 --layers 6 --heads 6 --d-ff 768 \
   --batch-seq 4 --grad-accum 16 --eval-every 250 --save-every 250 \
   > runs/track_builder_v2/train.log 2>&1
 ```
 
-Run it in the background. To check on it:
+Run it in the background, and don't run the labeler (step 2) at the same time. To check on it:
 `grep eval_step runs/track_builder_v2/metrics.jsonl | tail -3`.
-- `val_loss` should keep dropping. v1 ended at **6.558**.
+- `val_loss` should keep dropping. It is measured without labels, so it compares directly with
+  v1's **6.558**.
 - If the run gets interrupted, run the **same command** again: it resumes from
   `runs/track_builder_v2/state.bin`.
 - It ends at `--total-steps` or after `--mins`, whichever comes first, and the log's last line
   starts with `[done]`.
 - If `skip` in `metrics.jsonl` keeps going up, or `val_loss` turns `nan`, stop and report.
 
-### Step 4. Smoke-test the worker with v2
+### Step 5. Compare v1 and v2 the way the server uses them
 
 ```sh
 W=runs/track_builder_v2/best_f16.bin
 native/build/ane_track_builder_worker --probe --weights $W
-native/build/ane_track_builder_worker --generate $W --segs 64 --temp 0.9 --seed 3
+node scripts/eval_track_builder.ts --mode served --weights server/bots/weights/track_builder.bin \
+  --weights $W --n 30 --json runs/track_builder_v2/eval_served.json > runs/track_builder_v2/eval_served.log 2>&1
+grep '^\[served\] .*bridges' runs/track_builder_v2/eval_served.log
 ```
 
-The probe should print `"ok":true` and `"weightsOk":true`. Generate should print 64 `deltas`
-with `"backend":"ane"` and `ms` under about 200.
-
-### Step 5. Compare v1 and v2 on rideability
-
-```sh
-node scripts/eval_track_builder.ts --weights server/bots/weights/track_builder.bin \
-  --weights runs/track_builder_v2/best_f16.bin --n 60 --secs 90 \
-  --json runs/track_builder_v2/eval.json > runs/track_builder_v2/eval.log 2>&1
-tail -12 runs/track_builder_v2/eval.log
-```
-
-This takes about 15–20 minutes. The `real` row should match §8 (65.8% reach, 21/60 finished);
-if it doesn't, something changed in the game physics, so stop and report.
+The probe should print `"ok":true` and `"weightsOk":true`. The eval takes about 10 minutes and
+prints one summary line per model (v1 first, then v2). v1's line should match what you wrote down
+in step 1.
 
 **Ship v2 only if all of these hold:**
-1. Its best `val_loss` is below **6.558**. The trainer prints it on the `[done]` line as `best_val`.
-2. Its reach is at least the `real` row's (65.8%).
-3. Its walls count is no further from real (32.2) than v1's (45.2).
+1. Its bridges are fewer than v1's, by at least 3 (for example 9/30 → 6/30 or fewer).
+2. Its "off target by" is below v1's. That means the bots find its road about as hard as it was
+   asked to make it.
+3. Its seconds per chunk are at most 5.0. Slower, and the road can't keep ahead of the riders.
+4. Its best `val_loss` (the `best_val` on the `[done]` line) is below **6.65**. It should beat
+   6.558; this only rules out a broken run.
 
-If any of these fails, don't ship. Add a v2 row to the table in §8 with the result, and tick this
-item off with "not shipped" and the reason.
+If any of these fails, don't ship. Add a v2 entry to §8.1 with the numbers and the reason, and tick
+the todo item with "not shipped".
 
 ### Step 6. Ship it (only if step 5 passed)
 
 1. `cp runs/track_builder_v2/best_f16.bin server/bots/weights/track_builder.bin`
-2. In `src/mp/rainbowAi.ts`, set `RAINBOW_AI_SEED_MAX` to `127` (context minus one), so the server
-   feeds v2 its whole context.
+2. Start a headless game and read the server's log for a minute:
+   `node server/dedicated.ts --rainbow ai --bots 4 --time 120 --talk off`. The log should say
+   `rainbow-ai: track builder ready (ane, bot-judged)` and then print `rainbow-ai: chunk N ...`
+   lines with mostly `d=` values, not `bridge`. Stop it with Ctrl-C.
 3. Run `npx tsc -b`, `npx eslint .` and `npm test`; all must pass.
-4. Add a v2 row to the §8 table, and a short note on the run (steps, minutes, best val loss).
-   Tick this item and point it to the row.
+4. Add a v2 entry to §8.1: the training run (steps, minutes, best val loss) and the step 5 lines for
+   v1 and v2. Tick the todo item and point it to the entry.
 5. Commit only these files (other agents may have changes in the tree), then push to `main`:
-   `git add server/bots/weights/track_builder.bin src/mp/rainbowAi.ts docs/neural-track-builder.md`.
+   `git add server/bots/weights/track_builder.bin docs/neural-track-builder.md`.

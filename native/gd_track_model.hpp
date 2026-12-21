@@ -400,7 +400,8 @@ inline void forward_trunk(
         const int by = std::clamp(batch.in_dy[t], 0, DY_BOS);
         std::memcpy(row, w.dx_emb.data() + size_t(bx) * E, size_t(E) * sizeof(float));
         std::memcpy(row + E, w.dy_emb.data() + size_t(by) * EY, size_t(EY) * sizeof(float));
-        std::memcpy(row + E + EY, batch.in_cont.data() + size_t(t) * CONT_DIM, size_t(CONT_DIM) * sizeof(float));
+        // Rows keep the CONT_DIM stride; v1 weights read only their 16 features.
+        std::memcpy(row + E + EY, batch.in_cont.data() + size_t(t) * CONT_DIM, size_t(a.cont_dim) * sizeof(float));
     }
 
     float* cur = c.layers[0].x_in.data();
@@ -733,7 +734,8 @@ inline void fill_batch_from_corpus(
     int S,
     float bos_prob,
     uint32_t& rng_state,
-    TrackBatch& batch
+    TrackBatch& batch,
+    float label_dropout = 0.25f  // share of labeled windows fed as unknown, so the model also runs unconditioned
 ) {
     auto next_u32 = [&]() {
         rng_state ^= rng_state << 13;
@@ -768,6 +770,18 @@ inline void fill_batch_from_corpus(
         }
         const float vert_bias = std::clamp(sum_dy / std::max(1.0f, sum_dx), -1.0f, 1.0f);
 
+        // Difficulty of each label window this sample touches (or unknown), dropped out per window.
+        const bool labeled = !corpus.seg_label.empty();
+        const int first_win = start / DIFF_WINDOW;
+        float win_diff[64];
+        const int n_win = std::min(64, (std::min(len, start + S) - 1) / DIFF_WINDOW - first_win + 1);
+        for (int k = 0; k < n_win; ++k) {
+            const int seg0 = (first_win + k) * DIFF_WINDOW;
+            float v = labeled ? diff_label_value(corpus.seg_label[tr.seg_offset + size_t(seg0)]) : -1.0f;
+            if (v >= 0.0f && u01() < label_dropout) v = -1.0f;
+            win_diff[k] = v;
+        }
+
         float rel_y = 0.0f;
         bool has_prev_ang = false;
         float prev_ang = 0.0f;
@@ -797,10 +811,13 @@ inline void fill_batch_from_corpus(
                 batch.in_dy[row_i] = DY_BOS;
             }
             float cur_ang = 0.0f;
+            // The difficulty of the stretch the target segment (seg_i) is in.
+            const int wk = seg_i / DIFF_WINDOW - first_win;
+            const float diff = (wk >= 0 && wk < n_win) ? win_diff[wk] : -1.0f;
             fill_cont_features(
                 batch.in_cont.data() + size_t(row_i) * CONT_DIM,
                 is_bos, prev_dx, prev_dy, rel_y, has_prev_ang, prev_ang,
-                int(tr.level), tr.mean_dx, tr.roughness, vert_bias, cur_ang
+                int(tr.level), tr.mean_dx, tr.roughness, vert_bias, cur_ang, diff
             );
             if (!is_bos) {
                 prev_ang = cur_ang;
@@ -872,6 +889,7 @@ struct GenConfig {
     int max_abs_y = 20000;    // hard guard well inside int16 range [-32768, 32767]
     float max_slope = 0.0f;   // 0 = disabled; >0 caps |dy|/dx
     uint32_t seed = 42;
+    float difficulty = -1.0f; // 0..1 = ask for road this hard (difficulty-trained weights); < 0 = don't say
 };
 
 // Generic trunk runner callback: given (in_dx[S], in_dy[S], in_cont[S*CONT_DIM]), writes h_final[S*D].
@@ -937,7 +955,7 @@ inline std::vector<std::pair<int, int>> generate_track_chunk(
             fill_cont_features(
                 in_cont.data() + size_t(pos) * CONT_DIM,
                 is_bos, pdx, pdy, rel_y, has_prev_ang, prev_ang,
-                cfg.level, cfg.mean_dx, cfg.roughness, vert_bias, ang
+                cfg.level, cfg.mean_dx, cfg.roughness, vert_bias, ang, cfg.difficulty
             );
             if (!is_bos) {
                 prev_ang = ang;

@@ -101,9 +101,10 @@ test('the bot panel passes flat road and the bridge, and rejects a comb of tall 
 })
 
 /** A stand-in for the native worker: deterministic chunks, every request recorded. */
-function fakeBuilder(requests: TrackGenRequest[]): TrackBuilderClient {
+function fakeBuilder(requests: TrackGenRequest[], takesDifficulty = false): TrackBuilderClient {
   return {
     backend: 'fake',
+    takesDifficulty,
     isDead: () => false,
     gen: async (req: TrackGenRequest) => {
       requests.push(req)
@@ -179,6 +180,29 @@ test('the server takes the passable candidate nearest its target difficulty', as
   assert.ok(m.d.every((d) => d === m.deltas[0][0]))
   // Seeded with the road's tail, not the whole context.
   assert.equal(requests[0].seedDeltas.length, RAINBOW_AI_SERVE_SEED)
+})
+
+test('with difficulty-trained weights the server asks for its target and shows it', async () => {
+  const loader = openLoader()
+  loader.loadLevel(0, 0)
+  const sent: S2C[] = []
+  const requests: TrackGenRequest[] = []
+  const ai = new RainbowAi({
+    loader,
+    client: Promise.resolve(fakeBuilder(requests, true)),
+    // The panel agrees with whatever was asked for, give or take 0.05.
+    judge: async () => ({ passable: true, difficulty: (requests.at(-1)?.difficulty ?? 0) + 0.05, rides: [] }),
+    broadcast: (m) => sent.push(m),
+    log: () => {},
+  })
+  await new Promise((r) => setTimeout(r, 0))
+  ai.onMap(mapInfo(1, 2))
+  await growOne(ai, 0)
+  const m = sent[0]
+  assert.ok(m?.t === 'rainbowChunk')
+  const target = targetDifficulty(2, 0)
+  assert.equal(requests[0].difficulty, target)
+  assert.ok(m.d.every((d) => d === Math.round(target * 100)))
 })
 
 type Client = { ws: WebSocket; seen: S2C[]; next(t: S2C['t'], ms?: number): Promise<S2C> }

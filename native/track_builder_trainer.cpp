@@ -45,6 +45,8 @@ struct TrainConfig {
     std::string corpus_path = "runs/track_builder/corpus.bin";
     std::string out_dir = "runs/track_builder";
     std::string init_from;
+    std::string difficulty_path;  // corpus difficulty labels (scripts/label_track_difficulty.ts)
+    float label_dropout = 0.25f;
     std::string eval_path;
     std::string export_dst;
     std::string export_src;
@@ -195,7 +197,8 @@ LossStats evaluate_split(
     TrackWeights dummy;
     const auto& split = corpus.val_indices.empty() ? corpus.train_indices : corpus.val_indices;
     for (int i = 0; i < val_batches; ++i) {
-        fill_batch_from_corpus(corpus, split, batch_seq, w.a.ctx_len, bos_prob, rng, batch);
+        // No difficulty labels at validation: the loss stays comparable with unconditioned (v1) models.
+        fill_batch_from_corpus(corpus, split, batch_seq, w.a.ctx_len, bos_prob, rng, batch, 1.0f);
         const LossStats s = forward_backward(w, batch, backend, cache, dummy, 1, 1.0f, false);
         sum_dx += double(s.dx_loss) * double(s.valid_tokens);
         sum_dy += double(s.dy_loss) * double(s.valid_tokens);
@@ -244,6 +247,8 @@ void print_usage() {
         "  --val-batches <N>      Validation micro-batches (default: 16)\n"
         "  --seed <u32>           PRNG seed (default: 1337)\n"
         "  --init-from <file>     Warm-start weights from ANET file (fresh optimizer)\n"
+        "  --difficulty <file>    Bot difficulty labels (scripts/label_track_difficulty.ts) to condition on\n"
+        "  --label-dropout <f>    Share of labeled windows fed as unknown (default: 0.25)\n"
         "  --selftest             Run vocab, finite-diff, and ANE-vs-CPU parity checks\n"
         "  --eval <weights.bin>   Evaluate validation loss of an ANET file and exit\n"
         "  --export-f16 <dst> <src> Convert fp32 ANET checkpoint to compact fp16\n"
@@ -285,6 +290,8 @@ TrainConfig parse_args(int argc, char** argv) {
         else if (arg == "--val-batches") c.val_batches = std::atoi(need(i, "--val-batches"));
         else if (arg == "--seed") c.seed = uint32_t(std::strtoul(need(i, "--seed"), nullptr, 10));
         else if (arg == "--init-from") c.init_from = need(i, "--init-from");
+        else if (arg == "--difficulty") c.difficulty_path = need(i, "--difficulty");
+        else if (arg == "--label-dropout") c.label_dropout = std::strtof(need(i, "--label-dropout"), nullptr);
         else if (arg == "--eval") c.eval_path = need(i, "--eval");
         else if (arg == "--no-ane-attn") c.use_ane_attn = false;
         else if (arg == "--selftest") c.selftest = true;
@@ -332,10 +339,21 @@ int main(int argc, char** argv) {
             return ok ? 0 : 1;
         }
 
-        const TrackCorpus corpus = TrackCorpus::load(cfg.corpus_path);
+        TrackCorpus corpus = TrackCorpus::load(cfg.corpus_path);
         std::printf("[corpus] Loaded %zu tracks (%zu train, %zu val), %zu segments from %s\n",
                     corpus.tracks.size(), corpus.train_indices.size(), corpus.val_indices.size(),
                     corpus.segs.size(), cfg.corpus_path.c_str());
+        if (!cfg.difficulty_path.empty()) {
+            const size_t windows = corpus.load_difficulty(cfg.difficulty_path);
+            size_t known = 0, impassable = 0;
+            for (uint8_t l : corpus.seg_label) {
+                if (l != DIFF_UNKNOWN) ++known;
+                if (l == DIFF_IMPASSABLE) ++impassable;
+            }
+            std::printf("[labels] %zu windows from %s: %.1f%% of segments labeled, %.1f%% of labeled ones impassable\n",
+                        windows, cfg.difficulty_path.c_str(), 100.0 * double(known) / double(corpus.segs.size()),
+                        known ? 100.0 * double(impassable) / double(known) : 0.0);
+        }
 
         if (!cfg.eval_path.empty()) {
             TrackWeights w = load_anet(cfg.eval_path);
@@ -421,7 +439,7 @@ int main(int argc, char** argv) {
             double step_dx = 0.0, step_dy = 0.0;
             int step_toks = 0;
             for (int k = 0; k < cfg.grad_accum; ++k) {
-                fill_batch_from_corpus(corpus, corpus.train_indices, cfg.batch_seq, w.a.ctx_len, cfg.bos_prob, st.rng_state, batch);
+                fill_batch_from_corpus(corpus, corpus.train_indices, cfg.batch_seq, w.a.ctx_len, cfg.bos_prob, st.rng_state, batch, cfg.label_dropout);
                 const LossStats s = forward_backward(w, batch, *backend, cache, grads, cfg.grad_accum, st.loss_scale, true);
                 step_dx += double(s.dx_loss);
                 step_dy += double(s.dy_loss);

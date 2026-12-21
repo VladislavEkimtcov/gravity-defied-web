@@ -195,6 +195,7 @@ async function served(clients: TrackBuilderClient[]): Promise<Record<string, unk
           gen: async (attempt, temp) =>
             (
               await c.gen({
+                ...(c.takesDifficulty ? { difficulty: target } : {}),
                 level: t.level,
                 count: RAINBOW_AI_CHUNK_SEGS,
                 anchorY: 0,

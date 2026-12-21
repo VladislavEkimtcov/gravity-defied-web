@@ -684,7 +684,7 @@ public:
             const int by = std::clamp(in_dy[s], 0, DY_BOS);
             std::memcpy(row, w.dx_emb.data() + size_t(bx) * E, size_t(E) * sizeof(float));
             std::memcpy(row + E, w.dy_emb.data() + size_t(by) * EY, size_t(EY) * sizeof(float));
-            std::memcpy(row + E + EY, in_cont + size_t(s) * CONT_DIM, size_t(CONT_DIM) * sizeof(float));
+            std::memcpy(row + E + EY, in_cont + size_t(s) * CONT_DIM, size_t(a_.cont_dim) * sizeof(float));
         }
         sgemm_rm(false, false, S, D, IN, 1.0f, fused_.data(), w.w_in.data(), 0.0f, x0_.data());
         for (int s = 0; s < S; ++s) {
