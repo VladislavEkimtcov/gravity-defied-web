@@ -55,3 +55,12 @@ gd_configure_target(ane_trainer_cpp)
 
 add_executable(vision_trainer vision_trainer.cpp)
 gd_configure_target(vision_trainer)
+
+option(GD_BUILD_TRACK_BUILDER "Build opt-in ANE AI Track Builder trainer and worker" OFF)
+if(GD_BUILD_TRACK_BUILDER)
+  add_executable(track_builder_trainer track_builder_trainer.cpp)
+  gd_configure_target(track_builder_trainer)
+
+  add_executable(ane_track_builder_worker ane_track_builder_worker.cpp)
+  gd_configure_target(ane_track_builder_worker)
+endif()

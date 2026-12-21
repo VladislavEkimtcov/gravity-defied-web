@@ -1,0 +1,183 @@
+# ANE AI Track Builder (`rainbow-ai`) — Scaffolding & Review Guide
+
+> [!IMPORTANT]
+> **Status:** Scaffolding compiled and smoke-tested end-to-end on M1 Pro (`h13g`, macOS 15.7.7)
+> (see §7). Do **not** unlock `rainbow-ai` in `src/mp/protocol.ts`,
+> `src/mp/MultiplayerMenus.ts`, or `server/agent.ts` until a full training run passes
+> rideability evaluation and multiplayer chunk-sync integration.
+
+## 1. Goal
+
+When a multiplayer host selects **After finish → Rainbow Road - AI builder** (`rainbow-ai`) on an
+Apple Silicon Mac, the host runs a small autoregressive Transformer on the Apple Neural Engine
+(ANE) trained on the deduplicated archived `.mrg` corpus (~1,557 playable unique packs / ~110,717
+raw tracks before geometric track-level deduplication). Once anyone finishes, the model extends
+Rainbow Road seamlessly ahead of the leader instead of appending the next track in the pack.
+
+## 2. Files Added / Modified
+
+| File | Role |
+| :--- | :--- |
+| [scripts/build_track_corpus.mjs](../scripts/build_track_corpus.mjs) | Extracts playable deduplicated `.mrg` packs (preferring `archive/levels/repaired/`), reuses `parsePack`/`keptIndices`/`toEngine` from [src/editor/mrg.ts](../src/editor/mrg.ts), splits/drops/clamps oversized jumps, deduplicates tracks geometrically by SHA-256 of `(dx, dy)` deltas, assigns deterministic 95/5 train/val split, writes `GDTK` v1 binary + `corpus_stats.json`. |
+| [native/gd_track_vocab.hpp](../native/gd_track_vocab.hpp) | Shared `DX_TABLE[64]` (`[1..127]`, exact 1-unit resolution on `1..32`), `DY_TABLE[128]` (`[-128..127]`, exact 1-unit resolution on `-32..+32`), 16-dim continuous/conditioning features, `GDTK` v1 corpus loader, and `ANET` v1 checkpoint save/load (fp32 & fp16). |
+| [native/gd_track_model.hpp](../native/gd_track_model.hpp) | Pre-RMSNorm causal Transformer with SiLU FFN and factorized `(dx, dy | context, dx)` dual head, pluggable `LinearBackend`, Accelerate fp32 reference backend, AdamW with weight decay/clipping/EMA, dynamic window sampler (start-of-track BOS + mid-track continuation), top-p sampler with vertical drift governor, and vocab + central finite-difference gradient self-tests. |
+| [native/ane_track_kernels.hpp](../native/ane_track_kernels.hpp) | Low-level ANE backend (`ane-native` v0.2.0 / `AppleNeuralEngine.framework`, zero CoreML): persistent dynamic-weight MIL kernels compiled once at startup (`AneTrackTrainEngine`, 10–11 total compiles, compile-budget guard vs macOS's ~119/process cap) + frozen-weight `BLOBFILE` deployment trunk (`AneTrackFrozenInfer`, 1 compile). |
+| [native/track_builder_trainer.cpp](../native/track_builder_trainer.cpp) | CLI trainer with `--selftest`, `--eval`, `--export-f16`, `--mins`/`--steps`, dynamic FP16 loss scaling, resumable `state.bin`, JSONL metrics, atomic `best.bin` / `best_f16.bin` / `latest_f16.bin`. |
+| [native/ane_track_builder_worker.cpp](../native/ane_track_builder_worker.cpp) | Separate inference worker (does not touch `ane_bot_worker.cpp`) with `--probe`, `--generate`, and JSONL `--serve` mode for host-side Rainbow Road generation. |
+| [native/CMakeLists.txt](../native/CMakeLists.txt) | Opt-in `option(GD_BUILD_TRACK_BUILDER ... OFF)` so existing `npm run ane:build` / `--all` stay unaffected until reviewed. |
+
+## 3. Why This Low-Level ANE Design
+
+This targets the same constraints behind maderix/ANE and Orion v2, built on top of the repo's
+already-linked `paoloanzn/ane-native` v0.2.0 (`_ANEInMemoryModelDescriptor` + `_ANEInMemoryModel`
++ `IOSurface`, no CoreML):
+
+1. **Zero recompilation during training.** Unlike `vision_trainer.cpp` (which recompiles a frozen
+   conv net once per PPO iteration every ~10 s), supervised SGD runs thousands of steps and would
+   hit macOS's ~119 compiles/process limit and lose time to `ANECCompile`. `AneTrackTrainEngine`
+   compiles **10–11 persistent dynamic-weight kernels once at startup** and reuses them across
+   **every layer and every step**, guarded by `AneCompileBudget` (ceiling 96).
+2. **`matmul` instead of `conv` for dynamic weights.** As recorded in
+   [neural-bots-handoff.md](neural-bots-handoff.md), `ANECCompiler` on M1 Pro (`h13g`) rejects
+   `conv` ops with runtime-input weights, while `matmul` accepts both operands as runtime FP16
+   `IOSurface` tensors.
+3. **Heavy GEMMs on ANE; fragile ops in fp32 Accelerate.** `qkv_fwd`, `o_fwd`, `ffn_fwd`
+   (including SiLU), `attn_fwd` (with `-10000.0` mask, never `-inf`), backward `dX` projections, and
+   backward `dW` reductions run on the ANE. RMSNorm forward/backward, attention softmax backward,
+   cross-entropy loss, and master-weight AdamW stay in fp32 on host Accelerate to avoid FP16 NaN
+   cascades. `dW` kernels take a runtime FP16 `inv_s` (`1 / (loss_scale * grad_accum)`) input to
+   keep `K = B * S` reductions inside FP16 range.
+4. **No `M*N*K > 2^28` violations.** Default `B=16, S=64` (`T=1024`), `D=256`, `H=4` (`hd=64`),
+   `F=512`, `L=4` (~2.25M params, ~4.5 MB in fp16): largest matmul (`qkv_fwd`, `qkv_dx`, `dw_d3d`)
+   is `1024 * 256 * 768 = 201M < 2^28`. Effective batch `64` sequences comes from `grad_accum=4`.
+5. **Dual-factorized output head `P(dx_t | h_t) * P(dy_t | h_t, dx_t)`.** Preserves native GD
+   variable segment lengths (sharp 1–4 unit rock walls and long jumps) and guarantees `dx >= 1`
+   by construction so every emitted point passes `LevelLoader.addPoint`.
+6. **Frozen-weight deployment trunk.** `AneTrackFrozenInfer` bakes all `L` layers into a single
+   MILBlob v2 constant program (`B=1, S=64`) for fast live generation.
+
+### Future Speedups (if profiling asks for them)
+
+- **Single spatially-packed `IOSurface` per kernel** (Orion/maderix packing `[X; W]` along width)
+  if `IOSurfaceLock` + row copy overhead shows up in profiling.
+- **`ane_evaluate_linked`** (`ane_link`) to chain `qkv_fwd -> attn_fwd -> o_fwd` without host
+  round-trips inside the trunk.
+- **KV cache** in `AneTrackFrozenInfer` (full `S=64` recompute takes ~10–20 ms per 64-segment
+  chunk, which is ~1,000 world units generated off-path ahead of the `1600`-unit margin).
+- **Physics-grounded rejection / RL polish:** construct `gd::TrackData` from generated deltas and
+  score/filter chunks with `gd_physics.hpp` + the shipped Apex `neural_bots_vision.bin` rider.
+
+## 4. Binary & Wire Specs
+
+### 4.1 `GDTK` v1 Corpus (`runs/track_builder/corpus.bin`, little-endian)
+
+- **Header (64 bytes):** `magic="GDTK" (0x4B544447)`, `version=1`, `track_count (u32)`,
+  `reserved0 (u32)`, `total_segments (u64)`, `train_count (u32)`, `val_count (u32)`,
+  `dx_bins=64 (u32)`, `dy_bins=128 (u32)`, 6 reserved `u32`.
+- **Track index (`track_count * 24` bytes):** `seg_offset (u64)`, `seg_len (u32)`, `level (u8)`,
+  `split (u8: 0=train, 1=val)`, `flags (u16)`, `mean_dx (f32)`, `roughness (f32)`.
+- **Segments (`total_segments * 2` bytes):** `(uint8 dx [1..127], int8 dy [-128..127])`.
+
+### 4.2 `ANET` v1 Weights (`best.bin` fp32 / `best_f16.bin` fp16)
+
+- **Header (56 bytes, 14 × `u32`):** `magic="ANET" (0x54454E41)`, `version=1`, `fmt (3=f32, 4=f16)`,
+  `ctx_len`, `d_model`, `n_layers`, `n_heads`, `d_ff`, `dx_bins`, `dy_bins`, `dx_emb`, `dy_emb`,
+  `cont_dim`, `dy_hidden`.
+- **Tensors:** exact order defined by `TrackWeights::tensor_refs()` in
+  [native/gd_track_vocab.hpp](../native/gd_track_vocab.hpp).
+
+### 4.3 Multiplayer `rainbow-ai` Integration Plan (not wired yet)
+
+Unlike `rainbow-next` (where every client deterministically appends local pack tracks),
+`rainbow-ai` must keep every client (including non-Mac browsers) and server bots on the **exact
+same** generated geometry:
+
+1. Host spawns `ane_track_builder_worker --serve server/bots/weights/track_builder.bin` when
+   `config.afterFinish === 'rainbow-ai'` and ANE probe succeeds.
+2. When anyone finishes (or `leaderX` approaches `lastPointX - 1600 * 8192`), the server sends a
+   `gen` JSONL request seeded with the last `<= 63` `(dx, dy)` segments of the active level,
+   `anchorY = lastY / 8192`, `targetY = 0` (soft vertical drift governor).
+3. Server appends the returned chunk via `base.addPoint(lastX + dx * 8192, lastY + dy * 8192)`,
+   calls `prepareLevelGeometry(base)`, stores the generated chunk log for late joiners/reconnects,
+   and broadcasts a new S2C message:
+   `{ t: 'rainbowChunk', mapSeq, startSeq, anchorX, anchorY, deltas: [dx, dy][] }`.
+4. **Long-run coordinate safety:** `LevelLoader.appendTrack` bypasses `addPointSimple`'s 16-bit
+   wrap, so `levelX` uses `sim_x_f16 = levelX << 1` (safe up to `fileX < 131,072` world units,
+   ~100+ screens). Keep `targetY = 0` and `max_abs_y = 20000` so Y never wraps `int16`.
+
+## 5. Commands
+
+```sh
+# 1. Dry-run corpus extraction on 25 packs, then build full corpus
+node scripts/build_track_corpus.mjs --dry-run --limit 25
+node scripts/build_track_corpus.mjs --out runs/track_builder/corpus.bin
+
+# 2. Configure & build opt-in targets (leaves existing ane_bot_worker untouched)
+cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release -DGD_BUILD_TRACK_BUILDER=ON
+cmake --build native/build --target track_builder_trainer ane_track_builder_worker -j
+
+# 3. Run self-tests (vocab round-trip, CPU finite-diff check, ANE vs CPU parity)
+native/build/track_builder_trainer --selftest --backend cpu
+native/build/track_builder_trainer --selftest --backend ane
+# If h13g rejects 4D batched attention reshape/transpose, re-test with:
+native/build/track_builder_trainer --selftest --backend ane --no-ane-attn
+
+# 4. Short smoke train (e.g. 200 steps), then longer run
+native/build/track_builder_trainer --corpus runs/track_builder/corpus.bin --out runs/track_builder --steps 200
+native/build/track_builder_trainer --corpus runs/track_builder/corpus.bin --out runs/track_builder --mins 60
+
+# 5. Inspect generated track chunk & probe worker
+native/build/ane_track_builder_worker --probe --weights runs/track_builder/best_f16.bin
+native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin --level 1 --segs 64
+```
+
+## 6. Reviewer Checklist
+
+- [x] **`AttnFwdKernel` MIL on M1 Pro (`h13g`, macOS 15.7.7):** `split`, `reshape`, `transpose`,
+  `matmul`, and `softmax(axis=3)` compile and pass (`attn_p` `4.63e-4`, `attn_ctx` `5.35e-4`).
+- [x] **`AneTrackFrozenInfer` RMSNorm:** `rsqrt` was rejected (`InvalidMILProgram`) on `h13g`;
+  switched to `pow(x=me, y=fp16(-0.5))` with scalar `fp16(0.0001)`. Verified `--temp 0` parity and
+  33.9 ms vs 143.5 ms CPU for 64 segments (`4.2×` speedup).
+- [x] **M1 Pro `sigmoid` LUT precision:** `ffn_hpre` is exact fp16 (`6.42e-4`), while `ffn_hact`
+  (`h_pre * sigmoid(h_pre)`) shows `1.52e-2` max error (`ffn_fwd` `3.53e-2`); tolerances adjusted
+  to `2.5e-2` / `5.0e-2` with explanatory comment. Consider `leaky_relu(0.1)` or `gelu` if tighter
+  precision is ever needed.
+- [x] **FP16 `dW` dynamic loss scaling:** zero non-finite skips in the 3-minute smoke run; scale
+  climbed cleanly `256 → 512 → 1024`.
+- [x] **`build_track_corpus.mjs`:** verified on full archive with Node 22+ native TS stripping of
+  `src/editor/mrg.ts` (`0` parse errors, `0` placeholders).
+- [ ] **Note on `build_track_corpus.mjs --limit` stats:** `duplicatePacksSkipped` and
+  `repairedPacksUsed` currently count over all packs before slicing to `--limit`.
+- [ ] **Evaluate trained-track rideability & mode collapse** (`--temp 0` collapsed to `[1,0]`
+  after only 3 minutes; check longer training + minimum-`dx` / physics rideability checks via
+  `gd_physics.hpp` and Apex `neural_bots_vision.bin`).
+- [ ] **Benchmark CPU vs ANE trainer `tok/s`** (`--backend cpu` vs `--backend ane` vs
+  `--no-ane-attn`) before launching an overnight run.
+- [ ] **Wire multiplayer `rainbowChunk` sync** (§4.3) and unlock `rainbow-ai` once a longer run
+  passes rideability eval.
+
+## 7. Smoke Test Results (2026-12-20, M1 Pro `h13g`, macOS 15.7.7)
+
+- **Corpus (`runs/track_builder/corpus.bin`, 11 MB):** `1,557` playable packs (`734` repaired),
+  `110,717` raw tracks → **`61,179` unique track runs** (`48,119` duplicates removed, `8,236`
+  jump breaks, `0` parse errors, `0` placeholders), **`5,006,954` segments** (`57,992` train /
+  `3,187` val; Easy `21,497`, Medium `18,557`, Pro `21,125`). Quantization exactness: `dx`
+  `88.91%` (MAE `0.1244`), `dy` `85.68%` (MAE `0.1703`).
+- **Self-tests (`--selftest --backend ane`):** vocab PASS; finite-diff PASS (`max_ratio=0.179`,
+  `max_abs=3.60e-4`); 11/96 persistent kernels compiled once; all matmul/attn/dX/dW checks PASS
+  (`2.9e-5` to `6.7e-4`; `ffn_hact` `1.52e-2`, `ffn_fwd` `3.53e-2` from `h13g`'s `sigmoid` LUT).
+- **3-minute ANE training (`runs/track_builder_smoke`, 2,214,784 params, `S=64 D=256 L=4 H=4 F=512`):**
+  - `429` optimizer steps (`eff_seq=64`, `1.76M` segments seen), `0` skipped steps, `compiles=11/96`
+    throughout, loss scale `256 → 512 → 1024`, throughput `~7.1k–9.8k tok/s` (`~8.3k tok/s`).
+  - Train loss `8.8684 → 6.98–7.12` (uniform random baseline: `ln(64)+ln(128) = 9.011`, `13.000 bits/seg`).
+  - Validation loss (EMA, monotonic across every eval): step 50 `8.5578` → step 400 **`7.2827`**
+    (`dx=3.2232`, `dy=4.0595`, **`10.507 bits/seg`**).
+  - Outputs: `best_f16.bin` (4.2 MB), `best.bin` (8.4 MB), `state.bin` (34 MB), `metrics.jsonl`.
+- **Frozen ANE worker (`ane_track_builder_worker`):**
+  - `--probe`: `ok=true, engines=1, cores=16, arch="h13g", weightsOk=true`.
+  - `--generate --segs 16 --temp 0 --seed 42`: ANE `11.0 ms` vs CPU `38.0 ms` (identical output).
+  - `--generate --segs 64 --temp 0.9 --top-p 0.92 --seed 42`: ANE **`33.9 ms`** (`1,213` world
+    units, `finalY=-146`) vs CPU `143.5 ms` (**`4.2×` speedup**); first 23 tokens matched
+    CPU identically before fp16 rounding diverged sampling.
+  - `--serve`: `{"ready":true,"backend":"ane","compiles":1}`; `ping`, seeded `gen` (8 segs,
+    `18.1 ms`), and `quit` succeeded.
