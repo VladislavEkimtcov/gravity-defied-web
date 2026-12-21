@@ -1,0 +1,140 @@
+```jsonl
+{"s": "B17-001", "who": "JayRazr", "text": "YESSS first on Trenches!!"}
+{"s": "B17-001", "who": "JayRazr", "text": "even with 3 crashes lol gg everyone!!"}
+{"s": "B17-002", "who": "player228", "text": "gg ez 58 sec, anyone rematch?"}
+{"s": "B17-002", "who": "Katyusha_moto", "text": "Ты первый, молодец :) Только тут по-русски пишут вообще-то"}
+{"s": "B17-002", "who": "DimON", "text": "инглиш мэн приехал xD а я 1:10 бля позорище", "mat": true}
+{"s": "B17-003", "who": "benny", "text": "noo agian"}
+{"s": "B17-003", "who": "benny", "text": "same spot 3 times how"}
+{"s": "B17-004", "who": "Chris_GD", "text": "nice line Emz, u kept the gas over the second knoll right"}
+{"s": "B17-004", "who": "mike_n73", "text": "29 ok fine im taking it back next map lol"}
+{"s": "B17-005", "who": "Mishanya", "text": "и ghost_rider пересекает финиш! пять падений но кого это волнует! аплодисменты"}
+{"s": "B17-005", "who": "Pashok", "text": "с пятой попытки норм"}
+{"s": "B17-005", "who": "ghost_rider", "text": "спс)) рекорд кстати"}
+{"s": "B17-006", "who": "IlyuhA", "text": "ну ты быстрый а я тут 5 раз шеей асфальт проверял)))"}
+{"s": "B17-006", "who": "Ruslan", "text": "ахах держись там"}
+{"s": "B17-007", "who": "DanTheMan", "text": "Well done noobmaster, 1:01 on Redux with the 100cc is a proper result."}
+{"s": "B17-007", "who": "liam_w810", "text": "how did u get past the big drop?? i keep dying there"}
+{"s": "B17-007", "who": "noobmaster", "text": "8 crashes tho lol that shit was hard", "mat": true}
+{"s": "B17-008", "who": "Serega_N73", "text": "Санёк 6 сек на заднем, ты чё циркач?)))"}
+{"s": "B17-008", "who": "Katyusha_moto", "text": "У меня 5.7 было, почти догнала :)"}
+{"s": "B17-009", "who": "KirYxa", "text": "ПЕРВЫЙ!! 31.44 мой рекорд!!"}
+{"s": "B17-009", "who": "KirYxa", "text": "Андрюха почти на 3 секунды сзади!!"}
+{"s": "B17-010", "who": "AndreY_C65", "text": "Виталик, уже шестой раз, но первое место всё равно твоё, так что не страшно."}
+{"s": "B17-011", "who": "Zhenek", "text": "а помните GDTR? там трассы как будто специально издевались, я на них неделю под партой сидел"}
+{"s": "B17-011", "who": "Zhenek", "text": "интересно у кого-нибудь остался тот джарник с 2X модом"}
+{"s": "B17-012", "who": "andrew", "text": "а где ещё трассы скачать можно?"}
+{"s": "B17-012", "who": "nastya_e398", "text": "на форумах трек-паки лежат, ищи .mrg ^_^ а я скины рисую если чё"}
+{"s": "B17-012", "who": "Vitalik", "text": "о, а мне тоже скин нарисуешь, хочу зелёный"}
+{"s": "B17-012", "who": "andrew", "text": "спс"}
+{"s": "B17-013", "who": "Lexa_W810", "text": "ого про уровень и на 220?? я ж там ваще не проеду"}
+{"s": "B17-013", "who": "nastya_e398", "text": "Dantes Peak красивая, скалы такие острые :3"}
+{"s": "B17-013", "who": "Lexa_W810", "text": "а там чё самое сложное?"}
+{"s": "B17-014", "who": "sammy_flip", "text": "gj kev but u didnt flip even once xD"}
+{"s": "B17-014", "who": "sammy_flip", "text": "times r boring anyway"}
+{"s": "B17-015", "who": "Katyusha_moto", "text": "Кто-нибудь видел скин с розовым мотиком? Подруге хочу на телефон закинуть :)"}
+{"s": "B17-015", "who": "Katyusha_moto", "text": "У неё K510, должен пойти вроде."}
+{"s": "B17-016", "who": "kid_flash", "text": "88% first try, gonna finish this in like 25 sec watch"}
+{"s": "B17-016", "who": "benny", "text": "im at 94 tho"}
+{"s": "B17-016", "who": "JayRazr", "text": "OHHH benny with the comeback!! go go go"}
+{"s": "B17-016", "who": "kid_flash", "text": "lol ok we'll see"}
+{"s": "B17-017", "who": "NikitoS", "text": "17.08 норм. щас попробую"}
+{"s": "B17-017", "who": "artem_razr", "text": "эх(("}
+{"s": "B17-017", "who": "КоТэ", "text": "))"}
+{"s": "B17-018", "who": "MaksimKa", "text": "народ кто видел новый трек-пак?? говорят там трассы ЖЕСТЬ!!!"}
+{"s": "B17-018", "who": "MaksimKa", "text": "скиньте кто знает!!"}
+{"s": "B17-019", "who": "Olezhka99", "text": "два сальто подряд и почти 6 сек на заднем!!! вот это полёт)))"}
+{"s": "B17-019", "who": "Olezhka99", "text": "правда потом убился бля", "mat": true}
+{"s": "B17-019", "who": "KirYxa", "text": "а я второй!! 7.40 и 250 очков!!"}
+{"s": "B17-020", "who": "SaNeK_2007", "text": "На Сименсе оригинальный джарник шёл плавнее, чем этот."}
+{"s": "B17-020", "who": "SaNeK_2007", "text": "А трек-паки не люблю, в оригинальных трассах всё уже есть."}
+{"s": "B17-021", "who": "Kostya", "text": "гоша красава, 42 сек на сотке это сильно"}
+{"s": "B17-021", "who": "nastya_e398", "text": "ага он ваще летал ^_^ а я на 94% навернулась, пипец обидно", "mat": true}
+{"s": "B17-021", "who": "Kostya", "text": "ну 94 тоже норм"}
+{"s": "B17-022", "who": "JayRazr", "text": "BUMPS!! lets gooo"}
+{"s": "B17-022", "who": "liam_w810", "text": "100cc on bumps?? its gonna be so slow lol"}
+{"s": "B17-022", "who": "JayRazr", "text": "slow is fine just dont flip on the big one!!"}
+{"s": "B17-023", "who": "Pashok", "text": "14.07. сойдёт"}
+{"s": "B17-023", "who": "DimON", "text": "Пашок тихоня а сам первый xD"}
+{"s": "B17-023", "who": "Pashok", "text": "громкие не доезжают"}
+{"s": "B17-024", "who": "Mishanya", "text": "и Васян уходит в штопор... четвёртый раз, дамы и господа, это уже традиция!"}
+{"s": "B17-025", "who": "MaksimKa", "text": "ГО ГО ГО!!! первая лёгкая за вечер!!!"}
+{"s": "B17-025", "who": "Lexa_W810", "text": "о легкая наконец, может щас первый буду))"}
+{"s": "B17-026", "who": "nate_crash", "text": "knolls on 100cc, perfect for crashing in slow motion lmao"}
+{"s": "B17-026", "who": "liam_w810", "text": "i like this one its chill"}
+{"s": "B17-027", "who": "Serega_N73", "text": "на моей N73 трек-паки летают, у кого сименс сочувствую)))"}
+{"s": "B17-027", "who": "Serega_N73", "text": "экран большой всё видно лол"}
+{"s": "B17-028", "who": "DanTheMan", "text": "Bye Ryan, cheers for the races."}
+{"s": "B17-029", "who": "Katyusha_moto", "text": "Лёха, молодец! Про трасса и всего одно падение, растёшь :)"}
+{"s": "B17-029", "who": "Katyusha_moto", "text": "Подожди, щас догоню."}
+{"s": "B17-030", "who": "player228", "text": "виталик норм проехал 29 сек"}
+{"s": "B17-030", "who": "Roma_GD", "text": "+1, он на кочках газ не бросает, имхо так и надо на Bumps"}
+{"s": "B17-030", "who": "player228", "text": "а я на 81 опять упал"}
+{"s": "B17-030", "who": "Roma_GD", "text": "там перед последней кочкой назад наклонись, иначе через руль"}
+{"s": "B17-031", "who": "vovan_siemens", "text": "15 сек, всё, первое моё. пойду дальше в редакторе ковыряться"}
+{"s": "B17-032", "who": "mike_n73", "text": "this map is too ez for 220 lol someone make it harder"}
+{"s": "B17-032", "who": "DanTheMan", "text": "You crashed 8 times on it, mike."}
+{"s": "B17-032", "who": "mike_n73", "text": "lag. shit phone lol", "mat": true}
+{"s": "B17-033", "who": "Kolyan_K750", "text": "2 сек на заднем это я так разминался)))"}
+{"s": "B17-033", "who": "Kolyan_K750", "text": "главное первый а трюки нахер не нужны", "mat": true}
+{"s": "B17-034", "who": "kev_modz", "text": "2.3s air on training day lol, in my pack theres a ramp where u get like 6"}
+{"s": "B17-034", "who": "xXTylerXx", "text": "WATCH THE NEXT ONE noobs"}
+{"s": "B17-035", "who": "xXx_Killer", "text": "кирюха ты как 250 очков набрал ещё не доехав)"}
+{"s": "B17-035", "who": "KirYxa", "text": "Я ВСЕГДА так!! щас и финиш будет первый!!"}
+{"s": "B17-035", "who": "Zhenek", "text": "раньше за трюки вообще очков не давали, только время считалось"}
+{"s": "B17-036", "who": "JayRazr", "text": "tyler still on top with 24!! that 29 run was a warmup right"}
+{"s": "B17-036", "who": "Emz", "text": "He'll tell us it was on purpose :)"}
+{"s": "B17-037", "who": "IlyuhA", "text": "добро пожаловать в клуб художников)))"}
+{"s": "B17-037", "who": "IlyuhA", "text": "на 94% бля обидно наверно", "mat": true}
+{"s": "B17-038", "who": "Den4ik", "text": "блин он опять доехал а я на 67 ничо не могу"}
+{"s": "B17-038", "who": "DimON", "text": "Киллер-шмиллер xD"}
+{"s": "B17-038", "who": "Den4ik", "text": "это 100% или 200% ваще?? я запутался"}
+{"s": "B17-039", "who": "Emz", "text": "8.32, personal best :)"}
+{"s": "B17-039", "who": "Emz", "text": "Beat that, boys."}
+{"s": "B17-040", "who": "Sanya", "text": "пацаны а где новые трассы брать? эти надоели"}
+{"s": "B17-040", "who": "Lexa_W810", "text": "я сам не знаю(( на форуме спроси там паки выкладывают вроде"}
+{"s": "B17-040", "who": "KirYxa", "text": "сначала эти пройди!! я тут первый!!"}
+{"s": "B17-040", "who": "Sanya", "text": "ну ок"}
+{"s": "B17-041", "who": "zoe", "text": "how do u get over the last trench?? i keep landing on my head at like 86"}
+{"s": "B17-041", "who": "Chris_GD", "text": "lean back right before the lip and keep the gas, dont brake in the air imo"}
+{"s": "B17-041", "who": "JayRazr", "text": "u got this zoe!!"}
+{"s": "B17-041", "who": "zoe", "text": "ok trying"}
+{"s": "B17-042", "who": "Zhenek", "text": "30 секунд на 100% это сильно, я эту трассу в школе месяц мучил и так и не прошёл"}
+{"s": "B17-042", "who": "Vitalik", "text": "максим, класс, вот это скорость"}
+{"s": "B17-043", "who": "Tommo", "text": "alright Finn, perfect timing mate, 40 seconds left :P"}
+{"s": "B17-044", "who": "artem_razr", "text": "ого первый"}
+{"s": "B17-044", "who": "Kolyan_K750", "text": "это потому что у меня телефон тормозит)))"}
+{"s": "B17-045", "who": "benny", "text": "whoa chris fell right at the start"}
+{"s": "B17-046", "who": "Emz", "text": "Well done bean, personal best :)"}
+{"s": "B17-046", "who": "JayRazr", "text": "bean only 0.3 behind me holy shit!!", "mat": true}
+{"s": "B17-047", "who": "nastya_e398", "text": "Колян так красиво кувыркнулся, прям как в мультике ^_^"}
+{"s": "B17-048", "who": "Serega_N73", "text": "лолкек, с такими падениями тебе только на сименсе играть)))"}
+{"s": "B17-048", "who": "Den4ik", "text": "я тож 88 и тоже там упал блин"}
+{"s": "B17-049", "who": "Chris_GD", "text": "decent flip but u lose like a sec doing that on needle crest imo"}
+{"s": "B17-049", "who": "Emz", "text": "He still finished ahead of me, so."}
+{"s": "B17-050", "who": "Den4ik", "text": "ДААА 16 сек!!! стоп я второй чтоли"}
+{"s": "B17-050", "who": "Den4ik", "text": "блин ваван на 0.1 быстрее"}
+{"s": "B17-051", "who": "ded_moroz", "text": "guys how to pass the big hill here? 100cc too weak"}
+{"s": "B17-051", "who": "Lexa_W810", "text": "я сам на 64 застрял)) не знаю ваще, может разгон побольше надо?"}
+{"s": "B17-051", "who": "ded_moroz", "text": "ok thx"}
+{"s": "B17-052", "who": "Mishanya", "text": "внимание, в студии тишина... гонщики думают о вечном"}
+{"s": "B17-052", "who": "Katyusha_moto", "text": "Гонщики думают, как эти доски проехать :)"}
+{"s": "B17-053", "who": "vovan_siemens", "text": "почти 5 сек в воздухе, у меня в паке трамплин есть где так же летишь, ток приземление дальше"}
+{"s": "B17-054", "who": "Zhenek", "text": "чистое сальто, мы так на K700 под партой крутили"}
+{"s": "B17-054", "who": "Gosha_PRO", "text": "двойное это ПРО, одинарное для нубов )"}
+{"s": "B17-055", "who": "ProstoDima", "text": "всем прив"}
+{"s": "B17-055", "who": "MaksimKa", "text": "ПРИВЕТ!!! ты уже второй, красава!!!"}
+{"s": "B17-055", "who": "Mishanya", "text": "и в студию входит ПростоДима, встречаем!"}
+{"s": "B17-055", "who": "ProstoDima", "text": "бля я тут уже 3 раза упал", "mat": true}
+{"s": "B17-056", "who": "sammy_flip", "text": "tommo first again but did u even do one trick xD"}
+{"s": "B17-056", "who": "Tommo", "text": "mate the leaderboard doesnt care about tricks :P"}
+{"s": "B17-056", "who": "sammy_flip", "text": "times are boring, flips r forever"}
+{"s": "B17-056", "who": "Tommo", "text": "says the lad 4 seconds behind, absolute shambles"}
+{"s": "B17-057", "who": "mike_n73", "text": "lag spike lol still first tho"}
+{"s": "B17-058", "who": "DimON", "text": "ДВОЙНОЕ САЛЬТО а потом на переднем как цапля xD"}
+{"s": "B17-058", "who": "NikitoS", "text": "красиво. но у тебя 67%"}
+{"s": "B17-059", "who": "xXTylerXx", "text": "anyone got the pack with the gold bike skin? need it to look PRO"}
+{"s": "B17-059", "who": "nate_crash", "text": "skins dont fix ur neck bro lmao"}
+{"s": "B17-059", "who": "xXTylerXx", "text": "whatever"}
+{"s": "B17-060", "who": "MaksimKa", "text": "а кто-нибудь пробовал свои трассы делать?? это ЖЕСТЬ как круто наверно!!!"}
+```

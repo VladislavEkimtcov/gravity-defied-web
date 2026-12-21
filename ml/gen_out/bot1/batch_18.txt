@@ -1,0 +1,99 @@
+{"s": "B18-001", "who": "vovan_siemens", "text": "флип со стоппи 3.4 сек, норм трюк минуты урвал"}
+{"s": "B18-002", "who": "Gosha_PRO", "text": "21.31 ну повезло денчику, щас ПРО покажет как надо"}
+{"s": "B18-003", "who": "Olezhka99", "text": "эх Васян вышел, пока)))"}
+{"s": "B18-004", "who": "xXTylerXx", "text": "31% Emz?? LMAO 5 crashes on 100cc noob"}
+{"s": "B18-004", "who": "Emz", "text": "You crashed 5 times too Tyler, just give me a minute :)"}
+{"s": "B18-005", "who": "KirYxa", "text": "ТРОЙНОЕ САЛЬТО на Double Dip!! Илюха ты монстр!"}
+{"s": "B18-006", "who": "Chris_GD", "text": "16.33 pb, three seconds ahead of second, very clean imo"}
+{"s": "B18-006", "who": "xXTylerXx", "text": "ok decent time i guess"}
+{"s": "B18-007", "who": "vovan_siemens", "text": "ого 28.91 на 325, жестко первое место забрал"}
+{"s": "B18-008", "who": "KirYxa", "text": "7.56 на первом месте и тишина в чате! Никто не хочет побить?"}
+{"s": "B18-008", "who": "Pashok", "text": "да мы тут на 7% застряли, куда нам"}
+{"s": "B18-009", "who": "xXTylerXx", "text": "zoe rage quit lol"}
+{"s": "B18-010", "who": "NikitoS", "text": "кто на чем играет. у меня кнопки на телефоне залипать начали"}
+{"s": "B18-011", "who": "MaksimKa", "text": "ЭХ Игорь вышел, жалко!!"}
+{"s": "B18-012", "who": "Vitalik", "text": "ой на 48% опять упал, четвертый раз уже, ну хоть 42.82 есть"}
+{"s": "B18-013", "who": "DimON", "text": "о Spikeholes 220!! щас шипы посчитаем головой ахахах :D"}
+{"s": "B18-013", "who": "nastya_e398", "text": "люблю эту карту, удачи всем ^_^"}
+{"s": "B18-014", "who": "DimON", "text": "пацаны а кто скины сам рисовал в джарнике? хочу себе байк с огнем :D"}
+{"s": "B18-015", "who": "StaS_X", "text": "у кого какой мод стоит вообще? а то стоковые карты уже наизусть знаю"}
+{"s": "B18-015", "who": "Mishanya", "text": "Классика вечна, но сборка 2X мод — это настоящее испытание для чемпионов!"}
+{"s": "B18-016", "who": "player228", "text": "пацаны вы тут вообще реальные люди или боты?"}
+{"s": "B18-016", "who": "KirYxa", "text": "Какой бот будет на 58% застревать?! Гоняй давай, 34.80 это еще не победа!"}
+{"s": "B18-017", "who": "IlyuhA", "text": "четвертое место, но всего 2 падения!! это личный рекорд по целой шее)))"}
+{"s": "B18-017", "who": "MaksimKa", "text": "БЛИН ОДНА СОТАЯ до Гоши!! 12.77 против 12.76, пиздец!! зато трюки мои!!", "mat": true}
+{"s": "B18-018", "who": "liam_w810", "text": "28.19 with 0 crashes!! nice pb JayRazr"}
+{"s": "B18-019", "who": "Den4ik", "text": "ого Мопс 19.27!! обогнал меня"}
+{"s": "B18-019", "who": "nastya_e398", "text": "классный личный рекорд ^_^"}
+{"s": "B18-020", "who": "Tommo", "text": "65% and 5 crashes Tyler? thought u were the pro mate :P"}
+{"s": "B18-020", "who": "xXTylerXx", "text": "shut up my phone lagged at 14%!! watch me pass ur 91%"}
+{"s": "B18-021", "who": "ProstoDima", "text": "anyone here speaks english? this track is crazy"}
+{"s": "B18-021", "who": "Den4ik", "text": "тут по-русски все, но да карта жесть, никто не доехал еще"}
+{"s": "B18-022", "who": "Emz", "text": "24.82 new track record with zero crashes, brilliant run jess :)"}
+{"s": "B18-022", "who": "Chris_GD", "text": "nearly half a second off the old record, very tidy imo"}
+{"s": "B18-023", "who": "Kostya", "text": "здарова парни"}
+{"s": "B18-023", "who": "Gosha_PRO", "text": "ку, готовься смотреть как ПРО катает)))"}
+{"s": "B18-023", "who": "artem_razr", "text": "привет"}
+{"s": "B18-024", "who": "Roma_GD", "text": "опять 43%, там яма с подвохом, надо раньше газ сбрасывать имхо"}
+{"s": "B18-025", "who": "DimON", "text": "ахах Саня на 27% прилег, но все равно на 96% сидит :D"}
+{"s": "B18-025", "who": "AndreY_C65", "text": "На 325cc там легко зацепиться, но он уже почти до финиша добирался."}
+{"s": "B18-026", "who": "Olezhka99", "text": "ОГО Никитос 13.32 РЕКОРД!! даже на 100cc так быстро!!!"}
+{"s": "B18-026", "who": "artem_razr", "text": "жесть"}
+{"s": "B18-027", "who": "Tommo", "text": "tidy flip and air time sk8r, 70 pts in the bank :P"}
+{"s": "B18-028", "who": "xXTylerXx", "text": "38.85?? HOW DID U TAKE FIRST FROM ME"}
+{"s": "B18-028", "who": "xXTylerXx", "text": "damn 20 seconds left im taking it back!!", "mat": true}
+{"s": "B18-028", "who": "Leo", "text": "haha good luck"}
+{"s": "B18-029", "who": "nastya_e398", "text": "уиии флип и стоппи 4.4 сек, 100 очков ^_^"}
+{"s": "B18-029", "who": "KirYxa", "text": "Красиво!! У меня пока 18% только!"}
+{"s": "B18-030", "who": "Pashok", "text": "ну вот, на 73% прилег, но хоть кто-то дальше старта уехал"}
+{"s": "B18-030", "who": "Den4ik", "text": "я на 81% тоже улетел АААА"}
+{"s": "B18-031", "who": "DimON", "text": "ТРОЙНОЕ САЛЬТО на 5%!! 90 очков гыгы я король воздуха :D"}
+{"s": "B18-032", "who": "DimON", "text": "Колян у тебя реально К750? на нем джойстик не отвалился еще от гравити ахах :D"}
+{"s": "B18-032", "who": "Kolyan_K750", "text": "да норм держится, на цифрах 2 4 6 8 жму, джойстик жалко)))"}
+{"s": "B18-033", "who": "AndreY_C65", "text": "Ого, 6 секунд в воздухе продержался, 70 очков."}
+{"s": "B18-034", "who": "Temych", "text": "ыыы Шумахер норм флип закрутил, 300 очков уже)))"}
+{"s": "B18-034", "who": "Vitalik", "text": "класс, красиво летит"}
+{"s": "B18-035", "who": "Lexa_W810", "text": "вау Никитос 25.59 рекорд и без падений!! как ты так??"}
+{"s": "B18-035", "who": "Roma_GD", "text": "почти секунду со старого рекорда снял, сильно имхо"}
+{"s": "B18-036", "who": "Temych", "text": "ыыы Белка на 7% ушаталась, четвертый раз уже)))"}
+{"s": "B18-036", "who": "Serega_N73", "text": "на 325cc старт реально резкий, бывает)))"}
+{"s": "B18-037", "who": "StaS_X", "text": "четвертый раз на 42%, ты там приклеилась что ли"}
+{"s": "B18-037", "who": "Katyusha_moto", "text": "Смешно, Стас, просто на 325cc эта кочка вредная :)"}
+{"s": "B18-038", "who": "StaS_X", "text": "39.99 без падений, ну норм"}
+{"s": "B18-038", "who": "Katyusha_moto", "text": "Ой, забрал мое лидерство, ладно, сейчас поеду отыгрываться :)"}
+{"s": "B18-039", "who": "NikitoS", "text": "15 секунд. не успею уже"}
+{"s": "B18-040", "who": "IlyuhA", "text": "84% и ни одного падения в рекорде, сам себе не верю)))"}
+{"s": "B18-040", "who": "DimON", "text": "не сглазь, а то щас шею сломаешь ахахах :D"}
+{"s": "B18-041", "who": "benny", "text": "man 100% is so hard on 175cc, stuck at 10%"}
+{"s": "B18-042", "who": "vovan_siemens", "text": "ого Илюха 22.80 без падений!! на 3 секунды быстрее"}
+{"s": "B18-042", "who": "Temych", "text": "эээ мое первое место!! ладно щас верну, ыыы)))"}
+{"s": "B18-043", "who": "JayRazr", "text": "aww player1 left, 20s left too!!"}
+{"s": "B18-044", "who": "Zhenek", "text": "1:04.89 на Training day, неплохой личный рекорд, хоть и падал часто."}
+{"s": "B18-044", "who": "Den4ik", "text": "круто, я вообще на 16% застрял"}
+{"s": "B18-044", "who": "lolkek", "text": "спс, еле доехал"}
+{"s": "B18-045", "who": "xXTylerXx", "text": "38% Chris?? thought u were the track expert lol noob"}
+{"s": "B18-045", "who": "Chris_GD", "text": "u didnt even finish either at 90% imo, chill"}
+{"s": "B18-046", "who": "mike_n73", "text": "rip kayla at 93% damn that hurts lol", "mat": true}
+{"s": "B18-046", "who": "DanTheMan", "text": "So close to the finish line too, tough break."}
+{"s": "B18-047", "who": "nastya_e398", "text": "ой, 4 раза на 33%, там реально неудобная кочка ^_^"}
+{"s": "B18-047", "who": "vovan_siemens", "text": "на 325cc там лучше газ скинуть чуть раньше"}
+{"s": "B18-048", "who": "Gosha_PRO", "text": "13.65 повезло просто, у меня мотик не разгоняется"}
+{"s": "B18-049", "who": "liam_w810", "text": "oh boy Trial again on 100cc, gonna be a long one lol"}
+{"s": "B18-050", "who": "NikitoS", "text": "вилли и флип. 100 очков. неплохо"}
+{"s": "B18-050", "who": "Gosha_PRO", "text": "трюки норм но до 81% тебе еще далеко"}
+{"s": "B18-051", "who": "SaNeK_2007", "text": "Andrew, 83% и 8 падений? Пора уже до финиша добраться."}
+{"s": "B18-051", "who": "andrew", "text": "да ладно, щас доеду и твои 35.30 перебью"}
+{"s": "B18-052", "who": "Lexa_W810", "text": "о Seventy Five на 220cc!! эта классная вроде??"}
+{"s": "B18-052", "who": "StaS_X", "text": "ну норм, поехали"}
+{"s": "B18-053", "who": "Vitalik", "text": "привет andrew, добро пожаловать, го катать"}
+{"s": "B18-054", "who": "JayRazr", "text": "everyone is so focused on Liberty 100cc lol nobody talking!!"}
+{"s": "B18-055", "who": "nastya_e398", "text": "эх Вован, на 47% шлепнулся :3"}
+{"s": "B18-055", "who": "Mishanya", "text": "Второе падение техника на середине дистанции!"}
+{"s": "B18-056", "who": "sammy_flip", "text": "32.03 new record nice Chris, still slower than my 30.56 tho xD"}
+{"s": "B18-057", "who": "ninja_kid", "text": "19.40 Dan? u crashed at 53% too lol easy to beat"}
+{"s": "B18-057", "who": "DanTheMan", "text": "You are welcome to try from 30%, 40 seconds left on the clock."}
+{"s": "B18-058", "who": "IlyuhA", "text": "пацаны а есть мод где байк не ломается если головой удариться? мне очень надо)))"}
+{"s": "B18-058", "who": "Olezhka99", "text": "ахах такого вроде нет, но есть крутые .mrg паки с большими трамплинами!!!"}
+{"s": "B18-059", "who": "Olezhka99", "text": "УРАА стоппи и флип!! ТРЮК МИНУТЫ МОЙ!! 200 очков уже)))"}
+{"s": "B18-060", "who": "JayRazr", "text": "38.12 Chris?? im at 10% right now but watch me fly past u!!"}
+{"s": "B18-060", "who": "Chris_GD", "text": "zero crashes on 325cc Training day, good luck beating that from 10% imo"}

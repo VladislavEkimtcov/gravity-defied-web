@@ -1,0 +1,100 @@
+{"s": "B05-001", "who": "Temych", "text": "кто какие трассы для сальто качал? хочу новый мод-пак ыыы)))"}
+{"s": "B05-001", "who": "Zhenek", "text": "Поищи старый GDTR, там трамплинов море, я на сименсе ещё рубился."}
+{"s": "B05-002", "who": "xXTylerXx", "text": "30.17 PB!! 8 seconds ahead of everyone, PWNED!!"}
+{"s": "B05-002", "who": "kev_modz", "text": "fair play tbh, clean run on 325cc"}
+{"s": "B05-003", "who": "Mishanya", "text": "Уважаемые телезрители, а кто помнит редактор уровней для .mrg? Вот были времена!"}
+{"s": "B05-003", "who": "Gosha_PRO", "text": "я сам трассы делал для ПРО, там нубы и 10% не проедут"}
+{"s": "B05-004", "who": "Vitalik", "text": "колян, я всего на 3 секунды позади, щас догоню"}
+{"s": "B05-004", "who": "Kolyan_K750", "text": "3 сек на 100сс это вечность виталик)))"}
+{"s": "B05-005", "who": "vovan_siemens", "text": "здарова Igor2010, заходи на блоки 325сс"}
+{"s": "B05-006", "who": "Olezhka99", "text": "ура Ridge Run!! тут летать можно круто!!!"}
+{"s": "B05-006", "who": "Pashok", "text": "норм трасса. погнали"}
+{"s": "B05-007", "who": "Olezhka99", "text": "ой 9й раз и прямо на 3%!! ну как так)))"}
+{"s": "B05-008", "who": "Olezhka99", "text": "29.17 ЛИЧНЫЙ РЕКОРД И ПЕРВОЕ МЕСТО!!!)))"}
+{"s": "B05-008", "who": "MaksimKa", "text": "ВООО КРАСАВА Олежка!!"}
+{"s": "B05-009", "who": "nate_crash", "text": "8% kev? u trying to steal my job lmao"}
+{"s": "B05-009", "who": "Chris_GD", "text": "that first dip on 100cc catches everyone off guard imo"}
+{"s": "B05-010", "who": "KirYxa", "text": "привет Dark_Knight!! тут мы втроём за 60% рубимся!"}
+{"s": "B05-011", "who": "Pashok", "text": "кто на чём катает? на старых джарниках физика мягче была"}
+{"s": "B05-011", "who": "Kolyan_K750", "text": "на k750i норм всё, главное джойстик не сломать)))"}
+{"s": "B05-012", "who": "DanTheMan", "text": "Anyone remember the old Esato track packs? Some of those Trenches remakes were wild."}
+{"s": "B05-012", "who": "kev_modz", "text": "yeah im actually porting a few into my new mrg pack tbh"}
+{"s": "B05-013", "who": "mike_n73", "text": "13.38 sammy lol lucky run watch me beat it"}
+{"s": "B05-013", "who": "sammy_flip", "text": "ur at 11% mike xD maybe get past the start first"}
+{"s": "B05-014", "who": "Emz", "text": "Oh no, crashed at 3%! That is embarrassing :)"}
+{"s": "B05-015", "who": "kev_modz", "text": "2nd and stunt winner, not bad tbh"}
+{"s": "B05-015", "who": "JayRazr", "text": "stuck at 41% haha gg everyone!!"}
+{"s": "B05-016", "who": "KirYxa", "text": "93% И ВРЕМЯ ВЫШЛО!! эх чуть-чуть не доехал!"}
+{"s": "B05-016", "who": "Olezhka99", "text": "УРААА ПЕРВЫЙ И ТРЮКИ МОИ!!!)))"}
+{"s": "B05-017", "who": "mike_n73", "text": "13.29 wr?? u got lucky nate lol"}
+{"s": "B05-017", "who": "nate_crash", "text": "only crashed once too lmao what is happening to me"}
+{"s": "B05-018", "who": "Katyusha_moto", "text": "Молодец Белка, 28.81 на 325cc очень круто :)"}
+{"s": "B05-018", "who": "SaNeK_2007", "text": "Хороший заезд, на этой карте сложно не перевернуться."}
+{"s": "B05-019", "who": "Kolyan_K750", "text": "клифхэнгер на сотке изи ваще, щас без падений проеду)))"}
+{"s": "B05-020", "who": "benny", "text": "whoa 6 sec air!!"}
+{"s": "B05-020", "who": "sammy_flip", "text": "sick air benny xD"}
+{"s": "B05-021", "who": "StaS_X", "text": "на Интро три раза упасть, ну-ну"}
+{"s": "B05-021", "who": "SaNeK_2007", "text": "Бывает, газ чуть помягче держи на 175сс."}
+{"s": "B05-022", "who": "NikitoS", "text": "56%, перекрутил на прыжке"}
+{"s": "B05-023", "who": "xXTylerXx", "text": "87% crash haha what a noob!!"}
+{"s": "B05-024", "who": "SaNeK_2007", "text": "25.32 на сотке, достойно, Вован."}
+{"s": "B05-025", "who": "DanTheMan", "text": "Caught the ladder lip at 77%, tricky on 325cc."}
+{"s": "B05-026", "who": "Mishanya", "text": "Дед Мороз едет на переднем колесе целых пять с половиной секунд! Браво!"}
+{"s": "B05-026", "who": "Vitalik", "text": "вау, очень красиво получилось"}
+{"s": "B05-027", "who": "Serega_N73", "text": "Катюха на 34% прилегла, аккуратнее там лол)))"}
+{"s": "B05-028", "who": "Temych", "text": "Виталик на 29% в землю ушёл ыыы)))"}
+{"s": "B05-029", "who": "IlyuhA", "text": "последний зато по трюкам всех сделал))) шея не зря старалась)))"}
+{"s": "B05-029", "who": "Roma_GD", "text": "88%, чуть не хватило, на 100сс скучновато имхо"}
+{"s": "B05-030", "who": "nastya_e398", "text": "ух ты Илюха 21.58 рекорд и ни разу не упал ^_^"}
+{"s": "B05-031", "who": "MaksimKa", "text": "ИНДОР НА 325СС!! ПОГНАЛИ БУДЕТ ЖЕСТЬ!!"}
+{"s": "B05-032", "who": "Olezhka99", "text": "крутое сальто вышло!! хочу ещё выше прыгнуть)))"}
+{"s": "B05-033", "who": "liam_w810", "text": "YES 1st place!! gg everyone!"}
+{"s": "B05-033", "who": "JayRazr", "text": "5th but 250 STUNT PTS!! gg!!"}
+{"s": "B05-033", "who": "kev_modz", "text": "4th with 8 crashes, rough map tbh"}
+{"s": "B05-034", "who": "Kolyan_K750", "text": "пила на 325сс изи, щас пролечу за 20 сек)))"}
+{"s": "B05-034", "who": "StaS_X", "text": "ага, ну-ну, посмотрим сколько раз упадёшь"}
+{"s": "B05-035", "who": "bean", "text": "ugh my bike keeps flipping over on the first bump, so annoying"}
+{"s": "B05-035", "who": "Emz", "text": "Lean forward a tiny bit on 175cc bean, it helps a lot :)"}
+{"s": "B05-036", "who": "Temych", "text": "ооо Skyline 100 на 325сс, щас тройное крутить буду ыыы)))"}
+{"s": "B05-036", "who": "MaksimKa", "text": "ВООО ГО ПОЛЕТАЕМ!!"}
+{"s": "B05-037", "who": "AndreY_C65", "text": "15 секунд осталось, доехал вторым и хорошо."}
+{"s": "B05-038", "who": "Dark_Knight", "text": "Кирюха 18.41 это чё, тормоз забыл отпустить?"}
+{"s": "B05-038", "who": "AndreY_C65", "text": "Неплохое время вообще-то, мы тут все в одну секунду уложились."}
+{"s": "B05-039", "who": "Vitalik", "text": "вау, тройное и ещё сальто, дед мороз ты классный"}
+{"s": "B05-039", "who": "NikitoS", "text": "140 очков норм, но 32% пока"}
+{"s": "B05-040", "who": "Emz", "text": "Well done liam, beating Gauntlet 110 on 220cc is no joke :)"}
+{"s": "B05-041", "who": "Gosha_PRO", "text": "лаги дикие, на 51% завис, нечестно"}
+{"s": "B05-041", "who": "KirYxa", "text": "ПЕРВЫЙ И ПО ТРЮКАМ ПЕРВЫЙ!! 22.99!!"}
+{"s": "B05-041", "who": "Den4ik", "text": "эх 68% всего блин, норм катнули"}
+{"s": "B05-042", "who": "Temych", "text": "8.39 личный рекорд ыыы))) сам не понял как долетел)))"}
+{"s": "B05-042", "who": "DimON", "text": "ахахах Тёмыч случайно на финиш заехал :D"}
+{"s": "B05-043", "who": "Chris_GD", "text": "40.44 pb on 100cc is decent sammy, clean up those crashes imo"}
+{"s": "B05-044", "who": "Pashok", "text": "30.43 рекорд. восемь раз упал, но доехал"}
+{"s": "B05-045", "who": "Olezhka99", "text": "Катюша 23.13? щас я с 36% как разгонюсь и догоню!!!)))"}
+{"s": "B05-045", "who": "Katyusha_moto", "text": "Давай, Олежка, времени ещё минута, пробуй :)"}
+{"s": "B05-046", "who": "JayRazr", "text": "6th crash at 81%!! so close tommo!!"}
+{"s": "B05-047", "who": "artem_razr", "text": "жесть 4й раз"}
+{"s": "B05-048", "who": "Den4ik", "text": "АААА 200% финал!! щас опять падать будем!!"}
+{"s": "B05-048", "who": "Vitalik", "text": "ого, сложная карта, но ничего, справимся"}
+{"s": "B05-049", "who": "Kolyan_K750", "text": "18.14 ну повезло, у меня 8 раз кнопка залипла бля", "mat": true}
+{"s": "B05-049", "who": "Temych", "text": "быстро пролетел, но скучно без флипов)))"}
+{"s": "B05-050", "who": "Emz", "text": "Quiet lobby, everyone concentrating on 325cc :)"}
+{"s": "B05-050", "who": "xXTylerXx", "text": "im about to beat 24.19 just watch!!"}
+{"s": "B05-051", "who": "sammy_flip", "text": "23.25 wr nice one jay xD"}
+{"s": "B05-051", "who": "Emz", "text": "Great record JayRazr! :)"}
+{"s": "B05-052", "who": "xXx_Killer", "text": "народ где ещё трасс скачать, стандартные уже выучил"}
+{"s": "B05-052", "who": "Roma_GD", "text": "на 4pda и gdclub куча .mrg паков, я сам парочку выкладывал имхо"}
+{"s": "B05-053", "who": "xXx_Killer", "text": "я тут вообще лучший, щас всех раскатаю"}
+{"s": "B05-053", "who": "SaNeK_2007", "text": "Ты на 13% сидишь, какой лучший."}
+{"s": "B05-053", "who": "Serega_N73", "text": "ахах бля 13% чемпион лол)))", "mat": true}
+{"s": "B05-054", "who": "Мотобайкер", "text": "всем гг, я офф"}
+{"s": "B05-054", "who": "NikitoS", "text": "гг, удачи"}
+{"s": "B05-055", "who": "kev_modz", "text": "only 38% mike? thought u said u were fast tbh"}
+{"s": "B05-056", "who": "IlyuhA", "text": "на 32% шеей зацепился))) ничё, крепкая)))"}
+{"s": "B05-057", "who": "JayRazr", "text": "3rd!! gg everyone!!"}
+{"s": "B05-057", "who": "kev_modz", "text": "2nd with 0 crashes, pretty happy tbh"}
+{"s": "B05-057", "who": "liam_w810", "text": "4th, so close to jay! gg"}
+{"s": "B05-058", "who": "artem_razr", "text": "ого двойное вышло"}
+{"s": "B05-059", "who": "sammy_flip", "text": "damn 29.19 wr with 0 crashes xD sick run mike"}
+{"s": "B05-060", "who": "nate_crash", "text": "47.15 wr with zero crashes?? teach me ur ways lmao"}
+{"s": "B05-060", "who": "Tommo", "text": "clean as a whistle mate, fair play :P"}

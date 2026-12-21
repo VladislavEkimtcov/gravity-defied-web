@@ -1,0 +1,106 @@
+{"s": "B17-001", "who": "JayRazr", "text": "FIRST PLACE BABY!! 23.41 by over 4 seconds!! gg!!"}
+{"s": "B17-002", "who": "player228", "text": "hey guys 58.79 on Needle Crest, anyone speak english?"}
+{"s": "B17-002", "who": "Katyusha_moto", "text": "Привет, тут по-русски общаются, но время у тебя отличное :)"}
+{"s": "B17-002", "who": "DimON", "text": "ахах еще один иностранец залетел :D"}
+{"s": "B17-003", "who": "benny", "text": "oof crashed at 72% again"}
+{"s": "B17-004", "who": "Chris_GD", "text": "29.63 pb on Knolls, almost 5 seconds clear of 2nd, solid line imo"}
+{"s": "B17-004", "who": "mike_n73", "text": "fast run lol"}
+{"s": "B17-005", "who": "Mishanya", "text": "24.22 — личный рекорд призрачного гонщика! Аплодисменты!"}
+{"s": "B17-005", "who": "Pashok", "text": "норм доехал, хоть и пять раз упал"}
+{"s": "B17-005", "who": "ghost_rider", "text": "спс, еле затащил"}
+{"s": "B17-006", "who": "IlyuhA", "text": "ого 22.97 личный рекорд!! на 325 это космос)))"}
+{"s": "B17-006", "who": "Ruslan", "text": "спс, сам удивился"}
+{"s": "B17-007", "who": "DanTheMan", "text": "1:01.41 on 100cc is a strong finish, well done noobmaster."}
+{"s": "B17-007", "who": "liam_w810", "text": "nice pb man, 11s ahead of 2nd!"}
+{"s": "B17-007", "who": "noobmaster", "text": "thx guys, felt like forever on 100cc"}
+{"s": "B17-008", "who": "Serega_N73", "text": "ого 6.1 сек на заднем!! 320 очков уже набил, ракета)))"}
+{"s": "B17-008", "who": "Katyusha_moto", "text": "Очень красивое вилли, молодец :)"}
+{"s": "B17-009", "who": "KirYxa", "text": "31.44 БЕЗ ПАДЕНИЙ!! Личный рекорд и ПЕРВОЕ место!"}
+{"s": "B17-010", "who": "AndreY_C65", "text": "Шестое падение на 27%, но ты все равно первый пока, Виталик."}
+{"s": "B17-011", "who": "Zhenek", "text": "Кстати, никто не находил нормальный пак трасс из старого GDTR? Настальгия пробила."}
+{"s": "B17-012", "who": "andrew", "text": "ребят где еще трасс и модов скачать?"}
+{"s": "B17-012", "who": "nastya_e398", "text": "на форумах по джарникам куча .mrg паков и скинов, там все есть ^_^"}
+{"s": "B17-012", "who": "Vitalik", "text": "ага, там и 2X мод можно найти, крутые трассы"}
+{"s": "B17-013", "who": "Lexa_W810", "text": "ой Dantes Peak на 220cc?? я тут точно разобьюсь"}
+{"s": "B17-013", "who": "nastya_e398", "text": "не бойся, прорвемся ^_^"}
+{"s": "B17-014", "who": "sammy_flip", "text": "36.87 with 0 crashes nice pb kev xD"}
+{"s": "B17-015", "who": "Katyusha_moto", "text": "Кто на каком телефоне играет? У меня на старой кнопочной нокии пальцы уже болят :)"}
+{"s": "B17-016", "who": "kid_flash", "text": "bro im flying through Trenches right now, easy win"}
+{"s": "B17-016", "who": "benny", "text": "im at 94% tho haha"}
+{"s": "B17-016", "who": "JayRazr", "text": "u havent even finished yet!! 88%!!"}
+{"s": "B17-017", "who": "NikitoS", "text": "17.08 без падений. хорошо"}
+{"s": "B17-017", "who": "artem_razr", "text": "эх забрал первое"}
+{"s": "B17-017", "who": "КоТэ", "text": "ахах сорян, норм залетел"}
+{"s": "B17-018", "who": "MaksimKa", "text": "ПАЦАНЫ кто пробовал свой скин в джарник ставить?? хочу крутой байк!!"}
+{"s": "B17-019", "who": "Olezhka99", "text": "ДВА ФЛИПА И ВИЛЛИ 5.9 СЕК!! 160 очков, вот это полет!!!"}
+{"s": "B17-019", "who": "KirYxa", "text": "Круто, но ты на 52%, а мы уже из 9 секунд выехали!"}
+{"s": "B17-020", "who": "SaNeK_2007", "text": "Раньше на Siemens S65 этот Dantes Peak казался еще сложнее, кнопки там были жесткие."}
+{"s": "B17-021", "who": "Kostya", "text": "Gosha_PRO 42.01 без падений на 100cc, респект"}
+{"s": "B17-021", "who": "nastya_e398", "text": "да, чисто проехал, даже не поспоришь ^_^"}
+{"s": "B17-022", "who": "JayRazr", "text": "AWESOME Bumps on 100cc!! lets go!!"}
+{"s": "B17-022", "who": "liam_w810", "text": "nice, 100cc is way easier to control here"}
+{"s": "B17-023", "who": "Pashok", "text": "14.07 личный рекорд без падений, норм зашло"}
+{"s": "B17-023", "who": "DimON", "text": "шустрый стал ахах :D"}
+{"s": "B17-024", "who": "Mishanya", "text": "Четвертое падение Васяна на 58%, зрители сочувственно вздыхают!"}
+{"s": "B17-025", "who": "MaksimKa", "text": "Notch Intro на 175!! ПОГНАЛИ, щас быстро пролетим!!"}
+{"s": "B17-025", "who": "Lexa_W810", "text": "ура, хоть одна нормальная трасса))"}
+{"s": "B17-026", "who": "nate_crash", "text": "Knolls 100cc, time to break my neck in slow motion lmao"}
+{"s": "B17-026", "who": "liam_w810", "text": "haha gl everyone"}
+{"s": "B17-027", "who": "Serega_N73", "text": "пацаны на N73 у кого-нибудь 2X мод тормозил? у меня вроде летает)))"}
+{"s": "B17-028", "who": "DanTheMan", "text": "Looks like Ryan took off, gg if he sees it."}
+{"s": "B17-029", "who": "Katyusha_moto", "text": "21.07 на Liberty, молодец Леша, отличный личный рекорд :)"}
+{"s": "B17-030", "who": "player228", "text": "Vitalik 29.81 норм вообще проехал, красиво"}
+{"s": "B17-030", "who": "Roma_GD", "text": "+1, на 220cc хорошее время, я пока на 81% застрял"}
+{"s": "B17-031", "who": "vovan_siemens", "text": "15 сек осталось, 27.67 никто уже не побьет похоже)"}
+{"s": "B17-032", "who": "mike_n73", "text": "43.98 and nobody even close lol u guys asleep"}
+{"s": "B17-032", "who": "DanTheMan", "text": "Just trying to find a cleaner line, 9 seconds is a big gap."}
+{"s": "B17-033", "who": "Kolyan_K750", "text": "вилли 2 сек 30 очков, изи и первый и с трюками)))"}
+{"s": "B17-034", "who": "kev_modz", "text": "2.3s air, not bad tyler"}
+{"s": "B17-034", "who": "xXTylerXx", "text": "yeah watch me land a flip next"}
+{"s": "B17-035", "who": "xXx_Killer", "text": "KirYxa крутые трюки набил, 250 очков уже"}
+{"s": "B17-035", "who": "KirYxa", "text": "Спс! Щас еще и время поставлю, погоди!"}
+{"s": "B17-035", "who": "Zhenek", "text": "Неплохо размялся, теперь пора на финиш."}
+{"s": "B17-036", "who": "JayRazr", "text": "29.48 nice finish tyler, slower than ur 24.19 tho!!"}
+{"s": "B17-036", "who": "Emz", "text": "Still quicker than my 31.78 :)"}
+{"s": "B17-037", "who": "IlyuhA", "text": "ахахах Колян на 94% наебнулся!! прямо у финиша)))", "mat": true}
+{"s": "B17-038", "who": "Den4ik", "text": "норм доехал киллер, 49.94"}
+{"s": "B17-038", "who": "DimON", "text": "ага, но твой прошлый был на полсекунды быстрее :D"}
+{"s": "B17-039", "who": "Emz", "text": "8.32 personal best! That felt super clean :)"}
+{"s": "B17-040", "who": "Sanya", "text": "пацаны где новые трассы или моды на гравити скачать?"}
+{"s": "B17-040", "who": "Lexa_W810", "text": "я на форумах по java играм .mrg паки качал, там их куча!!"}
+{"s": "B17-040", "who": "KirYxa", "text": "Поищи GDTR или 2X мод, там трассы огонь!"}
+{"s": "B17-041", "who": "zoe", "text": "how do u get past that huge trench at 86% on 100cc?"}
+{"s": "B17-041", "who": "Chris_GD", "text": "you need max speed from the bump before it and lean back right at the lip imo"}
+{"s": "B17-041", "who": "JayRazr", "text": "yeah dont brake at all!! full gas!!"}
+{"s": "B17-042", "who": "Zhenek", "text": "30.65 на 100% — мощно, Макс, хороший личный рекорд."}
+{"s": "B17-042", "who": "Vitalik", "text": "вау, молодец, я только до 49% дошел"}
+{"s": "B17-043", "who": "Tommo", "text": "alright Finn, only 40 seconds left mate better hurry :P"}
+{"s": "B17-044", "who": "artem_razr", "text": "51.30 личный рекорд"}
+{"s": "B17-044", "who": "Kolyan_K750", "text": "ого шустро на 100cc)))"}
+{"s": "B17-045", "who": "benny", "text": "oof 5% crash lol"}
+{"s": "B17-046", "who": "Emz", "text": "25.05 personal best, really close to Jay :)"}
+{"s": "B17-046", "who": "JayRazr", "text": "WHOA 0.3 behind me!! dont steal 1st!!"}
+{"s": "B17-047", "who": "nastya_e398", "text": "ой Колян, на 87% упал, почти дотянул ^_^"}
+{"s": "B17-048", "who": "Serega_N73", "text": "эх на 84% разложился, а шел на финиш ведь)))"}
+{"s": "B17-048", "who": "Den4ik", "text": "ага я сам на 88 застрял блин"}
+{"s": "B17-049", "who": "Chris_GD", "text": "clean flip on Needle Crest, nice"}
+{"s": "B17-049", "who": "Emz", "text": "Showing off while already in first :)"}
+{"s": "B17-050", "who": "Den4ik", "text": "УРА 16.59 личный рекорд!! почти вована догнал"}
+{"s": "B17-051", "who": "ded_moroz", "text": "hello guys this 100cc bike is way too slow"}
+{"s": "B17-051", "who": "Lexa_W810", "text": "привет, тут все по-русски вроде?? но да, 100cc реально черепаха"}
+{"s": "B17-052", "who": "Mishanya", "text": "Тишина на трассе, только скрип амортизаторов и тиканье секундомера!"}
+{"s": "B17-052", "who": "Katyusha_moto", "text": "Все просто пытаются с этих досок не свалиться :)"}
+{"s": "B17-053", "who": "vovan_siemens", "text": "почти 5 сек в воздухе, норм полетал Санек"}
+{"s": "B17-054", "who": "Zhenek", "text": "Красивое сальто, Вован, на 325cc легко перекрутить."}
+{"s": "B17-054", "who": "Gosha_PRO", "text": "обычный флип, ничего такого"}
+{"s": "B17-055", "who": "ProstoDima", "text": "всем привет ребят)"}
+{"s": "B17-055", "who": "MaksimKa", "text": "ПРИВЕТ Дима!! залетай, 29.15 норм время!!"}
+{"s": "B17-055", "who": "Mishanya", "text": "Добро пожаловать на трассу!"}
+{"s": "B17-056", "who": "sammy_flip", "text": "26.34 Tommo? watch me beat that while doing a flip xD"}
+{"s": "B17-056", "who": "Tommo", "text": "ur 4 seconds behind mate, less flipping more driving :P"}
+{"s": "B17-057", "who": "mike_n73", "text": "crashed at 36% lag spike lol still 1st tho"}
+{"s": "B17-058", "who": "DimON", "text": "двойное и стоппи 3.6 сек!! 110 очков гыгы :D"}
+{"s": "B17-058", "who": "NikitoS", "text": "норм трюк"}
+{"s": "B17-059", "who": "xXTylerXx", "text": "anyone got a link or name for good .mrg stunt packs? bored of stock"}
+{"s": "B17-059", "who": "nate_crash", "text": "check out the GDTR packs, tons of crazy custom lvls to break my neck on lmao"}
+{"s": "B17-060", "who": "MaksimKa", "text": "ПАЦАНЫ а кто-нибудь в 2X мод на 325cc играл?? там ваще жесть!!"}

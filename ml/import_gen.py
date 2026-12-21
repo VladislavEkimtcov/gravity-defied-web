@@ -24,6 +24,7 @@ OBJ = re.compile(r"\{.*\}")
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
 CYR = re.compile(r"[а-яёА-ЯЁ]")
 LAT = re.compile(r"[a-zA-Z]")
+WORD = re.compile(r"[\w']+")
 
 
 def load_situations() -> dict[str, dict]:
@@ -47,7 +48,10 @@ def check(s: dict, who: str, text: str) -> str | None:
     kid = next((p for p in s["players"] if p["name"] == who), None)
     is_kid = kid is not None and not kid["human"]
     if is_kid:
-        c, l = len(CYR.findall(text)), len(LAT.findall(text))
+        # Names of players, tracks and the like are Latin in any lobby: don't count them.
+        known = json.dumps(s, ensure_ascii=False).lower()
+        bare = " ".join(w for w in WORD.findall(text) if w.lower() not in known)
+        c, l = len(CYR.findall(text)), len(LAT.findall(bare))
         if s["lang"] == "ru" and l > c and l > 3:
             return "kid wrote Latin in a ru lobby"
         if s["lang"] == "en" and c > 0:

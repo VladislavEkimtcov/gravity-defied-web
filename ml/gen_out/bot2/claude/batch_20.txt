@@ -1,0 +1,126 @@
+```jsonl
+{"s": "B20-001", "who": "Lexa_W810", "text": "9 раз на 80%?? блин а чё там такое сложное"}
+{"s": "B20-001", "who": "vovan_siemens", "text": "там после столба газ сбрасывать надо. у меня в паке похожая трасса есть"}
+{"s": "B20-002", "who": "Шумахер", "text": "я эту трассу дома за 50 сек проходил, щас всех порву"}
+{"s": "B20-002", "who": "MaksimKa", "text": "ВООО давай покажи!!! все смотрим!!!"}
+{"s": "B20-002", "who": "KirYxa", "text": "50?? я за 45 сделаю!! засекай!!"}
+{"s": "B20-003", "who": "xXTylerXx", "text": "this map is so dumb"}
+{"s": "B20-003", "who": "xXTylerXx", "text": "whatever im just warming up, real run next"}
+{"s": "B20-004", "who": "Roma_GD", "text": "сальто на Trial again на 100сс, +50. кто знает тот поймёт"}
+{"s": "B20-004", "who": "Gosha_PRO", "text": "одно сальто? ПРО крутит тройное, учись"}
+{"s": "B20-005", "who": "AndreY_C65", "text": "Почти три секунды на заднем, для меня это успех."}
+{"s": "B20-005", "who": "nastya_e398", "text": "миленько смотрелось ^_^"}
+{"s": "B20-006", "who": "Zhenek", "text": "24.42, хуже первого раза. Как в школе было: второй заход всегда хуже."}
+{"s": "B20-006", "who": "vovan_siemens", "text": "бля мне бы твои 24, у меня 96% и 5 падений", "mat": true}
+{"s": "B20-007", "who": "Chris_GD", "text": "split crevice on 220, lean back hard before the gap or ur done"}
+{"s": "B20-007", "who": "liam_w810", "text": "oh no i always fall in the crack on this one"}
+{"s": "B20-007", "who": "Chris_GD", "text": "its gonna be a shitshow tbh", "mat": true}
+{"s": "B20-008", "who": "nastya_e398", "text": "пашок я тебя на полсекунды сделала и ещё с трюками ^_^"}
+{"s": "B20-008", "who": "Pashok", "text": "и с восемью падениями. красиво, да"}
+{"s": "B20-008", "who": "nastya_e398", "text": "это стиль :3"}
+{"s": "B20-008", "who": "Pashok", "text": "ну такое"}
+{"s": "B20-009", "who": "KirYxa", "text": "31 сек!! ничего я на 6% только, щас покажу!!"}
+{"s": "B20-009", "who": "Vitalik", "text": "ну ладно, молодец, быстро проехал) всё равно весело"}
+{"s": "B20-010", "who": "IlyuhA", "text": "рекорд!! а я тут на 34% шею собираю)))"}
+{"s": "B20-010", "who": "KirYxa", "text": "18.15! у меня 22, ещё 4 секунды и догоню!!"}
+{"s": "B20-011", "who": "MaksimKa", "text": "КОЛЯН!!! 4 сек на переднем и полёт!!! ПИЗДЕЦ КРУТО!!!", "mat": true}
+{"s": "B20-011", "who": "Kolyan_K750", "text": "а то, 340 очков, кто больше)))"}
+{"s": "B20-012", "who": "Roma_GD", "text": "Женёк неплохо, перед обрывом назад наклонился правильно, +1"}
+{"s": "B20-012", "who": "Roma_GD", "text": "ладно щас ещё прокачусь, там линия получше есть имхо"}
+{"s": "B20-013", "who": "Emz", "text": "Six seconds in the air, didn't expect that :)"}
+{"s": "B20-013", "who": "benny", "text": "whoa so long"}
+{"s": "B20-014", "who": "MaksimKa", "text": "14.75 РЕКОРД!!! ИГОРЬ КРАСАВА!!!"}
+{"s": "B20-014", "who": "Igor2010", "text": "спс)) сам не ожидал"}
+{"s": "B20-015", "who": "Roma_GD", "text": "делаю щас трек-пак, 15 трасс уже, имхо половина сложнее этой"}
+{"s": "B20-015", "who": "SaNeK_2007", "text": "Сделай хоть одну, которую на 100сс пройти можно."}
+{"s": "B20-016", "who": "vovan_siemens", "text": "о andrew прив, у меня пак свой есть, там меню на англ, если чё"}
+{"s": "B20-017", "who": "Roma_GD", "text": "блин, на 77 надо раньше назад клониться, сам же всем говорю"}
+{"s": "B20-018", "who": "MaksimKa", "text": "ghost_rider давай давай!!! ты сможешь!!!"}
+{"s": "B20-019", "who": "Emz", "text": "40 seconds left and nobody's even started. Typical :)"}
+{"s": "B20-019", "who": "Emz", "text": "Right, let's see if Training Day hates me today."}
+{"s": "B20-020", "who": "zoe", "text": "sammy_flip how many flips did u do on that run"}
+{"s": "B20-020", "who": "sammy_flip", "text": "like 4 i think? didnt count, the time doesnt matter xD"}
+{"s": "B20-020", "who": "zoe", "text": "lol ok"}
+{"s": "B20-021", "who": "Katyusha_moto", "text": "Настя, 63% это ненадолго. Я на подходе :)"}
+{"s": "B20-021", "who": "nastya_e398", "text": "догоняй догоняй, только мой скин не поцарапай ^_^"}
+{"s": "B20-021", "who": "Katyusha_moto", "text": "Я аккуратная, это ты уже 3 раза упала :)"}
+{"s": "B20-022", "who": "Gosha_PRO", "text": "у кого есть скин с огнём? ПРО нужен ПРО скин"}
+{"s": "B20-022", "who": "Serega_N73", "text": "у меня на N73 золотой стоит, завидуй)))"}
+{"s": "B20-022", "who": "Gosha_PRO", "text": "золотой для нубов лол"}
+{"s": "B20-023", "who": "xXTylerXx", "text": "jake ur still at 76?? i finished ages ago noob"}
+{"s": "B20-023", "who": "jake", "text": "chill its my first time on this map"}
+{"s": "B20-023", "who": "xXTylerXx", "text": "excuses excuses lol"}
+{"s": "B20-024", "who": "xXTylerXx", "text": "whatever i havent even done a real run yet"}
+{"s": "B20-024", "who": "liam_w810", "text": "nice one noobmaster!"}
+{"s": "B20-024", "who": "noobmaster", "text": "thx"}
+{"s": "B20-025", "who": "Olezhka99", "text": "вот это полёт был!!! хочу так же!!!)))"}
+{"s": "B20-026", "who": "sammy_flip", "text": "stunt of the minute for a STOPPY?? where r the flips xD"}
+{"s": "B20-026", "who": "Chris_GD", "text": "clean stoppy beats a sloppy flip imo"}
+{"s": "B20-027", "who": "MaksimKa", "text": "ПАШОК РЕКОРД!!! 24.08!!! ВООО!!!"}
+{"s": "B20-027", "who": "vovan_siemens", "text": "пашок а на моих трассах так сможешь?"}
+{"s": "B20-028", "who": "liam_w810", "text": "nice one kayla! 54 is crazy"}
+{"s": "B20-028", "who": "liam_w810", "text": "aw i was first for like 2 mins lol, gg"}
+{"s": "B20-029", "who": "artem_razr", "text": "ого 32 сек"}
+{"s": "B20-030", "who": "kid_flash", "text": "where do u guys get more tracks? the normal ones r getting old"}
+{"s": "B20-030", "who": "mike_n73", "text": "level editor, make ur own lol"}
+{"s": "B20-030", "who": "kid_flash", "text": "is that hard"}
+{"s": "B20-030", "who": "mike_n73", "text": "nah its easy shit, ez like this map", "mat": true}
+{"s": "B20-031", "who": "Lexa_W810", "text": "ещё 4% и финиш а я ехать боюсь ваще)))"}
+{"s": "B20-031", "who": "Lexa_W810", "text": "кто нить знает как в конце не перевернуться?"}
+{"s": "B20-032", "who": "Tommo", "text": "mate what was that, flipping on Fifty Percent :P"}
+{"s": "B20-033", "who": "Vitalik", "text": "привет тёма, давай с нами, все только начинают"}
+{"s": "B20-033", "who": "Тёма", "text": "прив"}
+{"s": "B20-034", "who": "nate_crash", "text": "8 crashes and a record?? ur basically one of us now lmao"}
+{"s": "B20-034", "who": "liam_w810", "text": "nice one tyler!"}
+{"s": "B20-035", "who": "Lexa_W810", "text": "круто 51 сек!! а как ты на лестнице не падаешь??"}
+{"s": "B20-035", "who": "Kolyan_K750", "text": "я на 90 был щас доеду и посмотрим)))"}
+{"s": "B20-036", "who": "Roma_GD", "text": "в моём паке есть Blocks с двойными блоками, имхо интереснее оригинала"}
+{"s": "B20-036", "who": "Mishanya", "text": "и Рома снова рекламирует свой пак... зал аплодирует стоя"}
+{"s": "B20-037", "who": "Temych", "text": "ЗАЦЕНИТЕ двойное + стоппи, трюк минуты мой ыыы)))"}
+{"s": "B20-038", "who": "benny", "text": "whoa record nice"}
+{"s": "B20-039", "who": "Temych", "text": "96% бля а финиш скучный ыыы", "mat": true}
+{"s": "B20-039", "who": "Temych", "text": "кто на спор сальто прям на старте?"}
+{"s": "B20-039", "who": "Olezhka99", "text": "я!!! только дайте радужный мотик!!!)))"}
+{"s": "B20-040", "who": "MaksimKa", "text": "ОЛЕЖКА я тебя ДОГОНЯЮ!!! 6% осталось!!!"}
+{"s": "B20-040", "who": "Olezhka99", "text": "не догонишь!!! я лечу!!!)))"}
+{"s": "B20-040", "who": "MaksimKa", "text": "ВОТ УВИДИШЬ!!!"}
+{"s": "B20-041", "who": "nate_crash", "text": "3 crashes, same as me. crash buddies lmao"}
+{"s": "B20-042", "who": "IlyuhA", "text": "четвёртый из четырёх, зато падал красивее всех)))"}
+{"s": "B20-043", "who": "Den4ik", "text": "АААА котэ на 0.2 сек!!!"}
+{"s": "B20-043", "who": "Den4ik", "text": "блин щас пириеду ничо"}
+{"s": "B20-043", "who": "КоТэ", "text": "гг))"}
+{"s": "B20-044", "who": "vovan_siemens", "text": "на 71 кочка кривая, в редакторе я б её подравнял"}
+{"s": "B20-045", "who": "Katyusha_moto", "text": "Привет, Игорь! Тут легко убиться, я уже 8 раз упала, так что не переживай :)"}
+{"s": "B20-046", "who": "DimON", "text": "player228 ВЗЛЕТЕЛ и ПРИЗЕМЛИЛСЯ на голову xD"}
+{"s": "B20-046", "who": "Gosha_PRO", "text": "на 11% падать это ваще нубство, ПРО так не делают"}
+{"s": "B20-047", "who": "DimON", "text": "Спайкхолс, тут дыр больше чем у меня в дневнике xD"}
+{"s": "B20-047", "who": "Gosha_PRO", "text": "ПРО пришёл, остальные можете не ехать"}
+{"s": "B20-048", "who": "MaksimKa", "text": "О НОВЕНЬКИЙ!!! ПРИВЕТ!!! заходи заходи!!!"}
+{"s": "B20-049", "who": "Emz", "text": "So close! Next one's yours."}
+{"s": "B20-049", "who": "mike_n73", "text": "93 lol shit thats gotta hurt", "mat": true}
+{"s": "B20-050", "who": "Vitalik", "text": "второй и трюки мои, класс, всем спасибо"}
+{"s": "B20-050", "who": "MaksimKa", "text": "ПЕРВЫЙ!!! ПИЗДЕЦ Я ПЕРВЫЙ!!!", "mat": true}
+{"s": "B20-050", "who": "MaksimKa", "text": "виталик 250 за трюки ты тоже красава!!!"}
+{"s": "B20-051", "who": "mike_n73", "text": "cliff on 100cc lol"}
+{"s": "B20-051", "who": "mike_n73", "text": "sub 30 or im quitting"}
+{"s": "B20-052", "who": "MaksimKa", "text": "МОТОБАЙКЕР ДАВАЙ!!! 63% уже это много!!!"}
+{"s": "B20-053", "who": "nate_crash", "text": "welcome to the dirt benny, its nice down here lmao"}
+{"s": "B20-053", "who": "kev_modz", "text": "benny try my pack tbh, the lvls r way more chill"}
+{"s": "B20-054", "who": "Ruslan", "text": "блин уже час ночи а у меня алгебра не сделана"}
+{"s": "B20-054", "who": "Mishanya", "text": "и Руслан делает выбор... гравити вместо алгебры! трибуны поддерживают"}
+{"s": "B20-054", "who": "Ruslan", "text": "завтра контрольная, мне пиздец", "mat": true}
+{"s": "B20-055", "who": "Vasyan", "text": "пацаны у меня зарядка садится, 5% осталось"}
+{"s": "B20-055", "who": "Den4ik", "text": "у меня тож щас сядет ничо норм"}
+{"s": "B20-055", "who": "MaksimKa", "text": "ВАСЯН ДЕРЖИСЬ!!! не выключайся!!!"}
+{"s": "B20-055", "who": "Vasyan", "text": "бля и русский ещё не сделал", "mat": true}
+{"s": "B20-056", "who": "MaksimKa", "text": "СЕРЕГА!!! два стоппи и сальто!!! вот это ДА!!!"}
+{"s": "B20-056", "who": "Zhenek", "text": "Красиво. Раньше на N73 такое только с 2X модом получалось."}
+{"s": "B20-057", "who": "Temych", "text": "никитос трюкует?? ыыы а говорил время главное)))"}
+{"s": "B20-057", "who": "NikitoS", "text": "это само вышло. на финише не тормозил"}
+{"s": "B20-058", "who": "kev_modz", "text": "anyone tried my new pack? 20 lvls, made em in the editor last week"}
+{"s": "B20-058", "who": "DanTheMan", "text": "I'll give it a go. Does it run on the old K750i jar?"}
+{"s": "B20-058", "who": "kev_modz", "text": "yep tested on k750 tbh, runs fine"}
+{"s": "B20-059", "who": "Pashok", "text": "интенс на 325. ну удачи"}
+{"s": "B20-059", "who": "nastya_e398", "text": "надеюсь радужные призраки тут красиво полетят :3"}
+{"s": "B20-060", "who": "AndreY_C65", "text": "Минута, а я на 8%. Ладно, попробую хотя бы до середины."}
+```

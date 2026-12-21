@@ -1,0 +1,102 @@
+{"s": "B04-001", "who": "liam_w810", "text": "nice finish mike! trial again on 100cc takes forever"}
+{"s": "B04-002", "who": "Pashok", "text": "кто вообще эти 200% моды придумывает. жесть"}
+{"s": "B04-003", "who": "Emz", "text": "Original on 175cc, a nice warm-up track :)"}
+{"s": "B04-004", "who": "jess", "text": "where can i download more track packs?"}
+{"s": "B04-004", "who": "Chris_GD", "text": "check Esato or gdclub, tons of mrg packs there imo"}
+{"s": "B04-004", "who": "sammy_flip", "text": "get the stunt packs xD way more fun"}
+{"s": "B04-005", "who": "AndreY_C65", "text": "Пятый, но 8 раз упал, на C65 тяжело ловить."}
+{"s": "B04-005", "who": "Roma_GD", "text": "4й, на Double Dip надо газ держать в яме имхо, гг"}
+{"s": "B04-006", "who": "Roma_GD", "text": "45.62 личный рекорд, там главное на спуске не пережать тормоз"}
+{"s": "B04-007", "who": "Tommo", "text": "nearly 5 seconds of air, absolute scenes :P"}
+{"s": "B04-008", "who": "DimON", "text": "ахахах на 9% уже прилёг Костя :D"}
+{"s": "B04-008", "who": "Kolyan_K750", "text": "быстрый старт прямо в землю)))"}
+{"s": "B04-009", "who": "nate_crash", "text": "holy shit i actually landed a double flip without dying lmao", "mat": true}
+{"s": "B04-009", "who": "mike_n73", "text": "lucky flip lol still stuck at 92%"}
+{"s": "B04-010", "who": "DimON", "text": "ой Настя на 43% кувырк :D но трюки класс"}
+{"s": "B04-010", "who": "Mishanya", "text": "И Настя проверяет мягкость досок! Зрители в восторге!"}
+{"s": "B04-011", "who": "Tommo", "text": "anyone still playing this on an old sony ericsson? my thumb hurts :P"}
+{"s": "B04-012", "who": "Kolyan_K750", "text": "35.29 на сотке ну такое, щас я поеду и сделаю)))"}
+{"s": "B04-012", "who": "NikitoS", "text": "норм время для 100сс"}
+{"s": "B04-013", "who": "andrew", "text": "Никитос 13.68 вообще без падений, жестко"}
+{"s": "B04-013", "who": "Vitalik", "text": "да, очень красиво проехал, класс"}
+{"s": "B04-013", "who": "NikitoS", "text": "спс, чистая линия вышла"}
+{"s": "B04-014", "who": "Vasyan", "text": "капец на 325сс байк на каждой кочке сальто сам крутит, бесит"}
+{"s": "B04-014", "who": "Katyusha_moto", "text": "Надо чуть вперёд наклоняться при разгоне, Васян :)"}
+{"s": "B04-014", "who": "StaS_X", "text": "ну-ну, на 325сс газ в пол не работает"}
+{"s": "B04-015", "who": "liam_w810", "text": "haha beat u by 0.27s sammy!"}
+{"s": "B04-015", "who": "sammy_flip", "text": "bro i was trying to backflip the finish line xD times are boring"}
+{"s": "B04-016", "who": "Chris_GD", "text": "clipped the lip at 72%, leaned back too early imo"}
+{"s": "B04-017", "who": "Katyusha_moto", "text": "Все так плотно финишировали, в одну секунду уложились :)"}
+{"s": "B04-017", "who": "Kolyan_K750", "text": "щас я доеду и всех на 2 сек сделаю)))"}
+{"s": "B04-018", "who": "Tommo", "text": "6.3 seconds in the air mate, u trying to reach orbit? :P"}
+{"s": "B04-018", "who": "DanTheMan", "text": "Impressive airtime on 325cc."}
+{"s": "B04-019", "who": "MaksimKa", "text": "ВООО КАТЮША!! 47.01 на индоре это жесть!!"}
+{"s": "B04-020", "who": "mike_n73", "text": "1 min left nobody beating 32.29 ez lol"}
+{"s": "B04-021", "who": "Belka", "text": "Максимка 7.13 это вообще законно??"}
+{"s": "B04-021", "who": "Gosha_PRO", "text": "да повезло ему, у меня 7.74 просто 8 раз лагануло"}
+{"s": "B04-021", "who": "Zhenek", "text": "Мы с Катюшей вообще в одну сотую приехали, 7.20."}
+{"s": "B04-022", "who": "artem_razr", "text": "ушёл xXx_Killer"}
+{"s": "B04-023", "who": "ded_moroz", "text": "блин спать пора, завтра в 7 вставать"}
+{"s": "B04-023", "who": "Zhenek", "text": "Жиза, я раньше под одеялом на телефоне до двух ночи рубился."}
+{"s": "B04-023", "who": "Gosha_PRO", "text": "сон для нубов, ПРО до утра катает"}
+{"s": "B04-024", "who": "liam_w810", "text": "anyone know how to install new skins on w810 pls?"}
+{"s": "B04-024", "who": "benny", "text": "u gotta unpack the jar i think"}
+{"s": "B04-025", "who": "Kolyan_K750", "text": "щас ещё кружок и 46 сек выбью изи)))"}
+{"s": "B04-026", "who": "Temych", "text": "4й раз на 19%, хотел флип с места крутануть ыыы)))"}
+{"s": "B04-027", "who": "Serega_N73", "text": "нифига Денчик за 10.13 пролетел лол)))"}
+{"s": "B04-027", "who": "Serega_N73", "text": "бля увёл первое место, щас на N73 отберу обратно)))", "mat": true}
+{"s": "B04-028", "who": "Vitalik", "text": "привет шумахер, добро пожаловать"}
+{"s": "B04-028", "who": "Шумахер", "text": "всем привет"}
+{"s": "B04-029", "who": "Mishanya", "text": "И Эндрю покидает арену под бурные аплодисменты!"}
+{"s": "B04-030", "who": "Serega_N73", "text": "о Шумахер зашёл, покажи скорость на 325сс лол)))"}
+{"s": "B04-030", "who": "Шумахер", "text": "щас попробуем)"}
+{"s": "B04-031", "who": "Temych", "text": "Рома ты ж все трассы знаешь, чё на 72% застрял ыыы)))"}
+{"s": "B04-031", "who": "Roma_GD", "text": "на 325сс там кочка багнутая имхо, щас доеду"}
+{"s": "B04-032", "who": "artem_razr", "text": "Стас ты только на 55%?"}
+{"s": "B04-032", "who": "StaS_X", "text": "ага, а ты аж на 12%, молодец"}
+{"s": "B04-033", "who": "DimON", "text": "ооо Виталик 30.35 красавец :D я щас догоню"}
+{"s": "B04-034", "who": "IlyuhA", "text": "30 сек осталось а я на 87%, щас шею доломаю на финише)))"}
+{"s": "B04-035", "who": "nastya_e398", "text": "какие красивые призраки тут летают ^_^"}
+{"s": "B04-036", "who": "nastya_e398", "text": "ой на 14% сразу упала :3"}
+{"s": "B04-037", "who": "mike_n73", "text": "rip kayla 3rd crash lol"}
+{"s": "B04-037", "who": "liam_w810", "text": "dont worry that jump at 36% is super tricky"}
+{"s": "B04-038", "who": "AndreY_C65", "text": "Олежка, обгоняю тебя даже на старом C65."}
+{"s": "B04-038", "who": "Olezhka99", "text": "щас я разгонюсь и перелечу тебя!!!)))"}
+{"s": "B04-039", "who": "nate_crash", "text": "89% Dan? thought u Esato legends finished in 10 seconds lmao"}
+{"s": "B04-039", "who": "DanTheMan", "text": "Patience, nate. At least I am past 25%."}
+{"s": "B04-040", "who": "Kolyan_K750", "text": "у кого-нить есть нормальный трек-пак на 4pda без кривых ям?"}
+{"s": "B04-040", "who": "Zhenek", "text": "Поищи GDTR, там трассы классные, я в него ещё в 2007 играл."}
+{"s": "B04-041", "who": "kev_modz", "text": "6.4s stoppy nice one tommo tbh"}
+{"s": "B04-041", "who": "Tommo", "text": "cheers mate, front wheel balance is an art :P"}
+{"s": "B04-042", "who": "vovan_siemens", "text": "мишань 32.71 слабовато, щас догоню"}
+{"s": "B04-042", "who": "Mishanya", "text": "Вован с 66 процентов бросает вызов лидеру! Интрига века!"}
+{"s": "B04-043", "who": "sammy_flip", "text": "DOUBLE INTO DOUBLE INTO TRIPLE FLIP 230 PTS xD who cares about finishing"}
+{"s": "B04-044", "who": "Serega_N73", "text": "56.35 и 8 раз упал, ну ты и ракета Гоша лол)))"}
+{"s": "B04-045", "who": "DanTheMan", "text": "Nice wheelie to stoppy combo, sammy."}
+{"s": "B04-045", "who": "JayRazr", "text": "SICK COMBO sammy!!"}
+{"s": "B04-046", "who": "KirYxa", "text": "Мишаня 6%?? ты там на месте сальто крутишь что ли!!"}
+{"s": "B04-046", "who": "Mishanya", "text": "Зато публика в восторге от моих трюков! Аплодисменты!"}
+{"s": "B04-047", "who": "Temych", "text": "29.25 рекорд, норм доехал ыыы)))"}
+{"s": "B04-047", "who": "Den4ik", "text": "ничо так, но я всё равно первый!!"}
+{"s": "B04-048", "who": "IlyuhA", "text": "хорошо проехал xXx_Killer, я чуть не догнал)))"}
+{"s": "B04-048", "who": "AndreY_C65", "text": "Хороший заезд, стабильно."}
+{"s": "B04-049", "who": "Den4ik", "text": "кирюха 8 раз упал ахах я щас с 70% тебя сделаю!!"}
+{"s": "B04-049", "who": "KirYxa", "text": "я ПЕРВЫЙ 25.70!! попробуй догони!"}
+{"s": "B04-050", "who": "Vitalik", "text": "вау 9.94, молодец настя, очень быстро"}
+{"s": "B04-051", "who": "MaksimKa", "text": "ВООО Вован 40.60 без падений!! КРАСАВА!!"}
+{"s": "B04-051", "who": "artem_razr", "text": "эх обогнал"}
+{"s": "B04-052", "who": "Sanya", "text": "ладно всем гг, пора идти"}
+{"s": "B04-052", "who": "StaS_X", "text": "ок, бывай"}
+{"s": "B04-053", "who": "artem_razr", "text": "ого 29.37 рекорд"}
+{"s": "B04-054", "who": "xXTylerXx", "text": "350 stunt pts!! did u see those flips noobs??"}
+{"s": "B04-054", "who": "DanTheMan", "text": "Good flips, now try finishing the track."}
+{"s": "B04-055", "who": "Den4ik", "text": "АААА 30 сек осталось а я на 22% блин!!"}
+{"s": "B04-056", "who": "DimON", "text": "Пашок 8 падений на 12% :D ахахах ты там копаешь?"}
+{"s": "B04-056", "who": "Pashok", "text": "ты вообще на 7%. молчи"}
+{"s": "B04-057", "who": "artem_razr", "text": "ого тройное вышло"}
+{"s": "B04-057", "who": "KirYxa", "text": "140 ОЧКОВ И ПЕРВОЕ МЕСТО?! ты монстр Артём!!"}
+{"s": "B04-058", "who": "Mishanya", "text": "И в эфире тишина, только рёв моторов 325сс!"}
+{"s": "B04-059", "who": "SaNeK_2007", "text": "36.78, личный рекорд. Чисто прошёл."}
+{"s": "B04-059", "who": "Mishanya", "text": "Ветеран на сименсе показывает мастер-класс! Аплодисменты!"}
+{"s": "B04-060", "who": "xXTylerXx", "text": "20.29 lucky wr!! watch me beat it in 10 seconds!!"}
+{"s": "B04-060", "who": "JayRazr", "text": "WHOA NEW RECORD ninja_kid!!"}

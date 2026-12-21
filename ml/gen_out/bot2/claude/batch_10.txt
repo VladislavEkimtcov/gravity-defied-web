@@ -1,0 +1,130 @@
+```jsonl
+{"s": "B10-001", "who": "DimON", "text": "ДАНТЕС ПИК :D щас все дружно в пропасть"}
+{"s": "B10-001", "who": "Vitalik", "text": "ух ты, про трасса, всем удачи"}
+{"s": "B10-002", "who": "MaksimKa", "text": "НАЙНТИ НАЙН!!! ГО!!!"}
+{"s": "B10-002", "who": "MaksimKa", "text": "нас двое, Андрей погнали!!!"}
+{"s": "B10-003", "who": "КоТэ", "text": "мне завтра контрольная по физике а я тут сижу)"}
+{"s": "B10-003", "who": "Den4ik", "text": "у миня тож контрольная, ничо страшного"}
+{"s": "B10-003", "who": "КоТэ", "text": "и телефон садится уже"}
+{"s": "B10-003", "who": "Den4ik", "text": "заряди чо"}
+{"s": "B10-004", "who": "nastya_e398", "text": "KirYxa ты же всё считаешь, посчитай сколько тебе до меня ^_^"}
+{"s": "B10-004", "who": "KirYxa", "text": "53%!! ещё 4 минуты, догоню!!"}
+{"s": "B10-004", "who": "nastya_e398", "text": "жду :3"}
+{"s": "B10-005", "who": "liam_w810", "text": "ugh crashed at 7% again"}
+{"s": "B10-005", "who": "liam_w810", "text": "how do u even get off the start on 100cc"}
+{"s": "B10-006", "who": "SaNeK_2007", "text": "Вилли пять с половиной. На 220 держится лучше, чем я думал."}
+{"s": "B10-007", "who": "IlyuhA", "text": "вован рекорд, красава) а я пока тренирую падения)))"}
+{"s": "B10-008", "who": "Kolyan_K750", "text": "норм, у меня 5 падений было а так бы изи сделал)))"}
+{"s": "B10-008", "who": "Dark_Knight", "text": "ага конечно)"}
+{"s": "B10-009", "who": "Kolyan_K750", "text": "о белка привет, опоздала, тут уже всё изи пройдено)))"}
+{"s": "B10-010", "who": "DimON", "text": "ГЫЫ Андрюха на 86% бля :D", "mat": true}
+{"s": "B10-010", "who": "DimON", "text": "и всё равно первый, нечестно xD"}
+{"s": "B10-011", "who": "mike_n73", "text": "4th with 8 crashes cuz my phone froze like 3 times lol"}
+{"s": "B10-011", "who": "mike_n73", "text": "gg dan i guess"}
+{"s": "B10-012", "who": "AndreY_C65", "text": "Стас, там на 21% кочка, лучше потише."}
+{"s": "B10-012", "who": "Kolyan_K750", "text": "17 сек у меня, ваще изи трасса)))"}
+{"s": "B10-013", "who": "AndreY_C65", "text": "КоТэ, поздравляю с рекордом, 23.68 это очень быстро."}
+{"s": "B10-013", "who": "Gosha_PRO", "text": "повезло. ПРО ещё не разогрелся"}
+{"s": "B10-014", "who": "artem_razr", "text": "ого рекорд"}
+{"s": "B10-014", "who": "Vitalik", "text": "вау, больше чем на секунду быстрее старого, класс"}
+{"s": "B10-015", "who": "Tommo", "text": "bloody hell liam, full flip AND a wheelie!", "mat": true}
+{"s": "B10-015", "who": "Tommo", "text": "mate where did that come from :P"}
+{"s": "B10-016", "who": "Roma_GD", "text": "+1 Колян, стоппи сразу в вилли тут на гребне как раз ложится, имхо лучший трюк для этой трассы"}
+{"s": "B10-016", "who": "KirYxa", "text": "50 очков!! а у меня 0 пока!!"}
+{"s": "B10-017", "who": "artem_razr", "text": "о, трюки мои"}
+{"s": "B10-017", "who": "IlyuhA", "text": "охренеть я второй и ни разу не упал)))", "mat": true}
+{"s": "B10-017", "who": "Katyusha_moto", "text": "Пятая... Абрупт сегодня не мой :)"}
+{"s": "B10-018", "who": "Gosha_PRO", "text": "ХИЛЛКЛАЙМБ!! щас ПРО покажет как в горку ездят"}
+{"s": "B10-018", "who": "Gosha_PRO", "text": "нубы смотрите и учитесь"}
+{"s": "B10-019", "who": "MaxPower", "text": "how do u get past the spiky ridge part?? keep flipping over"}
+{"s": "B10-019", "who": "benny", "text": "go slow ther dont jump it"}
+{"s": "B10-019", "who": "MaxPower", "text": "slow?? on 325?? wtf", "mat": true}
+{"s": "B10-019", "who": "benny", "text": "ya slow lol it works"}
+{"s": "B10-020", "who": "Kolyan_K750", "text": "Женёк 14.79 с 8 падениями, ну ты даёшь)))"}
+{"s": "B10-020", "who": "Kolyan_K750", "text": "бля я рестартнул тока потому что тел лаганул, щас изи проеду", "mat": true}
+{"s": "B10-021", "who": "sammy_flip", "text": "crashed doing a flip lol worth it xD"}
+{"s": "B10-022", "who": "AndreY_C65", "text": "Ребята, а где взять трек-пак под маленький экран? У меня на C65 большие не идут."}
+{"s": "B10-022", "who": "AndreY_C65", "text": "Или хотя бы джарник полегче, мой еле грузится."}
+{"s": "B10-023", "who": "mike_n73", "text": "tommo eating dirt at 68 lol get rekt"}
+{"s": "B10-024", "who": "Mishanya", "text": "дамы и господа, новый рекорд трассы! Шумахер оправдывает фамилию!"}
+{"s": "B10-024", "who": "nastya_e398", "text": "стильно получилось ^_^"}
+{"s": "B10-025", "who": "StaS_X", "text": "флип на 7%. ага, сначала доехать попробуй"}
+{"s": "B10-025", "who": "Olezhka99", "text": "Макс круто!!! я тоже так флип хочу!!!"}
+{"s": "B10-026", "who": "Мотобайкер", "text": "я эту трассу за 20 сек проходил, щас покажу"}
+{"s": "B10-026", "who": "SaNeK_2007", "text": "Лучшее сейчас 24.74. Покажи."}
+{"s": "B10-026", "who": "StaS_X", "text": "ага, 19% уже показал"}
+{"s": "B10-026", "who": "Мотобайкер", "text": "да бля разогреваюсь", "mat": true}
+{"s": "B10-027", "who": "Kolyan_K750", "text": "о васян, заходи, абрупт ваще изи)))"}
+{"s": "B10-027", "who": "Vasyan", "text": "прив всем"}
+{"s": "B10-028", "who": "SaNeK_2007", "text": "37 ровно на 100сс. Хорошо едешь."}
+{"s": "B10-028", "who": "Temych", "text": "а сальто было? без сальто не считается ыыы"}
+{"s": "B10-029", "who": "Emz", "text": "77%, bruh? Still waiting for you at the finish :)"}
+{"s": "B10-029", "who": "bruh", "text": "chill im getting there"}
+{"s": "B10-029", "who": "Emz", "text": "40 seconds. No pressure."}
+{"s": "B10-029", "who": "bruh", "text": "ugh"}
+{"s": "B10-030", "who": "JayRazr", "text": "6.2 SEC STOPPY!!! STUNT OF THE MINUTE!!"}
+{"s": "B10-030", "who": "JayRazr", "text": "did everyone see that?!"}
+{"s": "B10-031", "who": "Olezhka99", "text": "о там прыжок над щелью!!! буду летать!!!"}
+{"s": "B10-031", "who": "AndreY_C65", "text": "На 100сс там можно не долететь, у меня на C65 ни разу не вышло."}
+{"s": "B10-032", "who": "xXTylerXx", "text": "hole lol. gonna own this map, noobs get ready"}
+{"s": "B10-033", "who": "vovan_siemens", "text": "белка норм. пойду лучше свою трассу в редакторе допилю"}
+{"s": "B10-033", "who": "MaksimKa", "text": "ВООО БЕЛКА!!! почти на секунду быстрее старого!!!"}
+{"s": "B10-034", "who": "Vitalik", "text": "скучновато, все почти доехали, удачи кто ещё едет"}
+{"s": "B10-034", "who": "IlyuhA", "text": "я доехал, сам в шоке)))"}
+{"s": "B10-035", "who": "kev_modz", "text": "33.67 meh, my 28.91 still stands lol"}
+{"s": "B10-035", "who": "kev_modz", "text": "was testing a line for my new pack tbh"}
+{"s": "B10-035", "who": "xXTylerXx", "text": "slow. wait till i finish"}
+{"s": "B10-036", "who": "KirYxa", "text": "Костя упал!! я впереди на 11%!!"}
+{"s": "B10-036", "who": "Gosha_PRO", "text": "бывает у нубов))"}
+{"s": "B10-037", "who": "Lexa_W810", "text": "а как скин на мотик поменять? видел у кого то радужный, круто"}
+{"s": "B10-037", "who": "Lexa_W810", "text": "надо новый джарник качать??"}
+{"s": "B10-038", "who": "MaksimKa", "text": "ВОООО!!! ТРЮК МИНУТЫ!!! вилли почти 5 сек!!!"}
+{"s": "B10-039", "who": "Temych", "text": "КоТэ если падать то хоть с сальто ыыы"}
+{"s": "B10-039", "who": "Zhenek", "text": "Там на 76 подлый бугор, ещё в старой версии все там падали, мы на перемене всем классом мучились."}
+{"s": "B10-039", "who": "Temych", "text": "на 76 бля обидно)))", "mat": true}
+{"s": "B10-040", "who": "vovan_siemens", "text": "5.8 сек в воздухе на 100сс, норм. в редакторе себе такой трамплин сделаю"}
+{"s": "B10-041", "who": "Temych", "text": "Денчик упал без сальто, не засчитано)))"}
+{"s": "B10-041", "who": "Den4ik", "text": "АААА опять, ну я и так первый ничо"}
+{"s": "B10-042", "who": "Lexa_W810", "text": "Лена круто!! а как ты вилли так долго держишь??"}
+{"s": "B10-042", "who": "Zhenek", "text": "Хорошее вилли. Раньше у нас в классе только один так умел, и то на 100сс."}
+{"s": "B10-043", "who": "KirYxa", "text": "9 раз!!! 9!!! и всё равно первый!!"}
+{"s": "B10-043", "who": "KirYxa", "text": "40 сек, щас доеду!!"}
+{"s": "B10-044", "who": "Pashok", "text": "надо же, трюк минуты"}
+{"s": "B10-044", "who": "DimON", "text": "Пашок-летун :D а у меня двойное и тройное и никто не заметил xD"}
+{"s": "B10-045", "who": "Igor2010", "text": "мот переворачивается на каждой кочке, лаг какой то"}
+{"s": "B10-045", "who": "KirYxa", "text": "у тебя второе место!! 15.90!! чё жалуешься!!"}
+{"s": "B10-045", "who": "Igor2010", "text": "да бля первым хотел", "mat": true}
+{"s": "B10-045", "who": "KirYxa", "text": "а я пятый!! КоТэ меня на 0.01 обогнал!!"}
+{"s": "B10-046", "who": "Gosha_PRO", "text": "это я специально, ПРО яму проверял"}
+{"s": "B10-046", "who": "Gosha_PRO", "text": "да и хрен с ней, я всё равно первый", "mat": true}
+{"s": "B10-047", "who": "Тёма", "text": "блин мама орёт что поздно уже а у меня сочинение не написано"}
+{"s": "B10-047", "who": "Serega_N73", "text": "лол напиши сочинение как ты на свичбеке 5 раз убился)))"}
+{"s": "B10-047", "who": "Тёма", "text": "ахах идея"}
+{"s": "B10-048", "who": "nastya_e398", "text": "минута! ещё разок успею, 94 было ^_^"}
+{"s": "B10-049", "who": "Emz", "text": "Keep going benny, you'll get it :)"}
+{"s": "B10-049", "who": "sammy_flip", "text": "benny at least do a flip next time xD"}
+{"s": "B10-050", "who": "SaNeK_2007", "text": "Вилли 6.4. Ехать надо было, а не баловаться."}
+{"s": "B10-050", "who": "vovan_siemens", "text": "в оригинальном джарнике вилли так долго не держалось кстати, физику подкрутили походу"}
+{"s": "B10-051", "who": "Sanya", "text": "всем гг, я спать"}
+{"s": "B10-051", "who": "Lexa_W810", "text": "пока!! гг, приходи ещё"}
+{"s": "B10-051", "who": "nastya_e398", "text": "пока ^_^"}
+{"s": "B10-052", "who": "Olezhka99", "text": "СПАЙКХОПС!!! там прыжки высокие!!! ура!!!"}
+{"s": "B10-052", "who": "artem_razr", "text": "а шипы там где"}
+{"s": "B10-053", "who": "xXTylerXx", "text": "im first btw in case anyone forgot"}
+{"s": "B10-053", "who": "xXTylerXx", "text": "9.46 on cliff, holy shit im good", "mat": true}
+{"s": "B10-054", "who": "Katyusha_moto", "text": "Эх, на 82% опять. Ничего, ещё 4 минуты :)"}
+{"s": "B10-055", "who": "Tommo", "text": "30.27? slower than ur last one mate :P"}
+{"s": "B10-055", "who": "liam_w810", "text": "nice one bruh!"}
+{"s": "B10-055", "who": "bruh", "text": "lag lol"}
+{"s": "B10-055", "who": "Tommo", "text": "still miles ahead of me and my 8 crashes, bollocks", "mat": true}
+{"s": "B10-056", "who": "MaksimKa", "text": "ДЕНЧИК!!! вилли 6 сек!!! ЖЕСТЬ!!!"}
+{"s": "B10-056", "who": "Serega_N73", "text": "Денчик ты бы так ехал как вилли держишь лол)))"}
+{"s": "B10-057", "who": "mike_n73", "text": "8 crashes jay lol even my phone does better"}
+{"s": "B10-057", "who": "JayRazr", "text": "AT LEAST IM AHEAD OF U!! 62 vs 51!!"}
+{"s": "B10-057", "who": "mike_n73", "text": "not for long ez"}
+{"s": "B10-058", "who": "kev_modz", "text": "pb 20.25 :) tbh this lvl plays like lvl 3 in my pack"}
+{"s": "B10-058", "who": "mike_n73", "text": "ok nerd. i wouldve beat that if my phone didnt lag"}
+{"s": "B10-059", "who": "DimON", "text": "30 сек!!! я на 86, щас или доеду или красиво убьюсь :D"}
+{"s": "B10-060", "who": "liam_w810", "text": "bye marco!"}
+{"s": "B10-060", "who": "liam_w810", "text": "wait who was marco lol"}
+```

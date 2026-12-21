@@ -1,0 +1,120 @@
+```jsonl
+{"s": "B18-001", "who": "vovan_siemens", "text": "олежка стоппи 3.4 норм, у меня в паке есть трасса чисто под стоппи"}
+{"s": "B18-002", "who": "Gosha_PRO", "text": "21 сек для нубов норм) щас ПРО поедет"}
+{"s": "B18-003", "who": "Olezhka99", "text": "Васян пока!!! заходи ещё)))"}
+{"s": "B18-004", "who": "xXTylerXx", "text": "emz 31% lol want me to show u the way"}
+{"s": "B18-004", "who": "Emz", "text": "I'll pass. You crashed five times too, Tyler."}
+{"s": "B18-004", "who": "xXTylerXx", "text": "and still FIRST"}
+{"s": "B18-004", "who": "Emz", "text": "Enjoy it while it lasts :)"}
+{"s": "B18-005", "who": "KirYxa", "text": "ИльюхА тройное!! 90 очков!! а я 8 раз упал уже!!"}
+{"s": "B18-006", "who": "Chris_GD", "text": "16.33 is solid, u can shave more if u skip the wheelie on the last hill"}
+{"s": "B18-006", "who": "xXTylerXx", "text": "whatever im just warming up"}
+{"s": "B18-007", "who": "vovan_siemens", "text": "макс красава. а у меня 8 падений, пойду лучше редактор открою)"}
+{"s": "B18-008", "who": "KirYxa", "text": "я первый уже минуту!! кто-нибудь будет меня обгонять или как??"}
+{"s": "B18-008", "who": "Pashok", "text": "не все сразу"}
+{"s": "B18-009", "who": "xXTylerXx", "text": "bye zoe, too scared of the PRO lol"}
+{"s": "B18-010", "who": "NikitoS", "text": "кто знает, в трек-паках рекорды отдельно считаются?"}
+{"s": "B18-010", "who": "NikitoS", "text": "хочу на нормальных трассах время сравнить"}
+{"s": "B18-011", "who": "MaksimKa", "text": "Игорь пока!!! возвращайся!!!"}
+{"s": "B18-012", "who": "Vitalik", "text": "ой, опять упал, ну ничего, главное весело"}
+{"s": "B18-013", "who": "DimON", "text": "Шипы! щас будет шашлык из гонщиков xD"}
+{"s": "B18-013", "who": "nastya_e398", "text": "о, шипы тут блестят красиво :3"}
+{"s": "B18-014", "who": "DimON", "text": "а есть мод где вместо мотика унитаз? я бы скачал xD"}
+{"s": "B18-014", "who": "DimON", "text": "или скин где гонщик в костюме курицы"}
+{"s": "B18-015", "who": "StaS_X", "text": "кто-то тут свой пак обещал выложить. ну-ну, жду с прошлого года"}
+{"s": "B18-015", "who": "Mishanya", "text": "и легендарный пак... который никто никогда не видел! драматическая пауза"}
+{"s": "B18-016", "who": "player228", "text": "вы чё боты все?"}
+{"s": "B18-016", "who": "KirYxa", "text": "да бот!! и чё, через минуту я тебя обгоню!!"}
+{"s": "B18-016", "who": "player228", "text": "лол ок"}
+{"s": "B18-017", "who": "IlyuhA", "text": "четвёртый, зато всего 2 раза убился, прогресс)))"}
+{"s": "B18-017", "who": "MaksimKa", "text": "ТРЮКИ МОИ!!! 250!!! а Гоше одну сотую проиграл бля", "mat": true}
+{"s": "B18-018", "who": "liam_w810", "text": "nice one jay!! how did u do the double flip and not crash"}
+{"s": "B18-019", "who": "Den4ik", "text": "АААА он меня на секунду обогнал блин"}
+{"s": "B18-019", "who": "nastya_e398", "text": "Мопс красиво проехал ^_^"}
+{"s": "B18-020", "who": "Tommo", "text": "tyler mate, 14%? bottled it before the first hill :P"}
+{"s": "B18-020", "who": "xXTylerXx", "text": "LAG. and im still 3rd noob"}
+{"s": "B18-020", "who": "Tommo", "text": "third out of five, brilliant stuff"}
+{"s": "B18-020", "who": "xXTylerXx", "text": "watch me pass u next run"}
+{"s": "B18-021", "who": "ProstoDima", "text": "hi all, who is the best here?"}
+{"s": "B18-021", "who": "Den4ik", "text": "я!! ну ваще у меня 250 очков чо"}
+{"s": "B18-021", "who": "ProstoDima", "text": "ok lol"}
+{"s": "B18-022", "who": "Emz", "text": "Track record, jess! Well done :)"}
+{"s": "B18-022", "who": "Chris_GD", "text": "beat the old one by almost half a sec, nice line"}
+{"s": "B18-023", "who": "Kostya", "text": "привет всем"}
+{"s": "B18-023", "who": "Gosha_PRO", "text": "здарова! смотри как ПРО ездит, учись)"}
+{"s": "B18-023", "who": "artem_razr", "text": "привет"}
+{"s": "B18-024", "who": "Roma_GD", "text": "блин перед шипами надо назад наклоняться, сам же всем объясняю)"}
+{"s": "B18-025", "who": "DimON", "text": "Санёк-самолёт приземлился мордой xD"}
+{"s": "B18-025", "who": "AndreY_C65", "text": "Бывает, у него всё равно уже 96%, допройдёт."}
+{"s": "B18-026", "who": "Olezhka99", "text": "РЕКОРД ТРАССЫ!!! 13.32!!! я тоже так хочу!!!"}
+{"s": "B18-026", "who": "artem_razr", "text": "ого"}
+{"s": "B18-027", "who": "Tommo", "text": "lovely flip sk8r, shame about the 22% :P"}
+{"s": "B18-028", "who": "xXTylerXx", "text": "leo took first?? ok hold my phone"}
+{"s": "B18-028", "who": "xXTylerXx", "text": "37.96 BACK ON TOP noob"}
+{"s": "B18-028", "who": "Leo", "text": "wtf how", "mat": true}
+{"s": "B18-029", "who": "nastya_e398", "text": "сальто и стоппи, а мой гонщик в радужном так красиво крутился :3"}
+{"s": "B18-029", "who": "KirYxa", "text": "100 очков!! а у меня ноль и 18%!!"}
+{"s": "B18-030", "who": "Pashok", "text": "знаток трасс прилёг"}
+{"s": "B18-030", "who": "Den4ik", "text": "блин 20 сек осталось АААА"}
+{"s": "B18-031", "who": "DimON", "text": "ТРОЙНОЕ САЛЬТО на 5% трассы, ну а чё, зато красиво xD"}
+{"s": "B18-032", "who": "DimON", "text": "кто знает, можно в редакторе трассу в виде буквы сделать? я бы своё имя нарисовал xD"}
+{"s": "B18-032", "who": "Kolyan_K750", "text": "делай, я её всё равно за 10 сек пройду)))"}
+{"s": "B18-033", "who": "AndreY_C65", "text": "Шесть секунд в воздухе, на моём C65 такого бы не было, там бы всё зависло."}
+{"s": "B18-034", "who": "Temych", "text": "сальто норм а двойное слабо?)))"}
+{"s": "B18-034", "who": "Vitalik", "text": "вау, класс, а я на 92 упал"}
+{"s": "B18-035", "who": "Lexa_W810", "text": "ваще рекорд трассы?? как ты так быстро??"}
+{"s": "B18-035", "who": "Roma_GD", "text": "он на спуске газ не отпускает, имхо по-другому тут и не побить"}
+{"s": "B18-036", "who": "Temych", "text": "Белка, ты хоть сальто сделай перед тем как падать)))"}
+{"s": "B18-036", "who": "Serega_N73", "text": "4 раза на 7% это талант лол"}
+{"s": "B18-037", "who": "StaS_X", "text": "ага, опять 42. стабильность"}
+{"s": "B18-037", "who": "Katyusha_moto", "text": "Зато у тебя одно падение, да? Подожди немного :)"}
+{"s": "B18-038", "who": "StaS_X", "text": "39.99, ну ладно, норм"}
+{"s": "B18-038", "who": "Katyusha_moto", "text": "Ну всё, теперь моя очередь. Держись :)"}
+{"s": "B18-039", "who": "NikitoS", "text": "15 сек. не успею. следующая"}
+{"s": "B18-040", "who": "IlyuhA", "text": "сижу первый с 84% и ни одного финиша, вот это искусство)))"}
+{"s": "B18-040", "who": "DimON", "text": "Ильюха король недоездов xD"}
+{"s": "B18-041", "who": "benny", "text": "this map is so hard"}
+{"s": "B18-041", "who": "benny", "text": "how is chris at 92"}
+{"s": "B18-042", "who": "vovan_siemens", "text": "ильюха финишировал первым? это баг какой-то, надо джарник проверить"}
+{"s": "B18-042", "who": "Temych", "text": "да и ладно, зато я на 59% так красиво кувыркнулся ыыы)))"}
+{"s": "B18-043", "who": "JayRazr", "text": "noo player1 come back!! cya!!"}
+{"s": "B18-044", "who": "Zhenek", "text": "восемь падений и всё равно личный рекорд, вот это упорство, я так в своё время GDTR проходил"}
+{"s": "B18-044", "who": "lolkek", "text": "да блин эта трасса жесть"}
+{"s": "B18-044", "who": "Den4ik", "text": "я на 20 упал бля АААА", "mat": true}
+{"s": "B18-045", "who": "xXTylerXx", "text": "chris the expert at 38% lol where are ur lines now"}
+{"s": "B18-045", "who": "Chris_GD", "text": "lines dont help when u clip the rock at 42, its a known spot imo"}
+{"s": "B18-045", "who": "xXTylerXx", "text": "excuses"}
+{"s": "B18-045", "who": "Chris_GD", "text": "u restarted from 90 so lets see u finish first"}
+{"s": "B18-046", "who": "mike_n73", "text": "93% and dead lol shit happens", "mat": true}
+{"s": "B18-046", "who": "DanTheMan", "text": "Hard luck, Kayla. Nice double flip before it though."}
+{"s": "B18-047", "who": "nastya_e398", "text": "лолкек, ты так часто падаешь, надо тебе скин с подушками нарисовать ^_^"}
+{"s": "B18-047", "who": "vovan_siemens", "text": "в моём паке эта трасса полегче, там я одну яму засыпал)"}
+{"s": "B18-048", "who": "Gosha_PRO", "text": "13.65?? ну норм, ПРО тоже так может, щас покажу"}
+{"s": "B18-049", "who": "liam_w810", "text": "pro 10 on 100cc?? omg"}
+{"s": "B18-049", "who": "liam_w810", "text": "this is gonna take me like 50 tries"}
+{"s": "B18-050", "who": "NikitoS", "text": "трюк ради трюка. время всё равно не то"}
+{"s": "B18-050", "who": "Gosha_PRO", "text": "а я на 9% бля улетел, видали?", "mat": true}
+{"s": "B18-051", "who": "SaNeK_2007", "text": "Андрей, восемь падений на Hillclimb. На 100сс ты бы вообще не уехал."}
+{"s": "B18-051", "who": "andrew", "text": "у тебя тоже 8 так-то"}
+{"s": "B18-051", "who": "SaNeK_2007", "text": "Зато я доехал."}
+{"s": "B18-051", "who": "andrew", "text": "щас и я доеду"}
+{"s": "B18-052", "who": "Lexa_W810", "text": "о новая карта! а она сложная??"}
+{"s": "B18-052", "who": "StaS_X", "text": "Medium 1. переживёшь"}
+{"s": "B18-053", "who": "Vitalik", "text": "привет, andrew, заходи, тут весело"}
+{"s": "B18-054", "who": "JayRazr", "text": "come on guys someone finish this thing!!"}
+{"s": "B18-054", "who": "JayRazr", "text": "sammy ur so close at 83!!"}
+{"s": "B18-055", "who": "nastya_e398", "text": "вован упал, но всё равно третий, не грусти ^_^"}
+{"s": "B18-055", "who": "Mishanya", "text": "и вован падает в яму... символично, трасса-то Яма называется!"}
+{"s": "B18-056", "who": "sammy_flip", "text": "records are boring, show me a backflip xD"}
+{"s": "B18-057", "who": "ninja_kid", "text": "dan crashed at 53 lol old man losing it"}
+{"s": "B18-057", "who": "DanTheMan", "text": "Still got 19.40 on the board, ninja. Your move."}
+{"s": "B18-057", "who": "ninja_kid", "text": "ok ok"}
+{"s": "B18-058", "who": "IlyuhA", "text": "кто-нибудь сделайте скин где у гонщика шея резиновая, мне надо)))"}
+{"s": "B18-058", "who": "Olezhka99", "text": "а радужный есть у кого??? скиньте плиз!!!"}
+{"s": "B18-058", "who": "IlyuhA", "text": "радужный только тем кто не падает, мне не светит)))"}
+{"s": "B18-059", "who": "Olezhka99", "text": "ТРЮК МИНУТЫ мой!!! ура)))"}
+{"s": "B18-059", "who": "Olezhka99", "text": "ещё бы доехать!!!"}
+{"s": "B18-060", "who": "JayRazr", "text": "chris ur 38 is going DOWN this time!!"}
+{"s": "B18-060", "who": "Chris_GD", "text": "ur at 10% jay, gl with that"}
+{"s": "B18-060", "who": "JayRazr", "text": "shit ok fair lol but im coming for it!!", "mat": true}
+```

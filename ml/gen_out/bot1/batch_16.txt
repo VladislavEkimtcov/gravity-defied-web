@@ -1,0 +1,102 @@
+{"s": "B16-001", "who": "sammy_flip", "text": "30s left and im still 1st lol nobody beating 17.52 xD"}
+{"s": "B16-002", "who": "Vitalik", "text": "Мишаня, ты чего на 32% отстаешь, догоняй давай"}
+{"s": "B16-002", "who": "Mishanya", "text": "Это тактическая пауза! Сейчас как выстрелю к финишу, все ахнут!"}
+{"s": "B16-003", "who": "vovan_siemens", "text": "опять на 13% упал, 6 раз уже, жесть на 325"}
+{"s": "B16-004", "who": "Pashok", "text": "9 падений на 55%, Никитос ты там уснул что ли"}
+{"s": "B16-005", "who": "nastya_e398", "text": "кто-нибудь пробовал свои скины в джарник засовывать? хочу розовый байк сделать :3"}
+{"s": "B16-005", "who": "Olezhka99", "text": "я себе радужный ставил!! в воздухе вообще огонь смотрится!!!"}
+{"s": "B16-006", "who": "Gosha_PRO", "text": "9.68 повезло просто, я на полсекунды отстал"}
+{"s": "B16-006", "who": "Serega_N73", "text": "ну ты и ракета Руслан, из 10 секунд вышел)))"}
+{"s": "B16-007", "who": "mike_n73", "text": "0.08 behind kayla lol my phone is trolling me today"}
+{"s": "B16-008", "who": "kev_modz", "text": "4th with 16.45, too many crashes tbh, gg jess"}
+{"s": "B16-009", "who": "Katyusha_moto", "text": "Олежка, 20 секунд осталось, а у тебя до сих пор ни одного заезда :)"}
+{"s": "B16-009", "who": "Olezhka99", "text": "ой да я засмотрелся на трюки!! щас полечу!!!"}
+{"s": "B16-010", "who": "Serega_N73", "text": "ого Вован 46.56 выдал, даже с 8 падениями затащил)))"}
+{"s": "B16-010", "who": "Pashok", "text": "да хуй догонишь теперь, на 7 секунд оторвался", "mat": true}
+{"s": "B16-011", "who": "Den4ik", "text": "АААА Saddle Gap на 325!! щас улетим"}
+{"s": "B16-011", "who": "Vitalik", "text": "интересная трасса, удачи всем"}
+{"s": "B16-012", "who": "Ryan", "text": "gg lads gotta head off"}
+{"s": "B16-012", "who": "Tommo", "text": "gg mate, catch u next time :P"}
+{"s": "B16-013", "who": "IlyuhA", "text": "Колян 12%?! даже я со своими 8 падениями уже на 79%)))"}
+{"s": "B16-013", "who": "Kolyan_K750", "text": "да сука телефон лагает щас я тебя сделаю нах", "mat": true}
+{"s": "B16-014", "who": "sammy_flip", "text": "32.04 pb!! 12 seconds ahead of everyone xD"}
+{"s": "B16-014", "who": "Emz", "text": "Seriously quick time on Iron Ladder, well done :)"}
+{"s": "B16-015", "who": "artem_razr", "text": "9 падений жесть"}
+{"s": "B16-015", "who": "Mishanya", "text": "Девятое падение лидера! Зато уже есть время в таблице, можно отдыхать!"}
+{"s": "B16-016", "who": "MaksimKa", "text": "ООО дед мороз залетай!! го катать!!"}
+{"s": "B16-017", "who": "Olezhka99", "text": "а у вас какой скин на мотике стоит?? я хочу радужный поставить)))"}
+{"s": "B16-017", "who": "nastya_e398", "text": "я сама перерисовывала спрайты, могу подсказать как сделать ^_^"}
+{"s": "B16-018", "who": "mike_n73", "text": "rip sammy at 71% lol"}
+{"s": "B16-019", "who": "kev_modz", "text": "sick double flip jay, 70 pts"}
+{"s": "B16-020", "who": "KirYxa", "text": "НА 95% УПАЛ?! Денчик, это же КАПЕЦ как обидно!!"}
+{"s": "B16-020", "who": "Katyusha_moto", "text": "Ох, прямо перед финишем, держись :)"}
+{"s": "B16-021", "who": "DanTheMan", "text": "Modesty on 100cc takes some patience, reminds me of playing on the old K750i."}
+{"s": "B16-022", "who": "bruh", "text": "mike 22.51 with 3 crashes? bro ur washed lol"}
+{"s": "B16-022", "who": "nate_crash", "text": "man hes the only one who finished lmao were all stuck"}
+{"s": "B16-022", "who": "Chris_GD", "text": "26% and 8 crashes talking trash is bold imo"}
+{"s": "B16-023", "who": "sammy_flip", "text": "ooh Downhill 175cc!! time to spam flips all the way down xD"}
+{"s": "B16-024", "who": "KirYxa", "text": "СТОППИ 5.8 И ФЛИП!! 110 очков!! 360 в сумме, ВОТ ЭТО ДА!"}
+{"s": "B16-024", "who": "Vitalik", "text": "вау, очень красиво получилось, класс"}
+{"s": "B16-025", "who": "Zhenek", "text": "Обидно, всего 9 сотых до Коляна не хватило, но заезд хороший. гг."}
+{"s": "B16-026", "who": "bruh", "text": "yo whats up everyone"}
+{"s": "B16-026", "who": "mike_n73", "text": "sup bruh"}
+{"s": "B16-026", "who": "nate_crash", "text": "hey man welcome to liberty"}
+{"s": "B16-027", "who": "Kolyan_K750", "text": "олежка 77% слабовато, я уже на 88% изи)))"}
+{"s": "B16-027", "who": "Olezhka99", "text": "зато у меня 250 очков за трюки!! и щас тебя догоню!!!"}
+{"s": "B16-028", "who": "Roma_GD", "text": "ghost_rider вышел, ну на Trial again многие не выдерживают имхо"}
+{"s": "B16-029", "who": "xXTylerXx", "text": "16.73 pb nice try Emz still slower than my 15.42 lol"}
+{"s": "B16-029", "who": "Tommo", "text": "solid time that Emz, closing the gap :P"}
+{"s": "B16-030", "who": "Olezhka99", "text": "30 сек осталось!! ура я пока первый с 19.21)))"}
+{"s": "B16-031", "who": "Vitalik", "text": "неплохое вилли, Кирюха, молодец"}
+{"s": "B16-031", "who": "NikitoS", "text": "20 очков всего. едь дальше"}
+{"s": "B16-032", "who": "Kolyan_K750", "text": "блин на 88% встал, лагнуло на последней кочке"}
+{"s": "B16-032", "who": "Mishanya", "text": "Второе место в гонке и золото по трюкам! 250 очков, публика в восторге!"}
+{"s": "B16-033", "who": "Vitalik", "text": "вау, Колян, красивое сальто и 3.5 сек в воздухе"}
+{"s": "B16-034", "who": "nate_crash", "text": "yo 25.33 new track record with 0 crashes, clean af"}
+{"s": "B16-034", "who": "mike_n73", "text": "nice record lol"}
+{"s": "B16-035", "who": "Den4ik", "text": "ой Настя на 40% упала, но все равно первая"}
+{"s": "B16-035", "who": "Mishanya", "text": "Первое падение лидера на отметке 40%, интрига нарастает!"}
+{"s": "B16-036", "who": "vovan_siemens", "text": "ого 46.48 на Intense 220, норм заехал"}
+{"s": "B16-036", "who": "lolkek", "text": "спс, еле проскочил"}
+{"s": "B16-037", "who": "Ryan", "text": "how do u get past that huge bowl around 30% on Vortex Bowl?"}
+{"s": "B16-037", "who": "liam_w810", "text": "dont go full throttle going down, then lean back right at the bottom pls, gl!"}
+{"s": "B16-038", "who": "Igor2010", "text": "пацаны где скачать еще трасс или модов на гравити?"}
+{"s": "B16-038", "who": "Zhenek", "text": "Поищи сборки GDTR или 2X mod, там сотни фанатских .mrg трасс."}
+{"s": "B16-038", "who": "MaksimKa", "text": "АГА 2X мод вообще ОГОНЬ!!"}
+{"s": "B16-039", "who": "KirYxa", "text": "Ахах Димон на 51% прилег! Мои 25.42 пока в безопасности!"}
+{"s": "B16-040", "who": "Ruslan", "text": "блин уже поздно, а еще уроки на завтра не доделал"}
+{"s": "B16-040", "who": "vovan_siemens", "text": "жиза, я тоже геометрию отложил ради пары каток"}
+{"s": "B16-040", "who": "Mishanya", "text": "Учеба подождет, трасса зовет!"}
+{"s": "B16-041", "who": "Olezhka99", "text": "эх киллер вышел, жалко)))"}
+{"s": "B16-042", "who": "player228", "text": "народ где новые трассы скачать можно?"}
+{"s": "B16-042", "who": "DimON", "text": "на форумах по java играм полно .mrg паков и джарников, там ищи :D"}
+{"s": "B16-043", "who": "mike_n73", "text": "5s air nice emz lol stunt of the minute"}
+{"s": "B16-044", "who": "JayRazr", "text": "30 SECONDS LEFT!! gotta beat kev's 81%!!"}
+{"s": "B16-045", "who": "Kolyan_K750", "text": "59.38 личный рекорд изи первый)))"}
+{"s": "B16-045", "who": "MaksimKa", "text": "ВООО из минуты вышел на 100cc!! красава!!"}
+{"s": "B16-046", "who": "Мотобайкер", "text": "пацаны где вы моды и новые карты берете?"}
+{"s": "B16-046", "who": "SaNeK_2007", "text": "В сети много .mrg паков и старых сборок GDTR, легко найти на форумах."}
+{"s": "B16-047", "who": "artem_razr", "text": "ого 39.32"}
+{"s": "B16-047", "who": "AndreY_C65", "text": "Хороший личный рекорд, Санек."}
+{"s": "B16-048", "who": "Gosha_PRO", "text": "ахах player228 испугался ПРО и вышел)))"}
+{"s": "B16-049", "who": "liam_w810", "text": "oh man Cliffhanger 220cc, this one is tough"}
+{"s": "B16-049", "who": "Tommo", "text": "proper classic this, try not to fall off the cliff mate :P"}
+{"s": "B16-050", "who": "NikitoS", "text": "27.96 личный рекорд. чуть до первого не хватило"}
+{"s": "B16-050", "who": "Pashok", "text": "норм время, а я на 94 застрял"}
+{"s": "B16-051", "who": "Temych", "text": "ыыы Серёга 10.07 на своей N73? я за 9.36 пролетел)))"}
+{"s": "B16-051", "who": "Serega_N73", "text": "повезло тебе просто, 8 раз упал пока 9.36 выбил, щас обгоню)))"}
+{"s": "B16-052", "who": "nastya_e398", "text": "привет КоТэ, залетай, тут быстро катаем ^_^"}
+{"s": "B16-053", "who": "IlyuhA", "text": "ого 15.62 личный рекорд!! на 5 секунд всех обогнал, вот это чудо)))"}
+{"s": "B16-054", "who": "nate_crash", "text": "2nd place with only 1 crash lmao thats a win for me"}
+{"s": "B16-054", "who": "JayRazr", "text": "5th with 8 crashes oof!! gg Dan!!"}
+{"s": "B16-055", "who": "ollie", "text": "привет пацаны, че за жесть на 325"}
+{"s": "B16-055", "who": "Emz", "text": "Hi ollie, this is an English lobby, 325cc is wild here though :)"}
+{"s": "B16-055", "who": "xXTylerXx", "text": "english chat bro lol"}
+{"s": "B16-056", "who": "Den4ik", "text": "пацаны а сложно свою трассу сделать в редакторе?? хочу попробовать"}
+{"s": "B16-056", "who": "vovan_siemens", "text": "не сложно, скачай mrg редактор на комп, там просто точки расставляешь"}
+{"s": "B16-057", "who": "Temych", "text": "ыыы вилли и двойное на лесенке, 100 очков)))"}
+{"s": "B16-057", "who": "NikitoS", "text": "норм. теперь доедь"}
+{"s": "B16-058", "who": "Roma_GD", "text": "на 96% упасть на Trial again это больно имхо"}
+{"s": "B16-058", "who": "Mishanya", "text": "Драма на 96%! До финиша рукой подать, но гравитация беспощадна!"}
+{"s": "B16-059", "who": "IlyuhA", "text": "9 падений на 63%, шея уже резиновая стала)))"}
+{"s": "B16-060", "who": "nastya_e398", "text": "эх Белка ушла, пока :("}

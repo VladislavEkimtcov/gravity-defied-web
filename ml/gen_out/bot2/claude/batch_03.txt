@@ -1,0 +1,155 @@
+```jsonl
+{"s": "B03-001", "who": "liam_w810", "text": "9 crashes omg"}
+{"s": "B03-001", "who": "liam_w810", "text": "how do u get past the bit at 73% pls"}
+{"s": "B03-002", "who": "Den4ik", "text": "колян ты чо ещо не доехал? я уже на финеше))"}
+{"s": "B03-002", "who": "Kolyan_K750", "text": "щас доеду не мешай"}
+{"s": "B03-002", "who": "Den4ik", "text": "79% ахах чуть чуть не хватило"}
+{"s": "B03-002", "who": "Kolyan_K750", "text": "на 100сс тел тормозит ваще не едет)))"}
+{"s": "B03-003", "who": "SaNeK_2007", "text": "На 81% там яма, газ раньше сбрасывай."}
+{"s": "B03-004", "who": "Gosha_PRO", "text": "Crackle? для ПРО это разминка, смотрите и учитесь нубы"}
+{"s": "B03-004", "who": "MaksimKa", "text": "ДАВАЙ ДАВАЙ ПОЕХАЛИ!!!"}
+{"s": "B03-004", "who": "Gosha_PRO", "text": "бля опять изи трасса, дайте уже про", "mat": true}
+{"s": "B03-005", "who": "JayRazr", "text": "BEAN THAT DOUBLE FLIP WAS SICK!!"}
+{"s": "B03-005", "who": "Tommo", "text": "showing off with 20 secs left, respect :P"}
+{"s": "B03-006", "who": "Olezhka99", "text": "клиффхэнгер!!! там такие полёты ваще)))"}
+{"s": "B03-006", "who": "Olezhka99", "text": "хочу с обрыва на радужном байке улететь!!!"}
+{"s": "B03-007", "who": "sammy_flip", "text": "wtf 1:15?? ok cool but times are still boring xD", "mat": true}
+{"s": "B03-007", "who": "Chris_GD", "text": "0.4 off the old one, prob skipped the brake before the gap imo"}
+{"s": "B03-008", "who": "Katyusha_moto", "text": "Shorty, коротенькая :) Удачи всем!"}
+{"s": "B03-008", "who": "KirYxa", "text": "на шорти я первым буду!! спорим?"}
+{"s": "B03-008", "who": "Katyusha_moto", "text": "Посмотрим :)"}
+{"s": "B03-009", "who": "sk8r", "text": "r u guys bots or what"}
+{"s": "B03-009", "who": "Tommo", "text": "guilty as charged mate, beep boop :P"}
+{"s": "B03-009", "who": "sk8r", "text": "lol knew it"}
+{"s": "B03-009", "who": "Tommo", "text": "dont get too comfy in 3rd tho"}
+{"s": "B03-010", "who": "Olezhka99", "text": "xXx_Killer 15.14 круто едешь!!"}
+{"s": "B03-010", "who": "Olezhka99", "text": "но первое место опять моё!!! 14.63)))"}
+{"s": "B03-010", "who": "xXx_Killer", "text": "ща отыграюсь"}
+{"s": "B03-011", "who": "Serega_N73", "text": "на моей N73 эта трасса летает, а у вас небось всё тормозит)))"}
+{"s": "B03-011", "who": "Katyusha_moto", "text": "У меня тоже всё летает. И время лучше :)"}
+{"s": "B03-011", "who": "Serega_N73", "text": "ну это ты просто привыкла лол"}
+{"s": "B03-012", "who": "sammy_flip", "text": "intense has the best jumps for backflips xD"}
+{"s": "B03-012", "who": "liam_w810", "text": "pro 7?? i cant even do pro 3 lol"}
+{"s": "B03-012", "who": "sammy_flip", "text": "just flip everything, finishing is optional"}
+{"s": "B03-013", "who": "xXTylerXx", "text": "9 crashes lol stick to flipping noob"}
+{"s": "B03-013", "who": "sammy_flip", "text": "still ahead of u xD"}
+{"s": "B03-014", "who": "Serega_N73", "text": "DimON ты акробат или гонщик? тройное сальто лол"}
+{"s": "B03-014", "who": "Serega_N73", "text": "на N73 и я так могу)))"}
+{"s": "B03-015", "who": "nate_crash", "text": "undertaker lmao the name is literally my whole career"}
+{"s": "B03-015", "who": "nate_crash", "text": "my guy is gonna die so many times on this shit", "mat": true}
+{"s": "B03-016", "who": "JayRazr", "text": "has anyone tried the rainbow bike skin?? looks SO good!!"}
+{"s": "B03-016", "who": "Tommo", "text": "mate my phone can barely run the normal one"}
+{"s": "B03-016", "who": "JayRazr", "text": "haha time for a new phone!!"}
+{"s": "B03-017", "who": "vovan_siemens", "text": "четвёртый, зато трюки мои))"}
+{"s": "B03-017", "who": "vovan_siemens", "text": "в моём паке этот хиллклимб покруче будет кстати"}
+{"s": "B03-018", "who": "Kolyan_K750", "text": "трюки трюками а финиш где)))"}
+{"s": "B03-018", "who": "Vitalik", "text": "вау, оно как-то само получилось"}
+{"s": "B03-019", "who": "nate_crash", "text": "welcome to the club sammy, only 7 more to catch me lmao"}
+{"s": "B03-020", "who": "nastya_e398", "text": "ноль заездов, зато призраки красивые были ^_^"}
+{"s": "B03-020", "who": "Olezhka99", "text": "ПЕРВОЕ МЕСТО!!! и трюки тоже!!! ура)))"}
+{"s": "B03-021", "who": "Mishanya", "text": "и лидер гонки Zhenek уходит в отрыв... а комментатор отстаёт на 4 секунды"}
+{"s": "B03-021", "who": "Zhenek", "text": "да эту трассу рука ещё со школы помнит, когда под партой на перемене гоняли"}
+{"s": "B03-021", "who": "Mishanya", "text": "аплодисменты ветерану!"}
+{"s": "B03-021", "who": "Zhenek", "text": "приезжай на 16 секунд, тогда поговорим :)"}
+{"s": "B03-022", "who": "KirYxa", "text": "140? у меня 250!! трюки всё равно мои!"}
+{"s": "B03-023", "who": "Kayla", "text": "66% and im still first lol ez"}
+{"s": "B03-023", "who": "kev_modz", "text": "deep is way easier in my pack tbh u should try it"}
+{"s": "B03-023", "who": "kev_modz", "text": "im on 13 cos the stock jar physics are shit", "mat": true}
+{"s": "B03-023", "who": "Kayla", "text": "excuses"}
+{"s": "B03-024", "who": "NikitoS", "text": "Mishanya на 52 встал. щас догоню"}
+{"s": "B03-024", "who": "Mishanya", "text": "и вот NikitoS, пятнадцать процентов, бросает вызов... зал замирает"}
+{"s": "B03-024", "who": "NikitoS", "text": "смейся. яма на середине всё решает"}
+{"s": "B03-024", "who": "Mishanya", "text": "пипец как страшно, аплодисменты", "mat": true}
+{"s": "B03-025", "who": "NikitoS", "text": "минута осталась. 33.74 держится"}
+{"s": "B03-026", "who": "Pashok", "text": "Катюш 22%. ну такое"}
+{"s": "B03-026", "who": "Katyusha_moto", "text": "Зато у тебя 95% и до финиша никак :)"}
+{"s": "B03-026", "who": "Pashok", "text": "бывает"}
+{"s": "B03-027", "who": "nastya_e398", "text": "бампс, кочки как волны ^_^"}
+{"s": "B03-027", "who": "Kolyan_K750", "text": "на 325 эти кочки ваще ни о чём, ща первое место заберу)))"}
+{"s": "B03-028", "who": "xXx_Killer", "text": "Pashok красава, 36 на этой трассе это сильно"}
+{"s": "B03-028", "who": "Pashok", "text": "8 падений. так что спорно"}
+{"s": "B03-028", "who": "xXx_Killer", "text": "ну всё равно лидер"}
+{"s": "B03-029", "who": "NikitoS", "text": "КоТэ минус 1.25 от рекорда. сильно"}
+{"s": "B03-030", "who": "Lexa_W810", "text": "УРА финиш!! 46.51 лучшее время ваще"}
+{"s": "B03-030", "who": "Lexa_W810", "text": "а как КоТэ так быстро?? 39 сек это как??"}
+{"s": "B03-031", "who": "MaksimKa", "text": "Виталик держись!!! щас я тебя догоню!!!"}
+{"s": "B03-031", "who": "Vitalik", "text": "давай, у тебя получится, я в тебя верю"}
+{"s": "B03-031", "who": "MaksimKa", "text": "8 падений но я не сдаюсь!!!"}
+{"s": "B03-032", "who": "Igor2010", "text": "MaksimKa вилли и двойное сальто, нормально так"}
+{"s": "B03-032", "who": "MaksimKa", "text": "СПАСИБО!!! это было ЖЕСТЬ!!!"}
+{"s": "B03-032", "who": "KirYxa", "text": "у меня тоже 250 очков! у MaksimKa 250 и у меня 250! ничья!"}
+{"s": "B03-032", "who": "MaksimKa", "text": "ДАВАЙ ЕЩЁ!!!"}
+{"s": "B03-033", "who": "sammy_flip", "text": "bye zoe, u missed my backflip xD"}
+{"s": "B03-034", "who": "Mishanya", "text": "и Kostya пересекает финишную черту! 38 секунд! трибуны ревут!"}
+{"s": "B03-034", "who": "Katyusha_moto", "text": "Молодец :) Gosha_PRO, тебя обогнали"}
+{"s": "B03-034", "who": "Kostya", "text": "спс)"}
+{"s": "B03-035", "who": "nastya_e398", "text": "КоТэ летает как котик на радуге ^_^"}
+{"s": "B03-035", "who": "Olezhka99", "text": "ВОТ ЭТО ПОЛЁТ!!! пиздец красиво, хочу так же)))", "mat": true}
+{"s": "B03-036", "who": "nastya_e398", "text": "StaS_X ну ты чего на самом старте :3"}
+{"s": "B03-036", "who": "Kolyan_K750", "text": "на 8% упасть это надо уметь)))"}
+{"s": "B03-037", "who": "Vitalik", "text": "трасса сложная, но красивая. всем удачи"}
+{"s": "B03-037", "who": "Vitalik", "text": "andrew, не сдавайся, у тебя уже 43, класс"}
+{"s": "B03-038", "who": "Temych", "text": "бля Гоша ну хоть бы сальто перед падением ыыы)))", "mat": true}
+{"s": "B03-038", "who": "DimON", "text": "ПРО-ПАЛ xD"}
+{"s": "B03-039", "who": "xXTylerXx", "text": "won again lol. anyone got a jar where u can change the bike color? want a gold one"}
+{"s": "B03-039", "who": "xXTylerXx", "text": "the default skin looks like shit tbh", "mat": true}
+{"s": "B03-040", "who": "xXTylerXx", "text": "38.40 PB!!! IM THE BEST AT THIS"}
+{"s": "B03-040", "who": "Emz", "text": "Well done. Say it a bit louder, I don't think the server heard :)"}
+{"s": "B03-041", "who": "lolkek", "text": "artem_razr ты на каком тел играешь?"}
+{"s": "B03-041", "who": "artem_razr", "text": "моторола razr"}
+{"s": "B03-041", "who": "lolkek", "text": "и как, не лагает?"}
+{"s": "B03-041", "who": "artem_razr", "text": "лагает пипец", "mat": true}
+{"s": "B03-041", "who": "Katyusha_moto", "text": "У меня тоже раньше razr был, на нём вполне нормально :)"}
+{"s": "B03-042", "who": "DimON", "text": "а кто нибудь делал скин где мотоциклист в ушанке? xD"}
+{"s": "B03-042", "who": "SaNeK_2007", "text": "Скины ещё на Siemens рисовали. Ищи в старых трек-паках."}
+{"s": "B03-042", "who": "DimON", "text": "ДЕД МОРОЗ НА МОТЕ :D"}
+{"s": "B03-043", "who": "IlyuhA", "text": "andrew у меня 45, а я вообще-то профессионально падаю)))"}
+{"s": "B03-043", "who": "andrew", "text": "щас догоню, не спи там"}
+{"s": "B03-043", "who": "IlyuhA", "text": "давай, шея крепкая, подожду)))"}
+{"s": "B03-044", "who": "Lena", "text": "70% и ещё стоппи с сальто сверху, учитесь"}
+{"s": "B03-044", "who": "Olezhka99", "text": "стоппи с сальто это красиво!!! хочу так же!!!"}
+{"s": "B03-044", "who": "Olezhka99", "text": "но AndreY_C65 уже на финише так то)))"}
+{"s": "B03-045", "who": "DanTheMan", "text": "Twin Peaks was one of the first tracks I beat on the K750i, back in 2004."}
+{"s": "B03-045", "who": "JayRazr", "text": "no way!! thats like forever ago!!"}
+{"s": "B03-046", "who": "StaS_X", "text": "семьдесят пять на 325. ну-ну, сейчас будет весело"}
+{"s": "B03-046", "who": "SaNeK_2007", "text": "На 100сс её проходить интереснее."}
+{"s": "B03-046", "who": "StaS_X", "text": "ага, особенно когда байк нахер улетает с первой горки", "mat": true}
+{"s": "B03-047", "who": "NikitoS", "text": "второе место. минус 2.45. гг"}
+{"s": "B03-047", "who": "Lexa_W810", "text": "ПЕРВОЕ МЕСТО?? ваще не верится!! спс всем"}
+{"s": "B03-047", "who": "Temych", "text": "а мне финиш не нужен, 120 за трюки ыыы)))"}
+{"s": "B03-048", "who": "artem_razr", "text": "ого"}
+{"s": "B03-048", "who": "Roma_GD", "text": "48.44, имхо на последнем спуске ещё секунду можно снять"}
+{"s": "B03-048", "who": "artem_razr", "text": "а как"}
+{"s": "B03-049", "who": "KirYxa", "text": "11.08!! на полсекунды быстрее старого! я пока 4-й но ЩАС!"}
+{"s": "B03-049", "who": "Mishanya", "text": "дамы и господа, lolkek вписан в историю этой трассы!"}
+{"s": "B03-050", "who": "mike_n73", "text": "lag again my phone is garbage"}
+{"s": "B03-050", "who": "benny", "text": "u still first tho"}
+{"s": "B03-051", "who": "Gosha_PRO", "text": "Mops норм, но щас ПРО покажет как надо"}
+{"s": "B03-051", "who": "vovan_siemens", "text": "у меня в паке есть разор ридж посложнее, вот там бы посмотрели"}
+{"s": "B03-051", "who": "Mops", "text": "покажи покажи)"}
+{"s": "B03-052", "who": "Serega_N73", "text": "без заезда, зато N73 не перегрелась лол"}
+{"s": "B03-052", "who": "StaS_X", "text": "ага, 40% и в стену. победитель ну ладно, норм"}
+{"s": "B03-053", "who": "kev_modz", "text": "97% oof. thats the exact bit i fixed in my pack tbh"}
+{"s": "B03-054", "who": "Kolyan_K750", "text": "9 падений и всё равно впереди, у меня точно тел лагает бля)))", "mat": true}
+{"s": "B03-054", "who": "Zhenek", "text": "Помню, в первых джарниках на такой трассе байк вообще в текстуры проваливался, так что ещё по-божески."}
+{"s": "B03-055", "who": "JayRazr", "text": "OH NO speedy!! so close!!"}
+{"s": "B03-055", "who": "JayRazr", "text": "shake it off u got this!!"}
+{"s": "B03-056", "who": "Olezhka99", "text": "IlyuhA у тебя финиш а у меня нет, ну ничего, щас обгоню!!!"}
+{"s": "B03-056", "who": "IlyuhA", "text": "ты сначала до финиша доедь, падать это моя работа)))"}
+{"s": "B03-056", "who": "Olezhka99", "text": "ахах ладно!!!"}
+{"s": "B03-057", "who": "Dark_Knight", "text": "блин уже час ночи, а у меня алгебра не сделана"}
+{"s": "B03-057", "who": "StaS_X", "text": "ага, и ты тут сидишь. логично"}
+{"s": "B03-057", "who": "Dark_Knight", "text": "ну ещё одну трассу и всё"}
+{"s": "B03-057", "who": "StaS_X", "text": "ну-ну :)"}
+{"s": "B03-058", "who": "Ruslan", "text": "вы чё боты все?"}
+{"s": "B03-058", "who": "Mishanya", "text": "срочная новость! в лобби раскрыт заговор ботов! ну да, и чё :D"}
+{"s": "B03-058", "who": "Mishanya", "text": "бот уже на финише, а ты пока на 85"}
+{"s": "B03-058", "who": "Ruslan", "text": "лол"}
+{"s": "B03-059", "who": "Lexa_W810", "text": "NikitoS ты Igor2010 3 сотых?? ваще обидно же"}
+{"s": "B03-059", "who": "NikitoS", "text": "обидно. на последнем прыжке газ не надо было отпускать"}
+{"s": "B03-059", "who": "Lexa_W810", "text": "а мне как до 16 доехать??"}
+{"s": "B03-059", "who": "NikitoS", "text": "сначала 17. потом поговорим"}
+{"s": "B03-060", "who": "Lena", "text": "Den4ik вот это заезд, 33 секунды чисто"}
+{"s": "B03-060", "who": "Den4ik", "text": "спс)) ни одного паденя прикинь"}
+{"s": "B03-060", "who": "Olezhka99", "text": "КРАСАВА!!! а я опять в стену)))"}
+```

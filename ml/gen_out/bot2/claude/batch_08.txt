@@ -1,0 +1,125 @@
+```jsonl
+{"s": "B08-001", "who": "Tommo", "text": "first place with 5 crashes, don't ask me how :P"}
+{"s": "B08-001", "who": "kev_modz", "text": "no finish but stunt winner so tbh i'll take it"}
+{"s": "B08-001", "who": "nate_crash", "text": "8 crashes and 54% lmao my guy is held together with tape"}
+{"s": "B08-002", "who": "DanTheMan", "text": "Anyone else remember First Percent on the K750i? Tiny screen, but the controls felt perfect."}
+{"s": "B08-002", "who": "Tommo", "text": "mate i had a crap flip phone with a dead 5 key", "mat": true}
+{"s": "B08-003", "who": "Kolyan_K750", "text": "32 норм для тебя виталь) я 27.90 без напряга"}
+{"s": "B08-003", "who": "MaksimKa", "text": "ВИТАЛИК КРАСАВА!!! личный рекорд же!!"}
+{"s": "B08-004", "who": "JayRazr", "text": "DEEP!! love this one lets gooo"}
+{"s": "B08-004", "who": "benny", "text": "is it the one with the big hole"}
+{"s": "B08-004", "who": "JayRazr", "text": "yesss full send into it"}
+{"s": "B08-005", "who": "ghost_rider", "text": "всё я пошёл, гг всем"}
+{"s": "B08-005", "who": "Zhenek", "text": "гг, заходи ещё. на Интро все когда-то на 17% застревали, я тоже"}
+{"s": "B08-006", "who": "Tommo", "text": "by 0.07? cheeky. proper record that"}
+{"s": "B08-006", "who": "JayRazr", "text": "NEW RECORD!!! ninja u beast"}
+{"s": "B08-006", "who": "ninja_kid", "text": "lol barely, nearly bailed at the end wtf", "mat": true}
+{"s": "B08-006", "who": "Tommo", "text": "nearly isn't crashed, take it"}
+{"s": "B08-007", "who": "liam_w810", "text": "unlucky tyler, u were at 87 before"}
+{"s": "B08-007", "who": "Chris_GD", "text": "lean back before the second set of bumps, everyone noses in there"}
+{"s": "B08-008", "who": "Serega_N73", "text": "артём полетел)) 30 очков, богач лол"}
+{"s": "B08-009", "who": "xXTylerXx", "text": "FIRST!!! told u noobs, im the best at this"}
+{"s": "B08-010", "who": "Tommo", "text": "haha ryan bottled it on the easy bit :P"}
+{"s": "B08-011", "who": "sammy_flip", "text": "holy shit triple off a wheelie xD", "mat": true}
+{"s": "B08-011", "who": "Chris_GD", "text": "nice but imo flipping before the gap costs u time here"}
+{"s": "B08-011", "who": "sammy_flip", "text": "who cares about time lol"}
+{"s": "B08-012", "who": "artem_razr", "text": "24 сек ого"}
+{"s": "B08-012", "who": "AndreY_C65", "text": "Хорошее время. У меня на 24% всё время заносит, ты там газуешь или нет?"}
+{"s": "B08-012", "who": "player228", "text": "газую ваще не отпускаю"}
+{"s": "B08-013", "who": "nate_crash", "text": "wait i landed it?? first time today lmao"}
+{"s": "B08-014", "who": "Olezhka99", "text": "андрей не сдавайся!!! там дальше прыжок клёвый!!!"}
+{"s": "B08-014", "who": "StaS_X", "text": "ага, клёвый. особенно приземление"}
+{"s": "B08-015", "who": "Kolyan_K750", "text": "саня слился)) ну понятно, против меня ловить нечего"}
+{"s": "B08-016", "who": "Olezhka99", "text": "ВОО трюк минуты мой!!! на переднем 3.8 сек!!!"}
+{"s": "B08-016", "who": "DimON", "text": "Олежка-одноколёсный :D"}
+{"s": "B08-016", "who": "DimON", "text": "а я рестартнул нахрен, такой трюк профукал xD", "mat": true}
+{"s": "B08-017", "who": "liam_w810", "text": "gg mike, nice record"}
+{"s": "B08-018", "who": "artem_razr", "text": "это я случайно)"}
+{"s": "B08-018", "who": "Temych", "text": "вот это я понимаю!!! щас моё сальто зацени ыыы)))"}
+{"s": "B08-018", "who": "artem_razr", "text": "давай"}
+{"s": "B08-019", "who": "Pashok", "text": "ушёл по-английски"}
+{"s": "B08-020", "who": "NikitoS", "text": "пока. мне ещё 28% добить"}
+{"s": "B08-021", "who": "nastya_e398", "text": "а если бы призраки были в горошек? ^_^"}
+{"s": "B08-021", "who": "SaNeK_2007", "text": "В оригинале призраков вообще не было."}
+{"s": "B08-021", "who": "nastya_e398", "text": "вот поэтому и скучно было :3"}
+{"s": "B08-022", "who": "Zhenek", "text": "о, Дима зашёл. на сотке эта лестница долгая, запасайся терпением"}
+{"s": "B08-022", "who": "ProstoDima", "text": "здарова все"}
+{"s": "B08-023", "who": "sammy_flip", "text": "shit 60 secs", "mat": true}
+{"s": "B08-023", "who": "sammy_flip", "text": "whatever, gonna flip off every hill xD"}
+{"s": "B08-024", "who": "Temych", "text": "серёга 55 сек, ну норм, а сальто где бля))", "mat": true}
+{"s": "B08-025", "who": "Tommo", "text": "oi oi dirtbike, pillar on 100cc, enjoy the misery :P"}
+{"s": "B08-025", "who": "dirtbike99", "text": "lol hi all"}
+{"s": "B08-026", "who": "Pashok", "text": "киллер сам себя"}
+{"s": "B08-026", "who": "AndreY_C65", "text": "Там посередине подлая кочка, я на ней тоже два раза лёг."}
+{"s": "B08-027", "who": "KirYxa", "text": "игорь первый раз упал!! 1 против моих 5!!"}
+{"s": "B08-027", "who": "Serega_N73", "text": "игорян расслабился лол"}
+{"s": "B08-028", "who": "player228", "text": "47% с первого заезда на данте, норм же"}
+{"s": "B08-028", "who": "vovan_siemens", "text": "норм) у меня тут минута ровно, я эту трассу в редакторе по кусочкам изучал"}
+{"s": "B08-028", "who": "Kolyan_K750", "text": "у меня 52 и то телефон тупил"}
+{"s": "B08-028", "who": "player228", "text": "ну щас добью"}
+{"s": "B08-029", "who": "Pashok", "text": "семьдесят пять. надеюсь не процентов"}
+{"s": "B08-030", "who": "Pashok", "text": "на 91. обидно, наверно"}
+{"s": "B08-030", "who": "artem_razr", "text": "блин почти"}
+{"s": "B08-031", "who": "Den4ik", "text": "пашок тоже падает ура я не один"}
+{"s": "B08-032", "who": "Kolyan_K750", "text": "13 сек с восемью падениями ну ок, у меня тут кнопка залипает нахер", "mat": true}
+{"s": "B08-032", "who": "MaksimKa", "text": "ДААА ЛИЧНЫЙ!!! коля давай давай!!!"}
+{"s": "B08-033", "who": "nastya_e398", "text": "саня не грусти, твой призрак красиво кувыркается ^_^"}
+{"s": "B08-033", "who": "Kolyan_K750", "text": "а чё он на 81 упал там же ровно"}
+{"s": "B08-034", "who": "Kolyan_K750", "text": "белка убежала)) испугалась моих 1:01"}
+{"s": "B08-035", "who": "Gosha_PRO", "text": "Саня падает, ПРО смотрит и учится не делать так))"}
+{"s": "B08-035", "who": "Serega_N73", "text": "гоша ты на 5% стоишь, тихо там лол"}
+{"s": "B08-036", "who": "DanTheMan", "text": "18.12, a personal best. Ryan still has me by six tenths though, well ridden."}
+{"s": "B08-037", "who": "JayRazr", "text": "sk8r PB!!! nice one dude!!"}
+{"s": "B08-037", "who": "kev_modz", "text": "16.21 on 100cc is solid. try the crackle remix in my pack, way harder tbh"}
+{"s": "B08-038", "who": "artem_razr", "text": "красиво"}
+{"s": "B08-039", "who": "Den4ik", "text": "димон чо второй а? саню не догнал"}
+{"s": "B08-039", "who": "DimON", "text": "говорит человек на шестом месте :D"}
+{"s": "B08-039", "who": "Den4ik", "text": "блин ну я ж младше"}
+{"s": "B08-039", "who": "DimON", "text": "аргумент засчитан xD"}
+{"s": "B08-040", "who": "Lexa_W810", "text": "а кто нибудь знает как свои трассы делать? редактор где взять?"}
+{"s": "B08-040", "who": "Vitalik", "text": "не знаю, но вован вроде делает, спроси его, он добрый"}
+{"s": "B08-040", "who": "Lexa_W810", "text": "ок спс"}
+{"s": "B08-041", "who": "MaksimKa", "text": "ТРОЙНОЕ!!! ТРЮК МИНУТЫ!!! ВООО!!!"}
+{"s": "B08-041", "who": "KirYxa", "text": "90 очков, а у меня 120!! но всё равно круто!!"}
+{"s": "B08-042", "who": "liam_w810", "text": "unlucky benny, u got this"}
+{"s": "B08-042", "who": "sammy_flip", "text": "6 crashes but 250 stunt pts, benny ur one of us xD"}
+{"s": "B08-043", "who": "Katyusha_moto", "text": "Кто-нибудь пробовал Double Dip на 100сс? Там вообще другая трасса."}
+{"s": "B08-044", "who": "Gosha_PRO", "text": "трюки ПРО как всегда!!! 250, видали???"}
+{"s": "B08-044", "who": "Olezhka99", "text": "четвёртый!!! зато летал больше всех)))"}
+{"s": "B08-044", "who": "Serega_N73", "text": "пятый, ну и ладно. катя опять всех сделала лол"}
+{"s": "B08-045", "who": "Den4ik", "text": "лена привет!! тут интенс ваще жесть сразу говорю"}
+{"s": "B08-046", "who": "MaksimKa", "text": "ОЙ!!! ну ничего, время-то уже есть!!!"}
+{"s": "B08-047", "who": "Roma_GD", "text": "кстати доделал пак на 10 трасс, там одна как Pillar, только колонны двойные"}
+{"s": "B08-047", "who": "Lexa_W810", "text": "а как его на телефон поставить? у меня w810"}
+{"s": "B08-047", "who": "Roma_GD", "text": "сохраняешь .mrg из редактора и кидаешь в джарник, имхо проще некуда"}
+{"s": "B08-048", "who": "Emz", "text": "Crap. Fifteen seconds and I just restarted.", "mat": true}
+{"s": "B08-048", "who": "Emz", "text": "Oh well, 96% stands."}
+{"s": "B08-049", "who": "IlyuhA", "text": "ого я доехал без падений, это вообще я?)))"}
+{"s": "B08-049", "who": "Katyusha_moto", "text": "Ты, ты :) Молодец!"}
+{"s": "B08-050", "who": "Gosha_PRO", "text": "30 сек? бля, ПРО только разогрелся", "mat": true}
+{"s": "B08-051", "who": "Ruslan", "text": "лёха на сотке 51 сек это сильно"}
+{"s": "B08-051", "who": "Olezhka99", "text": "ДА!!! лёха вообще летает!!! хочу так же!!!"}
+{"s": "B08-051", "who": "Ruslan", "text": "а сам чё на 54 застрял"}
+{"s": "B08-051", "who": "Olezhka99", "text": "да там прыжок, я каждый раз улетаю нафиг)))", "mat": true}
+{"s": "B08-052", "who": "NikitoS", "text": "красиво, но 5 сек на заднем это минус время"}
+{"s": "B08-052", "who": "Pashok", "text": "мне можно"}
+{"s": "B08-053", "who": "Vasyan", "text": "gg ez saddle gap lol"}
+{"s": "B08-053", "who": "Vitalik", "text": "вау, 14 секунд, класс, а почему по-английски?"}
+{"s": "B08-053", "who": "Vasyan", "text": "da prosto tak))"}
+{"s": "B08-053", "who": "Mishanya", "text": "и наш гость из-за океана снова на высоте! аплодисменты"}
+{"s": "B08-054", "who": "AndreY_C65", "text": "Gauntlet 110 на моём C65 подтормаживает, но попробую."}
+{"s": "B08-054", "who": "AndreY_C65", "text": "Кстати, есть у кого-нибудь версия без последнего прыжка?"}
+{"s": "B08-055", "who": "liam_w810", "text": "whoa 6 sec stoppy?? how do u hold it that long dan"}
+{"s": "B08-056", "who": "Lexa_W810", "text": "блин опять на старте, ладно я ж всё равно первый вроде?"}
+{"s": "B08-057", "who": "Тёма", "text": "мне завтра контрольная по алгебре а я тут сижу"}
+{"s": "B08-057", "who": "MaksimKa", "text": "ТЁМА ДАВАЙ ещё одну и спать!!! ты сможешь!!!"}
+{"s": "B08-057", "who": "Serega_N73", "text": "алгебру с телефона не решишь лол, хотя калькулятор на N73 норм"}
+{"s": "B08-057", "who": "Тёма", "text": "ага щас мама зайдет"}
+{"s": "B08-058", "who": "Emz", "text": "Original on 175, nice and steady. Good one to warm up on."}
+{"s": "B08-058", "who": "liam_w810", "text": "is this the one from the first version?"}
+{"s": "B08-058", "who": "Emz", "text": "Pretty much :)"}
+{"s": "B08-059", "who": "sammy_flip", "text": "9 crashes but at least do a flip on the way down xD"}
+{"s": "B08-059", "who": "JayRazr", "text": "keep going noobmaster!! u already finished, that counts!!"}
+{"s": "B08-060", "who": "MaksimKa", "text": "ЛЕНА ЖЕСТЬ!!! личный рекорд!!! КРАСАВА"}
+{"s": "B08-060", "who": "Serega_N73", "text": "ну всё, лена догоняет, пипец нам лол", "mat": true}
+```

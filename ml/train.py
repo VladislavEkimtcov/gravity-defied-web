@@ -143,6 +143,19 @@ def main() -> None:
     metrics.write(json.dumps(base) + "\n")
     model.train()
 
+    best = {"loss": float("inf"), "step": 0}
+
+    def save(at_step: int) -> None:
+        """Write the run's weights and config: called at each eval that beats the best so far."""
+        lora = {k: v for k, v in tree_flatten(model.trainable_parameters()) if "lora_" in k}
+        mx.save_safetensors(str(out / "adapters.safetensors"), lora)
+        mx.save_safetensors(str(out / "persona.safetensors"), P.tables(model))
+        (out / "config.json").write_text(json.dumps({
+            "base": args.base, "lora": lora_cfg, "personas": PERSONAS, "inject_layers": list(P.INJECT_LAYERS),
+            "epochs": args.epochs, "bs": args.bs, "lr": args.lr, "steps": steps, "saved_step": at_step,
+            "persona_drop": args.persona_drop, "train_samples": len(train), "valid_samples": len(valid),
+        }, indent=2))
+
     step, t0, run_loss = 0, time.time(), []
     done = False
     while not done:
@@ -165,21 +178,15 @@ def main() -> None:
                 print(rec, flush=True)
                 metrics.write(json.dumps(rec) + "\n")
                 metrics.flush()
+                if rec["valid_true"] < best["loss"]:
+                    best.update(loss=rec["valid_true"], step=step)
+                    save(step)
+                    print(f"saved best (step {step})", flush=True)
             if step >= steps:
                 done = True
                 break
 
-    model.eval()
-    ctx.mix = None
-    lora = {k: v for k, v in tree_flatten(model.trainable_parameters()) if "lora_" in k}
-    mx.save_safetensors(str(out / "adapters.safetensors"), lora)
-    mx.save_safetensors(str(out / "persona.safetensors"), P.tables(model))
-    (out / "config.json").write_text(json.dumps({
-        "base": args.base, "lora": lora_cfg, "personas": PERSONAS, "inject_layers": list(P.INJECT_LAYERS),
-        "epochs": args.epochs, "bs": args.bs, "lr": args.lr, "steps": steps, "persona_drop": args.persona_drop,
-        "train_samples": len(train), "valid_samples": len(valid),
-    }, indent=2))
-    print("saved", out, flush=True)
+    print(f"done: best valid {best['loss']:.3f} at step {best['step']}, saved in {out}", flush=True)
 
 
 if __name__ == "__main__":

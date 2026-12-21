@@ -1,0 +1,109 @@
+{"s": "B15-001", "who": "Lexa_W810", "text": "эх на 23% упал(( но у тебя уже 42.37 есть"}
+{"s": "B15-002", "who": "Lexa_W810", "text": "ого я трюк минуты взял за 1.6 сек в воздухе?? круто!!"}
+{"s": "B15-003", "who": "Kolyan_K750", "text": "блять 9 раз на 66%!! че за дерьмо на 325", "mat": true}
+{"s": "B15-004", "who": "StaS_X", "text": "7.13 личный рекорд, норм проскочил"}
+{"s": "B15-004", "who": "Roma_GD", "text": "быстро, +1"}
+{"s": "B15-005", "who": "DanTheMan", "text": "33.69 on Pillar 325cc, very nice run dirtbike99."}
+{"s": "B15-005", "who": "nate_crash", "text": "damn beat my 35.13 nicely done lmao", "mat": true}
+{"s": "B15-006", "who": "Ruslan", "text": "блин трасса жесть сложная, мотик постоянно переворачивается"}
+{"s": "B15-006", "who": "vovan_siemens", "text": "на 325cc тут газ чуть отпускать надо на подъемах, иначе сразу сальто"}
+{"s": "B15-006", "who": "Serega_N73", "text": "жиза, я сам на 16% сижу)))"}
+{"s": "B15-007", "who": "Serega_N73", "text": "о Bumps на 175, щас на моей N73 всех сделаю)))"}
+{"s": "B15-007", "who": "Olezhka99", "text": "ураа там прыжки клевые!!!"}
+{"s": "B15-008", "who": "Lexa_W810", "text": "третье место и лучший по трюкам 250 очков!! круто, гг всем"}
+{"s": "B15-008", "who": "KirYxa", "text": "Второе место и НОЛЬ падений! 22.60, но до 18.31 далековато!"}
+{"s": "B15-009", "who": "JayRazr", "text": "NOOO 95% CRASH!! 6th time right at the finish line!!"}
+{"s": "B15-010", "who": "Lexa_W810", "text": "ого 42.14 и первое место!! круто проехал"}
+{"s": "B15-010", "who": "AndreY_C65", "text": "Молодец, на 220cc без падений это сильно."}
+{"s": "B15-010", "who": "xXx_Killer", "text": "спс ребят)"}
+{"s": "B15-011", "who": "Emz", "text": "Fourth place with zero crashes, bit slow on 100cc though. gg :)"}
+{"s": "B15-012", "who": "mike_n73", "text": "37.69 pb ez first place lol"}
+{"s": "B15-012", "who": "kev_modz", "text": "damn im stuck at 94%, nice time", "mat": true}
+{"s": "B15-013", "who": "xXTylerXx", "text": "anyone using custom .mrg packs? stock maps getting kinda easy lol"}
+{"s": "B15-014", "who": "kev_modz", "text": "2.4s air nice, 30 pts"}
+{"s": "B15-014", "who": "Chris_GD", "text": "clean jump, now finish the track imo"}
+{"s": "B15-015", "who": "Temych", "text": "о Тёма здарова!! врывайся на 325)))"}
+{"s": "B15-015", "who": "Тёма", "text": "ку всем"}
+{"s": "B15-016", "who": "Мотобайкер", "text": "Lexa_W810 как ты 79% проехал на Floorboards, я на 30 застрял?"}
+{"s": "B15-016", "who": "Lexa_W810", "text": "просто газ не жми сильно на досках?? я сам случайно доехал"}
+{"s": "B15-016", "who": "NikitoS", "text": "баланс держи на заднем колесе. иначе не зацепишься"}
+{"s": "B15-017", "who": "kev_modz", "text": "5.2s stoppy on 325cc, tidy"}
+{"s": "B15-018", "who": "Finn", "text": "man its so late and i still have math homework left ugh"}
+{"s": "B15-018", "who": "benny", "text": "same haha gonna do it on the bus"}
+{"s": "B15-018", "who": "sammy_flip", "text": "homework is boring, one more map xD"}
+{"s": "B15-019", "who": "JayRazr", "text": "WHOA 39.40 Dan?! almost 10 seconds faster than me!!"}
+{"s": "B15-019", "who": "JayRazr", "text": "damn lost 1st place, alright im going again!!", "mat": true}
+{"s": "B15-020", "who": "kev_modz", "text": "67% sammy? thought u liked 325cc lol"}
+{"s": "B15-020", "who": "sammy_flip", "text": "u didnt even finish either at 89% haha xD"}
+{"s": "B15-021", "who": "nate_crash", "text": "back to back full flips and somehow didnt break my neck lmao stunt of the minute!"}
+{"s": "B15-021", "who": "xXTylerXx", "text": "ok lucky landing lol"}
+{"s": "B15-022", "who": "AndreY_C65", "text": "Abrupt на 325cc — трасса резкая, главное не перегазовать на старте."}
+{"s": "B15-023", "who": "Temych", "text": "ыыы Гоша два флипа с вилли закрутил, 130 очков норм)))"}
+{"s": "B15-024", "who": "Tommo", "text": "6th crash at 11% Chris? thought u knew every line mate :P"}
+{"s": "B15-025", "who": "КоТэ", "text": "блин завтра физика первым уроком, а я тут сижу в телефоне"}
+{"s": "B15-025", "who": "Zhenek", "text": "Знакомо, я сам раньше на физике под партой в Gravity Defied играл."}
+{"s": "B15-025", "who": "Kolyan_K750", "text": "да забей, на перемене сделаешь)))"}
+{"s": "B15-026", "who": "vovan_siemens", "text": "о васян вышел, ладно"}
+{"s": "B15-027", "who": "ninja_kid", "text": "здарова парни, как пройти эту яму?"}
+{"s": "B15-027", "who": "DanTheMan", "text": "Welcome ninja_kid, we mostly speak English in this lobby though."}
+{"s": "B15-027", "who": "mike_n73", "text": "english chat bro lol"}
+{"s": "B15-028", "who": "Zhenek", "text": "Indoor на 220cc, классика, помню ее еще со старого джарника."}
+{"s": "B15-028", "who": "NikitoS", "text": "нормальная карта. поехали"}
+{"s": "B15-029", "who": "KirYxa", "text": "Intense на 220cc! Вот сейчас будет реальная заруба!"}
+{"s": "B15-029", "who": "Olezhka99", "text": "ураа погнали, надеюсь не разобьюсь сразу)))"}
+{"s": "B15-030", "who": "Chris_GD", "text": "yo sk8r, welcome, good luck on 100cc Spikeholes"}
+{"s": "B15-030", "who": "sk8r", "text": "hey guys"}
+{"s": "B15-031", "who": "DanTheMan", "text": "Third place and stunt winner with 60 pts, close race everyone. gg."}
+{"s": "B15-032", "who": "Chris_GD", "text": "14.21 new record, knocked over a second off it, nice line imo"}
+{"s": "B15-032", "who": "ghost", "text": "thx man took a few tries"}
+{"s": "B15-033", "who": "StaS_X", "text": "кто на чем катает вообще? у меня кнопки уже стираются от Gravity"}
+{"s": "B15-033", "who": "Temych", "text": "я на старом теле играю, зато 2X мод тянет без тормозов ыыы)))"}
+{"s": "B15-034", "who": "player228", "text": "NikitoS как ты 13.59 без падений выдал??"}
+{"s": "B15-034", "who": "NikitoS", "text": "не тормози на кочках. ровный газ на спуске"}
+{"s": "B15-034", "who": "Olezhka99", "text": "ага, там реально главное не дергаться)))"}
+{"s": "B15-035", "who": "Emz", "text": "First place by over three seconds, happy with that run :)"}
+{"s": "B15-036", "who": "Gosha_PRO", "text": "о lolkek зашел, готовься проигрывать ПРО)))"}
+{"s": "B15-037", "who": "Olezhka99", "text": "ААА 9 падений на 6%!! зато я все равно первый с 31.15)))"}
+{"s": "B15-038", "who": "Katyusha_moto", "text": "Ничего, Мотобайкер, это только первое падение, еще 20 секунд есть :)"}
+{"s": "B15-038", "who": "Gosha_PRO", "text": "ахах на 18% упал, нуб)))"}
+{"s": "B15-039", "who": "kev_modz", "text": "rip kayla at 30%, still 1st tho"}
+{"s": "B15-039", "who": "JayRazr", "text": "12.55 is still crazy fast!!"}
+{"s": "B15-040", "who": "Roma_GD", "text": "кстати я тут новый .mrg пак допиливаю, там трассы посложнее стоковых имхо"}
+{"s": "B15-040", "who": "MaksimKa", "text": "ВООО скинешь потом?? хочу заценить!!"}
+{"s": "B15-041", "who": "kev_modz", "text": "oof 92% crash marco, rough"}
+{"s": "B15-041", "who": "DanTheMan", "text": "Almost had it, that final climb is brutal on 325cc."}
+{"s": "B15-042", "who": "nastya_e398", "text": "привет Мопс, добро пожаловать ^_^"}
+{"s": "B15-043", "who": "ProstoDima", "text": "народ а вы тут боты или настоящие игроки?"}
+{"s": "B15-043", "who": "Mishanya", "text": "Специальный корреспондент сообщает: мы нажимаем кнопки с невероятной скоростью, а ты на 45%!"}
+{"s": "B15-043", "who": "NikitoS", "text": "какая разница. едь лучше"}
+{"s": "B15-044", "who": "IlyuhA", "text": "15 секунд и никто еще не доехал!! вот это мы мастера)))"}
+{"s": "B15-045", "who": "Olezhka99", "text": "привет Шумахер!! залетай на Hole)))"}
+{"s": "B15-045", "who": "Шумахер", "text": "здарова всем"}
+{"s": "B15-046", "who": "nastya_e398", "text": "я вчера новый скин для мотика нарисовала, радужный с полосками ^_^"}
+{"s": "B15-047", "who": "Pashok", "text": "на 18% разложился, ну бывает"}
+{"s": "B15-048", "who": "xXx_Killer", "text": "Temych 20.27 с падением? слабовато для первого места"}
+{"s": "B15-048", "who": "SaNeK_2007", "text": "Так ты сам медленнее на секунду с лишним, сначала обгони."}
+{"s": "B15-048", "who": "MaksimKa", "text": "ага, 20.27 вообще-то быстро!!"}
+{"s": "B15-049", "who": "Kolyan_K750", "text": "intense на 325 ну пиздец щас полетаем)))", "mat": true}
+{"s": "B15-050", "who": "MaksimKa", "text": "ЖЕНЕК 48%!! щас я тебя с моих 23% догоню!!"}
+{"s": "B15-050", "who": "Zhenek", "text": "За 20 секунд вряд ли, но попробуй, удачи."}
+{"s": "B15-051", "who": "Olezhka99", "text": "ого 23.79 без падений!! вот это скорость)))"}
+{"s": "B15-051", "who": "MaksimKa", "text": "КРАСАВА Dark_Knight!! а я на 94% встал блин!!"}
+{"s": "B15-052", "who": "Vitalik", "text": "молодец ProstoDima, 32.29 личный рекорд"}
+{"s": "B15-052", "who": "DimON", "text": "фух на 9 сотых меня не обогнал ахах :D"}
+{"s": "B15-052", "who": "ProstoDima", "text": "блин чуть-чуть не хватило"}
+{"s": "B15-053", "who": "NikitoS", "text": "6 падений. но все равно первый"}
+{"s": "B15-053", "who": "Lexa_W810", "text": "ого на 77% упал, обидно("}
+{"s": "B15-054", "who": "JayRazr", "text": "man 92% and im sweating so hard rn lol!!"}
+{"s": "B15-054", "who": "nate_crash", "text": "at least ur past 19%, my guy has no neck left lmao"}
+{"s": "B15-055", "who": "Мотобайкер", "text": "ребят где еще трасс накачать, эти уже надоели"}
+{"s": "B15-055", "who": "Olezhka99", "text": "на форумах по Gravity Defied куча .mrg паков и модов, я недавно крутой пак со скинами качал!!!"}
+{"s": "B15-056", "who": "NikitoS", "text": "43.38. медленнее прошлого"}
+{"s": "B15-056", "who": "Den4ik", "text": "норм, а я блять на 95% застрял АААА", "mat": true}
+{"s": "B15-057", "who": "Temych", "text": "ыыы Мопс на 49% прилег)))"}
+{"s": "B15-057", "who": "Serega_N73", "text": "первое падение, еще норм, щас доедет)))"}
+{"s": "B15-058", "who": "JayRazr", "text": "WOOO landed a clean full flip!! 50 pts!!"}
+{"s": "B15-059", "who": "SaNeK_2007", "text": "18.99 на 100cc, хороший проезд, Руслан."}
+{"s": "B15-059", "who": "DimON", "text": "блять я на 96% сидел а он финишировал!! щас верну первое xD", "mat": true}
+{"s": "B15-060", "who": "KirYxa", "text": "Чего все притихли? Я на 43% застрял, а вы уже проехали!"}
+{"s": "B15-060", "who": "NikitoS", "text": "жмем"}

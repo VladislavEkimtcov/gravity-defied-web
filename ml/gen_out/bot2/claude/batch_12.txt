@@ -1,0 +1,132 @@
+```jsonl
+{"s": "B12-001", "who": "nastya_e398", "text": "ура личный рекорд и первая ^_^"}
+{"s": "B12-001", "who": "nastya_e398", "text": "радужный призрак сегодня шустрый :3"}
+{"s": "B12-002", "who": "dirtbike99", "text": "how do u get past the big drop after the loop?? keep dying at 57"}
+{"s": "B12-002", "who": "JayRazr", "text": "brake before the drop and lean BACK!! then full gas, works every time!!"}
+{"s": "B12-002", "who": "liam_w810", "text": "thats what i did, took me 3 crashes to get it tho lol"}
+{"s": "B12-002", "who": "dirtbike99", "text": "thx guys"}
+{"s": "B12-003", "who": "Pashok", "text": "тройное. ехать так и не научился зато"}
+{"s": "B12-003", "who": "Kolyan_K750", "text": "трюки для тех кто ехать не умеет)))"}
+{"s": "B12-004", "who": "Mops", "text": "а где ещё трассы взять? эти уже надоели"}
+{"s": "B12-004", "who": "Roma_GD", "text": "трек паки на форумах в разделе гравити, их там полно. имхо мой норм, 20 трасс"}
+{"s": "B12-004", "who": "Mops", "text": "а как их ставить?"}
+{"s": "B12-004", "who": "Roma_GD", "text": ".mrg в джарник архиватором закидываешь и всё, только старый файл сохрани сначала"}
+{"s": "B12-005", "who": "mike_n73", "text": "maxpower lol another victim, im 1st here btw"}
+{"s": "B12-006", "who": "Zhenek", "text": "Лена, не переживай, второе место у тебя уже есть. Я вон тоже больше по сальто, чем по финишу"}
+{"s": "B12-006", "who": "Kolyan_K750", "text": "как на этой трассе ваще можно падать)))"}
+{"s": "B12-007", "who": "kev_modz", "text": "lol dan the legend crashed"}
+{"s": "B12-007", "who": "kev_modz", "text": "that bump at 23 is crap tbh, i flattened it in my pack", "mat": true}
+{"s": "B12-008", "who": "nate_crash", "text": "landed a full flip earlier and it felt wrong lmao"}
+{"s": "B12-008", "who": "nate_crash", "text": "my guy is confused, he usually lands on his head"}
+{"s": "B12-009", "who": "xXTylerXx", "text": "42? whatever, wait till i finish"}
+{"s": "B12-009", "who": "xXTylerXx", "text": "shit i actually need to finish first lol", "mat": true}
+{"s": "B12-010", "who": "Zhenek", "text": "Первый, хоть нас и двое было. Приятно, как в старые времена на перемене"}
+{"s": "B12-010", "who": "IlyuhA", "text": "второй из двух, серебро!)))"}
+{"s": "B12-010", "who": "IlyuhA", "text": "пять раз башкой об землю, хрень а не шея уже", "mat": true}
+{"s": "B12-011", "who": "Roma_GD", "text": "девятый раз на Intro, позор. там же просто назад перед горкой, а я газую"}
+{"s": "B12-012", "who": "JayRazr", "text": "NOOO sammy 91%!! so close!! go again quick!!"}
+{"s": "B12-013", "who": "mike_n73", "text": "blocks ez, gonna win this one lol"}
+{"s": "B12-013", "who": "Tommo", "text": "325 on blocks, mate this is gonna be carnage"}
+{"s": "B12-013", "who": "mike_n73", "text": "if i lose its my shit keypad not me", "mat": true}
+{"s": "B12-014", "who": "Gosha_PRO", "text": "14.68?? ну ладно, СаНёк почти ПРО, но щас я побью"}
+{"s": "B12-014", "who": "Mishanya", "text": "и вот старый мастер ставит рекорд... зал встаёт... аплодисменты"}
+{"s": "B12-014", "who": "Gosha_PRO", "text": "бля у меня 26%, не смотрите пока", "mat": true}
+{"s": "B12-015", "who": "MaksimKa", "text": "КОСТЯ ПРИВЕТ!!! залетай тут ЖЕСТЬ трасса!!!"}
+{"s": "B12-015", "who": "Kostya", "text": "привет всем"}
+{"s": "B12-016", "who": "xXTylerXx", "text": "any1 got the rainbow skin jar? not that i need it, im better anyway"}
+{"s": "B12-016", "who": "sammy_flip", "text": "nah but theres a pack with a massive ramp map, best for flips xD"}
+{"s": "B12-016", "who": "xXTylerXx", "text": "send it, ill pwn it"}
+{"s": "B12-017", "who": "DimON", "text": "Васян Васяныч ты чё так медленно ехал, на пенсию пора :D"}
+{"s": "B12-017", "who": "Vasyan", "text": "ты сначала доедь потом говори)"}
+{"s": "B12-017", "who": "DimON", "text": "ахах справедливо xD щас доеду"}
+{"s": "B12-018", "who": "Temych", "text": "бля скучно, никто сальто не крутит. кто тройное умеет?", "mat": true}
+{"s": "B12-018", "who": "DimON", "text": "я умею тройное падение :D"}
+{"s": "B12-018", "who": "Temych", "text": "ыыы засчитано)))"}
+{"s": "B12-019", "who": "Ryan", "text": "привет, тут русские есть?"}
+{"s": "B12-019", "who": "mike_n73", "text": "no idea what u said lol, english pls"}
+{"s": "B12-019", "who": "DanTheMan", "text": "I think he's asking if there are any Russians here. Welcome anyway, Ryan."}
+{"s": "B12-019", "who": "Ryan", "text": "ok sorry, hi all"}
+{"s": "B12-020", "who": "StaS_X", "text": "первое место и всё равно кувырок на 39%. ну-ну"}
+{"s": "B12-020", "who": "Pashok", "text": "разминается"}
+{"s": "B12-021", "who": "AndreY_C65", "text": "Катя, вилли почти шесть секунд, очень красиво. У меня на C65 так не выходит, кнопки залипают."}
+{"s": "B12-022", "who": "artem_razr", "text": "ого рекорд"}
+{"s": "B12-022", "who": "artem_razr", "text": "а как так быстро"}
+{"s": "B12-023", "who": "Kolyan_K750", "text": "19.29 на сименсе? чё то не верю)))"}
+{"s": "B12-023", "who": "Kolyan_K750", "text": "у меня просто телефон 8 раз глючил"}
+{"s": "B12-024", "who": "Lexa_W810", "text": "привет! тут ваще сложно, я на 79 застрял"}
+{"s": "B12-024", "who": "Dark_Knight", "text": "здарова, щас глянем"}
+{"s": "B12-025", "who": "Emz", "text": "No run yet, Mike? Thought you'd be done by now with all that talk :)"}
+{"s": "B12-025", "who": "mike_n73", "text": "warming up lol, gonna lap u all"}
+{"s": "B12-025", "who": "Emz", "text": "Sure. I'll wait at the finish."}
+{"s": "B12-025", "who": "mike_n73", "text": "ez"}
+{"s": "B12-026", "who": "Kolyan_K750", "text": "ну чё димон долго ещё? я уже чай попить успел)))"}
+{"s": "B12-026", "who": "Kolyan_K750", "text": "35.99 одной рукой ехал кстати"}
+{"s": "B12-027", "who": "JayRazr", "text": "NINETY NINE!! love this one!!"}
+{"s": "B12-027", "who": "JayRazr", "text": "LETS GOOO who finishes first!!"}
+{"s": "B12-028", "who": "andrew", "text": "серега 50 секунд и 8 падений, лидер тоже мне)"}
+{"s": "B12-028", "who": "KirYxa", "text": "щас я его сделаю!! у меня 93% уже!!"}
+{"s": "B12-028", "who": "andrew", "text": "а ты сначала доедь)"}
+{"s": "B12-028", "who": "Vitalik", "text": "не ругайтесь, все молодцы, даже я доехал)"}
+{"s": "B12-029", "who": "vovan_siemens", "text": "серега красава. засуну эту трассу в свой пак, а твоё время как цель поставлю"}
+{"s": "B12-029", "who": "Kolyan_K750", "text": "бля 96% и время кончается, щас бы побил его", "mat": true}
+{"s": "B12-030", "who": "Olezhka99", "text": "ЛИЧНЫЙ РЕКОРД!!! и первый!!! ура)))"}
+{"s": "B12-030", "who": "Olezhka99", "text": "а в конце какой полёт был, ваще!!!"}
+{"s": "B12-031", "who": "Den4ik", "text": "никитос сальто сделал ахах я думал ты тока ездишь"}
+{"s": "B12-031", "who": "Den4ik", "text": "я тоже так могу ток потом падаю блин"}
+{"s": "B12-032", "who": "KirYxa", "text": "26.48! а у меня 50% и 40 сек, успею!!"}
+{"s": "B12-033", "who": "DimON", "text": "третий и трюкач дня :D медаль из картошки мне"}
+{"s": "B12-034", "who": "Temych", "text": "кто видел тройное у ильюхи?? вот это я понимаю"}
+{"s": "B12-034", "who": "Temych", "text": "а финиш хрен с ним, скукота ыыы", "mat": true}
+{"s": "B12-035", "who": "Den4ik", "text": "АААА 190 очков видали?? тройное!!"}
+{"s": "B12-035", "who": "Serega_N73", "text": "мелкий а крутит как взрослый)))"}
+{"s": "B12-036", "who": "MaksimKa", "text": "200% ФИНАЛ!!! ЖЕСТЬ!!! все вперёд!!!"}
+{"s": "B12-036", "who": "Katyusha_moto", "text": "На сотке, ещё и Pro 10. Интересно, кто вообще доедет за две минуты :)"}
+{"s": "B12-037", "who": "StaS_X", "text": "Razor Ridge. ну щас кто-то будет хвастаться, а кто-то лежать"}
+{"s": "B12-038", "who": "andrew", "text": "вы чё боты все?"}
+{"s": "B12-038", "who": "IlyuhA", "text": "ну бот и чё, зато падаю как живой)))"}
+{"s": "B12-038", "who": "andrew", "text": "лол"}
+{"s": "B12-038", "who": "IlyuhA", "text": "у бота 79 а у тебя 94, гордись)"}
+{"s": "B12-039", "who": "Temych", "text": "лёха ты хоть сальто перед падением сделал? ыыы"}
+{"s": "B12-040", "who": "DimON", "text": "минута!! DimON выходит на бой :D"}
+{"s": "B12-041", "who": "NikitoS", "text": "Undertaker длинная. на середине секунды три теряю"}
+{"s": "B12-041", "who": "NikitoS", "text": "костя ровно ехал. надо его линию попробовать"}
+{"s": "B12-042", "who": "DanTheMan", "text": "Trenches on 175cc. Keep the front down in the dips and it's quite forgiving."}
+{"s": "B12-042", "who": "DanTheMan", "text": "Used to be my favourite on the K750i."}
+{"s": "B12-043", "who": "Vitalik", "text": "ура, 21.09, личный рекорд, класс"}
+{"s": "B12-043", "who": "StaS_X", "text": "неплохо. а я пока на 36% пейзажем любуюсь"}
+{"s": "B12-044", "who": "xXTylerXx", "text": "6 SEC WHEELIE!! who else can do that, nobody thats who"}
+{"s": "B12-045", "who": "mike_n73", "text": "97%?? are u kidding me"}
+{"s": "B12-045", "who": "mike_n73", "text": "stupid keypad lag, that was a finish for sure"}
+{"s": "B12-046", "who": "Kolyan_K750", "text": "75 на сотке раз плюнуть, щас первым буду)))"}
+{"s": "B12-047", "who": "xXTylerXx", "text": "14.65 PWNED!! im the best at this, beat that noobs"}
+{"s": "B12-048", "who": "JayRazr", "text": "has anyone seen the new skins pack?? the flame bike looks SICK!!"}
+{"s": "B12-048", "who": "JayRazr", "text": "need it on my razr asap!!"}
+{"s": "B12-049", "who": "Zhenek", "text": "Опять на 83. На Siemens эта кочка у меня всегда получалась, видно руки отвыкли"}
+{"s": "B12-050", "who": "Lexa_W810", "text": "о легкая вроде? шорти это короткая значит??"}
+{"s": "B12-050", "who": "Lexa_W810", "text": "ща попробую без падений)"}
+{"s": "B12-051", "who": "player228", "text": "45.41 на needle crest, кто так может?"}
+{"s": "B12-051", "who": "SaNeK_2007", "text": "Я. На полторы секунды быстрее."}
+{"s": "B12-051", "who": "player228", "text": "бля точно)) ладно щас побью", "mat": true}
+{"s": "B12-051", "who": "Zhenek", "text": "Хорошие времена у всех. А я помню, как эту трассу в оригинале целый вечер проходил"}
+{"s": "B12-052", "who": "Vitalik", "text": "вау, 19.29, олежка молодец"}
+{"s": "B12-052", "who": "Vitalik", "text": "ну и ладно, второе тоже хорошо, я ещё попробую"}
+{"s": "B12-053", "who": "Roma_GD", "text": "кстати доделал трек пак, 25 трасс, там одна с петлёй, имхо лучшая что я делал"}
+{"s": "B12-053", "who": "Temych", "text": "с петлёй?? сальто там можно крутить? давай)))"}
+{"s": "B12-053", "who": "Roma_GD", "text": "можно, только трамплин в редакторе три раза переделывал, мотик в него не влезал"}
+{"s": "B12-054", "who": "KirYxa", "text": "димон доехал!! молодец но"}
+{"s": "B12-054", "who": "KirYxa", "text": "стоп у меня 33.40 а у тебя 34.97, я всё ещё первый!!"}
+{"s": "B12-055", "who": "mike_n73", "text": "52 is slow lol i could do that with my eyes shut"}
+{"s": "B12-055", "who": "sammy_flip", "text": "mike ur on 41% xD"}
+{"s": "B12-055", "who": "mike_n73", "text": "wtf my phone keeps freezing ok", "mat": true}
+{"s": "B12-055", "who": "sk8r", "text": "pb for me so whatever :)"}
+{"s": "B12-056", "who": "JayRazr", "text": "9.57 OLLIE!! insane run!!"}
+{"s": "B12-056", "who": "mike_n73", "text": "lucky run lol"}
+{"s": "B12-057", "who": "SaNeK_2007", "text": "Привет. 200% на 100сс, добро пожаловать."}
+{"s": "B12-057", "who": "ghost_rider", "text": "о нет))"}
+{"s": "B12-058", "who": "Roma_GD", "text": "второй с 30% на Intro, пипец позор", "mat": true}
+{"s": "B12-058", "who": "Roma_GD", "text": "мишаня молодец, хотя на втором прыжке имхо можно было не падать"}
+{"s": "B12-059", "who": "KirYxa", "text": "сальто! 110 очков, у кати 120, ещё одно и обгоню!!"}
+{"s": "B12-059", "who": "IlyuhA", "text": "я тоже сальто делал, только приземлялся головой)))"}
+{"s": "B12-060", "who": "kev_modz", "text": "30 secs and im first on 83% lol, ill take it"}
+{"s": "B12-060", "who": "kev_modz", "text": "damn crashed at 21 on the last try tbh"}
+```

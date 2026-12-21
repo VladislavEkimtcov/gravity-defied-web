@@ -1,0 +1,102 @@
+{"s": "B07-001", "who": "NikitoS", "text": "39.15 личный рекорд, чистая линия вышла"}
+{"s": "B07-002", "who": "artem_razr", "text": "ого тройное вышло"}
+{"s": "B07-002", "who": "Zhenek", "text": "Красиво покрутился, Артём, прямо как в старых видосах на 4pda."}
+{"s": "B07-003", "who": "Tommo", "text": "10.42 wr on 325cc, took a full second off it mate :P"}
+{"s": "B07-003", "who": "benny", "text": "whoa thats fast"}
+{"s": "B07-003", "who": "player1", "text": "thx! nailed the jump"}
+{"s": "B07-004", "who": "Den4ik", "text": "ахах на 5% сразу упал чо!!"}
+{"s": "B07-005", "who": "kev_modz", "text": "26.94 pb, rough start with 8 crashes tho tbh"}
+{"s": "B07-005", "who": "DanTheMan", "text": "Well done, Undertaker on 100cc takes patience."}
+{"s": "B07-006", "who": "mike_n73", "text": "23.65 zero crashes?? ok emz ur fast lol"}
+{"s": "B07-007", "who": "Gosha_PRO", "text": "6й раз на 58%, лаги на телефоне бесят, нечестно"}
+{"s": "B07-008", "who": "StaS_X", "text": "84% и в пол, ну-ну, сименс не вытянул"}
+{"s": "B07-009", "who": "Vasyan", "text": "жесть на 325сс байк на каждом камне переворачивается"}
+{"s": "B07-009", "who": "StaS_X", "text": "ага, газ в пол не держи и не будет крутить"}
+{"s": "B07-010", "who": "Gosha_PRO", "text": "ха Шумахер на 71% в землю, учись у ПРО"}
+{"s": "B07-010", "who": "Kolyan_K750", "text": "сам 5 раз упал и выпендривается)))"}
+{"s": "B07-011", "who": "Igor2010", "text": "Никитос 17.52 норм проехал, быстро"}
+{"s": "B07-011", "who": "NikitoS", "text": "спс, можно ещё секунду скинуть"}
+{"s": "B07-011", "who": "DimON", "text": "а я зато 250 очков трюков набил, кто круче :D"}
+{"s": "B07-012", "who": "Den4ik", "text": "ой олежка на 90% упал блин обидно!!"}
+{"s": "B07-013", "who": "ProstoDima", "text": "ладно всем гг, я офф"}
+{"s": "B07-013", "who": "artem_razr", "text": "пока"}
+{"s": "B07-013", "who": "IlyuhA", "text": "давай Диман, заходи ещё шеи ломать)))"}
+{"s": "B07-014", "who": "artem_razr", "text": "ого 220сс"}
+{"s": "B07-014", "who": "NikitoS", "text": "Ridge Run быстрая, главное на горках не взлететь"}
+{"s": "B07-015", "who": "DanTheMan", "text": "29.09 on 100cc, clean pass liam."}
+{"s": "B07-015", "who": "xXTylerXx", "text": "WAIT WHAT?? 6 seconds faster?? my phone lagged!!"}
+{"s": "B07-016", "who": "speedy", "text": "82% Dan? thought u were supposed to be the pro here"}
+{"s": "B07-016", "who": "JayRazr", "text": "bro ur at 45% behind him haha!!"}
+{"s": "B07-016", "who": "DanTheMan", "text": "Give me a moment, Spikehops on 220cc is all about timing."}
+{"s": "B07-017", "who": "Roma_GD", "text": "на 9% там кочка резкая, назад чуть отклонись имхо"}
+{"s": "B07-017", "who": "Kolyan_K750", "text": "ахах со старта сразу в яму)))"}
+{"s": "B07-018", "who": "KirYxa", "text": "39.60 РЕКОРД?! Рома ты вообще спишь?!"}
+{"s": "B07-019", "who": "xXTylerXx", "text": "50 pts lol? weak flip sammy"}
+{"s": "B07-020", "who": "NikitoS", "text": "случайно на 6.3 сек стоппи вытянул, ладно"}
+{"s": "B07-021", "who": "ProstoDima", "text": "подскажите где новые трек-паки скачать можно?"}
+{"s": "B07-021", "who": "Serega_N73", "text": "на 4pda или gdclub залезь, там модов вагон лол)))"}
+{"s": "B07-022", "who": "Emz", "text": "32.02 PB! Took 8 crashes to get there though :)"}
+{"s": "B07-022", "who": "xXTylerXx", "text": "lucky run, im coming for 1st!!"}
+{"s": "B07-023", "who": "Temych", "text": "Лёха 14.33 на 325сс, нифига ты полетел ыыы)))"}
+{"s": "B07-023", "who": "Kolyan_K750", "text": "да повезло ему, у меня щас 13 выйдет)))"}
+{"s": "B07-024", "who": "ded_moroz", "text": "Лёха 37.69 на Gauntlet 110 красавчик!"}
+{"s": "B07-024", "who": "Olezhka99", "text": "да ваще круто!! я на 83% еле ползу)))"}
+{"s": "B07-024", "who": "Mishanya", "text": "Новичок Лёха оставляет ветеранов в пыли! Невероятно!"}
+{"s": "B07-025", "who": "vovan_siemens", "text": "23.64 норм рекорд, хотя я 22.84 уже проехал"}
+{"s": "B07-026", "who": "player228", "text": "Женек хорошо идёшь, ровно так"}
+{"s": "B07-026", "who": "Zhenek", "text": "Спасибо, мы с тобой вообще ноздря в ноздрю на 47% идём."}
+{"s": "B07-026", "who": "Katyusha_moto", "text": "Молодцы ребята, эта карта сложная :)"}
+{"s": "B07-027", "who": "sammy_flip", "text": "NOOO crashed at 97% xD tried to style the finish"}
+{"s": "B07-028", "who": "ghost_rider", "text": "блин трасса бесит, байк переворачивается на ровном месте"}
+{"s": "B07-028", "who": "Temych", "text": "так ты ж первый 49.99, чё жалуешься ыыы)))"}
+{"s": "B07-028", "who": "Zhenek", "text": "Да на 100сс Modesty всегда такая тягучая была."}
+{"s": "B07-029", "who": "AndreY_C65", "text": "Эх, девятый раз и прямо на 98%, до финиша пара метров оставалась."}
+{"s": "B07-030", "who": "xXTylerXx", "text": "1 min left and im at 15%?! watch this comeback!!"}
+{"s": "B07-031", "who": "Katyusha_moto", "text": "Ой, обидно на 32%, но время 11.97 всё равно отличное :)"}
+{"s": "B07-031", "who": "artem_razr", "text": "бывает"}
+{"s": "B07-032", "who": "nastya_e398", "text": "Пашок, 6 секунд отстаёшь, черепашка :3"}
+{"s": "B07-032", "who": "Pashok", "text": "тише едешь, дальше будешь. 27.17 тоже результат"}
+{"s": "B07-033", "who": "Serega_N73", "text": "84% и шестой раз в землю, нокиа сегодня не в духе лол)))"}
+{"s": "B07-034", "who": "Serega_N73", "text": "Saddle Gap на сотке, щас бля уснём пока доедем лол)))", "mat": true}
+{"s": "B07-035", "who": "IlyuhA", "text": "Игорь сбежал, испугался ям)))"}
+{"s": "B07-036", "who": "StaS_X", "text": "ну ладно, 42.30 норм для сименса"}
+{"s": "B07-036", "who": "Gosha_PRO", "text": "повезло ему, щас ПРО покажет за 35"}
+{"s": "B07-037", "who": "ded_moroz", "text": "где можно новые скины и трассы скачать?"}
+{"s": "B07-037", "who": "nastya_e398", "text": "на 4pda есть тема со скинами и модами ^_^ я туда свои кидала"}
+{"s": "B07-038", "who": "StaS_X", "text": "бля на 80% зацепился, ладно хоть уже финиш есть", "mat": true}
+{"s": "B07-039", "who": "IlyuhA", "text": "ого 15.40 чисто пролетел)))"}
+{"s": "B07-039", "who": "IlyuhA", "text": "увёл первое место, ну ничё, я всё равно шеей лучше торможу)))"}
+{"s": "B07-039", "who": "Мотобайкер", "text": "хаха спасибо)"}
+{"s": "B07-040", "who": "kev_modz", "text": "anyone tried editing dantes peak in the lvl editor? those hills are brutal tbh"}
+{"s": "B07-040", "who": "nate_crash", "text": "nah i just crash on the stock ones lmao"}
+{"s": "B07-041", "who": "JayRazr", "text": "16.06 PB!! almost caught Tyler!!"}
+{"s": "B07-041", "who": "sammy_flip", "text": "nice run jay xD"}
+{"s": "B07-042", "who": "AndreY_C65", "text": "31.91, чуть медленнее моего лучшего, но тоже хорошо."}
+{"s": "B07-042", "who": "DimON", "text": "сименс сегодня просто зверь :D"}
+{"s": "B07-043", "who": "kev_modz", "text": "yo zoe welcome, good luck on apex assault tbh"}
+{"s": "B07-044", "who": "Gosha_PRO", "text": "Trenches 175cc, изи для ПРО, смотрите и учитесь нубы"}
+{"s": "B07-045", "who": "KirYxa", "text": "КАТЮША 29.52?! да как так!!"}
+{"s": "B07-045", "who": "KirYxa", "text": "сука с 92% первое место увела, щас доеду!!", "mat": true}
+{"s": "B07-046", "who": "AndreY_C65", "text": "Поздравляю, дед мороз, 1:05.98 отличный рекорд на Intense."}
+{"s": "B07-046", "who": "Roma_GD", "text": "+1, на 175cc там сложно ровно проехать имхо"}
+{"s": "B07-047", "who": "SaNeK_2007", "text": "Стас, 8 падений и 41%, не твой день."}
+{"s": "B07-047", "who": "StaS_X", "text": "ага, сказал человек на 9% с восемью падениями"}
+{"s": "B07-048", "who": "Katyusha_moto", "text": "Денчик, почти 5 секунд отстаёшь, догоняй :)"}
+{"s": "B07-048", "who": "Den4ik", "text": "да блин я там трюки делал чо!! щас догоню"}
+{"s": "B07-049", "who": "mike_n73", "text": "30.04 pb ez lol nobody even close"}
+{"s": "B07-049", "who": "sammy_flip", "text": "2 crashes tho xD"}
+{"s": "B07-050", "who": "vovan_siemens", "text": "6й раз на 81%, на 325сс физика злая"}
+{"s": "B07-051", "who": "Temych", "text": "Настя всего 2 сек впереди, щас с сальто обгоню ыыы)))"}
+{"s": "B07-051", "who": "nastya_e398", "text": "сначала не упади 5 раз, акробат ^_^"}
+{"s": "B07-052", "who": "liam_w810", "text": "crashed at 70% dang, tied with benny at 83% tho"}
+{"s": "B07-053", "who": "vovan_siemens", "text": "первый 16.70, норм откатали"}
+{"s": "B07-054", "who": "Katyusha_moto", "text": "Ого, 170 очков за комбо! Даже сама не ожидала :)"}
+{"s": "B07-054", "who": "DimON", "text": "нифига ты трюкачка :D"}
+{"s": "B07-055", "who": "Lexa_W810", "text": "ой Пашок 9й раз?? жесть, держись!!"}
+{"s": "B07-056", "who": "benny", "text": "oof 63% again"}
+{"s": "B07-057", "who": "Katyusha_moto", "text": "Милый стоппи, Dark_Knight :)"}
+{"s": "B07-058", "who": "artem_razr", "text": "а какие моды норм?"}
+{"s": "B07-058", "who": "Serega_N73", "text": "2X мод качай, там скорость огонь, на N73 летает лол)))"}
+{"s": "B07-059", "who": "Lexa_W810", "text": "крутой вилли Лена!! 4 секунды!!"}
+{"s": "B07-059", "who": "KirYxa", "text": "норм, но до финиша ещё ехать!"}
+{"s": "B07-060", "who": "Lexa_W810", "text": "ой 20 сек осталось, успею ли доехать??"}

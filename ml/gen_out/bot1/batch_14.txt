@@ -1,0 +1,114 @@
+{"s": "B14-001", "who": "SaNeK_2007", "text": "На 100cc этот 200% Finale тянется бесконечно, как в старом оригинале."}
+{"s": "B14-001", "who": "Kolyan_K750", "text": "ага заебался уже ползти, 95% еле дотянул)))", "mat": true}
+{"s": "B14-002", "who": "IlyuhA", "text": "о Белка зашла, привет!! щас будем вместе кувыркаться)))"}
+{"s": "B14-002", "who": "Belka", "text": "привет всем)"}
+{"s": "B14-003", "who": "nate_crash", "text": "rip Ryan left, guess he had enough of Seventy Five lmao"}
+{"s": "B14-004", "who": "DimON", "text": "о Белка 11.91 залетела!! ахах Макс подвинься :D"}
+{"s": "B14-004", "who": "MaksimKa", "text": "ЭЙ мое первое место!! щас с 91% добью и верну!!"}
+{"s": "B14-005", "who": "JayRazr", "text": "man 100% on 175cc is SO tense!! everyone is quiet lol"}
+{"s": "B14-006", "who": "Gosha_PRO", "text": "флип и двойное, ну норм, хотя я круче делал"}
+{"s": "B14-006", "who": "Katyusha_moto", "text": "Красиво получилось, 120 очков сразу :)"}
+{"s": "B14-007", "who": "Kayla", "text": "wait are u guys real people or bots??"}
+{"s": "B14-007", "who": "mike_n73", "text": "depends, does a bot blame lag when it crashes at 53% lol"}
+{"s": "B14-007", "who": "Tommo", "text": "beep boop mate, just focus on beating 29% :P"}
+{"s": "B14-008", "who": "ded_moroz", "text": "всем здарова пацаны"}
+{"s": "B14-008", "who": "Den4ik", "text": "привет дед мороз!! го катать"}
+{"s": "B14-008", "who": "vovan_siemens", "text": "ку"}
+{"s": "B14-009", "who": "NikitoS", "text": "привет. 40 секунд осталось"}
+{"s": "B14-010", "who": "JayRazr", "text": "yo anyone playing on a razr or sony ericsson?? my keypad is dying lol"}
+{"s": "B14-010", "who": "liam_w810", "text": "im on a w810i, buttons are super nice for gd"}
+{"s": "B14-011", "who": "artem_razr", "text": "зато трюки мои"}
+{"s": "B14-011", "who": "Lexa_W810", "text": "третье место и без падений!! круто, спс всем за гонку"}
+{"s": "B14-012", "who": "Roma_GD", "text": "ого Лена доехала на 44.70, норм"}
+{"s": "B14-012", "who": "Roma_GD", "text": "стоп а как я лидерство потерял, щас перепроеду имхо"}
+{"s": "B14-012", "who": "Lena", "text": "ахах попробуй догони)"}
+{"s": "B14-013", "who": "Zhenek", "text": "7.23 личный рекорд на Knolls, наконец-то чисто поймал трамплины."}
+{"s": "B14-013", "who": "Katyusha_moto", "text": "Молодец, на две секунды быстрее второго места :)"}
+{"s": "B14-014", "who": "Kolyan_K750", "text": "пацаны кто какой мод катает, у меня сток джарник чет скучный стал"}
+{"s": "B14-014", "who": "KirYxa", "text": "Попробуй 2X мод, там трассы вообще ЖЕСТЬ!"}
+{"s": "B14-015", "who": "KirYxa", "text": "ДВА двойных сальто подряд!! Виталик ты чего творишь?!"}
+{"s": "B14-015", "who": "Vitalik", "text": "сам не знаю как приземлился, повезло, 140 очков"}
+{"s": "B14-016", "who": "mike_n73", "text": "56.70 track record wtf nobody else even finished lol"}
+{"s": "B14-016", "who": "benny", "text": "whoa nice record"}
+{"s": "B14-017", "who": "KirYxa", "text": "Темыч, 37%?! Давай догоняй мои 59%, хватит сальто крутить!"}
+{"s": "B14-017", "who": "Temych", "text": "ыыы сам то на 59 застрял, щас перепрыгну тебя)))"}
+{"s": "B14-018", "who": "Kolyan_K750", "text": "ахах виталик на 60 прилег)))"}
+{"s": "B14-018", "who": "Lexa_W810", "text": "ну зато он уже первый с 29.66"}
+{"s": "B14-019", "who": "Мотобайкер", "text": "24 ровно без падений, я тут самый крутой гонщик"}
+{"s": "B14-019", "who": "artem_razr", "text": "у меня 20.63"}
+{"s": "B14-019", "who": "NikitoS", "text": "на три с половиной секунды медленнее первого. не очень"}
+{"s": "B14-020", "who": "xXTylerXx", "text": "0.2 behind zoe ugh so quiet in here, everyone sweating lol"}
+{"s": "B14-021", "who": "MaksimKa", "text": "ВООО Рома 45.58!! на 8 секунд быстрее второго места жесть!!"}
+{"s": "B14-021", "who": "IlyuhA", "text": "красава, а я на 93% уже 8 раз шею сломал)))"}
+{"s": "B14-022", "who": "kid_flash", "text": "gg everyone, gotta go eat dinner"}
+{"s": "B14-022", "who": "benny", "text": "gg bye"}
+{"s": "B14-022", "who": "xXTylerXx", "text": "cya, gg"}
+{"s": "B14-023", "who": "StaS_X", "text": "ну ладно, 29.71 на 100cc норм"}
+{"s": "B14-023", "who": "KirYxa", "text": "Воу, быстро! Я на 21% еле тащусь!"}
+{"s": "B14-024", "who": "Pashok", "text": "Женек 14.41 ну такое, я уже на 90%, щас твое первое заберу"}
+{"s": "B14-024", "who": "Zhenek", "text": "Попробуй, Пашок, у меня ни одного падения, придется постараться."}
+{"s": "B14-025", "who": "Serega_N73", "text": "о ProstoDima слился, не выдержал моей скорости)))"}
+{"s": "B14-026", "who": "KirYxa", "text": "140 очков за связку!! Стоппи между двумя флипами, ВОУ!"}
+{"s": "B14-026", "who": "Temych", "text": "ыыы уважуха, 390 очков уже набил)))"}
+{"s": "B14-027", "who": "nastya_e398", "text": "Пашок, 40% это все на что ты способен? щас обгоню ^_^"}
+{"s": "B14-027", "who": "Pashok", "text": "сначала до 30 доедь, художница, а там посмотрим"}
+{"s": "B14-028", "who": "Lexa_W810", "text": "эх 85% не успел доехать(( гг всем, artem_razr молодец"}
+{"s": "B14-029", "who": "AndreY_C65", "text": "Хороший прыжок со стоппи, Васян, 80 очков."}
+{"s": "B14-030", "who": "SaNeK_2007", "text": "Cliffhanger на 325cc — это серьезно, тут надо аккуратно с газом."}
+{"s": "B14-030", "who": "DimON", "text": "щас все с обрыва полетим гыгы :D"}
+{"s": "B14-031", "who": "DimON", "text": "Гоша ты че ПРО наш, до сих пор даже не проехал ни процента ахахах :D"}
+{"s": "B14-031", "who": "Gosha_PRO", "text": "заткнись нуб я трюки треню, 250 очков уже набил блять", "mat": true}
+{"s": "B14-032", "who": "IlyuhA", "text": "нихуя себе 42.82 личный рекорд!! даже 5 падений не помешали)))", "mat": true}
+{"s": "B14-032", "who": "Lexa_W810", "text": "круто Илюха!! поздравляю"}
+{"s": "B14-033", "who": "StaS_X", "text": "ну вот, один флип и трюк минуты мой, ок"}
+{"s": "B14-034", "who": "Serega_N73", "text": "о КоТэ влетел, давай на Shorty жги)))"}
+{"s": "B14-035", "who": "jess", "text": "gg everyone im heading off for tonight"}
+{"s": "B14-035", "who": "xXTylerXx", "text": "gg cya"}
+{"s": "B14-036", "who": "StaS_X", "text": "ну норм полетал Васян, 140 очков"}
+{"s": "B14-036", "who": "Den4ik", "text": "ого крутое сальто!!"}
+{"s": "B14-037", "who": "KirYxa", "text": "Sawtooth на 100cc! Щас будем зубы пересчитывать!"}
+{"s": "B14-037", "who": "Olezhka99", "text": "давай го!! люблю прыжки на ней)))"}
+{"s": "B14-038", "who": "Tommo", "text": "16.36 new record, clean that mate :P"}
+{"s": "B14-038", "who": "JayRazr", "text": "WHOA nice record speedy!!"}
+{"s": "B14-038", "who": "speedy", "text": "thx guys finally nailed it"}
+{"s": "B14-039", "who": "StaS_X", "text": "на 3% шестой раз упасть, это надо постараться"}
+{"s": "B14-039", "who": "Lexa_W810", "text": "да на 325 старт реально жесткий(("}
+{"s": "B14-040", "who": "Kostya", "text": "эй вы тут вообще живые или боты?"}
+{"s": "B14-040", "who": "Serega_N73", "text": "ага, боты с Nokia N73 в руках))) едь давай, 4% всего"}
+{"s": "B14-041", "who": "AndreY_C65", "text": "Эх, Васян, четвертый раз на 14%, там кочка вредная."}
+{"s": "B14-041", "who": "Den4ik", "text": "ничо, я вон 8 раз упал и все равно доехал"}
+{"s": "B14-042", "who": "andrew", "text": "капец карта бесит, мотик на 325 сам переворачивается постоянно"}
+{"s": "B14-042", "who": "Gosha_PRO", "text": "просто играть не умеешь нуб, я за 32.70 изи прошел)))"}
+{"s": "B14-043", "who": "mike_n73", "text": "cliff 100cc ez win lol watch this"}
+{"s": "B14-044", "who": "lolkek", "text": "да заебала эта карта, телефон лагает и мотик не едет", "mat": true}
+{"s": "B14-044", "who": "Zhenek", "text": "На 100cc Switchback просто медленная, привыкнуть надо."}
+{"s": "B14-044", "who": "DimON", "text": "ахах классика, кнопки не виноваты :D"}
+{"s": "B14-045", "who": "Olezhka99", "text": "эх player228 вышел, ну ладно)))"}
+{"s": "B14-046", "who": "Vitalik", "text": "вау, 36.05 новый рекорд, больше секунды скинул, молодец"}
+{"s": "B14-046", "who": "Lexa_W810", "text": "ого круто!! как ты так быстро??"}
+{"s": "B14-047", "who": "MaksimKa", "text": "ЛЕХА 26%!! щас я тебя с моих 14% обгоню, держись!!"}
+{"s": "B14-047", "who": "Lexa_W810", "text": "попробуй догони)) я щас тоже дальше проеду"}
+{"s": "B14-048", "who": "nastya_e398", "text": "ого Temych красиво пролетел с флипом, трюк минуты ^_^"}
+{"s": "B14-049", "who": "nate_crash", "text": "51.70 pb with ZERO crashes lmao who even am i right now"}
+{"s": "B14-049", "who": "Tommo", "text": "14 seconds ahead of me, absolute scenes mate :P"}
+{"s": "B14-050", "who": "Kostya", "text": "всем ку пацаны"}
+{"s": "B14-050", "who": "Kolyan_K750", "text": "здарова костя, 15.66 норм заехал)))"}
+{"s": "B14-050", "who": "Mishanya", "text": "Приветствуем лидера гонки!"}
+{"s": "B14-051", "who": "Zhenek", "text": "19.01 личный рекорд на Cliff, неплохо разогнался на 100cc."}
+{"s": "B14-052", "who": "Leo", "text": "hey where do u guys get extra tracks and mods for this game?"}
+{"s": "B14-052", "who": "xXTylerXx", "text": "just search for .mrg track packs on gd forums, tons of custom jars out there"}
+{"s": "B14-053", "who": "Olezhka99", "text": "народ а кто пробовал радужный скин ставить?? я хочу себе такой же!!!"}
+{"s": "B14-053", "who": "AndreY_C65", "text": "В джарнике картинки поменять можно, на моем C65 работало без проблем."}
+{"s": "B14-054", "who": "Ryan", "text": "gg everyone, gotta go"}
+{"s": "B14-054", "who": "JayRazr", "text": "gg Ryan!! catch ya next time!!"}
+{"s": "B14-055", "who": "DimON", "text": "ахахах Гоша ПРО на 94% уебался!! прямо у финиша xD", "mat": true}
+{"s": "B14-056", "who": "JayRazr", "text": "WHOA 32.77 pb Emz!! 6 seconds faster than me!!"}
+{"s": "B14-057", "who": "liam_w810", "text": "ooh Ledge Hook on 325cc, gonna be crazy"}
+{"s": "B14-057", "who": "Emz", "text": "Careful with the throttle on the ledges, 325cc bounces a lot :)"}
+{"s": "B14-058", "who": "Temych", "text": "о Shorty 220!! щас покрутимся ыыы)))"}
+{"s": "B14-058", "who": "IlyuhA", "text": "на 220 я тут секунд за пять шею сломаю)))"}
+{"s": "B14-059", "who": "Mops", "text": "26.24 без падений, да я тут самый четкий"}
+{"s": "B14-059", "who": "Roma_GD", "text": "Костя тебя на две секунды обогнал, имхо рано радуешься"}
+{"s": "B14-059", "who": "StaS_X", "text": "ага, второе место это прямо победа"}
+{"s": "B14-060", "who": "sammy_flip", "text": "TWO double flips and 6.3s of air!! 460 stunt pts baby xD"}
+{"s": "B14-060", "who": "benny", "text": "whoa 210 pts in one go"}

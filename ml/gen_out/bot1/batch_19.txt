@@ -1,0 +1,118 @@
+{"s": "B19-001", "who": "StaS_X", "text": "о, дабл дип на сотке, щас начнутся великие победы"}
+{"s": "B19-002", "who": "liam_w810", "text": "oof 38% again nate, u ok??"}
+{"s": "B19-003", "who": "Lexa_W810", "text": "ого 6.3 сек стоппи и вилли!! как ты так удержался ваще??"}
+{"s": "B19-003", "who": "Vitalik", "text": "красота, илюха прям трюкач сегодня"}
+{"s": "B19-004", "who": "Kolyan_K750", "text": "да бля на 74 процентах кнопка залипла)))", "mat": true}
+{"s": "B19-005", "who": "Шумахер", "text": "вы тут боты все что ли?"}
+{"s": "B19-005", "who": "Serega_N73", "text": "ага, киборги с нокии н73, щас догоним и проверим)))"}
+{"s": "B19-005", "who": "Katyusha_moto", "text": "Главное не падай на 19%, а кто мы — не важно :)"}
+{"s": "B19-006", "who": "Mishanya", "text": "Внимание, Мопс с тройным сальто и личным рекордом 0:09.83! Аплодисменты!"}
+{"s": "B19-006", "who": "Katyusha_moto", "text": "Очень близко к первому месту, молодец :)"}
+{"s": "B19-007", "who": "Kolyan_K750", "text": "повезло тебе максимка, у меня там просто лагануло на финише"}
+{"s": "B19-007", "who": "Kolyan_K750", "text": "щас верну первое место за секунду)))"}
+{"s": "B19-008", "who": "Vitalik", "text": "клифф на 325 это конечно весело, мотик сам улетает"}
+{"s": "B19-009", "who": "IlyuhA", "text": "ооо 0:11.77, рекорд! всего два раза шею сломал)))"}
+{"s": "B19-009", "who": "MaksimKa", "text": "ВООО Илюха ракета!! с рекордом!!"}
+{"s": "B19-010", "who": "StaS_X", "text": "30 секунд осталось, можете уже не напрягаться, первое мое"}
+{"s": "B19-011", "who": "lolkek", "text": "виталик норм проехал, 10.32 это жестко"}
+{"s": "B19-011", "who": "NikitoS", "text": "да, старт чистый у него был"}
+{"s": "B19-011", "who": "Vitalik", "text": "спасибо, сам удивился что так ровно зашло"}
+{"s": "B19-012", "who": "lolkek", "text": "всем привет народ"}
+{"s": "B19-012", "who": "AndreY_C65", "text": "Привет, хорошо идёшь, уже 96 процентов."}
+{"s": "B19-012", "who": "StaS_X", "text": "здарова, добивай уже этот холм"}
+{"s": "B19-013", "who": "Roma_GD", "text": "на 76% там кочка хитрая, имхо на 175сс надо заранее газ сбрасывать"}
+{"s": "B19-013", "who": "Lexa_W810", "text": "спс за совет, щас сам попробую не улететь там"}
+{"s": "B19-014", "who": "artem_razr", "text": "ого 0:39.19"}
+{"s": "B19-014", "who": "AndreY_C65", "text": "Отличное время, Игорь, с первым местом."}
+{"s": "B19-014", "who": "Igor2010", "text": "спс, еле вытянул в конце"}
+{"s": "B19-015", "who": "nate_crash", "text": "yo sk8r u got 86% and still cant finish original? lmao"}
+{"s": "B19-015", "who": "sk8r", "text": "bro ur at 16% stop talking lol"}
+{"s": "B19-015", "who": "nate_crash", "text": "fair point my guy has no neck left anyway lmao"}
+{"s": "B19-016", "who": "Emz", "text": "Nine crashes on Dantes Peak, ouch Kayla. Hang in there :)"}
+{"s": "B19-016", "who": "xXTylerXx", "text": "LOL 82% again, im taking 1st right now"}
+{"s": "B19-017", "who": "DimON", "text": "о Белка залетела!! щас орехи по трассе посыпятся :D"}
+{"s": "B19-017", "who": "Belka", "text": "привет всем)"}
+{"s": "B19-018", "who": "MaksimKa", "text": "слушай, ты на каком моде в абрупт раньше катал? я тут вчера 2х мод скачал, жесть вообще!!"}
+{"s": "B19-018", "who": "IlyuhA", "text": "я на обычном джарнике, мне и там хватает обо что башкой биться)))"}
+{"s": "B19-019", "who": "liam_w810", "text": "200% finale is so bumpy, my thumb hurts lol"}
+{"s": "B19-019", "who": "Chris_GD", "text": "its all about keeping the front wheel low on the drops imo"}
+{"s": "B19-020", "who": "Emz", "text": "Ugh, silly crash at 74% when I already had a clean run."}
+{"s": "B19-021", "who": "Katyusha_moto", "text": "У кого какой скин стоит сейчас? Я себе красный байк поставила, прикольно смотрится :)"}
+{"s": "B19-021", "who": "Temych", "text": "у меня стандартный, главное чтоб сальтухи крутил)))"}
+{"s": "B19-022", "who": "Dark_Knight", "text": "всем ку"}
+{"s": "B19-022", "who": "vovan_siemens", "text": "ку, удачи на этой жести, тут 90% уже подвиг"}
+{"s": "B19-023", "who": "Mishanya", "text": "Внимание на таблицу! Виталик, неужели ты думаешь, что 0:44.72 устоит против моего тройного сальто?"}
+{"s": "B19-023", "who": "Vitalik", "text": "мишань, ты на 8 процентах, успеешь ли за 20 секунд то?"}
+{"s": "B19-023", "who": "Mishanya", "text": "Трюки важнее финиша, публика требует зрелищ!"}
+{"s": "B19-024", "who": "AndreY_C65", "text": "Ого, трюк минуты за вилли на 3.9 секунды, неожиданно."}
+{"s": "B19-024", "who": "Kolyan_K750", "text": "да я на одной руке длиннее сделаю)))"}
+{"s": "B19-025", "who": "Lexa_W810", "text": "а где вы новые паки трасс берёте?? я ток стандартные видел"}
+{"s": "B19-026", "who": "lolkek", "text": "блин эта карта бесит, мотик сам переворачивается на ровном месте"}
+{"s": "B19-026", "who": "MaksimKa", "text": "да не переживай, на 175сс просто чуть меньше газуй на кочках!!"}
+{"s": "B19-026", "who": "Serega_N73", "text": "не ной, я сам на 78 улетел, щас соберёмся)))"}
+{"s": "B19-027", "who": "DanTheMan", "text": "83% twice in a row. That lip gets me every time on 100cc."}
+{"s": "B19-027", "who": "benny", "text": "oof so close"}
+{"s": "B19-028", "who": "Katyusha_moto", "text": "Третья, неплохо для такой трассы :)"}
+{"s": "B19-028", "who": "KirYxa", "text": "ЭХ 74%!! еще б чуть чуть и доехал!"}
+{"s": "B19-028", "who": "Temych", "text": "ыыы первое место ваще случайно взял, я просто попрыгать зашел)))"}
+{"s": "B19-029", "who": "Serega_N73", "text": "четвёртый, зато трюки мои, лол)))"}
+{"s": "B19-029", "who": "Gosha_PRO", "text": "22.96, да просто лагануло в конце, так бы изи первое"}
+{"s": "B19-029", "who": "Kolyan_K750", "text": "изи победа нубы учитесь)))"}
+{"s": "B19-030", "who": "Mishanya", "text": "И лолкек совершает эффектное приземление головой на 88%! Зал замер!"}
+{"s": "B19-031", "who": "nastya_e398", "text": "Серега, шестой раз уже на 26%, ты там асфальт проверяешь? :3"}
+{"s": "B19-031", "who": "Den4ik", "text": "АААА серёга давай уже проедь эту горку норм"}
+{"s": "B19-032", "who": "Leo", "text": "Tommo how the hell did u get 91% on 100cc without crashing??"}
+{"s": "B19-032", "who": "Tommo", "text": "pure British composure mate, and about forty retries earlier :P"}
+{"s": "B19-033", "who": "andrew", "text": "hey guys nice track, how do u beat the last jump?"}
+{"s": "B19-033", "who": "Serega_N73", "text": "ого иностранец)) ты и так первый с 21.63, сам нам расскажи лол"}
+{"s": "B19-033", "who": "Kolyan_K750", "text": "да чё он там пишет ваще, по русски давай)))"}
+{"s": "B19-034", "who": "noobmaster", "text": "привет всем, как тут заехать на первую горку?"}
+{"s": "B19-034", "who": "mike_n73", "text": "bro speak english lol and just hold gas u got 7%"}
+{"s": "B19-034", "who": "xXTylerXx", "text": "haha russian invasion in the lobby"}
+{"s": "B19-035", "who": "Katyusha_moto", "text": "Обидно на 64%, давай, ты уже близко к финишу :)"}
+{"s": "B19-035", "who": "StaS_X", "text": "третий раз подряд, стабильность"}
+{"s": "B19-036", "who": "DimON", "text": "Максимка дополз за 1:13 и 8 трупов ахахах красава :D"}
+{"s": "B19-036", "who": "Kolyan_K750", "text": "да ну нафиг эту карту, мне на 70% просто не повезло"}
+{"s": "B19-037", "who": "Mishanya", "text": "КоТэ приземляется на все четыре... точнее на шлем, 57%!"}
+{"s": "B19-037", "who": "Vitalik", "text": "ничего, вторая попытка, щас пройдёшь"}
+{"s": "B19-038", "who": "NikitoS", "text": "гг, обошел таки"}
+{"s": "B19-038", "who": "NikitoS", "text": "щас перебью"}
+{"s": "B19-039", "who": "mike_n73", "text": "lmao nice crash at 49% after all those flips"}
+{"s": "B19-040", "who": "MaksimKa", "text": "блин Мопс на 40% улетел!! давай ещё раз, время есть!!"}
+{"s": "B19-041", "who": "artem_razr", "text": "минута осталась, всё уже"}
+{"s": "B19-042", "who": "MaksimKa", "text": "Тёмыч шестой раз уже на 35%!! давай без сальтух хоть раз!!"}
+{"s": "B19-043", "who": "noobmaster", "text": "Emz do u think 175cc is better than 100cc for Intro?"}
+{"s": "B19-043", "who": "Emz", "text": "Yeah, 175cc has way better speed for the hills, just don't flip too hard :)"}
+{"s": "B19-043", "who": "benny", "text": "i keep flipping on 175 lol"}
+{"s": "B19-044", "who": "vovan_siemens", "text": "андрюх, я тебя на 3 процента обхожу, давай поднажми на своем с65"}
+{"s": "B19-044", "who": "AndreY_C65", "text": "Не торопи события, я просто рестарт нажал, сейчас догоню."}
+{"s": "B19-045", "who": "Kolyan_K750", "text": "катюх, 42 процента и это всё? щас тебя обгоню изи)))"}
+{"s": "B19-045", "who": "Katyusha_moto", "text": "Ты сначала 33% перепрыгни, гонщик, и не падай на 49% :)"}
+{"s": "B19-046", "who": "mike_n73", "text": "ok kev nice double flip ngl"}
+{"s": "B19-046", "who": "Chris_GD", "text": "clean landing on 100cc too, hard to pull off imo"}
+{"s": "B19-047", "who": "Lexa_W810", "text": "ого 9 раз упал уже?? держись КоТэ, ты почти доехал же!!"}
+{"s": "B19-047", "who": "Zhenek", "text": "Я на финале в свое время раз двадцать падал на сименсе, так что 9 это еще терпимо."}
+{"s": "B19-048", "who": "xXTylerXx", "text": "oh look sk8r is here, ready to get PWNED?"}
+{"s": "B19-048", "who": "sk8r", "text": "sup, lets see what u got"}
+{"s": "B19-049", "who": "Zhenek", "text": "О, Skyline 100, помню эту трассу ещё с какого-то старого пака, на 175сс хорошо едется."}
+{"s": "B19-050", "who": "Gosha_PRO", "text": "ВИДАЛИ??? тройное сальто и вилли!! вот как ПРО катают!!"}
+{"s": "B19-050", "who": "MaksimKa", "text": "ОФИГЕТЬ Гоша!! 120 очков за раз!!"}
+{"s": "B19-051", "who": "DanTheMan", "text": "Solid 0:25.72 Jay, nicely snatched first place. gg"}
+{"s": "B19-051", "who": "Emz", "text": "Well done Jay, that was super fast :)"}
+{"s": "B19-052", "who": "JayRazr", "text": "aw jess left!! cya!!"}
+{"s": "B19-053", "who": "zoe", "text": "Chris_GD how do u stop wheelieing backwards on 325cc here?"}
+{"s": "B19-053", "who": "Chris_GD", "text": "lean forward before u tap gas, 325cc on knolls is way too twitchy imo"}
+{"s": "B19-053", "who": "sammy_flip", "text": "nah just let it flip back, way more fun xD"}
+{"s": "B19-054", "who": "Gosha_PRO", "text": "чёт скучно, я тут просто разминаюсь на 6 процентах, щас как поеду"}
+{"s": "B19-054", "who": "Zhenek", "text": "Ага, я тоже разминаюсь, восьмой раз подряд головой в камень."}
+{"s": "B19-055", "who": "vovan_siemens", "text": "0:59.51, наконец-то из минуты выехал, пиздец пот", "mat": true}
+{"s": "B19-056", "who": "Serega_N73", "text": "ну Игорь и ракета, 16.91 на блоках)))"}
+{"s": "B19-056", "who": "Temych", "text": "эээ моё первое место увели)) ладно мне всё равно на время, я трюки делаю ыыы"}
+{"s": "B19-057", "who": "DimON", "text": "30 сек!! Гоша жми на газ а то так и останешься за мной :D"}
+{"s": "B19-058", "who": "xXTylerXx", "text": "0:44.25 NEW PB!! ZERO CRASHES!! GET PWNED NOOBS!!"}
+{"s": "B19-058", "who": "liam_w810", "text": "whoa nice one tyler, 14 secs ahead of 2nd!!"}
+{"s": "B19-059", "who": "Мотобайкер", "text": "привет всем!"}
+{"s": "B19-059", "who": "AndreY_C65", "text": "Привет, Мотобайкер, добро пожаловать на 325сс."}
+{"s": "B19-059", "who": "DimON", "text": "кууу!! ток шлем держи крепче ахахах"}
+{"s": "B19-060", "who": "sammy_flip", "text": "0:28.45 pb!! didnt even try for time just flipped around xD"}
+{"s": "B19-060", "who": "Tommo", "text": "decent run mate, still 3 seconds off my pace though :P"}
