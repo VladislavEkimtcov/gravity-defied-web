@@ -7,6 +7,7 @@ import { applyQuirks, hasMat, hasNever, screen } from './filter.ts'
 import { ChatGovernor, DEFAULT_LIMITS } from './Governor.ts'
 import { loadKids, pickKids, RIDE_FOR_SLOT, type Kid } from './kids.ts'
 import { LineBank } from './LineBank.ts'
+import { probeChatModel } from './ModelClient.ts'
 import type { ChatBackend, ChatReply, ChatRequest } from './types.ts'
 
 const NAMES = [['Intro', 'Shorty'], ['Indoor'], ['Floorboards']]
@@ -210,4 +211,22 @@ test('line bank: persona-weighted, no immediate repeats, fills names', () => {
     seen.add(t)
   }
   assert.ok(bank.pick(kid, 'en', 'reply', null, 'Intro', () => true) !== null)
+})
+
+test('model probe: off by env, and no trained run means canned lines', () => {
+  const off = probeChatModel({ GD_CHAT_MODEL: 'off' })
+  assert.equal(off.ok, false)
+  const missing = probeChatModel({ GD_CHAT_MODEL: '/nonexistent/run' })
+  assert.equal(missing.ok, false)
+  if (!missing.ok) assert.match(missing.reason, /Apple silicon|memory|ml\/.venv|no trained chat model/)
+})
+
+test('governor: a model that comes up takes over at once, and its loss drops to canned lines', () => {
+  const g = new ChatGovernor(DEFAULT_LIMITS, () => 0)
+  assert.equal(g.current(0), 'bank')
+  g.modelUp(90, 100)
+  assert.equal(g.current(5000), 'lite')
+  g.modelDown(6000)
+  assert.equal(g.current(9000), 'bank')
+  g.close()
 })

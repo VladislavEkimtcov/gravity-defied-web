@@ -32,8 +32,9 @@ import { Match, type MatchEvent } from './Match.ts'
 import { assignHue, uniqueName } from './names.ts'
 import { BotDriver } from './bots/BotDriver.ts'
 import { ChatDirector } from './bots/chat/ChatDirector.ts'
-import { ChatGovernor } from './bots/chat/Governor.ts'
+import { ChatGovernor, DEFAULT_LIMITS } from './bots/chat/Governor.ts'
 import { LineBank } from './bots/chat/LineBank.ts'
+import { ModelClient, probeChatModel } from './bots/chat/ModelClient.ts'
 
 export { assignHue, uniqueName } from './names.ts'
 
@@ -61,6 +62,8 @@ export type HostedServerOptions = {
   /** Called once after the server has fully stopped. */
   onStopped?: (reason: ClosedReason) => void
   log?: (line: string) => void
+  /** false: talking bots use canned lines only (tests). */
+  chatModel?: boolean
 }
 
 /** Builds a LevelLoader from raw pack bytes; throws on an invalid pack. */
@@ -106,6 +109,7 @@ export class HostedServer {
   /** The talking bots' chat (config.botTalk), or null. */
   readonly chat: ChatDirector | null = null
   private readonly chatGovernor: ChatGovernor | null = null
+  private chatModel: ModelClient | null = null
   private readonly pack: PackPayload
   private readonly http: http.Server
   private readonly wss: WebSocketServer
@@ -153,6 +157,7 @@ export class HostedServer {
       const chat = this.chat
       this.match.onChatter = (ev, now) => chat.onEvent(ev, now)
       this.log(`bots talk ${config.botTalk}${config.botSwear === true ? ' (swearing on)' : ''}: ${[...this.bots.kids.values()].map((k) => k.handle).join(', ')}`)
+      if (opts.chatModel !== false) this.startChatModel()
     }
     if (this.bots !== null) {
       this.bots.board.onNewTeacher = (t) =>
@@ -167,6 +172,34 @@ export class HostedServer {
     this.wss = new WebSocketServer({ server: this.http, maxPayload: 65536 })
     this.wss.on('error', () => {})
     this.wss.on('connection', (ws) => this.onConnection(ws))
+  }
+
+  /** Brings the chat model up in the background; the kids use canned lines until (unless) it passes. */
+  private startChatModel(): void {
+    const probe = probeChatModel()
+    const gov = this.chatGovernor
+    const chat = this.chat
+    if (gov === null || chat === null) return
+    if (!probe.ok) {
+      this.log(`[chat] canned lines only: ${probe.reason}`)
+      return
+    }
+    ModelClient.start(probe, (l) => this.log(l), DEFAULT_LIMITS.msPerToken.min)
+      .then(({ client, msPerToken }) => {
+        if (this.stopped) {
+          client.close()
+          return
+        }
+        this.chatModel = client
+        client.onDown = (reason) => {
+          this.log(`[chat] model down (${reason}): canned lines`)
+          gov.modelDown(Date.now())
+          chat.setModel(null)
+        }
+        chat.setModel(client)
+        gov.modelUp(msPerToken, Date.now())
+      })
+      .catch((err: Error) => this.log(`[chat] canned lines only: ${err.message}`))
   }
 
   static async start(config: HostConfig, packBytes: Uint8Array, opts: HostedServerOptions = {}): Promise<HostedServer> {
@@ -568,6 +601,7 @@ export class HostedServer {
     if (this.pingTimer !== null) clearInterval(this.pingTimer)
     this.bots?.dispose()
     this.chatGovernor?.close()
+    this.chatModel?.close()
     this.beacon.stop()
     // Give the close frames a moment to flush before tearing the sockets down.
     setTimeout(() => {

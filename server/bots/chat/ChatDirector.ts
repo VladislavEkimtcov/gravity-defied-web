@@ -112,10 +112,17 @@ export class ChatDirector {
   private idleAt = 0
   private warnedMinute = -1
   private tierLogged: ChatTier | null = null
+  private model: ChatBackend | null
 
   constructor(o: DirectorOptions) {
     this.o = o
     this.rand = o.rand ?? Math.random
+    this.model = o.model ?? null
+  }
+
+  /** Plugs the model in once it passed its checks (null: canned lines only). */
+  setModel(m: ChatBackend | null): void {
+    this.model = m
   }
 
   private name(id: string): string {
@@ -384,7 +391,7 @@ export class ChatDirector {
       size: tier === 'full' || tier === 'lite' || tier === 'min' ? tier : 'min',
       maxTokens: tier === 'full' || tier === 'lite' || tier === 'min' ? MAX_TOKENS[tier] : 0,
     }
-    const useModel = this.o.model != null && req.maxTokens > 0
+    const useModel = this.model !== null && req.maxTokens > 0
     void this.produce(req, useModel).then((text) => {
       job.done = true
       if (text === null) return
@@ -394,8 +401,8 @@ export class ChatDirector {
   }
 
   private async produce(req: ChatRequest, useModel: boolean): Promise<string | null> {
-    if (useModel && this.o.model != null) {
-      const r = await this.o.model.generate(req)
+    if (useModel && this.model !== null) {
+      const r = await this.model.generate(req)
       if (r !== null) {
         this.o.governor.noteGeneration(r.ms, r.tokens)
         const ok = screen(r.text, req.mat)

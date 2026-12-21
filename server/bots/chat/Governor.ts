@@ -117,6 +117,22 @@ export class ChatGovernor {
     }
   }
 
+  /** The model passed its startup check: seed its speed and let it take over at once. */
+  modelUp(msPerToken: number, now: number): void {
+    this.modelReady = true
+    this.msPerTokenEma = msPerToken
+    this.tier = this.target()
+    this.calmSince = now
+  }
+
+  /** The model is gone: canned lines from now on. */
+  modelDown(now: number): void {
+    this.modelReady = false
+    this.msPerTokenEma = 0
+    this.tier = this.target()
+    this.calmSince = now
+  }
+
   /** Lets a just-started model take over without waiting out the recovery time. */
   resetTo(tier: ChatTier, now: number): void {
     this.tier = tier
