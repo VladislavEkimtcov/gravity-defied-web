@@ -261,13 +261,16 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   server/bots/weights/track_builder.bin --n 30`): **9/30 bridges, 6.4 candidates and 3.7 s per
   chunk, served difficulty off target by 0.21** (mean 0.56). In a live game with 7 neural bots,
   bots reached 376% (unjudged v1: 167%).
+- **v1 reference on 150 chunks** (the one v2 is compared with; n = 30 was too noisy): **34/150
+  bridges (23%), off target by 0.17**, 6.1 candidates per chunk. Of the raw first-round candidates,
+  before the server picks any, 37.7% are passable. Bridges by level: Easy 6, Medium 14, Pro 14 of 50.
 
 ## 9. Todo: v2, Trained on the Bots' Difficulty Labels — Runbook
 
 > [!WARNING]
-> **Not ready to hand off.** Every command below was run and its expected output is real, but two
-> gaps (§10.1) should be fixed before anyone spends two nights on it: the ship test in step 5 is too
-> noisy, and nothing yet shows the model uses the difficulty input. Fix those, then remove this note.
+> **Not ready to hand off.** Every command below was run and its expected output is real, but nothing
+> yet shows the model uses the difficulty input. The go/no-go for that is in §10.1: don't spend the
+> two nights before it passes. Then remove this note.
 
 **Why:** v1 learned only to imitate tracks, so it can't tell passable road from impassable road,
 and serving it takes many candidates and bridges (§8.1). v2 learns from the bots: each 32-segment
@@ -312,15 +315,16 @@ Don't change these numbers unless step 3 fails. Two limits rule them out:
 ```sh
 npm run ane:build
 ls -la runs/track_builder/corpus.bin
-node scripts/eval_track_builder.ts --mode served --weights server/bots/weights/track_builder.bin --n 30
+node scripts/eval_track_builder.ts --mode served --weights server/bots/weights/track_builder.bin \
+  --n 150 --jobs 4 --threads 6
 ```
 
 The build should end with `Built native/build/ane_track_builder_worker`, and `corpus.bin` should be
 about 11 MB. If `corpus.bin` is missing, build it first (a few minutes):
 `node scripts/build_track_corpus.mjs --out runs/track_builder/corpus.bin`.
-The eval takes about 3 minutes, and its last line should be close to the v1 reference in §8.1:
-about 9/30 bridges, off target by about 0.2. Write that line down; step 5 compares against it.
-If it's far off (for example 25/30 bridges), something else changed: stop and report.
+The eval takes about 5 minutes, and its summary should match the v1 reference in §8.1: 34/150
+bridges, off target by 0.17 (the picks are deterministic; only the times vary). If it doesn't match,
+something else changed: stop and report.
 
 ### Step 2. Night 1: label the corpus with the bots
 
@@ -392,8 +396,9 @@ Run it in the background, and don't run the labeler (step 2) at the same time. T
   v1's **6.558**.
 - If the run gets interrupted, run the **same command** again: it resumes from
   `runs/track_builder_v2/state.bin`.
-- It ends at `--total-steps` or after `--mins`, whichever comes first, and the log's last line
-  starts with `[done]`.
+- It ends after `--mins`, and the log's last line starts with `[done]`. With `--mins`,
+  `--total-steps` only sets how fast the learning rate falls: steps past it run at the lowest rate.
+  `--mins` counts from each start, so after an interruption lower it to the time that was left.
 - If `skip` in `metrics.jsonl` keeps going up, or `val_loss` turns `nan`, stop and report.
 
 ### Step 5. Compare v1 and v2 the way the server uses them
@@ -402,19 +407,24 @@ Run it in the background, and don't run the labeler (step 2) at the same time. T
 W=runs/track_builder_v2/best_f16.bin
 native/build/ane_track_builder_worker --probe --weights $W
 node scripts/eval_track_builder.ts --mode served --weights server/bots/weights/track_builder.bin \
-  --weights $W --n 30 --json runs/track_builder_v2/eval_served.json > runs/track_builder_v2/eval_served.log 2>&1
-grep '^\[served\] .*bridges' runs/track_builder_v2/eval_served.log
+  --weights $W --n 150 --jobs 4 --threads 6 --json runs/track_builder_v2/eval_served.json \
+  > runs/track_builder_v2/eval_served.log 2>&1
+grep -E 'bridges|first round|minus' runs/track_builder_v2/eval_served.log
+# Speed, one chunk at a time as on the server (nothing else heavy running):
+node scripts/eval_track_builder.ts --mode served --weights $W --n 30 | grep bridges
 ```
 
-The probe should print `"ok":true` and `"weightsOk":true`. The eval takes about 10 minutes and
-prints one summary line per model (v1 first, then v2). v1's line should match what you wrote down
-in step 1.
+The probe should print `"ok":true` and `"weightsOk":true`. The big eval takes about 10 minutes and
+prints a summary per model (v1 first, then v2; v1's should match step 1), then a `minus` line: v2
+minus v1, paired by chunk, each with a 90% interval. Negative is better for bridges and off target.
 
 **Ship v2 only if all of these hold:**
-1. Its bridges are fewer than v1's, by at least 3 (for example 9/30 → 6/30 or fewer).
-2. Its "off target by" is below v1's. That means the bots find its road about as hard as it was
-   asked to make it.
-3. Its seconds per chunk are at most 5.0. Slower, and the road can't keep ahead of the riders.
+1. It needs at least a third fewer bridges than v1 (34/150 → 22/150 or fewer), and the whole 90%
+   interval of `bridge share` is below 0.
+2. Its `off target` is at least 0.03 lower on the `minus` line, with the whole interval below 0. That
+   means the bots find its road about as hard as it was asked to make it.
+3. Its seconds per chunk in the `--n 30` run are at most 5.0. Slower, and the road can't keep ahead
+   of the riders.
 4. Its best `val_loss` (the `best_val` on the `[done]` line) is below **6.65**. It should beat
    6.558; this only rules out a broken run.
 
@@ -454,23 +464,23 @@ Seen working: headless games with neural bots (`node server/dedicated.ts --rainb
 in the browser (bots reached 376% on judged road; colors green → yellow → orange as expected). Tests:
 `server/rainbowAi.test.ts` (9 tests, one rides the real bot panel), 108 in the suite.
 
-### 10.1 Blocking: fix before handing §9 to an intern
+### 10.1 Blocking: before spending the nights of §9
 
-1. **The ship test is too noisy.** Step 5 compares 30 chunks and asks for 3 fewer bridges than
-   v1 (9/30 → 6/30); at n = 30 that difference is within chance. Do this: measure v1 at `--n 60`
-   (about 6 minutes; deterministic, so it reproduces exactly), put that number in §8.1 and in steps
-   1 and 5, and set a margin that a real improvement would clear but noise wouldn't (for example a
-   third fewer bridges, and "off target" lower by at least 0.05).
-2. **No evidence the model uses the difficulty input.** Labels load, the inputs exist (7,266,688
-   params = old count + 2 x 384), and the worker accepts a target, but a model can learn to ignore
-   an input. Add a go/no-go before the nights:
-   - Add a `--fixed-target <d>` option to `scripts/eval_track_builder.ts --mode served` (every chunk
-     asks for `d` instead of the level's wave; not implemented yet).
-   - Label about 20k windows (about 1 hour), train a v1-sized model with `--difficulty` for 30
-     minutes, then run served mode at `--fixed-target 0.15` and `0.65`.
-   - Go only if the bots' mean difficulty differs clearly between the two (say by 0.15 or more).
-     If not, stop and look at the feature plumbing in `fill_batch_from_corpus` (labels are looked
-     up per target segment, window = `seg / 32`) before burning the nights.
+1. **The ship test was too noisy: fixed.** Served mode now takes `--jobs`, so 150 chunks take about 5
+   minutes, and it compares models paired by chunk with 90% intervals. v1's numbers are in §8.1, the
+   margins in step 5.
+2. **No evidence yet that the model uses the difficulty input.** A model can learn to ignore an
+   input. The go/no-go: label 20k windows (`--limit 20000`), train a v1-sized model with
+   `--difficulty` for 30 minutes, then run two checks.
+   - *Loss:* `track_builder_trainer --difficulty <labels> --eval <best.bin> --val-batches 300` prints
+     an `[eval-labels]` line: the loss on held-out labeled road with no difficulty given, the true
+     one, and the opposite one. The true one should clearly beat none (several times the `+-`).
+   - *Road:* served mode with `--fixed-target 0.15` and `0.65`. Compare the **first round** line, not
+     the served difficulty: the server picks the candidate nearest the target, so served difficulty
+     follows the target even for a model that ignores it (v1 included). Go if the first-round
+     difficulty differs by 0.15 or more.
+   - If not, look at the feature plumbing in `fill_batch_from_corpus` (labels are looked up per
+     target segment, window = `seg / 32`) before burning the nights.
 
 ### 10.2 Known weaknesses and things I'm not happy with
 

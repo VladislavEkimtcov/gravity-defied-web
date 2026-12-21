@@ -4,7 +4,7 @@ import { Worker } from 'node:worker_threads'
 import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
 import type { Judgement } from './RoadJudge.ts'
 
-export type JudgeRequest = { piece: RainbowDelta[]; lead: RainbowDelta[]; league: number; secs: number; seed: number }
+export type JudgeRequest = { piece: RainbowDelta[]; lead: RainbowDelta[]; league: number; secs: number; seed: number; panel?: readonly number[] }
 
 type Pending = { resolve: (j: Judgement) => void; reject: (e: Error) => void }
 

@@ -213,6 +213,68 @@ LossStats evaluate_split(
     return acc;
 }
 
+/**
+ * Does the model use the difficulty input? The loss on the labeled segments only (same windows each
+ * time) with no difficulty given, with the true one, and with the opposite one (1 - d). A model that
+ * learned the input does better with the true one than with none, and worse with the opposite.
+ */
+void evaluate_labels(const TrackWeights& w, const TrackCorpus& corpus, LinearBackend& backend, int batch_seq, int val_batches, float bos_prob) {
+    if (w.a.cont_dim < CONT_DIM) {
+        std::printf("[eval-labels] these weights take no difficulty\n");
+        return;
+    }
+    ForwardCache cache;
+    TrackBatch batch;
+    TrackWeights dummy;
+    uint32_t rng = 0xD1FFu;
+    const auto& split = corpus.val_indices.empty() ? corpus.train_indices : corpus.val_indices;
+    double sum[3] = {0, 0, 0};           // unknown, true, opposite; token-weighted
+    std::vector<double> gain[2];         // per batch: unknown - true, opposite - true
+    int toks = 0;
+    for (int i = 0; i < val_batches; ++i) {
+        fill_batch_from_corpus(corpus, split, batch_seq, w.a.ctx_len, bos_prob, rng, batch, 0.0f);
+        const size_t n = size_t(batch_seq) * size_t(w.a.ctx_len);
+        std::vector<float> d(n, -1.0f);
+        int known = 0;
+        for (size_t t = 0; t < n; ++t) {
+            const float* c = batch.in_cont.data() + t * CONT_DIM;
+            if (batch.mask[t] > 0.0f && c[17] > 0.5f) { d[t] = c[16]; ++known; }
+            else batch.mask[t] = 0.0f;
+        }
+        if (known == 0) continue;
+        double loss[3];
+        for (int m = 0; m < 3; ++m) {
+            for (size_t t = 0; t < n; ++t) {
+                float* c = batch.in_cont.data() + t * CONT_DIM;
+                c[16] = (m == 0 || d[t] < 0.0f) ? 0.0f : (m == 1 ? d[t] : 1.0f - d[t]);
+                c[17] = (m == 0 || d[t] < 0.0f) ? 0.0f : 1.0f;
+            }
+            const LossStats s = forward_backward(w, batch, backend, cache, dummy, 1, 1.0f, false);
+            loss[m] = double(s.dx_loss) + double(s.dy_loss);
+            sum[m] += loss[m] * known;
+        }
+        gain[0].push_back(loss[0] - loss[1]);
+        gain[1].push_back(loss[2] - loss[1]);
+        toks += known;
+    }
+    if (toks == 0) {
+        std::printf("[eval-labels] no labeled segments in the val split\n");
+        return;
+    }
+    double se[2];
+    for (int g = 0; g < 2; ++g) {
+        double m = 0, v = 0;
+        for (double x : gain[g]) m += x;
+        m /= double(gain[g].size());
+        for (double x : gain[g]) v += (x - m) * (x - m);
+        se[g] = gain[g].size() > 1 ? std::sqrt(v / double(gain[g].size() - 1) / double(gain[g].size())) : 0.0;
+    }
+    std::printf("[eval-labels] %d labeled segments: loss %.4f with no difficulty, %.4f with the true one (gain %.4f +- %.4f), "
+                "%.4f with the opposite one (%.4f +- %.4f worse than true)\n",
+                toks, sum[0] / toks, sum[1] / toks, (sum[0] - sum[1]) / toks, se[0],
+                sum[2] / toks, (sum[2] - sum[1]) / toks, se[1]);
+}
+
 std::unique_ptr<LinearBackend> make_backend(const TrainConfig& cfg, const TrackArch& arch) {
     if (cfg.use_ane) {
         return std::make_unique<AneTrackTrainEngine>(cfg.batch_seq, arch, cfg.use_ane_attn);
@@ -363,6 +425,7 @@ int main(int argc, char** argv) {
             const float bits_per_seg = s.total / float(std::log(2.0));
             std::printf("[eval] %s (%s): total=%.4f (dx=%.4f, dy=%.4f, %.3f bits/seg, %d toks)\n",
                         cfg.eval_path.c_str(), backend->name(), s.total, s.dx_loss, s.dy_loss, bits_per_seg, s.valid_tokens);
+            if (!corpus.seg_label.empty()) evaluate_labels(w, corpus, *backend, cfg.batch_seq, cfg.val_batches, cfg.bos_prob);
             return 0;
         }
 

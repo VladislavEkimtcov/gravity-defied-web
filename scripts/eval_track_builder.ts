@@ -12,17 +12,25 @@
 // seeds the model with a val track's 16-segment tail, judges candidates with the bot panel, takes
 // one near the target difficulty, or lays a gentle bridge when none pass. --temp is ignored here:
 // the server starts each chunk at RAINBOW_AI_TEMP and lets the bots' verdicts move it. Reports how many candidates
-// a chunk takes, how often the bridge is needed, and the spread of difficulty served.
+// a chunk takes, how often the bridge is needed, and the spread of difficulty served. Two --weights
+// or more: each later one is also compared with the first, paired by chunk, with 90% intervals.
+//   "First round" lines are about the raw candidates of each chunk's first round, before the server
+// picks any: with --fixed-target <d> (every chunk asks for d, not the level's wave) they show whether
+// the model follows the difficulty it is asked for. Served difficulty can't show that: picking the
+// candidate nearest the target moves it toward the target whatever the model does.
 //
 //   node scripts/eval_track_builder.ts --weights server/bots/weights/track_builder.bin [--weights other.bin]
 //        [--mode scratch|served] [--corpus runs/track_builder/corpus.bin] [--n 60] [--segs 128] [--seed-segs 0]
 //        [--secs 90] [--temp 0.9] [--top-p 0.92] [--skill 1] [--league 1] [--seed 1] [--threads 2] [--json out.json]
+//        [--fixed-target 0.4] [--jobs 1]
+// Served mode with --jobs J rides J chunks at once (give it --threads J or so): same picks, sooner,
+// but the seconds per chunk then say nothing about the server; measure those with --jobs 1.
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import type { RainbowDelta } from '../src/mp/rainbowAi.ts'
-import { pickChunk, RAINBOW_AI_CHUNK_SEGS, RAINBOW_AI_SERVE_SEED, targetDifficulty, type ChunkPick } from '../server/RainbowAi.ts'
-import { buildJudgeTrack, mulberry32, rideTrack, type RideResult } from '../server/bots/RoadJudge.ts'
+import { pickChunk, RAINBOW_AI_CANDIDATES, RAINBOW_AI_CHUNK_SEGS, RAINBOW_AI_SERVE_SEED, targetDifficulty } from '../server/RainbowAi.ts'
+import { buildJudgeTrack, mulberry32, rideTrack, type Judgement, type RideResult } from '../server/bots/RoadJudge.ts'
 import { RoadJudgePool } from '../server/bots/RoadJudgePool.ts'
 import { TrackBuilderClient } from '../server/bots/TrackBuilderClient.ts'
 
@@ -42,6 +50,8 @@ const { values } = parseArgs({
     seed: { type: 'string', default: '1' },
     threads: { type: 'string', default: '2' },
     json: { type: 'string' },
+    'fixed-target': { type: 'string' },
+    jobs: { type: 'string', default: '1' },
   },
 })
 
@@ -53,6 +63,9 @@ const TEMP = Number(values.temp)
 const TOP_P = Number(values['top-p'])
 const SKILL = Number(values.skill)
 const LEAGUE = Number(values.league)
+const JOBS = Math.max(1, Number(values.jobs))
+const FIXED_TARGET = values['fixed-target'] === undefined ? null : Number(values['fixed-target'])
+if (FIXED_TARGET !== null && !(FIXED_TARGET >= 0 && FIXED_TARGET <= 1)) throw new Error('--fixed-target must be 0..1')
 
 type CorpusTrack = { level: number; meanDx: number; roughness: number; segs: RainbowDelta[] }
 
@@ -159,37 +172,63 @@ async function scratch(clients: TrackBuilderClient[]): Promise<Record<string, un
 }
 
 /**
- * On the server the lead-in is road the bots already rode, so here too: skip val tracks whose
- * 16-segment tail the strongest panel rider can't get through (every candidate would fail on it).
+ * On the server the lead-in is road the bots already rode, so here too: only val tracks whose
+ * 16-segment tail the strongest panel rider gets through (else every candidate would fail on it).
+ * Checked in a fixed shuffled order until each level has enough (checking all 3k takes long).
  */
-function rideableTails(all: CorpusTrack[]): CorpusTrack[] {
-  return all.filter((t) => {
-    if (t.segs.length < RAINBOW_AI_SERVE_SEED) return false
-    const { track, startX, endX } = buildJudgeTrack(t.segs.slice(t.segs.length - RAINBOW_AI_SERVE_SEED))
-    return rideTrack(track, startX, endX, 1, { league: LEAGUE, secs: 15 }).done
-  })
+async function rideableTails(all: CorpusTrack[], pool: RoadJudgePool): Promise<CorpusTrack[]> {
+  const rand = mulberry32(Number(values.seed) + 99)
+  const shuffled = all.map((t) => ({ t, k: rand() })).sort((a, b) => a.k - b.k).map((x) => x.t)
+  const perLevel = Math.ceil(N / 3)
+  const ok: CorpusTrack[] = []
+  const full = (t: CorpusTrack) => ok.filter((o) => o.level === t.level).length >= perLevel
+  const BATCH = 24
+  for (let from = 0; from < shuffled.length && ok.length < 3 * perLevel; from += BATCH) {
+    const batch = shuffled.slice(from, from + BATCH).filter((t) => t.segs.length >= RAINBOW_AI_SERVE_SEED && !full(t))
+    const verdicts = await Promise.all(
+      batch.map((t) => pool.judge({ piece: t.segs.slice(t.segs.length - RAINBOW_AI_SERVE_SEED), lead: [], league: LEAGUE, secs: 15, seed: 1, panel: [1] })),
+    )
+    for (const [k, t] of batch.entries()) if (verdicts[k].passable && !full(t)) ok.push(t)
+  }
+  return ok
+}
+
+/** One chunk of served mode; `first` holds its first-round candidates' difficulty (1 = impassable, as in the labels). */
+type ServedRow = { track: number; level: number; target: number; bridge: boolean; difficulty: number | null; tried: number; ms: number; first: number[]; firstPassed: number }
+
+/** Mean of `xs` with a 90% bootstrap interval. */
+function interval(xs: number[]): { mean: number; lo: number; hi: number } {
+  const rand = mulberry32(4242)
+  const means = Array.from({ length: 4000 }, () => mean(xs.map(() => xs[Math.floor(rand() * xs.length)]))).sort((a, b) => a - b)
+  return { mean: mean(xs), lo: means[200], hi: means[3799] }
+}
+
+/** `b` minus `a`, paired by chunk. "Off target" only over chunks where neither needed the bridge. */
+function compare(a: ServedRow[], b: ServedRow[]) {
+  const byTrack = new Map(a.map((r) => [r.track, r]))
+  const pairs = b.flatMap((r) => (byTrack.has(r.track) ? [[byTrack.get(r.track)!, r] as const] : []))
+  const both = pairs.filter(([x, y]) => !x.bridge && !y.bridge)
+  const miss = (r: ServedRow) => Math.abs(r.difficulty! - r.target)
+  return {
+    bridgeShare: interval(pairs.map(([x, y]) => Number(y.bridge) - Number(x.bridge))),
+    miss: interval(both.map(([x, y]) => miss(y) - miss(x))),
+    firstPassShare: interval(pairs.map(([x, y]) => y.firstPassed / Math.max(1, y.first.length) - x.firstPassed / Math.max(1, x.first.length))),
+  }
 }
 
 async function served(clients: TrackBuilderClient[]): Promise<Record<string, unknown>> {
   const all = readValTracks(path.resolve(values.corpus))
-  // Check tails in a fixed shuffled order until there are enough per level (checking all 3k takes long).
-  const rand = mulberry32(Number(values.seed) + 99)
-  const shuffled = all.map((t) => ({ t, k: rand() })).sort((a, b) => a.k - b.k).map((x) => x.t)
-  const ok: CorpusTrack[] = []
-  for (const t of shuffled) {
-    if (ok.filter((o) => o.level === t.level).length >= Math.ceil(N / 3)) continue
-    if (rideableTails([t]).length === 1) ok.push(t)
-    if (ok.length >= N + 3) break
-  }
-  const picks = pickTracks(ok, RAINBOW_AI_SERVE_SEED)
   const pool = new RoadJudgePool(Number(values.threads))
   const results: Record<string, unknown> = {}
+  const allRows: ServedRow[][] = []
   try {
+    const picks = pickTracks(await rideableTails(all, pool), RAINBOW_AI_SERVE_SEED)
     for (const [k, c] of clients.entries()) {
-      const out: (ChunkPick & { target: number; ms: number })[] = []
-      for (const [i, t] of picks.entries()) {
+      const rows: ServedRow[] = []
+      const rideOne = async (i: number, t: CorpusTrack) => {
         const lead = t.segs.slice(t.segs.length - RAINBOW_AI_SERVE_SEED)
-        const target = targetDifficulty(t.level, i)
+        const target = FIXED_TARGET ?? targetDifficulty(t.level, i)
+        const verdicts: Promise<Judgement>[] = []
         const t0 = Date.now()
         const pick = await pickChunk({
           gen: async (attempt, temp) =>
@@ -208,16 +247,43 @@ async function served(clients: TrackBuilderClient[]): Promise<Record<string, unk
                 topP: TOP_P,
               })
             ).deltas,
-          judge: (req) => pool.judge(req),
+          judge: (req) => {
+            const v = pool.judge(req)
+            verdicts.push(v)
+            return v
+          },
           lead,
           league: LEAGUE,
           target,
         })
-        if (pick === null) continue
-        out.push({ ...pick, target, ms: Date.now() - t0 })
+        if (pick === null) return
+        const ms = Date.now() - t0
+        const first = (await Promise.all(verdicts)).slice(0, RAINBOW_AI_CANDIDATES)
+        rows.push({
+          track: i,
+          level: t.level,
+          target,
+          bridge: pick.bridge,
+          difficulty: pick.bridge ? null : pick.difficulty,
+          tried: pick.tried,
+          ms,
+          first: first.map((v) => (v.passable ? v.difficulty : 1)),
+          firstPassed: first.filter((v) => v.passable).length,
+        })
         const verdict = pick.bridge ? 'BRIDGE' : `d ${pick.difficulty!.toFixed(2)}`
-        console.log(`[served] ${String(i + 1).padStart(3)} ${['E', 'M', 'P'][t.level]} target ${target.toFixed(2)} -> ${verdict} (${pick.tried} tried, ${Date.now() - t0} ms)`)
+        console.log(`[served] ${String(i + 1).padStart(3)} ${['E', 'M', 'P'][t.level]} target ${target.toFixed(2)} -> ${verdict} (${pick.tried} tried, ${ms} ms)`)
       }
+      let next = 0
+      await Promise.all(
+        Array.from({ length: JOBS }, async () => {
+          while (next < picks.length) {
+            const i = next++
+            await rideOne(i, picks[i])
+          }
+        }),
+      )
+      rows.sort((a, b) => a.track - b.track)
+      const out = rows
       const real = out.filter((p) => !p.bridge)
       const s = {
         chunks: out.length,
@@ -227,18 +293,31 @@ async function served(clients: TrackBuilderClient[]): Promise<Record<string, unk
         meanDifficulty: mean(real.map((p) => p.difficulty!)),
         meanMiss: mean(real.map((p) => Math.abs(p.difficulty! - p.target))),
         byFifths: [0, 1, 2, 3, 4].map((b) => real.filter((p) => Math.min(4, Math.floor(p.difficulty! * 5)) === b).length),
+        firstPassShare: rows.reduce((a, r) => a + r.firstPassed, 0) / Math.max(1, rows.reduce((a, r) => a + r.first.length, 0)),
+        firstDifficulty: interval(rows.map((r) => mean(r.first))),
+        rows,
       }
+      allRows.push(rows)
       results[label(values.weights[k])] = s
       console.log(
         `\n[served] ${label(values.weights[k])}: ${s.bridges}/${s.chunks} bridges, ${s.triedPerChunk.toFixed(1)} candidates and ` +
-          `${(s.msPerChunk / 1000).toFixed(1)} s per chunk; difficulty mean ${s.meanDifficulty.toFixed(2)}, ` +
+          `${(s.msPerChunk / 1000).toFixed(1)} s per chunk${JOBS > 1 ? ` (${JOBS} at once)` : ''}; difficulty mean ${s.meanDifficulty.toFixed(2)}, ` +
           `off target by ${s.meanMiss.toFixed(2)}; chunks by difficulty fifth ${s.byFifths.join(' ')}`,
       )
+      const pm = (x: { mean: number; lo: number; hi: number }) => `${x.mean.toFixed(3)} (90%: ${x.lo.toFixed(3)} to ${x.hi.toFixed(3)})`
+      console.log(`[served]   first round, before picking: ${(100 * s.firstPassShare).toFixed(1)}% passable, difficulty ${pm(s.firstDifficulty)}`)
+      if (k > 0) {
+        const d = compare(allRows[0], rows)
+        console.log(
+          `[served]   minus ${label(values.weights[0])}, paired: bridge share ${pm(d.bridgeShare)}, off target ${pm(d.miss)}, ` +
+            `first-round passable share ${pm(d.firstPassShare)}`,
+        )
+      }
     }
   } finally {
     pool.close()
   }
-  return { mode: 'served', temp: TEMP, topP: TOP_P, league: LEAGUE, results }
+  return { mode: 'served', fixedTarget: FIXED_TARGET, temp: TEMP, topP: TOP_P, league: LEAGUE, results }
 }
 
 async function main(): Promise<void> {
