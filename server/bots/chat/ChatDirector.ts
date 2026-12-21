@@ -74,7 +74,8 @@ const MAX_DEPTH = 2
 const MAX_JOBS = 2
 const IDLE_MIN_MS = 45000
 const IDLE_SPREAD_MS = 55000
-const MAX_TOKENS: Record<'full' | 'lite' | 'min', number> = { full: 24, lite: 20, min: 16 }
+/** Enough for nearly every Russian line (p99 of the teacher lines is ~36 tokens); a capped line is trimmed to its last whole word. */
+const MAX_TOKENS: Record<'full' | 'lite' | 'min', number> = { full: 40, lite: 36, min: 28 }
 const TASK_IDLE = 'nothing is happening; say something idle (in character)'
 const TASK_MODS = 'lull: bring up mods, track packs, skins, editors or phones'
 

@@ -16,7 +16,8 @@ import type { ChatBackend, ChatReply, ChatRequest } from './types.ts'
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const MIN_MEM_BYTES = 8 * 1024 ** 3
 const READY_TIMEOUT_MS = 90000
-const REPLY_TIMEOUT_MS = 6000
+/** Covers the longest reply (28 tokens) at the slowest model tier (220 ms/token). */
+const REPLY_TIMEOUT_MS = 9000
 /** Consecutive timeouts before the worker counts as stalled. */
 const MAX_TIMEOUTS = 2
 
