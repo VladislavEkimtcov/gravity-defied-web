@@ -167,12 +167,7 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   (`--no-ane-attn`) **~8.2k**. The ANE is only ~5% ahead: host-side work (norms, softmax backward,
   AdamW, IOSurface copies) dominates a step at this size.
 - [x] **Wire multiplayer `rainbowChunk` sync** (§4.3). Unlocking needs only the weights file.
-- [ ] **Large training run.** v1's loss flattened at 2.2M parameters after 90 minutes (§8), so
-  train a bigger model overnight: wider or deeper, and a longer context (more road for the seed).
-  Keep every ANE matmul at `M*N*K <= 2^28` (§3.4): if `S` grows, shrink `--batch-seq`
-  and raise `--grad-accum`. Set `--total-steps` to match the run length. Ship it only if val loss
-  beats `6.558` and `scripts/eval_track_builder.ts --n 60` reach stays at or above real road,
-  ideally with the walls count closer to real tracks.
+- [ ] **Large training run (v2).** Step-by-step runbook: §9.
 
 ## 7. Smoke Test Results (2026-12-20, M1 Pro `h13g`, macOS 15.7.7)
 
@@ -229,3 +224,126 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
 - **Next, if wanted:** the loss flattened at 2.2M parameters, so try a wider or deeper model and a
   longer context. A walls penalty or physics-based rejection at serving time could pull the walls
   count toward real tracks.
+
+## 9. Todo: Large Training Run (v2) — Runbook
+
+**Why:** v1 (2.2M parameters, context 64) stopped improving after 90 minutes (§8). A bigger model
+with a longer context should learn more of each track's shape. **Goal:** a v2 model that beats v1
+on both checks in step 5. If it doesn't, keep v1: that is a fine outcome, just report it.
+
+Run every command from the repo root. Each step says what you should see. If you see something
+else, stop and report it; don't change code to make a check pass.
+
+**The v2 config (checked on 2026-12-21 on the M1 Pro: trains, passes the startup check, and the
+worker serves it):**
+
+| Flag | v1 | v2 |
+| :--- | ---: | ---: |
+| `--d-model` | 256 | 384 |
+| `--layers` | 4 | 6 |
+| `--heads` | 4 | 6 |
+| `--d-ff` | 512 | 768 |
+| `--ctx` | 64 | 128 |
+| `--batch-seq` | 16 | 4 |
+| `--grad-accum` | 4 | 16 |
+| Parameters | 2.2M | 7.3M |
+| Weights file (fp16) | 4.4 MB | 14.5 MB |
+
+Don't change these numbers unless step 2 fails. Two limits rule them out:
+- **ANE matmul size:** every `M*N*K` must be at most `2^28`, where `M = batch-seq * ctx` (here 512).
+  For example `512 * 384 * (3 * 384) = 226M`, which is OK. Too big makes the trainer stop with
+  `M*N*K exceeds 2^28`.
+- **FFN width:** the startup ANE-vs-CPU check's `ffn_fwd` error grows with `--d-ff`: 512 gives
+  `3.5e-2`, 768 gives `4.5e-2`, 1024 gives `5.3e-2`, which fails the `5.0e-2` limit and stops with
+  `ANE vs CPU parity check failed`. Never raise the tolerance to get past this.
+
+### Step 1. Build and check the corpus
+
+```sh
+npm run ane:build
+ls -la runs/track_builder/corpus.bin
+```
+
+You should see the build end with `Built native/build/ane_track_builder_worker`, and `corpus.bin`
+should be about 11 MB. If `corpus.bin` is missing, build it first:
+`node scripts/build_track_corpus.mjs --out runs/track_builder/corpus.bin` (a few minutes).
+
+### Step 2. Two-minute trial
+
+```sh
+rm -rf runs/track_builder_v2_trial
+native/build/track_builder_trainer --corpus runs/track_builder/corpus.bin --out runs/track_builder_v2_trial \
+  --steps 30 --ctx 128 --d-model 384 --layers 6 --heads 6 --d-ff 768 --batch-seq 4 --grad-accum 16 \
+  --eval-every 30 --save-every 30 --log-every 10
+```
+
+You should see `Fresh model: ... (7265920 params)`, every `[selftest]` line ending in `PASS`, three
+`[step ...]` lines with the loss going down (about 9.0 → 8.3), and `[done]`. Write down the
+`tok/s` number from the step lines (about 2000 on the M1 Pro; less if other jobs are running).
+- If `ffn_fwd` fails, rerun with `--d-ff 512` and use 512 from here on.
+- Anything else failing: stop and report.
+
+### Step 3. Overnight run
+
+Work out the number of steps. One step is `4 * 128 * 16 = 8192` tokens, so
+`total_steps = minutes * 60 * tok_s / 8192`. At 2000 tok/s, an 8-hour run (480 minutes) gives
+`480 * 60 * 2000 / 8192 ≈ 7000`. Round down to the nearest 500.
+
+```sh
+mkdir -p runs/track_builder_v2
+native/build/track_builder_trainer --corpus runs/track_builder/corpus.bin --out runs/track_builder_v2 \
+  --mins 480 --total-steps 7000 --ctx 128 --d-model 384 --layers 6 --heads 6 --d-ff 768 \
+  --batch-seq 4 --grad-accum 16 --eval-every 250 --save-every 250 \
+  > runs/track_builder_v2/train.log 2>&1
+```
+
+Run it in the background. To check on it:
+`grep eval_step runs/track_builder_v2/metrics.jsonl | tail -3`.
+- `val_loss` should keep dropping. v1 ended at **6.558**.
+- If the run gets interrupted, run the **same command** again: it resumes from
+  `runs/track_builder_v2/state.bin`.
+- It ends at `--total-steps` or after `--mins`, whichever comes first, and the log's last line
+  starts with `[done]`.
+- If `skip` in `metrics.jsonl` keeps going up, or `val_loss` turns `nan`, stop and report.
+
+### Step 4. Smoke-test the worker with v2
+
+```sh
+W=runs/track_builder_v2/best_f16.bin
+native/build/ane_track_builder_worker --probe --weights $W
+native/build/ane_track_builder_worker --generate $W --segs 64 --temp 0.9 --seed 3
+```
+
+The probe should print `"ok":true` and `"weightsOk":true`. Generate should print 64 `deltas`
+with `"backend":"ane"` and `ms` under about 200.
+
+### Step 5. Compare v1 and v2 on rideability
+
+```sh
+node scripts/eval_track_builder.ts --weights server/bots/weights/track_builder.bin \
+  --weights runs/track_builder_v2/best_f16.bin --n 60 --secs 90 \
+  --json runs/track_builder_v2/eval.json > runs/track_builder_v2/eval.log 2>&1
+tail -12 runs/track_builder_v2/eval.log
+```
+
+This takes about 15–20 minutes. The `real` row should match §8 (65.8% reach, 21/60 finished);
+if it doesn't, something changed in the game physics, so stop and report.
+
+**Ship v2 only if all of these hold:**
+1. Its best `val_loss` is below **6.558**. The trainer prints it on the `[done]` line as `best_val`.
+2. Its reach is at least the `real` row's (65.8%).
+3. Its walls count is no further from real (32.2) than v1's (45.2).
+
+If any of these fails, don't ship. Add a v2 row to the table in §8 with the result, and tick this
+item off with "not shipped" and the reason.
+
+### Step 6. Ship it (only if step 5 passed)
+
+1. `cp runs/track_builder_v2/best_f16.bin server/bots/weights/track_builder.bin`
+2. In `src/mp/rainbowAi.ts`, set `RAINBOW_AI_SEED_MAX` to `127` (context minus one), so the server
+   feeds v2 its whole context.
+3. Run `npx tsc -b`, `npx eslint .` and `npm test`; all must pass.
+4. Add a v2 row to the §8 table, and a short note on the run (steps, minutes, best val loss).
+   Tick this item and point it to the row.
+5. Commit only these files (other agents may have changes in the tree), then push to `main`:
+   `git add server/bots/weights/track_builder.bin src/mp/rainbowAi.ts docs/neural-track-builder.md`.
