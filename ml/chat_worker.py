@@ -106,6 +106,9 @@ def main() -> None:
     try:
         from chatfmt import messages
 
+        import mlxmem
+
+        mlxmem.cap(cache_gb=0.25, memory_gb=2)  # runs beside the game: stay small
         model, tok, ctx = load_model(args.run)
     except Exception as e:  # noqa: BLE001
         out({"ready": False, "error": f"{type(e).__name__}: {e}"})

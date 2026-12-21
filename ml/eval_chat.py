@@ -46,6 +46,9 @@ def main() -> None:
     ap.add_argument("--single", action="store_true", help="one candidate per reply (no best-of)")
     ap.add_argument("--swap", type=int, default=12, help="situations per language for the swap test")
     args = ap.parse_args()
+    import mlxmem
+    mlxmem.heavy_job(f"eval {args.run}")
+    mlxmem.cap(cache_gb=1, memory_gb=4)
     run = Path(args.run)
     rng = random.Random(7)
     kids = {k["handle"]: k for k in json.loads((ML.parent / "server/bots/chat/kids.json").read_text())["kids"]}
@@ -58,6 +61,25 @@ def main() -> None:
     t0 = time.time()
     model, tok, ctx = load_model(str(run))
     print(f"loaded in {time.time() - t0:.1f}s", flush=True)
+
+    import mlx.core as mx
+    import mlx.nn as nn
+
+    # Mean token loss of the reference replies: comparable across runs on the same prompts.
+    nll, cnt = 0.0, 0
+    for r in rows:
+        p_ids = tok.apply_chat_template(r["messages"][:-1], add_generation_prompt=True, tokenize=True)
+        f_ids = tok.apply_chat_template(r["messages"], tokenize=True)
+        if f_ids[: len(p_ids)] != p_ids:
+            continue
+        ctx.mix = mx.array([r["mix"]], dtype=mx.float32)
+        x = mx.array([f_ids])
+        logits = model(x[:, :-1]).astype(mx.float32)
+        ce = nn.losses.cross_entropy(logits[:, len(p_ids) - 1:], x[:, len(p_ids):])
+        nll += ce.sum().item()
+        cnt += ce.size
+    ref_loss = round(nll / max(cnt, 1), 4)
+    print(f"reference loss {ref_loss}", flush=True)
 
     out_lines: list[str] = []
     gen: list[dict] = []
@@ -82,7 +104,7 @@ def main() -> None:
 
     texts = Counter(g["text"].lower() for g in gen if g["text"])
     report = {
-        "run": str(run), "prompts": len(gen),
+        "run": str(run), "prompts": len(gen), "ref_loss": ref_loss,
         "no_usable_line": share(lambda g: not g["text"]),
         "wrong_language": share(lambda g: g["text"] and not lang_ok(g["text"], g["lang"])),
         "swearing_when_off": share(lambda g: has_mat(g["text"]), lambda g: not g["mat"]),
@@ -117,10 +139,10 @@ def main() -> None:
                                    r["mat"], 1 if args.single else CANDIDATES["full"])
                 out_lines.append(f"  {h:>14}: {text}")
 
-    tag = "-single" if args.single else ""
+    tag = ("-single" if args.single else "") + ("" if args.kinds == "teacher,synthetic,forum" else "-" + args.kinds.replace(",", "+"))
     (run / f"eval{tag}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     (run / f"eval{tag}.txt").write_text("\n".join(out_lines) + "\n", encoding="utf-8")
-    print(f"wrote {run}/eval{tag}.json and .txt")
+    print(f"wrote {run}/eval{tag}.json and .txt;", mlxmem.report())
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@ import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
 import numpy as np
-from mlx.utils import tree_flatten
+from mlx.utils import tree_flatten, tree_map
 from mlx_lm import load
 from mlx_lm.tuner.utils import linear_to_lora_layers
 
@@ -49,18 +49,28 @@ def encode(tok, rows, max_len):
 
 
 def batches(data, bs, rng, shuffle=True):
+    """Yields (tokens, pos, tgt, w, mixes). The loss is taken only on the reply: pos are the
+    hidden-state positions that predict the reply tokens tgt (w = 0 on padding), so the
+    152k-wide vocabulary projection runs on ~40 positions per sample instead of ~360."""
     idx = list(range(len(data)))
     if shuffle:
         rng.shuffle(idx)
     for i in range(0, len(idx), bs):
         chunk = [data[j] for j in idx[i:i + bs]]
         L = max(len(c["ids"]) for c in chunk)
+        R = max(len(c["ids"]) - c["start"] for c in chunk)
         x = np.zeros((len(chunk), L), dtype=np.int32)
-        m = np.zeros((len(chunk), L), dtype=np.float32)
+        pos = np.zeros((len(chunk), R), dtype=np.int32)
+        tgt = np.zeros((len(chunk), R), dtype=np.int32)
+        w = np.zeros((len(chunk), R), dtype=np.float32)
         for k, c in enumerate(chunk):
-            x[k, : len(c["ids"])] = c["ids"]
-            m[k, c["start"]: len(c["ids"])] = 1.0
-        yield mx.array(x), mx.array(m), [c["p"] for c in chunk]
+            ids = c["ids"]
+            x[k, : len(ids)] = ids
+            n = len(ids) - c["start"]
+            pos[k, :n] = np.arange(c["start"] - 1, len(ids) - 1)
+            tgt[k, :n] = ids[c["start"]:]
+            w[k, :n] = 1.0
+        yield mx.array(x), mx.array(pos), mx.array(tgt), mx.array(w), [c["p"] for c in chunk]
 
 
 def mix_for(mixes, n, mode, rng, drop):
@@ -87,9 +97,13 @@ def main() -> None:
     ap.add_argument("--max-len", type=int, default=320)
     ap.add_argument("--persona-drop", type=float, default=0.3)
     ap.add_argument("--eval-every", type=int, default=150)
+    ap.add_argument("--micro", type=int, default=4, help="micro-batch size (gradients accumulated to --bs); bounds GPU memory")
     ap.add_argument("--clip", type=float, default=1.0, help="gradient norm clip")
     ap.add_argument("--max-steps", type=int, default=0, help="stop early (smoke tests)")
     args = ap.parse_args()
+    import mlxmem
+    mlxmem.heavy_job(f"train {args.name}")
+    mlxmem.cap(cache_gb=2, memory_gb=10)
 
     out = ML / "runs" / args.name
     out.mkdir(parents=True, exist_ok=True)
@@ -116,22 +130,27 @@ def main() -> None:
                                   optim.cosine_decay(args.lr, max(1, steps - 50), 1e-5)], [50])
     opt = optim.AdamW(learning_rate=sched, weight_decay=0.0)
 
-    def loss_fn(model, x, m, mix):
+    def head(h):
+        if model.args.tie_word_embeddings:
+            return model.model.embed_tokens.as_linear(h)
+        return model.lm_head(h)
+
+    def loss_fn(model, x, pos, tgt, w, mix):
         ctx.mix = mix
-        logits = model(x[:, :-1]).astype(mx.float32)
-        tgt = x[:, 1:]
-        mask = m[:, 1:]
-        ce = nn.losses.cross_entropy(logits, tgt) * mask
-        return ce.sum() / mask.sum(), mask.sum()
+        h = model.model(x[:, :-1])
+        h = mx.take_along_axis(h, pos[..., None], axis=1)
+        logits = head(h).astype(mx.float32)
+        ce = nn.losses.cross_entropy(logits, tgt) * w
+        return ce.sum() / w.sum(), w.sum()
 
     vg = nn.value_and_grad(model, loss_fn)
 
     def evaluate(mode):
         tot, cnt = 0.0, 0.0
         erng = random.Random(1)
-        for x, m, pids in batches(valid, args.bs, erng, shuffle=False):
+        for x, pos, tgt, w, pids in batches(valid, args.micro, erng, shuffle=False):
             ctx.mix = None
-            l, n = loss_fn(model, x, m, mix_for(pids, len(PERSONAS), mode, erng, 0.0))
+            l, n = loss_fn(model, x, pos, tgt, w, mix_for(pids, len(PERSONAS), mode, erng, 0.0))
             mx.eval(l, n)
             tot += l.item() * n.item()
             cnt += n.item()
@@ -160,9 +179,19 @@ def main() -> None:
     step, t0, run_loss = 0, time.time(), []
     done = False
     while not done:
-        for x, m, pids in batches(train, args.bs, rng):
+        for x, pos, tgt, w, pids in batches(train, args.bs, rng):
             mix = mix_for(pids, len(PERSONAS), "true", rng, args.persona_drop)
-            (loss, _), grads = vg(model, x, m, mix)
+            # Accumulate over micro-batches, weighting each by its reply tokens: the same gradient
+            # as the whole batch at once, with a quarter of the activations (peak ~14 GB at 16).
+            grads, loss, total = None, mx.array(0.0), w.sum()
+            for j in range(0, x.shape[0], args.micro):
+                s = slice(j, j + args.micro)
+                (l, n), g = vg(model, x[s], pos[s], tgt[s], w[s], mix[s])
+                share = n / total
+                g = tree_map(lambda a: a * share, g)
+                grads = g if grads is None else tree_map(mx.add, grads, g)
+                loss = loss + l * share
+                mx.eval(grads, loss)
             grads, _ = optim.clip_grad_norm(grads, args.clip)
             opt.update(model, grads)
             mx.eval(model.trainable_parameters(), opt.state, loss)
@@ -177,7 +206,7 @@ def main() -> None:
                        **{f"valid_{k}": evaluate(k) for k in ("true", "zero", "wrong")},
                        "elapsed_s": round(time.time() - t0)}
                 model.train()
-                print(rec, flush=True)
+                print(rec, mlxmem.report(), flush=True)
                 metrics.write(json.dumps(rec) + "\n")
                 metrics.flush()
                 if rec["valid_true"] < best["loss"]:
