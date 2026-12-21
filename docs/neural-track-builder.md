@@ -1,11 +1,10 @@
 # ANE AI Track Builder (`rainbow-ai`) — Scaffolding & Review Guide
 
 > [!IMPORTANT]
-> **Status:** Multiplayer integration is wired (§4.3): `rainbow-ai` is selectable on a Mac whose
-> agent finds the built worker **and** shipped weights at `server/bots/weights/track_builder.bin`
-> (override: `GD_TRACK_WEIGHTS`). No weights are shipped until a full training run passes the
-> rideability check (`scripts/eval_track_builder.ts`, §6); until then the option stays locked and
-> a host that asks for it gets Rainbow Road - Next track.
+> **Status:** Shipped. `rainbow-ai` is selectable on an Apple Silicon Mac whose agent finds the
+> built worker (`npm run ane:build`) and the weights at `server/bots/weights/track_builder.bin`
+> (v1: 90-minute ANE run, val 6.558 nats/segment; override with `GD_TRACK_WEIGHTS`). Any other
+> host that asks for it gets Rainbow Road - Next track. Rideability: §8.
 
 ## 1. Goal
 
@@ -161,9 +160,8 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   `src/editor/mrg.ts` (`0` parse errors, `0` placeholders).
 - [ ] **Note on `build_track_corpus.mjs --limit` stats:** `duplicatePacksSkipped` and
   `repairedPacksUsed` currently count over all packs before slicing to `--limit`.
-- [ ] **Evaluate trained-track rideability & mode collapse** (`--temp 0` collapsed to `[1,0]`
-  after only 3 minutes; check longer training + minimum-`dx` / physics rideability checks via
-  `gd_physics.hpp` and Apex `neural_bots_vision.bin`).
+- [x] **Evaluate trained-track rideability & mode collapse**: see §8. Greedy decoding (`--temp 0`)
+  still gives flat road, but the server always samples at 0.9.
 - [x] **Benchmark CPU vs ANE trainer `tok/s`** (2026-12-21, 100 steps each, with an MLX job
   sharing the machine): ANE **~9.5k**, CPU fp32 Accelerate **~9.1k**, ANE with CPU attention
   (`--no-ane-attn`) **~8.2k**. The ANE is only ~5% ahead: host-side work (norms, softmax backward,
@@ -195,3 +193,33 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
     CPU identically before fp16 rounding diverged sampling.
   - `--serve`: `{"ready":true,"backend":"ane","compiles":1}`; `ping`, seeded `gen` (8 segs,
     `18.1 ms`), and `quit` succeeded.
+
+## 8. v1 Training and Rideability (2026-12-21)
+
+- **Run (`runs/track_builder_v1`):** `--mins 90 --total-steps 12500` on the ANE, same architecture
+  as the smoke run. It stopped at step 15,090 with no skipped steps and 11/96 compiles. Val loss
+  `7.20` at step 500, `6.78` at 2,000, then flat at **`6.558`** (`9.46 bits/seg`) from about
+  12,500. For comparison: smoke run `7.28`, unigram (context-free) baseline about `8.3`.
+  Shipped as `server/bots/weights/track_builder.bin` (`best_f16.bin`, 4.4 MB).
+- **Rideability (`scripts/eval_track_builder.ts --n 60 --secs 90`):** 60 val tracks, 20 per level.
+  The server's planner bot (skill 1) rides 128 segments that are either the real track's opening or
+  the model's, generated from scratch with the real track's level and style. Paired by track.
+
+  | Road | Reach | Finished | Mean \|dy/dx\| | Walls / 128 segs | Vertical range |
+  | :--- | ---: | ---: | ---: | ---: | ---: |
+  | real | 65.8% | 21/60 | 16.3 | 32.2 | 540 |
+  | smoke model, temp 0.9 | 40.0% | 8/60 | 19.6 | 39.4 | 430 |
+  | **v1, temp 0.9 (served)** | **69.5%** | **15/60** | **31.9** | **45.2** | **657** |
+  | v1, temp 0.75 | 82.5% | 23/60 | 47.1 | 52.1 | 1879 |
+  | v1, temp 1.0 | 56.7% | 12/60 | 21.2 | 36.0 | 264 |
+
+  At 0.9, v1 road is about as rideable as real road, with a similar vertical range. Its main quirk
+  is about 40% more walls (`dx <= 2`, `|dy| >= 8`) than real tracks. Lower temperatures make the
+  road easier but climb or drop in long staircases; higher temperatures match the style better but
+  make the road harder.
+- **Seen live (browser, 7 neural bots, Medium "Modesty"):** the server built road from the
+  countdown on, bots kept riding past the flag up to 167% progress, and the client drew the AI
+  road in rainbow colors past the finish.
+- **Next, if wanted:** the loss flattened at 2.2M parameters, so try a wider or deeper model and a
+  longer context. A walls penalty or physics-based rejection at serving time could pull the walls
+  count toward real tracks.
