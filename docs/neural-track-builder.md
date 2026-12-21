@@ -167,6 +167,12 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   (`--no-ane-attn`) **~8.2k**. The ANE is only ~5% ahead: host-side work (norms, softmax backward,
   AdamW, IOSurface copies) dominates a step at this size.
 - [x] **Wire multiplayer `rainbowChunk` sync** (§4.3). Unlocking needs only the weights file.
+- [ ] **Large training run.** v1's loss flattened at 2.2M parameters after 90 minutes (§8), so
+  train a bigger model overnight: wider or deeper, and a longer context (more road for the seed).
+  Keep every ANE matmul at `M*N*K <= 2^28` (§3.4): if `S` grows, shrink `--batch-seq`
+  and raise `--grad-accum`. Set `--total-steps` to match the run length. Ship it only if val loss
+  beats `6.558` and `scripts/eval_track_builder.ts --n 60` reach stays at or above real road,
+  ideally with the walls count closer to real tracks.
 
 ## 7. Smoke Test Results (2026-12-20, M1 Pro `h13g`, macOS 15.7.7)
 
