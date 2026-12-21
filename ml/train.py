@@ -82,11 +82,12 @@ def main() -> None:
     ap.add_argument("--base", default=str(ML / "models" / "qwen2.5-0.5b-instruct"))
     ap.add_argument("--epochs", type=float, default=3)
     ap.add_argument("--bs", type=int, default=16)
-    ap.add_argument("--lr", type=float, default=2e-4)
+    ap.add_argument("--lr", type=float, default=5e-5)  # 2e-4 diverged (LoRA scale 10, persona gain 8)
     ap.add_argument("--rank", type=int, default=16)
     ap.add_argument("--max-len", type=int, default=320)
     ap.add_argument("--persona-drop", type=float, default=0.3)
     ap.add_argument("--eval-every", type=int, default=150)
+    ap.add_argument("--clip", type=float, default=1.0, help="gradient norm clip")
     ap.add_argument("--max-steps", type=int, default=0, help="stop early (smoke tests)")
     args = ap.parse_args()
 
@@ -152,7 +153,7 @@ def main() -> None:
         mx.save_safetensors(str(out / "persona.safetensors"), P.tables(model))
         (out / "config.json").write_text(json.dumps({
             "base": args.base, "lora": lora_cfg, "personas": PERSONAS, "inject_layers": list(P.INJECT_LAYERS),
-            "epochs": args.epochs, "bs": args.bs, "lr": args.lr, "steps": steps, "saved_step": at_step,
+            "epochs": args.epochs, "bs": args.bs, "lr": args.lr, "clip": args.clip, "steps": steps, "saved_step": at_step,
             "persona_drop": args.persona_drop, "train_samples": len(train), "valid_samples": len(valid),
         }, indent=2))
 
@@ -162,6 +163,7 @@ def main() -> None:
         for x, m, pids in batches(train, args.bs, rng):
             mix = mix_for(pids, len(PERSONAS), "true", rng, args.persona_drop)
             (loss, _), grads = vg(model, x, m, mix)
+            grads, _ = optim.clip_grad_norm(grads, args.clip)
             opt.update(model, grads)
             mx.eval(model.trainable_parameters(), opt.state, loss)
             run_loss.append(loss.item())
