@@ -6,7 +6,7 @@
 > (v1: 90-minute ANE run, val 6.558 nats/segment; override with `GD_TRACK_WEIGHTS`). Any other
 > host that asks for it gets Rainbow Road - Next track. A panel of bots rides every chunk before
 > it is served, and the road is drawn green (easy) to red (hard): §8.1. Next: v2, trained on the
-> bots' difficulty labels (§9).
+> bots' difficulty labels (§9), which is **not ready to hand to an intern yet**: fix §10.1 first.
 
 ## 1. Goal
 
@@ -264,6 +264,11 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
 
 ## 9. Todo: v2, Trained on the Bots' Difficulty Labels — Runbook
 
+> [!WARNING]
+> **Not ready to hand off.** Every command below was run and its expected output is real, but two
+> gaps (§10.1) should be fixed before anyone spends two nights on it: the ship test in step 5 is too
+> noisy, and nothing yet shows the model uses the difficulty input. Fix those, then remove this note.
+
 **Why:** v1 learned only to imitate tracks, so it can't tell passable road from impassable road,
 and serving it takes many candidates and bridges (§8.1). v2 learns from the bots: each 32-segment
 stretch of the corpus gets the panel's difficulty as an extra input (two features: the difficulty,
@@ -428,3 +433,70 @@ the todo item with "not shipped".
    v1 and v2. Tick the todo item and point it to the entry.
 5. Commit only these files (other agents may have changes in the tree), then push to `main`:
    `git add server/bots/weights/track_builder.bin docs/neural-track-builder.md`.
+
+## 10. Handoff Notes (2026-12-21): Progress and Open Concerns
+
+Written for the next agent. The previous agent's own assessment, not a spec: check it against the
+code.
+
+### What's done (all on `main`)
+
+| Commit | What |
+| :--- | :--- |
+| `e9e200e` | `rainbow-ai` multiplayer: server-grown road, `rainbowChunk` sync, late-join replay, `--rainbow ai` for `npm run server`. |
+| `4f38495` | v1 weights shipped (`server/bots/weights/track_builder.bin`, val 6.558). |
+| `cb698d4` | Fly-in animation alternates per 40 units of road, not per segment (the "comb of spikes" look). |
+| `d1ce959` | Bot panel judges every chunk; impassable chunks are never served; road drawn green to red by difficulty; served-mode eval. |
+| `9fe593e` | Difficulty labeler, 18-wide inputs (v1 still loads, output unchanged), trainer `--difficulty`, worker difficulty target, runbook §9. |
+| `116634d`, `52d2762` | Earlier runbook drafts (superseded by §9). |
+
+Seen working: headless games with neural bots (`node server/dedicated.ts --rainbow ai --bots 4`), and
+in the browser (bots reached 376% on judged road; colors green → yellow → orange as expected). Tests:
+`server/rainbowAi.test.ts` (9 tests, one rides the real bot panel), 108 in the suite.
+
+### 10.1 Blocking: fix before handing §9 to an intern
+
+1. **The ship test is too noisy.** Step 5 compares 30 chunks and asks for 3 fewer bridges than
+   v1 (9/30 → 6/30); at n = 30 that difference is within chance. Do this: measure v1 at `--n 60`
+   (about 6 minutes; deterministic, so it reproduces exactly), put that number in §8.1 and in steps
+   1 and 5, and set a margin that a real improvement would clear but noise wouldn't (for example a
+   third fewer bridges, and "off target" lower by at least 0.05).
+2. **No evidence the model uses the difficulty input.** Labels load, the inputs exist (7,266,688
+   params = old count + 2 x 384), and the worker accepts a target, but a model can learn to ignore
+   an input. Add a go/no-go before the nights:
+   - Add a `--fixed-target <d>` option to `scripts/eval_track_builder.ts --mode served` (every chunk
+     asks for `d` instead of the level's wave; not implemented yet).
+   - Label about 20k windows (about 1 hour), train a v1-sized model with `--difficulty` for 30
+     minutes, then run served mode at `--fixed-target 0.15` and `0.65`.
+   - Go only if the bots' mean difficulty differs clearly between the two (say by 0.15 or more).
+     If not, stop and look at the feature plumbing in `fill_batch_from_corpus` (labels are looked
+     up per target segment, window = `seg / 32`) before burning the nights.
+
+### 10.2 Known weaknesses and things I'm not happy with
+
+- **v1 is weak in served mode.** 9/30 chunks need the bridge, the served difficulty is off target by
+  0.21, it makes flat, very short chunks at low targets, and the occasional 1,600-unit flat chunk.
+  The serving machinery hides this (nothing impassable is served), but the road is often bland.
+- **The judge rides pieces on their own.** It uses a flat run-up plus the 16 real segments before the
+  piece, so arrival speed from the real road isn't reproduced. A piece can pass the judge and still
+  catch riders coming in fast, or the reverse.
+- **"Passable" means passable for the planner,** which has perfect physics lookahead. Huge cliff
+  drops pass (it just falls), and some obstacles a person can't do pass too. The 0..1 scale comes
+  from bots and is not calibrated against humans. The difficulty formula (a failing rider counts
+  `1 - reach/2`) is ad hoc.
+- **The panel leaves out the in-game neural (ANE vision) bots,** which are the riders people
+  actually race. It runs CPU-only so it fits in worker threads. Adding them would make difficulty
+  closer to what players see.
+- **65% of real track stretches are labeled impassable.** Real tracks are hard, but a 15-second
+  budget per rider and deterministic single attempts may overstate it. If v2 asked for 0.4 still
+  comes out hard, try `--secs 25` in the labeler before anything else.
+- **Cost:** about 3.7 s of CPU (2 threads) per chunk with v1. It kept ahead in the tests, but it
+  hasn't been measured on a slower Mac, or with 7 neural bots and several humans at once.
+- **The scratch-mode numbers in §8 don't reproduce exactly** any more. The ride code moved into
+  `RoadJudge.ts`, and the planner's random seeding changed with it. Trends hold; exact figures don't.
+- **Comb tracks stay in the corpus on purpose.** The labels should teach the model that needle combs
+  mean 1.0 (impassable). If the go/no-go fails for data reasons, the fallback is dropping tracks
+  with 10 or more max-height needles (about 600 of 61k; no corpus-builder option for this yet).
+- **Two heavy jobs share this Mac.** The labeler keeps 6 CPU threads busy for about 8 hours, and the
+  talking-bots agent trains MLX models on the same machine (see `ml/mlxmem.py`). Don't schedule both
+  for the same night.
