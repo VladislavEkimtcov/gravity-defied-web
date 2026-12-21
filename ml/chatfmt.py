@@ -1,7 +1,8 @@
 """Prompt format shared by training and the live chat worker (v2).
 
-Mirrored in server/bots/chat/prompt.ts; keep the two in step (ml/fixtures/prompt_cases.json is
-checked by both sides).
+The live server sends the structured context (server/bots/chat/types.ts ChatContext, the same
+shape as situations.context()) to ml/chat_worker.py, which builds the prompt with this module, so
+training and serving share one implementation.
 
 The model sees: who it is (handle + profile card), the lobby language and swearing setting, a
 compact view of the race, the recent events, the recent chat, and the task the chat director
