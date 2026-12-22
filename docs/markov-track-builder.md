@@ -9,7 +9,8 @@ shape of the last stretch, and whose transitions are what track authors really b
 Its pieces also compete with the model's in the AI builder's road ([§12](neural-track-builder.md)).
 
 Everything around the generator is shared with the AI builder: chunks of up to 32 segments, the bot
-panel that rides each candidate from the live road, the flat bridge when none pass, `rainbowChunk`
+panel that rides each candidate from the live road, the landing strip when the end
+of the raced track stops the bots ([§12.1](neural-track-builder.md)), the flat bridge when none pass, `rainbowChunk`
 sync, late-join replay, and the green-to-red color (`server/RainbowAi.ts`).
 
 | File | Role |

@@ -9,6 +9,7 @@ import { HostedServer, loaderFromPack } from './GameServer.ts'
 import {
   RAINBOW_AI_BRIDGE,
   RAINBOW_AI_CHUNK_SEGS,
+  RAINBOW_AI_LANDING,
   RAINBOW_AI_MARGIN,
   RAINBOW_AI_SERVE_SEED,
   RainbowAi,
@@ -302,7 +303,10 @@ test('server grows the AI road ahead of the leader and replays it to late joiner
       assert.ok(m.t === 'rainbowChunk')
       assert.equal(m.mapSeq, w.map.mapSeq)
       assert.equal(m.from, chunks.flatMap((c) => c.deltas).length)
-      assert.equal(m.deltas.length, RAINBOW_AI_CHUNK_SEGS)
+      // The fifth of every five pieces is the breather, which comes with the landing strip.
+      const strip = chunks.length % 5 === 4 ? RAINBOW_AI_LANDING : []
+      assert.equal(m.deltas.length, strip.length + RAINBOW_AI_CHUNK_SEGS)
+      assert.deepEqual(m.deltas.slice(0, strip.length), strip)
       assert.ok(m.d.every((d) => d === 25))
       chunks.push({ deltas: m.deltas, d: m.d })
     }
