@@ -52,6 +52,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
   micro.gamePhysics = gamePhysics
   micro.gameCanvas = gameCanvas
   micro.menuManager = menuManager
+  let coveredByTouch = (): number => 0
   function resize(): void {
     const rect = root.getBoundingClientRect()
     let width = Math.floor(rect.width)
@@ -68,6 +69,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
     }
 
     gameCanvas.resize(width, height, menuManager.getZoom())
+    gameCanvas.setCoveredHeight(coveredByTouch())
     gamePhysics.setMinimalScreenWH(Math.min(gameCanvas.getWidth(), gameCanvas.getHeight()))
   }
 
@@ -131,6 +133,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       render()
     },
   })
+  coveredByTouch = () => touchControls.coveredHeight()
 
   const chatOverlay = new ChatOverlay(root, {
     getMessages: () => mpSession.getChatMessages(),

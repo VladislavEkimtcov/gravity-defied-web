@@ -6,6 +6,7 @@ import { FontStorage } from './lcdui/FontStorage.ts'
 import { Graphics } from './lcdui/Graphics.ts'
 import { GameCanvas } from './GameCanvas.ts'
 import { themeManager } from './ThemeManager.ts'
+import { firstRowShowing, lastRowFrom, withoutGap } from './menuWindow.ts'
 
 export class GameMenu {
   private parentMenu: GameMenu | null
@@ -21,9 +22,6 @@ export class GameMenu {
   private contentX: number
   private firstVisibleIndex = 0
   private lastVisibleIndex = 0
-  private visibleItemCount: number
-  private readonly canvasWidth: number
-  private readonly canvasHeight: number
   private cursorAnimationFrame: number
   private readonly isNameEntryMenu: boolean
   private nameCursorPos = 0
@@ -36,8 +34,6 @@ export class GameMenu {
     this.selectedIndex = -1
     this.micro = micro
     this.parentMenu = var3
-    this.canvasWidth = micro.gameCanvas?.getWidth() ?? 0
-    this.canvasHeight = micro.gameCanvas?.getHeight() ?? 0
 
     this.font = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_LARGE)
     this.font3 = FontStorage.getFont(Font.STYLE_PLAIN, Font.SIZE_SMALL)
@@ -59,12 +55,6 @@ export class GameMenu {
     this.contentX = this.xPos + 7
     this.rowSpacing = 2
     this.cursorAnimationFrame = 0
-    if (this.title !== '') {
-      this.visibleItemCount = Math.trunc((this.canvasHeight - (this.topPadding << 1) - 10 - this.font.getBaselinePosition()) / (this.font2.getBaselinePosition() + this.rowSpacing))
-    } else {
-      this.visibleItemCount = Math.trunc((this.canvasHeight - (this.topPadding << 1) - 10) / (this.font2.getBaselinePosition() + this.rowSpacing))
-    }
-
     if (inputString !== undefined && inputString !== null) {
       this.isNameEntryMenu = true
       this.nameCursorPos = 0
@@ -74,10 +64,43 @@ export class GameMenu {
       this.isNameEntryMenu = false
       this.strArr = null
     }
+  }
 
-    if (this.visibleItemCount > 13) {
-      this.visibleItemCount = 13
+  /** Read live, so that the menu follows a resized window. */
+  private get canvasWidth(): number {
+    return this.micro.gameCanvas?.getWidth() ?? 0
+  }
+
+  private get canvasHeight(): number {
+    return this.micro.gameCanvas?.getHeight() ?? 0
+  }
+
+  /** Where the first row starts. */
+  private rowsTop(): number {
+    const top = this.title !== '' ? this.topPadding + this.font.getBaselinePosition() + 2 : this.topPadding
+    return top + (this.canvasHeight < 100 ? 1 : 4)
+  }
+
+  private rowHeight(row: IGameMenuElement): number {
+    const height = row.isNotTextRender() ? this.font2.getBaselinePosition() : Math.max(TextRender.getBaselinePosition(), GameCanvas.spriteSizeY[5])
+    return height + this.rowSpacing
+  }
+
+  /** Fits the visible rows to the screen, moving `first` as little as needed to show row `show`. */
+  private layoutRows(first: number, show: number): void {
+    const heights = this.vector.map((row) => this.rowHeight(row))
+    const space = (this.micro.gameCanvas?.getMenuHeight() ?? 0) - this.rowsTop()
+    const arrow = GameCanvas.spriteSizeY[3]
+    this.firstVisibleIndex = withoutGap(heights, firstRowShowing(heights, first, show, space, arrow), space, arrow)
+    this.lastVisibleIndex = lastRowFrom(heights, this.firstVisibleIndex, space, arrow)
+  }
+
+  /** The nearest selectable row from `from` on, going down (1) or up (-1); -1 if there is none. */
+  private selectableFrom(from: number, step: 1 | -1): number {
+    for (let i = from; i >= 0 && i < this.vector.length; i += step) {
+      if (this.vector[i].isNotTextRender()) return i
     }
+    return -1
   }
 
   setRowSpacing(var1: number): void {
@@ -92,76 +115,22 @@ export class GameMenu {
     if (this.isNameEntryMenu) {
       this.nameCursorPos = 0
     } else if (this.vector.length !== 0) {
-      this.selectedIndex = 0
-
-      for (let var1 = 0; var1 < this.vector.length && var1 < this.visibleItemCount; ++var1) {
-        if (this.vector[var1].isNotTextRender()) {
-          this.selectedIndex = var1
-          break
-        }
-      }
-
-      this.firstVisibleIndex = 0
-      this.lastVisibleIndex = this.vector.length - 1
-      if (this.lastVisibleIndex > this.visibleItemCount - 1) {
-        this.lastVisibleIndex = this.visibleItemCount - 1
-      }
+      this.layoutRows(0, 0)
+      const first = this.selectableFrom(0, 1)
+      this.selectedIndex = first !== -1 && first <= this.lastVisibleIndex ? first : 0
     }
   }
 
   selectLastMenuItem(): void {
-    this.selectedIndex = this.vector.length - 1
-
-    for (let var1 = this.vector.length - 1; var1 > 0; --var1) {
-      if (this.vector[var1].isNotTextRender()) {
-        this.selectedIndex = var1
-        break
-      }
-    }
-
-    this.firstVisibleIndex = this.vector.length - this.visibleItemCount
-    if (this.firstVisibleIndex < 0) {
-      this.firstVisibleIndex = 0
-    }
-
-    this.lastVisibleIndex = this.vector.length - 1
-    if (this.lastVisibleIndex > this.selectedIndex + this.visibleItemCount) {
-      this.lastVisibleIndex = this.selectedIndex + this.visibleItemCount
-    }
+    const end = this.vector.length - 1
+    if (end < 0) return
+    this.layoutRows(end, end)
+    const last = this.selectableFrom(end, -1)
+    this.selectedIndex = last >= this.firstVisibleIndex ? last : end
   }
 
   addMenuElement(var1: IGameMenuElement): void {
-    let var2 = this.topPadding
-    this.visibleItemCount = 1
     this.vector.push(var1)
-    if (this.title !== '') {
-      var2 = this.font.getBaselinePosition() + 2
-    }
-
-    if (this.canvasHeight < 100) {
-      ++var2
-    } else {
-      var2 += 4
-    }
-
-    for (let var3 = 0; var3 < this.vector.length - 1; ++var3) {
-      if (this.vector[var3].isNotTextRender()) {
-        var2 += this.font2.getBaselinePosition() + this.rowSpacing
-      } else {
-        var2 += (TextRender.getBaselinePosition() < GameCanvas.spriteSizeY[5] ? GameCanvas.spriteSizeY[5] : TextRender.getBaselinePosition()) + this.rowSpacing
-      }
-
-      if (var2 > this.canvasHeight - (this.topPadding << 1) - 10) {
-        break
-      }
-
-      ++this.visibleItemCount
-    }
-
-    if (this.visibleItemCount > 13) {
-      this.visibleItemCount = 13
-    }
-
     this.selectFirstMenuItem()
   }
 
@@ -183,44 +152,17 @@ export class GameMenu {
       return
     }
 
-    if (!this.vector[this.selectedIndex].isNotTextRender()) {
-      ++this.lastVisibleIndex
-      this.selectedIndex = this.lastVisibleIndex
-      ++this.firstVisibleIndex
-      return
-    }
-
-    ++this.selectedIndex
-    if (this.selectedIndex > this.vector.length - 1) {
-      this.selectFirstMenuItem()
-      return
-    }
-
-    let var3 = false
-    let var2 = this.selectedIndex
-    for (var2 = this.selectedIndex; var2 <= this.lastVisibleIndex + 1 && var2 < this.vector.length; ++var2) {
-      if (this.vector[var2].isNotTextRender()) {
-        var3 = true
-        break
-      }
-    }
-
-    if (var3) {
-      this.selectedIndex = var2
+    this.layoutRows(this.firstVisibleIndex, this.selectedIndex)
+    const next = this.selectableFrom(this.selectedIndex + 1, 1)
+    if (next !== -1 && next <= this.lastVisibleIndex + 1) {
+      this.selectedIndex = next
+      this.layoutRows(this.firstVisibleIndex, next)
     } else if (this.lastVisibleIndex < this.vector.length - 1) {
-      ++this.lastVisibleIndex
-      ++this.firstVisibleIndex
+      // Only text below: scroll it by a row.
+      this.layoutRows(this.firstVisibleIndex, this.lastVisibleIndex + 1)
+      this.selectedIndex = next !== -1 && next <= this.lastVisibleIndex ? next : this.lastVisibleIndex
     } else {
-      --this.selectedIndex
-    }
-
-    if (this.selectedIndex > this.lastVisibleIndex) {
-      ++this.firstVisibleIndex
-      ++this.lastVisibleIndex
-      if (this.lastVisibleIndex > this.vector.length - 1) {
-        this.lastVisibleIndex = this.vector.length - 1
-      }
-      this.selectedIndex = this.lastVisibleIndex
+      this.selectFirstMenuItem()
     }
   }
 
@@ -242,45 +184,17 @@ export class GameMenu {
       return
     }
 
-    --this.selectedIndex
-    if (this.selectedIndex < 0) {
+    this.layoutRows(this.firstVisibleIndex, this.selectedIndex)
+    const next = this.selectableFrom(this.selectedIndex - 1, -1)
+    if (next !== -1 && next >= this.firstVisibleIndex - 1) {
+      this.selectedIndex = next
+      this.layoutRows(this.firstVisibleIndex, next)
+    } else if (this.firstVisibleIndex > 0) {
+      // Only text above: scroll it by a row.
+      this.layoutRows(this.firstVisibleIndex - 1, this.firstVisibleIndex - 1)
+      this.selectedIndex = this.firstVisibleIndex
+    } else {
       this.selectLastMenuItem()
-      return
-    }
-
-    let var3 = false
-    let var2 = this.selectedIndex
-    for (var2 = this.selectedIndex; var2 >= this.firstVisibleIndex; --var2) {
-      if (this.vector[var2].isNotTextRender()) {
-        var3 = true
-        break
-      }
-    }
-
-    if (!var3) {
-      if (this.firstVisibleIndex > 0) {
-        --this.firstVisibleIndex
-        if (this.vector.length > this.visibleItemCount - 1) {
-          --this.lastVisibleIndex
-          return
-        }
-      } else {
-        this.selectLastMenuItem()
-      }
-      return
-    }
-
-    this.selectedIndex = var2
-    if (this.selectedIndex < this.firstVisibleIndex) {
-      --this.firstVisibleIndex
-      if (this.firstVisibleIndex < 0) {
-        this.selectedIndex = 0
-        this.firstVisibleIndex = 0
-      }
-
-      if (this.vector.length > this.visibleItemCount - 1) {
-        --this.lastVisibleIndex
-      }
     }
   }
 
@@ -357,16 +271,12 @@ export class GameMenu {
       var2 += this.font.getBaselinePosition() + 2
     }
 
+    this.layoutRows(this.firstVisibleIndex, Math.max(0, this.selectedIndex))
     if (this.firstVisibleIndex > 0 && this.micro.gameCanvas !== null) {
       this.micro.gameCanvas.drawSprite(graphics, 2, this.xPos - 3, var2)
     }
 
-    if (this.canvasHeight < 100) {
-      ++var2
-    } else {
-      var2 += 4
-    }
-
+    var2 = this.rowsTop()
     graphics.setFont(this.font2)
 
     for (let i = this.firstVisibleIndex; i < this.lastVisibleIndex + 1; ++i) {
@@ -394,19 +304,10 @@ export class GameMenu {
         }
       }
 
-      if (var4.isNotTextRender()) {
-        var2 += this.font2.getBaselinePosition() + this.rowSpacing
-      } else {
-        var2 += (TextRender.getBaselinePosition() < GameCanvas.spriteSizeY[5] ? GameCanvas.spriteSizeY[5] : TextRender.getBaselinePosition()) + this.rowSpacing
-      }
+      var2 += this.rowHeight(var4)
     }
 
     if (this.vector.length > this.lastVisibleIndex && this.lastVisibleIndex !== this.vector.length - 1 && this.micro.gameCanvas !== null) {
-      if (GameCanvas.spriteSizeY[3] + var2 > this.canvasHeight) {
-        this.micro.gameCanvas.drawSprite(graphics, 3, this.xPos - 3, this.canvasHeight - GameCanvas.spriteSizeY[3])
-        return
-      }
-
       this.micro.gameCanvas.drawSprite(graphics, 3, this.xPos - 3, var2 - 2)
     }
   }
@@ -443,18 +344,10 @@ export class GameMenu {
   }
 
   scrollToSelection(var1: number): void {
-    this.selectedIndex = var1
-    this.firstVisibleIndex = var1 - Math.trunc(this.visibleItemCount / 2)
-    if (this.firstVisibleIndex < 0) {
-      this.firstVisibleIndex = 0
-    }
-    this.lastVisibleIndex = this.firstVisibleIndex + this.visibleItemCount - 1
-    if (this.lastVisibleIndex > this.vector.length - 1) {
-      this.lastVisibleIndex = this.vector.length - 1
-      this.firstVisibleIndex = this.lastVisibleIndex - this.visibleItemCount + 1
-      if (this.firstVisibleIndex < 0) {
-        this.firstVisibleIndex = 0
-      }
-    }
+    const row = Math.min(var1, this.vector.length - 1)
+    this.selectedIndex = row
+    this.layoutRows(row, row)
+    // Put it in the middle of the screen.
+    this.layoutRows(row - Math.trunc((this.lastVisibleIndex - this.firstVisibleIndex + 1) / 2), row)
   }
 }

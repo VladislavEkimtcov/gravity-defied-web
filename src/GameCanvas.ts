@@ -93,6 +93,7 @@ export class GameCanvas {
   private isBackButtonVisible = false
   private repaintHandler: (() => void) | null = null
   private zoom = 1
+  private coveredHeight = 0
   private static stringWithTime = ''
   private readonly time10MsToStringCache = new Array<string>(100).fill('')
   private timeInSeconds = -1
@@ -199,6 +200,15 @@ export class GameCanvas {
         this.layerGraphics = new Graphics(layerCtx)
       }
     }
+  }
+
+  /** Height a menu can use: the touch buttons cover the rest. */
+  getMenuHeight(): number {
+    return this.height2 - this.coveredHeight
+  }
+
+  setCoveredHeight(pixels: number): void {
+    this.coveredHeight = Math.ceil(pixels / this.zoom)
   }
 
   getZoom(): number {

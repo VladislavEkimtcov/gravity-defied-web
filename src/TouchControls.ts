@@ -52,6 +52,12 @@ export class TouchControls {
     }
   }
 
+  /** Pixels at the bottom of the window that the left-hand buttons cover; 0 when there are no touch buttons. */
+  coveredHeight(): number {
+    const rect = this.container.querySelector('.touch-left')?.getBoundingClientRect()
+    return rect === undefined || rect.height === 0 ? 0 : Math.max(0, window.innerHeight - rect.top)
+  }
+
   private addButton(className: string, label: string): HTMLButtonElement {
     const button = document.createElement('button')
     button.type = 'button'
