@@ -176,7 +176,7 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   AdamW, IOSurface copies) dominates a step at this size.
 - [x] **Wire multiplayer `rainbowChunk` sync** (§4.3). Unlocking needs only the weights file.
 - [x] **Let a small model pre-pick drafts for the bots** (the road critic): §8.2.
-- [ ] **v2: train on the bots' difficulty labels, bigger model.** On hold, see §10.1. Runbook: §9.
+- [ ] **v2: bigger model, then practice against the critics.** Running: §11 (replaces §9).
 - [ ] **Later, only if v2 is not enough: reinforcement fine-tuning.** Reward the builder for chunks
   the panel finds passable and near the asked difficulty, while a penalty keeps it close to the
   imitation model so the road still looks like Gravity Defied. Score each chunk on its own: an
@@ -298,10 +298,8 @@ still have the last word: nothing they can't pass is served.
 ## 9. Todo: v2, Trained on the Bots' Difficulty Labels — Runbook
 
 > [!WARNING]
-> **On hold: don't start the two nights.** Every command below was run and its expected output is
-> real, but the go/no-go failed on 2026-12-21: trained on 20k labels, the model hardly follows the
-> difficulty it is asked for (§10.1). The bar has moved too: v2 now has to beat v1 *with* the critic. A later
-> served-mode check looked better (end of §10.1), so this is worth a fresh decision.
+> **Superseded by §11 (2026-12-21).** Imitation with labels hardly follows the asked difficulty (§10.1),
+> and the training below runs about 20x slower on the ANE than on the GPU. Kept for reference.
 
 **Why:** v1 learned only to imitate tracks, so it can't tell passable road from impassable road,
 and serving it takes many candidates and bridges (§8.1). v2 learns from the bots: each 32-segment
@@ -557,3 +555,66 @@ in the browser (bots reached 376% on judged road; colors green → yellow → or
 - **Two heavy jobs share this Mac.** The labeler keeps 6 CPU threads busy for about 8 hours, and the
   talking-bots agent trains MLX models on the same machine (see `ml/mlxmem.py`). Don't schedule both
   for the same night.
+
+## 11. v2 Night: Practice Against the Critics (2026-12-21)
+
+**Run it:** `nohup scripts/v2_night.sh 08:00 > /dev/null 2>&1 &`. The same command resumes it after a
+crash, a closed terminal or a reboot, and it keeps the first run's end time (`night.json`). Watch
+`runs/track_builder_v2/night.log`; stop it with `kill $(cat runs/track_builder_v2/night.pid)`.
+**Too loud?** `echo 50 > runs/track_builder_v2/load` halves the CPU and GPU load within seconds, and
+`echo 100 > runs/track_builder_v2/load` puts it back. Nothing restarts, there is just less practice.
+
+**Who does what** (M1 Pro, tokens/s in training):
+
+| Model | ANE trainer | GPU (MLX) |
+| :--- | ---: | ---: |
+| v1 size, 2.2M | 9,500 | 155,000 |
+| v2 size, 7.3M | 2,000 | 46,000 |
+
+So the GPU trains (`ml/track_builder_v2.py`), the CPU runs the bots all night
+(`scripts/label_riders.ts`), and the ANE serves the result. The weights format is the same, and
+`ml/tbnet.py` generates the same chunks token for token as the ANE worker's CPU mode (12 of 12, greedy).
+
+**What was wrong before:**
+- *Muddled labels.* About a third of the "impassable" corpus windows were never reached: the bots
+  crashed on the 16 segments before them. The new labeler sends the strongest bot first; if it can't
+  get to the piece, all four ride the piece alone.
+- *One number per window.* The labels now keep each bot's result (demo AI, heuristic, light and full
+  planner) and the segment of every crash, so a net can say who a stretch is hard for, and where.
+- *Imitation has no reason to listen.* Knowing the difficulty is worth 0.002 nats per segment. So after
+  imitating, the builder practices: 16 drafts per lead-in, scored by the critics for "the bots pass it
+  and find it as hard as asked", and it moves toward the better ones. A penalty holds it near the
+  imitation model.
+- *A lead-in it had never seen.* The server's prompt is a start marker, then 16 segments from the middle
+  of a track. Training never paired the two; now 30% of its windows do.
+- *Drift governor.* For v2 weights its value is fixed for the chunk, as in training (v1 is unchanged).
+
+**Trials before the night** (yesterday's 30-minute model, critics trained on only about 3,300 pieces;
+300 raw drafts each, held-out lead-ins, judged by the real bots; "follow" = correlation between asked and
+measured difficulty):
+
+| | Pass | On target | Follow | Nearly flat | Length |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| before practice | 58.7% | 15.3% | 0.05 | 26% | 468 |
+| 3 min, paid for "near the target" | 80.0% | 21.3% | 0.02 | 32% | 443 |
+| 4 min, also paid for a smaller miss, flat road penalized | 77.1% | **24.9%** | **0.12** | **13%** | 338 |
+
+The night uses the third reward, with a stronger penalty for short road. A dry run of the whole script
+(25x shorter) was killed and resumed midway, and finished.
+
+**Guards against fooling the critics:** three critics, scored by their mean minus half their spread; after
+every round the real bots ride thousands of fresh drafts, which retrains the critics; and rounds are
+compared by the real bots on held-out lead-ins, never by the critics. A round that is over 25% nearly
+flat, averages under 340 units per chunk, or has less than 70% of the pretrained model's variety
+(share of three-segment patterns that aren't repeats), can't win.
+
+**Ship rules, set before any result** (`final_seed1.json`: the 150 chunks of §8.1; `final_seed2.json`:
+150 others). v2 with the new critic replaces v1 with the old one if, over both sets together:
+1. Bridges are at least a third fewer, with the 90% interval below 0.
+2. Off target is at least 0.03 lower, with the 90% interval below 0.
+3. No more nearly flat chunks than v1, and the average chunk is no shorter than 80% of v1's.
+4. At most 5.0 s per chunk, one at a time.
+5. The pretrained model's validation loss is under 6.65.
+
+If v2 fails but the new critic alone beats the old one with v1 on rules 1 to 3 (any clear gain on 1 or
+2, none lost), the critic ships by itself.

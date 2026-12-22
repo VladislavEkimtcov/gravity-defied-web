@@ -16,7 +16,7 @@
 // or more: each later one is also compared with the first, paired by chunk, with 90% intervals.
 // "First round" lines are about the candidates the bots rode in each chunk's first round. The road
 // critic (server/bots/RoadCritic.ts) chooses them from more drafts, as on the server; --no-critic
-// turns it off. To see whether a model follows the difficulty it is asked for, use --mode steer.
+// turns it off, and --critic picks another file (give one per --weights to compare critics too). To see whether a model follows the difficulty it is asked for, use --mode steer.
 //
 // --mode steer: does the model make harder road when asked for harder road? For each --targets
 // difficulty and --guidances strength, judges --n raw candidates (same lead-ins and seeds for every
@@ -26,7 +26,7 @@
 //        [--mode scratch|served|steer] [--corpus runs/track_builder/corpus.bin] [--n 60] [--segs 128] [--seed-segs 0]
 //        [--secs 90] [--temp 0.9] [--top-p 0.92] [--skill 1] [--league 1] [--seed 1] [--threads 2] [--json out.json]
 //        [--fixed-target 0.4] [--guidance 1] [--jobs 1]
-//        [--no-critic] [--targets 0.15,0.65] [--guidances 1,3]
+//        [--no-critic] [--critic file.bin] [--targets 0.15,0.65] [--guidances 1,3]
 // "--weights markov" is Rainbow Road's Markov-style builder (server/bots/MarkovBuilder.ts), no model.
 // Served mode with --jobs J rides J chunks at once (give it --threads J or so): same picks, sooner,
 // but the seconds per chunk then say nothing about the server; measure those with --jobs 1.
@@ -61,6 +61,7 @@ const { values } = parseArgs({
     jobs: { type: 'string', default: '1' },
     guidance: { type: 'string', default: '1' },
     'no-critic': { type: 'boolean', default: false },
+    critic: { type: 'string', multiple: true, default: [] },
     targets: { type: 'string', default: '0.15,0.65' },
     guidances: { type: 'string', default: '1,3' },
   },
@@ -232,10 +233,14 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
   const pool = new RoadJudgePool(Number(values.threads))
   const results: Record<string, unknown> = {}
   const allRows: ServedRow[][] = []
-  const critic = values['no-critic'] ? null : RoadCritic.load()
+  const critics = values.weights.map((_, k) => (values['no-critic'] ? null : RoadCritic.load(values.critic[Math.min(k, values.critic.length - 1)])))
+  // The same weights can come twice, with two critics.
+  const names = values.weights.map((w, k) => label(w) + (values.critic.length > 1 ? ` + ${label(values.critic[k])}` : ''))
+  if (values.critic.length > 1 && values.critic.length !== values.weights.length) throw new Error('give one --critic, or one per --weights')
   try {
     const picks = pickTracks(await rideableTails(all, pool), RAINBOW_AI_SERVE_SEED)
     for (const [k, c] of clients.entries()) {
+      const critic = critics[k]
       const rows: ServedRow[] = []
       const rideOne = async (i: number, t: CorpusTrack) => {
         const lead = t.segs.slice(t.segs.length - RAINBOW_AI_SERVE_SEED)
@@ -317,9 +322,9 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
         rows,
       }
       allRows.push(rows)
-      results[label(values.weights[k])] = s
+      results[names[k]] = s
       console.log(
-        `\n[served] ${label(values.weights[k])}: ${s.bridges}/${s.chunks} bridges, ${s.triedPerChunk.toFixed(1)} candidates and ` +
+        `\n[served] ${names[k]}: ${s.bridges}/${s.chunks} bridges, ${s.triedPerChunk.toFixed(1)} candidates and ` +
           `${(s.msPerChunk / 1000).toFixed(1)} s per chunk${JOBS > 1 ? ` (${JOBS} at once)` : ''}; difficulty mean ${s.meanDifficulty.toFixed(2)}, ` +
           `off target by ${s.meanMiss.toFixed(2)}; chunks by difficulty fifth ${s.byFifths.join(' ')}`,
       )
@@ -333,7 +338,7 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
       if (k > 0) {
         const d = compare(allRows[0], rows)
         console.log(
-          `[served]   minus ${label(values.weights[0])}, paired: bridge share ${pm(d.bridgeShare)}, off target ${pm(d.miss)}, ` +
+          `[served]   minus ${names[0]}, paired: bridge share ${pm(d.bridgeShare)}, off target ${pm(d.miss)}, ` +
             `first-round passable share ${pm(d.firstPassShare)}`,
         )
       }

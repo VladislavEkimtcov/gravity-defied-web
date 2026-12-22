@@ -27,6 +27,12 @@ export type RideResult = {
   attempts: number
   /** Got through the run-up and lead-in to the piece itself at least once. */
   entered: boolean
+  /** Where each crash happened: file units past the start of the piece (negative = on the road before it). */
+  falls: number[]
+  /** How far the last attempt got if it was stuck there (no progress for STALL_MS) when time ran out, else null. */
+  stall: number | null
+  /** Simulated time when it finished (respawns included), else the whole budget. */
+  ms: number
 }
 export type Judgement = {
   /** 0 (every rider finishes) .. 1 (no rider gets anywhere). */
@@ -47,6 +53,9 @@ export type JudgeOptions = {
   /** Real road before the piece, ridden too but not scored (the model's seed). */
   lead?: readonly RainbowDelta[]
 }
+
+/** A rider that gets no further for this long is stuck. */
+const STALL_MS = 4000
 
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0
@@ -96,19 +105,41 @@ export function rideTrack(track: Track, startX: number, endX: number, skill: num
     let maxX = -Infinity
     let attempts = 1
     let done = false
+    // This attempt: its best x, when it last got further, and whether its crash is noted (a crash can report twice).
+    let runMaxX = -Infinity
+    let advancedAt = 0
+    let fell = false
+    const falls: number[] = []
+    const frontX = () => {
+      const p = sim.physics.bikeParts
+      return Math.max(p[1].motoComponents[5].xF16, p[2].motoComponents[5].xF16) / 2 / ENGINE_SCALE
+    }
     sim.spawn(now, policy, [])
     while (now < limit && !done) {
       now += TICK_MS
       for (const ev of sim.tick(now, policy)) {
-        if (ev.type === 'runStart') attempts++
+        if (ev.type === 'runStart') {
+          attempts++
+          runMaxX = -Infinity
+          advancedAt = now
+          fell = false
+        }
         if (ev.type === 'finish') done = true
+        if (ev.type === 'crash' && !fell) {
+          fell = true
+          falls.push(Math.round(frontX() - startX))
+        }
       }
-      const p = sim.physics.bikeParts
-      const xf = Math.max(p[1].motoComponents[5].xF16, p[2].motoComponents[5].xF16) / 2 / ENGINE_SCALE
+      const xf = frontX()
       if (xf > maxX) maxX = xf
+      if (xf > runMaxX) {
+        runMaxX = xf
+        advancedAt = now
+      }
     }
+    const stall = !done && !fell && now - advancedAt >= STALL_MS ? Math.round(runMaxX - startX) : null
     const reach = done ? 1 : Math.max(0, Math.min(1, (maxX - startX) / Math.max(1, endX - startX)))
-    return { skill, done, reach, attempts, entered: done || maxX >= startX }
+    return { skill, done, reach, attempts, entered: done || maxX >= startX, falls, stall, ms: now }
   } finally {
     LevelLoader.isEnabledPerspective = persp
   }

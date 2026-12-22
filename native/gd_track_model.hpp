@@ -974,7 +974,10 @@ inline std::vector<std::pair<int, int>> generate_track_chunk(
 
     for (int step = 0; step < cfg.count; ++step) {
         // Soft vertical drift governor steers back toward target_y so Rainbow Road stays centered.
-        const float vert_bias = std::clamp(float(cfg.target_y - cur_y) / 1000.0f, -0.35f, 0.35f);
+        // v1 (16 features) gets a new value every segment. Later weights get one for the whole chunk,
+        // as in training, where it is the slope of the whole window (ml/tbnet.py generates the same way).
+        const int bias_y = a.cont_dim >= CONT_DIM ? cfg.anchor_y : cur_y;
+        const float vert_bias = std::clamp(float(cfg.target_y - bias_y) / 1000.0f, -0.35f, 0.35f);
         const int take = std::min(int(history.size()), S - 1);
         const bool start_bos = (history.size() < size_t(S));
         const int ctx_pos = start_bos ? take : (S - 1);
