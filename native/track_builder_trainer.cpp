@@ -47,6 +47,7 @@ struct TrainConfig {
     std::string init_from;
     std::string difficulty_path;  // corpus difficulty labels (scripts/label_track_difficulty.ts)
     float label_dropout = 0.25f;
+    float labeled_share = 0.0f;
     std::string eval_path;
     std::string export_dst;
     std::string export_src;
@@ -311,6 +312,7 @@ void print_usage() {
         "  --init-from <file>     Warm-start weights from ANET file (fresh optimizer)\n"
         "  --difficulty <file>    Bot difficulty labels (scripts/label_track_difficulty.ts) to condition on\n"
         "  --label-dropout <f>    Share of labeled windows fed as unknown (default: 0.25)\n"
+        "  --labeled-share <f>    Share of samples placed on labeled windows (default: 0; for sparse labels)\n"
         "  --selftest             Run vocab, finite-diff, and ANE-vs-CPU parity checks\n"
         "  --eval <weights.bin>   Evaluate validation loss of an ANET file and exit\n"
         "  --export-f16 <dst> <src> Convert fp32 ANET checkpoint to compact fp16\n"
@@ -353,6 +355,7 @@ TrainConfig parse_args(int argc, char** argv) {
         else if (arg == "--seed") c.seed = uint32_t(std::strtoul(need(i, "--seed"), nullptr, 10));
         else if (arg == "--init-from") c.init_from = need(i, "--init-from");
         else if (arg == "--difficulty") c.difficulty_path = need(i, "--difficulty");
+        else if (arg == "--labeled-share") c.labeled_share = std::strtof(need(i, "--labeled-share"), nullptr);
         else if (arg == "--label-dropout") c.label_dropout = std::strtof(need(i, "--label-dropout"), nullptr);
         else if (arg == "--eval") c.eval_path = need(i, "--eval");
         else if (arg == "--no-ane-attn") c.use_ane_attn = false;
@@ -502,7 +505,7 @@ int main(int argc, char** argv) {
             double step_dx = 0.0, step_dy = 0.0;
             int step_toks = 0;
             for (int k = 0; k < cfg.grad_accum; ++k) {
-                fill_batch_from_corpus(corpus, corpus.train_indices, cfg.batch_seq, w.a.ctx_len, cfg.bos_prob, st.rng_state, batch, cfg.label_dropout);
+                fill_batch_from_corpus(corpus, corpus.train_indices, cfg.batch_seq, w.a.ctx_len, cfg.bos_prob, st.rng_state, batch, cfg.label_dropout, cfg.labeled_share);
                 const LossStats s = forward_backward(w, batch, *backend, cache, grads, cfg.grad_accum, st.loss_scale, true);
                 step_dx += double(s.dx_loss);
                 step_dy += double(s.dy_loss);

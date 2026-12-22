@@ -7,7 +7,7 @@
 // chunk the strongest bot can't get through is never served, and among the ones it can, the server
 // takes one near the difficulty it is aiming for. The difficulty goes out with the chunk and colors
 // the road green (easy) to red (hard): with weights trained on the bots' difficulty labels, it is the
-// difficulty the builder was asked to make (and the panel confirmed within TOLERANCE); with older
+// difficulty the builder was asked to make (and the panel confirmed within RAINBOW_AI_TOLERANCE); with older
 // weights, the one the panel measured.
 import type { LevelLoader } from '../src/LevelLoader.ts'
 import type { MapInfo, S2C } from '../src/mp/protocol.ts'
@@ -18,6 +18,7 @@ import {
   rainbowSeedDeltas,
   type RainbowDelta,
 } from '../src/mp/rainbowAi.ts'
+import type { RoadCritic } from './bots/RoadCritic.ts'
 import type { Judgement } from './bots/RoadJudge.ts'
 import type { JudgeRequest } from './bots/RoadJudgePool.ts'
 import type { RoadBuilder } from './bots/TrackBuilderClient.ts'
@@ -33,12 +34,17 @@ export const RAINBOW_AI_SERVE_SEED = 16
 export const RAINBOW_AI_MARGIN = 2400
 /** Candidates generated and judged together (one per judge thread). */
 export const RAINBOW_AI_CANDIDATES = 2
+/**
+ * With a critic (bots/RoadCritic.ts), drafts generated per round; the bots ride the RAINBOW_AI_CANDIDATES
+ * it likes best. A draft costs about 15 ms, a ride by the panel a second or more.
+ */
+export const RAINBOW_AI_DRAFTS = 16
 /** Rounds of candidates before giving up on a chunk and laying a flat bridge instead. */
 export const RAINBOW_AI_ROUNDS = 4
 /** Simulated seconds each panel rider gets on a candidate. */
 export const RAINBOW_AI_JUDGE_SECS = 15
 /** A passable candidate this close to the target difficulty is taken at once. */
-const TOLERANCE = 0.15
+export const RAINBOW_AI_TOLERANCE = 0.15
 /**
  * Always-passable road for when no candidate passes: gentle rolling road (slopes of 1 in 5), as long
  * as a chunk, so the road keeps ahead of the riders even when several chunks in a row fail.
@@ -69,6 +75,8 @@ export type RainbowAiDeps = {
   quitIfLeadBlocks?: boolean
   /** The bot panel (RoadJudgePool). Without it, chunks go out unjudged at difficulty 50. */
   judge?: (req: JudgeRequest) => Promise<Judgement>
+  /** Guesses the bots' verdict, to pick which drafts they ride (see pickChunk). */
+  critic?: RoadCritic
   broadcast: (msg: S2C) => void
   log: (line: string) => void
 }
@@ -112,13 +120,16 @@ export type ChunkPick = {
 
 /**
  * How the server picks each chunk: rounds of RAINBOW_AI_CANDIDATES candidates, judged together; the
- * first passable one within TOLERANCE of `target` wins, else the nearest passable one, else the flat
+ * first passable one within RAINBOW_AI_TOLERANCE of `target` wins, else the nearest passable one, else the flat
  * bridge. Without a judge the first candidate goes out unjudged. Null when `stale()` says the map
- * changed meanwhile. Shared with scripts/eval_track_builder.ts --served, so it measures the real thing.
+ * changed meanwhile. With `score` (and a judge), each round drafts RAINBOW_AI_DRAFTS pieces and the
+ * bots ride only the best-scored ones. Shared with scripts/eval_track_builder.ts --served, so it measures the real thing.
  */
 export async function pickChunk(opts: {
   gen: (attempt: number, temp: number) => Promise<RainbowDelta[]>
   judge?: (req: JudgeRequest) => Promise<Judgement>
+  /** Higher = more promising for `target` (RoadCritic.score). */
+  score?: (piece: RainbowDelta[]) => number
   lead: RainbowDelta[]
   league: number
   target: number
@@ -131,12 +142,15 @@ export async function pickChunk(opts: {
   let tried = 0
   let temp = RAINBOW_AI_TEMP
   for (let round = 0; round < RAINBOW_AI_ROUNDS; round++) {
-    const pieces: RainbowDelta[][] = []
-    for (let k = 0; k < (opts.judge ? RAINBOW_AI_CANDIDATES : 1); k++) {
+    const score = opts.judge ? opts.score : undefined
+    const drafts: { deltas: RainbowDelta[]; score: number }[] = []
+    for (let k = 0; k < (score ? RAINBOW_AI_DRAFTS : opts.judge ? RAINBOW_AI_CANDIDATES : 1); k++) {
       const deltas = (await opts.gen(tried++, temp)).filter(isRainbowDelta)
-      if (deltas.length > 0) pieces.push(deltas)
+      if (stale()) return null
+      if (deltas.length > 0) drafts.push({ deltas, score: score?.(deltas) ?? 0 })
     }
-    if (stale()) return null
+    if (score) drafts.sort((a, b) => b.score - a.score)
+    const pieces = drafts.slice(0, opts.judge ? RAINBOW_AI_CANDIDATES : 1).map((d) => d.deltas)
     if (opts.judge === undefined) {
       if (pieces.length > 0) return { deltas: pieces[0], difficulty: null, tried, bridge: false }
       continue
@@ -152,11 +166,11 @@ export async function pickChunk(opts: {
         best = { deltas: pieces[k], difficulty: v.difficulty }
       }
     }
-    if (best !== null && Math.abs(best.difficulty - opts.target) <= TOLERANCE) break
+    if (best !== null && Math.abs(best.difficulty - opts.target) <= RAINBOW_AI_TOLERANCE) break
     if (opts.quitIfLeadBlocks && best === null && verdicts.length > 0 && verdicts.every(leadBlocked)) break
     const passed = verdicts.filter((v) => v.passable)
     if (passed.length === 0) temp = Math.max(TEMP_MIN, temp - TEMP_STEP)
-    else if (passed.every((v) => v.difficulty < opts.target - TOLERANCE)) temp = Math.min(TEMP_MAX, temp + TEMP_STEP)
+    else if (passed.every((v) => v.difficulty < opts.target - RAINBOW_AI_TOLERANCE)) temp = Math.min(TEMP_MAX, temp + TEMP_STEP)
   }
   if (best !== null) return { deltas: best.deltas, difficulty: best.difficulty, tried, bridge: false }
   return { deltas: RAINBOW_AI_BRIDGE.map(([dx, dy]) => [dx, dy]), difficulty: 0, tried, bridge: true }
@@ -265,7 +279,9 @@ export class RainbowAi {
     const lead = rainbowSeedDeltas(level, RAINBOW_AI_SERVE_SEED)
     const anchorY = level.pointPositions[level.pointsCount - 1][1] / 8192
     const target = targetDifficulty(map.level, index)
+    const critic = this.deps.critic
     const pick = await pickChunk({
+      ...(critic ? { score: (piece: RainbowDelta[]) => critic.score(piece, lead, target, RAINBOW_AI_TOLERANCE) } : {}),
       gen: async (attempt, temp) => {
         const reply = await client.gen({
           ...(client.takesDifficulty ? { difficulty: target } : {}),
@@ -291,7 +307,7 @@ export class RainbowAi {
     if (pick === null || this.map !== map) return
     // What the road shows: the builder's intended difficulty when it takes one and the panel agreed,
     // else what the panel measured.
-    const onTarget = pick.difficulty !== null && Math.abs(pick.difficulty - target) <= TOLERANCE
+    const onTarget = pick.difficulty !== null && Math.abs(pick.difficulty - target) <= RAINBOW_AI_TOLERANCE
     const shown = pick.bridge ? 0 : client.takesDifficulty && onTarget ? target : (pick.difficulty ?? 0.5)
     const note = pick.bridge
       ? `bridge: none of ${pick.tried} passable`

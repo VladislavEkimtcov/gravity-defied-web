@@ -74,6 +74,8 @@ export type TrackGenRequest = {
   maxSlope?: number
   /** 0..1: ask for road this hard. Only difficulty-trained weights use it (TrackBuilderClient.takesDifficulty). */
   difficulty?: number
+  /** How hard to push toward `difficulty` (classifier-free guidance): 1 = the model as trained. */
+  guidance?: number
 }
 
 export type TrackGenReply = { deltas: RainbowDelta[]; ms: number; backend: string }
@@ -174,6 +176,7 @@ export class TrackBuilderClient implements RoadBuilder {
       maxSlope: req.maxSlope ?? 0,
       seedDeltas: req.seedDeltas,
       ...(req.difficulty !== undefined ? { difficulty: req.difficulty } : {}),
+      ...(req.guidance !== undefined ? { guidance: req.guidance } : {}),
     })
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {

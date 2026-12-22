@@ -14,15 +14,19 @@
 // the server starts each chunk at RAINBOW_AI_TEMP and lets the bots' verdicts move it. Reports how many candidates
 // a chunk takes, how often the bridge is needed, and the spread of difficulty served. Two --weights
 // or more: each later one is also compared with the first, paired by chunk, with 90% intervals.
-//   "First round" lines are about the raw candidates of each chunk's first round, before the server
-// picks any: with --fixed-target <d> (every chunk asks for d, not the level's wave) they show whether
-// the model follows the difficulty it is asked for. Served difficulty can't show that: picking the
-// candidate nearest the target moves it toward the target whatever the model does.
+// "First round" lines are about the candidates the bots rode in each chunk's first round. The road
+// critic (server/bots/RoadCritic.ts) chooses them from more drafts, as on the server; --no-critic
+// turns it off. To see whether a model follows the difficulty it is asked for, use --mode steer.
+//
+// --mode steer: does the model make harder road when asked for harder road? For each --targets
+// difficulty and --guidances strength, judges --n raw candidates (same lead-ins and seeds for every
+// cell; no picking) and reports their difficulty (1 = impassable), how many pass, and their style.
 //
 //   node scripts/eval_track_builder.ts --weights server/bots/weights/track_builder.bin [--weights other.bin]
-//        [--mode scratch|served] [--corpus runs/track_builder/corpus.bin] [--n 60] [--segs 128] [--seed-segs 0]
+//        [--mode scratch|served|steer] [--corpus runs/track_builder/corpus.bin] [--n 60] [--segs 128] [--seed-segs 0]
 //        [--secs 90] [--temp 0.9] [--top-p 0.92] [--skill 1] [--league 1] [--seed 1] [--threads 2] [--json out.json]
-//        [--fixed-target 0.4] [--jobs 1]
+//        [--fixed-target 0.4] [--guidance 1] [--jobs 1]
+//        [--no-critic] [--targets 0.15,0.65] [--guidances 1,3]
 // "--weights markov" is Rainbow Road's Markov-style builder (server/bots/MarkovBuilder.ts), no model.
 // Served mode with --jobs J rides J chunks at once (give it --threads J or so): same picks, sooner,
 // but the seconds per chunk then say nothing about the server; measure those with --jobs 1.
@@ -30,7 +34,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import type { RainbowDelta } from '../src/mp/rainbowAi.ts'
-import { pickChunk, RAINBOW_AI_CANDIDATES, RAINBOW_AI_CHUNK_SEGS, RAINBOW_AI_SERVE_SEED, targetDifficulty } from '../server/RainbowAi.ts'
+import { pickChunk, RAINBOW_AI_CANDIDATES, RAINBOW_AI_CHUNK_SEGS, RAINBOW_AI_JUDGE_SECS, RAINBOW_AI_SERVE_SEED, RAINBOW_AI_TEMP, RAINBOW_AI_TOLERANCE, targetDifficulty } from '../server/RainbowAi.ts'
+import { RoadCritic } from '../server/bots/RoadCritic.ts'
 import { buildJudgeTrack, mulberry32, rideTrack, type Judgement, type RideResult } from '../server/bots/RoadJudge.ts'
 import { RoadJudgePool } from '../server/bots/RoadJudgePool.ts'
 import { MarkovBuilder } from '../server/bots/MarkovBuilder.ts'
@@ -54,6 +59,10 @@ const { values } = parseArgs({
     json: { type: 'string' },
     'fixed-target': { type: 'string' },
     jobs: { type: 'string', default: '1' },
+    guidance: { type: 'string', default: '1' },
+    'no-critic': { type: 'boolean', default: false },
+    targets: { type: 'string', default: '0.15,0.65' },
+    guidances: { type: 'string', default: '1,3' },
   },
 })
 
@@ -196,7 +205,7 @@ async function rideableTails(all: CorpusTrack[], pool: RoadJudgePool): Promise<C
 }
 
 /** One chunk of served mode; `first` holds its first-round candidates' difficulty (1 = impassable, as in the labels). */
-type ServedRow = { track: number; level: number; target: number; bridge: boolean; difficulty: number | null; tried: number; ms: number; first: number[]; firstPassed: number }
+type ServedRow = { flat: boolean; range: number; walls: number; len: number; track: number; level: number; target: number; bridge: boolean; difficulty: number | null; tried: number; ms: number; first: number[]; firstPassed: number }
 
 /** Mean of `xs` with a 90% bootstrap interval. */
 function interval(xs: number[]): { mean: number; lo: number; hi: number } {
@@ -223,6 +232,7 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
   const pool = new RoadJudgePool(Number(values.threads))
   const results: Record<string, unknown> = {}
   const allRows: ServedRow[][] = []
+  const critic = values['no-critic'] ? null : RoadCritic.load()
   try {
     const picks = pickTracks(await rideableTails(all, pool), RAINBOW_AI_SERVE_SEED)
     for (const [k, c] of clients.entries()) {
@@ -236,7 +246,7 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
           gen: async (attempt, temp) =>
             (
               await c.gen({
-                ...(c.takesDifficulty ? { difficulty: target } : {}),
+                ...(c.takesDifficulty ? { difficulty: target, guidance: Number(values.guidance) } : {}),
                 level: t.level,
                 count: RAINBOW_AI_CHUNK_SEGS,
                 anchorY: 0,
@@ -255,6 +265,7 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
             return v
           },
           quitIfLeadBlocks: values.weights[k] === 'markov',
+          ...(critic ? { score: (piece: RainbowDelta[]) => critic.score(piece, lead, target, RAINBOW_AI_TOLERANCE) } : {}),
           lead,
           league: LEAGUE,
           target,
@@ -262,7 +273,12 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
         if (pick === null) return
         const ms = Date.now() - t0
         const first = (await Promise.all(verdicts)).slice(0, RAINBOW_AI_CANDIDATES)
+        const st = style(pick.deltas)
         rows.push({
+          flat: st.range < 20,
+          range: st.range,
+          walls: st.walls,
+          len: pick.deltas.reduce((a, x) => a + x[0], 0),
           track: i,
           level: t.level,
           target,
@@ -308,7 +324,12 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
           `off target by ${s.meanMiss.toFixed(2)}; chunks by difficulty fifth ${s.byFifths.join(' ')}`,
       )
       const pm = (x: { mean: number; lo: number; hi: number }) => `${x.mean.toFixed(3)} (90%: ${x.lo.toFixed(3)} to ${x.hi.toFixed(3)})`
-      console.log(`[served]   first round, before picking: ${(100 * s.firstPassShare).toFixed(1)}% passable, difficulty ${pm(s.firstDifficulty)}`)
+      console.log(`[served]   first round, as ridden: ${(100 * s.firstPassShare).toFixed(1)}% passable, difficulty ${pm(s.firstDifficulty)}`)
+      const r = rows.filter((x) => !x.bridge)
+      console.log(
+        `[served]   road served, bridges aside: ${((100 * r.filter((x) => x.flat).length) / Math.max(1, r.length)).toFixed(0)}% nearly flat, ` +
+          `walls ${mean(r.map((x) => x.walls)).toFixed(1)}, vertical range ${mean(r.map((x) => x.range)).toFixed(0)}, length ${mean(r.map((x) => x.len)).toFixed(0)}`,
+      )
       if (k > 0) {
         const d = compare(allRows[0], rows)
         console.log(
@@ -323,11 +344,67 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
   return { mode: 'served', fixedTarget: FIXED_TARGET, temp: TEMP, topP: TOP_P, league: LEAGUE, results }
 }
 
+async function steer(clients: TrackBuilderClient[]): Promise<Record<string, unknown>> {
+  const nums = (v: string) => v.split(',').map(Number)
+  const pool = new RoadJudgePool(Number(values.threads))
+  const results: Record<string, unknown>[] = []
+  try {
+    const picks = pickTracks(await rideableTails(readValTracks(path.resolve(values.corpus)), pool), RAINBOW_AI_SERVE_SEED)
+    for (const [k, c] of clients.entries()) {
+      for (const guidance of nums(values.guidances)) {
+        const cells: number[][] = []
+        for (const target of nums(values.targets)) {
+          // The worker takes one request at a time (queued ones would time out); judging overlaps.
+          let turn: Promise<unknown> = Promise.resolve()
+          const cands = await Promise.all(
+            picks.map(async (t, i) => {
+              const lead = t.segs.slice(t.segs.length - RAINBOW_AI_SERVE_SEED)
+              const gen = turn.then(() => c.gen({
+                ...(c.takesDifficulty ? { difficulty: target, guidance } : {}),
+                level: t.level, count: RAINBOW_AI_CHUNK_SEGS, anchorY: 0, targetY: 0, meanDx: t.meanDx, roughness: t.roughness,
+                seed: 7000 + i * 31, seedDeltas: lead, temp: RAINBOW_AI_TEMP, topP: TOP_P,
+              }))
+              turn = gen
+              const { deltas } = await gen
+              const v = await pool.judge({ piece: deltas, lead, league: LEAGUE, secs: RAINBOW_AI_JUDGE_SECS, seed: i })
+              return { d: v.passable ? v.difficulty : 1, passable: v.passable, len: deltas.reduce((a, x) => a + x[0], 0), ...style(deltas) }
+            }),
+          )
+          cells.push(cands.map((x) => x.d))
+          const passed = cands.filter((x) => x.passable)
+          const row = {
+            weights: label(values.weights[k]), guidance, target,
+            difficulty: interval(cands.map((x) => x.d)),
+            passShare: passed.length / cands.length,
+            passedDifficulty: mean(passed.map((x) => x.d)),
+            flat: cands.filter((x) => x.range < 20).length / cands.length,
+            walls: mean(cands.map((x) => x.walls)), range: mean(cands.map((x) => x.range)), len: mean(cands.map((x) => x.len)),
+          }
+          results.push(row)
+          const d = row.difficulty
+          console.log(
+            `[steer] ${row.weights} guidance ${guidance} target ${target}: difficulty ${d.mean.toFixed(2)} (90%: ${d.lo.toFixed(2)} to ${d.hi.toFixed(2)}), ` +
+              `${(100 * row.passShare).toFixed(0)}% passable (those: ${row.passedDifficulty.toFixed(2)}), ${(100 * row.flat).toFixed(0)}% nearly flat, ` +
+              `walls ${row.walls.toFixed(1)}, range ${row.range.toFixed(0)}, length ${row.len.toFixed(0)}`,
+          )
+        }
+        const last = cells[cells.length - 1]
+        const d = interval(last.map((x, i) => x - cells[0][i]))
+        console.log(`[steer]   last target minus first, paired: ${d.mean.toFixed(3)} (90%: ${d.lo.toFixed(3)} to ${d.hi.toFixed(3)})`)
+        results.push({ weights: label(values.weights[k]), guidance, spread: d })
+      }
+    }
+  } finally {
+    pool.close()
+  }
+  return { mode: 'steer', n: N, results }
+}
+
 async function main(): Promise<void> {
   const clients: RoadBuilder[] = []
   for (const w of values.weights) clients.push(w === 'markov' ? await MarkovBuilder.start() : await TrackBuilderClient.start(path.resolve(w)))
   try {
-    const report = values.mode === 'served' ? await served(clients) : await scratch(clients)
+    const report = values.mode === 'served' ? await served(clients) : values.mode === 'steer' ? await steer(clients) : await scratch(clients)
     if (values.json) fs.writeFileSync(values.json, JSON.stringify(report, null, 2))
   } finally {
     for (const c of clients) c.close()

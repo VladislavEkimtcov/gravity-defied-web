@@ -233,6 +233,8 @@ struct TrackCorpus {
     std::vector<size_t> val_indices;
     // Difficulty label per segment (DIFF_* values), parallel to segs; empty without labels.
     std::vector<uint8_t> seg_label;
+    // Labeled windows of train-split tracks: (track, window).
+    std::vector<std::pair<uint32_t, uint32_t>> labeled_train;
 
     static uint32_t rd_u32(const uint8_t* p) {
         uint32_t v;
@@ -338,6 +340,7 @@ struct TrackCorpus {
         FILE* f = std::fopen(path.c_str(), "r");
         if (!f) throw std::runtime_error("Cannot open difficulty labels: " + path);
         seg_label.assign(segs.size(), DIFF_UNKNOWN);
+        labeled_train.clear();
         char line[256];
         size_t windows = 0;
         bool header_ok = false;
@@ -363,6 +366,7 @@ struct TrackCorpus {
             if (from >= tr.seg_len) continue;
             const uint64_t to = std::min<uint64_t>(tr.seg_len, from + DIFF_WINDOW);
             for (uint64_t i = from; i < to; ++i) seg_label[tr.seg_offset + i] = uint8_t(label);
+            if (tr.split == 0) labeled_train.emplace_back(uint32_t(t), uint32_t(w));
             ++windows;
         }
         std::fclose(f);

@@ -5,8 +5,8 @@
 > built worker (`npm run ane:build`) and the weights at `server/bots/weights/track_builder.bin`
 > (v1: 90-minute ANE run, val 6.558 nats/segment; override with `GD_TRACK_WEIGHTS`). Any other
 > host that asks for it gets Rainbow Road - Next track. A panel of bots rides every chunk before
-> it is served, and the road is drawn green (easy) to red (hard): §8.1. Next: v2, trained on the
-> bots' difficulty labels (§9), which is **not ready to hand to an intern yet**: fix §10.1 first.
+> it is served, and the road is drawn green (easy) to red (hard): §8.1. A small "road critic" picks which drafts the bots ride:
+> §8.2. v2, trained on the bots' difficulty labels (§9), is **on hold**: its go/no-go failed (§10.1).
 
 ## 1. Goal
 
@@ -35,6 +35,7 @@ everything here but the generator: see [markov-track-builder.md](markov-track-bu
 | [server/RainbowAi.ts](../server/RainbowAi.ts) | Server-side road growth: one 64-segment chunk at a time until the road is 1600 file units ahead of the frontmost rider (humans and bots, from their latest states); applies it to the server's level (the bots ride it) and broadcasts it; replays the log to joiners. |
 | [scripts/eval_track_builder.ts](../scripts/eval_track_builder.ts) | Rideability checks: `--mode scratch` (a bot rides AI-built vs real held-out road, paired by track) and `--mode served` (the server's own chunk picking: bridges, candidates, difficulty hit). |
 | [server/bots/RoadJudge.ts](../server/bots/RoadJudge.ts), [RoadJudgePool.ts](../server/bots/RoadJudgePool.ts) | The bot panel that rides a piece of road and scores it (passable, difficulty 0..1), and the worker threads the server runs it on. |
+| [server/bots/RoadCritic.ts](../server/bots/RoadCritic.ts), [ml/train_road_critic.py](../ml/train_road_critic.py) | The road critic: guesses the panel's verdict in about 2 ms, to pick which drafts the bots ride (§8.2). Weights: `server/bots/weights/road_critic.bin`. |
 | [scripts/label_track_difficulty.ts](../scripts/label_track_difficulty.ts) | Labels every 32-segment corpus window with the panel's difficulty for training (`--difficulty` in the trainer; features 16–17, §9). |
 
 ## 3. Why This Low-Level ANE Design
@@ -174,7 +175,8 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   (`--no-ane-attn`) **~8.2k**. The ANE is only ~5% ahead: host-side work (norms, softmax backward,
   AdamW, IOSurface copies) dominates a step at this size.
 - [x] **Wire multiplayer `rainbowChunk` sync** (§4.3). Unlocking needs only the weights file.
-- [ ] **v2: train on the bots' difficulty labels, bigger model.** Step-by-step runbook: §9.
+- [x] **Let a small model pre-pick drafts for the bots** (the road critic): §8.2.
+- [ ] **v2: train on the bots' difficulty labels, bigger model.** On hold, see §10.1. Runbook: §9.
 - [ ] **Later, only if v2 is not enough: reinforcement fine-tuning.** Reward the builder for chunks
   the panel finds passable and near the asked difficulty, while a penalty keeps it close to the
   imitation model so the road still looks like Gravity Defied. Score each chunk on its own: an
@@ -268,12 +270,37 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   bridges (23%), off target by 0.17**, 6.1 candidates per chunk. Of the raw first-round candidates,
   before the server picks any, 37.7% are passable. Bridges by level: Easy 6, Medium 14, Pro 14 of 50.
 
+### 8.2 The Road Critic (2026-12-21)
+
+Generating a piece of road takes about 15 ms; having the panel ride it takes a second or more. So the
+server now drafts 16 pieces per round, and the bots ride only the two the critic likes best. The bots
+still have the last word: nothing they can't pass is served.
+
+- **What it is:** a 69k-parameter conv net over the piece and the 16 segments before it. It predicts
+  the difficulty band, or "impassable", and scores a draft by how likely the bots are to pass it and
+  find it near the target. If its weights file is missing, the bots ride every draft, as before.
+- **Training:** 20,000 labeled windows (`scripts/label_track_difficulty.ts --limit 20000`), then
+  `ml/.venv/bin/python ml/train_road_critic.py`, a few minutes on the CPU. On tracks it never saw:
+  passable or not, AUC 0.90; difficulty of passable road, correlation 0.77; its favorite eighth of the
+  road is 90% passable (33% overall). Half the labels gave AUC 0.89, so more labels would add little.
+  The panel itself flips passable/impassable on 15% of windows when re-judged with another seed.
+- **Served mode, v1 weights, the same 150 chunks** (`--no-critic` gives the first column):
+
+  | | v1 | v1 + critic | Change (90% interval) |
+  | :--- | ---: | ---: | ---: |
+  | Bridges | 34/150 | **24/150** | -3% to -11% of chunks |
+  | Off target | 0.17 | **0.14** | -0.02 to -0.05 |
+  | First-round rides that pass | 37.7% | 54.3% | |
+  | Nearly flat chunks (under 20 units high) | 22% | 29% | |
+
+  The price is slightly more flat chunks.
+
 ## 9. Todo: v2, Trained on the Bots' Difficulty Labels — Runbook
 
 > [!WARNING]
-> **Not ready to hand off.** Every command below was run and its expected output is real, but nothing
-> yet shows the model uses the difficulty input. The go/no-go for that is in §10.1: don't spend the
-> two nights before it passes. Then remove this note.
+> **On hold: don't start the two nights.** Every command below was run and its expected output is
+> real, but the go/no-go failed on 2026-12-21: trained on 20k labels, the model hardly follows the
+> difficulty it is asked for (§10.1). The bar has moved too: v2 now has to beat v1 *with* the critic.
 
 **Why:** v1 learned only to imitate tracks, so it can't tell passable road from impassable road,
 and serving it takes many candidates and bridges (§8.1). v2 learns from the bots: each 32-segment
@@ -325,8 +352,8 @@ node scripts/eval_track_builder.ts --mode served --weights server/bots/weights/t
 The build should end with `Built native/build/ane_track_builder_worker`, and `corpus.bin` should be
 about 11 MB. If `corpus.bin` is missing, build it first (a few minutes):
 `node scripts/build_track_corpus.mjs --out runs/track_builder/corpus.bin`.
-The eval takes about 5 minutes, and its summary should match the v1 reference in §8.1: 34/150
-bridges, off target by 0.17 (the picks are deterministic; only the times vary). If it doesn't match,
+The eval takes about 5 minutes, and its summary should match v1 with the critic in §8.2: 24/150
+bridges, off target by 0.14 (the picks are deterministic; only the times vary). If it doesn't match,
 something else changed: stop and report.
 
 ### Step 2. Night 1: label the corpus with the bots
@@ -422,7 +449,7 @@ prints a summary per model (v1 first, then v2; v1's should match step 1), then a
 minus v1, paired by chunk, each with a 90% interval. Negative is better for bridges and off target.
 
 **Ship v2 only if all of these hold:**
-1. It needs at least a third fewer bridges than v1 (34/150 → 22/150 or fewer), and the whole 90%
+1. It needs at least a third fewer bridges than v1 (24/150 → 16/150 or fewer), and the whole 90%
    interval of `bridge share` is below 0.
 2. Its `off target` is at least 0.03 lower on the `minus` line, with the whole interval below 0. That
    means the bots find its road about as hard as it was asked to make it.
@@ -472,18 +499,22 @@ in the browser (bots reached 376% on judged road; colors green → yellow → or
 1. **The ship test was too noisy: fixed.** Served mode now takes `--jobs`, so 150 chunks take about 5
    minutes, and it compares models paired by chunk with 90% intervals. v1's numbers are in §8.1, the
    margins in step 5.
-2. **No evidence yet that the model uses the difficulty input.** A model can learn to ignore an
-   input. The go/no-go: label 20k windows (`--limit 20000`), train a v1-sized model with
-   `--difficulty` for 30 minutes, then run two checks.
-   - *Loss:* `track_builder_trainer --difficulty <labels> --eval <best.bin> --val-batches 300` prints
-     an `[eval-labels]` line: the loss on held-out labeled road with no difficulty given, the true
-     one, and the opposite one. The true one should clearly beat none (several times the `+-`).
-   - *Road:* served mode with `--fixed-target 0.15` and `0.65`. Compare the **first round** line, not
-     the served difficulty: the server picks the candidate nearest the target, so served difficulty
-     follows the target even for a model that ignores it (v1 included). Go if the first-round
-     difficulty differs by 0.15 or more.
-   - If not, look at the feature plumbing in `fill_batch_from_corpus` (labels are looked up per
-     target segment, window = `seg / 32`) before burning the nights.
+2. **Does the model follow the difficulty input? Hardly: no-go** (2026-12-21). A v1-sized model,
+   trained for 30 minutes on 20k labeled windows (11.5% of the road):
+   - *Loss on held-out labeled road* (`track_builder_trainer --difficulty <labels> --eval <best.bin>
+     --val-batches 300`): no gain from the true difficulty (-0.001 +- 0.001); the opposite one costs
+     0.019. So the input reaches the model, but the model gets nothing out of it.
+   - *Raw drafts* (`--mode steer`: asks for 0.15 and 0.65, judges without picking): 0.03 to 0.05
+     harder when asked for 0.65. The bar was 0.15. Served difficulty can't be used for this test: the
+     server picks the candidate nearest the target, so it follows the target even for v1.
+   - **Why:** the labels are fine (a window's own shape predicts passability), but given the track's
+     level and roughness and the road before, simple shape features say only about 0.055 nats more per
+     window, 0.002 per segment, against a loss of 6.7. Imitation training has almost no reason to use it.
+   - *Guidance* (`--guidance`, worker `"guidance"`; also runs the model without the difficulty and
+     scales up the difference) does help: 0.09 at strength 4 (90%: 0.05 to 0.13, n = 150), 0.12 at 8
+     (n = 60). It makes easy requests flatter (43% nearly flat at 8). The server doesn't use it.
+   - *More passes over the same labels* (`--labeled-share 0.8`, 12 more minutes) didn't help: 0.05.
+   - Not tried: training on all 172k labels. The critic (§8.2) uses the same labels to better effect.
 
 ### 10.2 Known weaknesses and things I'm not happy with
 

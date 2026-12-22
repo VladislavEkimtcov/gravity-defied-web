@@ -11,6 +11,7 @@
 //   {"cmd":"gen","id":2,"level":1,"count":64,"anchorY":0,"targetY":0,"temp":0.9,"topP":0.92,
 //    "roughness":0.55,"meanDx":16,"maxSlope":0,"seed":42,"seedDeltas":[[16,0],[12,4],...],
 //    "difficulty":0.4}   (0..1; only difficulty-trained weights use it, see "difficulty" in the ready line)
+//    "guidance":3        (how hard to push toward that difficulty; 1 = the model as trained)
 //   {"cmd":"quit","id":3}
 #include "ane_track_kernels.hpp"
 #include <ane/ane.hpp>
@@ -213,6 +214,7 @@ int main(int argc, char** argv) {
             else if (arg == "--max-slope") cfg.max_slope = std::strtof(need(), nullptr);
             else if (arg == "--seed") cfg.seed = uint32_t(std::strtoul(need(), nullptr, 10));
             else if (arg == "--difficulty") cfg.difficulty = std::strtof(need(), nullptr);
+            else if (arg == "--guidance") cfg.guidance = std::strtof(need(), nullptr);
             else throw std::runtime_error("Unknown arg: " + arg);
         }
 
@@ -259,6 +261,7 @@ int main(int argc, char** argv) {
                     g.max_slope = float(json_num(line, "maxSlope", g.max_slope));
                     g.seed = uint32_t(json_num(line, "seed", g.seed));
                     g.difficulty = float(json_num(line, "difficulty", -1.0));
+                    g.guidance = float(json_num(line, "guidance", g.guidance));
                     const auto seed_deltas = json_deltas(line, "seedDeltas");
                     const auto t0 = Clock::now();
                     const auto deltas = runner.generate(seed_deltas, g);

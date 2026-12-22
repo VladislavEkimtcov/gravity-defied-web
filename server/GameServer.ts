@@ -39,6 +39,7 @@ import { ChatGovernor, DEFAULT_LIMITS } from './bots/chat/Governor.ts'
 import { LineBank } from './bots/chat/LineBank.ts'
 import { ModelClient, probeChatModel } from './bots/chat/ModelClient.ts'
 import type { Judgement } from './bots/RoadJudge.ts'
+import { RoadCritic } from './bots/RoadCritic.ts'
 import { RoadJudgePool, type JudgeRequest } from './bots/RoadJudgePool.ts'
 import { MarkovBuilder } from './bots/MarkovBuilder.ts'
 import { TrackBuilderClient, type RoadBuilder } from './bots/TrackBuilderClient.ts'
@@ -165,11 +166,21 @@ export class HostedServer {
         this.judgePool = pool
         judge = (req) => pool.judge(req)
       }
+      // The AI builder drafts many pieces and lets the critic choose which ones the bots ride.
+      let critic: RoadCritic | null = null
+      if (!markov && opts.roadJudge === undefined) {
+        try {
+          critic = RoadCritic.load()
+        } catch (err) {
+          this.log(`rainbow-ai: no road critic, the bots ride every draft: ${err instanceof Error ? err.message : String(err)}`)
+        }
+      }
       this.rainbowAi = new RainbowAi({
         loader: this.loader,
         ...(markov ? { name: 'rainbow-markov', quitIfLeadBlocks: true } : {}),
         client: (opts.trackBuilder ?? (() => (markov ? MarkovBuilder.start() : TrackBuilderClient.start())))(),
         ...(judge !== null ? { judge } : {}),
+        ...(critic !== null ? { critic } : {}),
         broadcast: (msg) => this.broadcast(msg),
         log: (l) => this.log(l),
       })

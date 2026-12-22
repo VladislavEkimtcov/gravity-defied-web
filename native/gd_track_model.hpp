@@ -735,7 +735,8 @@ inline void fill_batch_from_corpus(
     float bos_prob,
     uint32_t& rng_state,
     TrackBatch& batch,
-    float label_dropout = 0.25f  // share of labeled windows fed as unknown, so the model also runs unconditioned
+    float label_dropout = 0.25f, // share of labeled windows fed as unknown, so the model also runs unconditioned
+    float labeled_share = 0.0f   // share of samples placed on a random labeled train window (train split only)
 ) {
     auto next_u32 = [&]() {
         rng_state ^= rng_state << 13;
@@ -749,14 +750,25 @@ inline void fill_batch_from_corpus(
     if (indices.empty()) throw std::runtime_error("Corpus split is empty");
 
     for (int b = 0; b < B; ++b) {
-        const size_t tidx = indices[next_u32() % indices.size()];
+        size_t tidx = indices[next_u32() % indices.size()];
+        int on_window = -1;
+        if (labeled_share > 0.0f && !corpus.labeled_train.empty() && u01() < labeled_share) {
+            const auto& lw = corpus.labeled_train[next_u32() % corpus.labeled_train.size()];
+            tidx = lw.first;
+            on_window = int(lw.second);
+        }
         const CorpusTrack& tr = corpus.tracks[tidx];
         const TrackSeg* segs = corpus.segs.data() + tr.seg_offset;
         const int len = int(tr.seg_len);
 
-        const bool use_bos = (len <= S) || (u01() < bos_prob);
+        bool use_bos = (len <= S) || (u01() < bos_prob);
         int start = 0;
-        if (!use_bos && len > 1) {
+        if (on_window >= 0 && len > S) {
+            // Up to S - window segments of context before the labeled window; all of it when that reaches the start.
+            const int room = std::max(0, S - DIFF_WINDOW);
+            start = std::max(0, on_window * DIFF_WINDOW - int(next_u32() % uint32_t(room + 1)));
+            use_bos = start == 0;
+        } else if (!use_bos && len > 1) {
             const int max_start = std::max(1, len - S);
             start = 1 + int(next_u32() % uint32_t(max_start));
         }
@@ -890,6 +902,9 @@ struct GenConfig {
     float max_slope = 0.0f;   // 0 = disabled; >0 caps |dy|/dx
     uint32_t seed = 42;
     float difficulty = -1.0f; // 0..1 = ask for road this hard (difficulty-trained weights); < 0 = don't say
+    // Classifier-free guidance on the difficulty: each step also runs without it and the difference is
+    // scaled by this much. 1 = off; higher follows the asked difficulty harder. Doubles the trunk runs.
+    float guidance = 1.0f;
 };
 
 // Generic trunk runner callback: given (in_dx[S], in_dy[S], in_cont[S*CONT_DIM]), writes h_final[S*D].
@@ -916,6 +931,46 @@ inline std::vector<std::pair<int, int>> generate_track_chunk(
     std::vector<float> dx_logits(size_t(a.dx_bins), 0.0f);
     std::vector<float> dy_act(size_t(DH), 0.0f);
     std::vector<float> dy_logits(size_t(a.dy_bins), 0.0f);
+    const bool guided = cfg.difficulty >= 0.0f && cfg.guidance != 1.0f && a.cont_dim >= CONT_DIM;
+    std::vector<float> h_plain(guided ? size_t(D) : 0, 0.0f);
+
+    // dx logits, and dy logits given dx, from one final hidden state.
+    auto head_dx = [&](const float* h, float* dst) {
+        for (int j = 0; j < a.dx_bins; ++j) {
+            float v = w.b_dx[j];
+            for (int d = 0; d < D; ++d) v += h[d] * w.w_dx[size_t(d) * a.dx_bins + j];
+            dst[j] = v;
+        }
+    };
+    auto head_dy = [&](const float* h, int bdx, float* dst) {
+        const float* emb = w.dx_out_emb.data() + size_t(bdx) * E;
+        for (int j = 0; j < DH; ++j) {
+            float v = w.b_dy_h[j];
+            for (int d = 0; d < D; ++d) v += h[d] * w.w_dy_h[size_t(d) * DH + j];
+            for (int e = 0; e < E; ++e) v += emb[e] * w.w_dy_dx[size_t(e) * DH + j];
+            dy_act[j] = silu_scalar(v);
+        }
+        for (int j = 0; j < a.dy_bins; ++j) {
+            float v = w.b_dy_o[j];
+            for (int k = 0; k < DH; ++k) v += dy_act[k] * w.w_dy_o[size_t(k) * a.dy_bins + j];
+            dst[j] = v;
+        }
+    };
+    // logits = plain + guidance * (logits - plain), on log-probabilities so both sides are on one scale.
+    auto guide = [&](std::vector<float>& logits, std::vector<float>& plain) {
+        auto log_softmax = [](std::vector<float>& v) {
+            const float mx = *std::max_element(v.begin(), v.end());
+            float sum = 0.0f;
+            for (float x : v) sum += std::exp(x - mx);
+            const float z = mx + std::log(sum);
+            for (float& x : v) x -= z;
+        };
+        log_softmax(logits);
+        log_softmax(plain);
+        for (size_t j = 0; j < logits.size(); ++j) logits[j] = plain[j] + cfg.guidance * (logits[j] - plain[j]);
+    };
+    std::vector<float> plain_dx(guided ? size_t(a.dx_bins) : 0, 0.0f);
+    std::vector<float> plain_dy(guided ? size_t(a.dy_bins) : 0, 0.0f);
 
     for (int step = 0; step < cfg.count; ++step) {
         // Soft vertical drift governor steers back toward target_y so Rainbow Road stays centered.
@@ -963,30 +1018,32 @@ inline std::vector<std::pair<int, int>> generate_track_chunk(
             }
         }
 
-        run_trunk(in_dx.data(), in_dy.data(), in_cont.data(), h_final.data());
         const float* h = h_final.data() + size_t(ctx_pos) * D;
+        if (guided) {
+            std::vector<float> plain_cont = in_cont;
+            for (int pos = 0; pos <= ctx_pos; ++pos) {
+                plain_cont[size_t(pos) * CONT_DIM + 16] = 0.0f;
+                plain_cont[size_t(pos) * CONT_DIM + 17] = 0.0f;
+            }
+            run_trunk(in_dx.data(), in_dy.data(), plain_cont.data(), h_final.data());
+            std::copy(h, h + D, h_plain.begin());
+        }
+        run_trunk(in_dx.data(), in_dy.data(), in_cont.data(), h_final.data());
 
         // Predict dx
-        for (int j = 0; j < a.dx_bins; ++j) {
-            float v = w.b_dx[j];
-            for (int d = 0; d < D; ++d) v += h[d] * w.w_dx[size_t(d) * a.dx_bins + j];
-            dx_logits[j] = v;
+        head_dx(h, dx_logits.data());
+        if (guided) {
+            head_dx(h_plain.data(), plain_dx.data());
+            guide(dx_logits, plain_dx);
         }
         const int bdx = sample_logits_top_p(dx_logits.data(), a.dx_bins, cfg.temp, cfg.top_p, rng);
         const int dx = decode_dx(bdx);
 
         // Predict dy | context, dx
-        const float* emb = w.dx_out_emb.data() + size_t(bdx) * E;
-        for (int j = 0; j < DH; ++j) {
-            float v = w.b_dy_h[j];
-            for (int d = 0; d < D; ++d) v += h[d] * w.w_dy_h[size_t(d) * DH + j];
-            for (int e = 0; e < E; ++e) v += emb[e] * w.w_dy_dx[size_t(e) * DH + j];
-            dy_act[j] = silu_scalar(v);
-        }
-        for (int j = 0; j < a.dy_bins; ++j) {
-            float v = w.b_dy_o[j];
-            for (int k = 0; k < DH; ++k) v += dy_act[k] * w.w_dy_o[size_t(k) * a.dy_bins + j];
-            dy_logits[j] = v;
+        head_dy(h, bdx, dy_logits.data());
+        if (guided) {
+            head_dy(h_plain.data(), bdx, plain_dy.data());
+            guide(dy_logits, plain_dy);
         }
         const int bdy = sample_logits_top_p(dy_logits.data(), a.dy_bins, cfg.temp, cfg.top_p, rng);
         int dy = decode_dy(bdy);
