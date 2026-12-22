@@ -34,6 +34,8 @@ export type ChatRequest = {
   maxTokens: number
   /** Answers a human's line (the last one in ctx.chat): goes first, and must be about that line. */
   answer: boolean
+  /** Candidate lines to sample (default: by prompt size, chat_worker.py CANDIDATES). */
+  candidates?: number
 }
 
 export type ChatReply = { text: string; ms: number; tokens: number }

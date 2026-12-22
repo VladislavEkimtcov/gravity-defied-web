@@ -89,6 +89,8 @@ const UNANSWERED_MS = 12000
 const TALK_MS = 40000
 const TALK_LINES = 3
 const ANSWER_MAX_TOKENS = 32
+/** By tier, not prompt size: small talk has a short prompt but still needs lines to choose from. */
+const ANSWER_CANDIDATES: Record<'full' | 'lite' | 'min', number> = { full: 4, lite: 2, min: 1 }
 const IDLE_MIN_MS = 45000
 const IDLE_SPREAD_MS = 55000
 /** Share of idle and mods lines taken from the canned lines even when the model is up. */
@@ -450,7 +452,9 @@ export class ChatDirector {
     const ctx = this.context(kidId, c.task, now)
     let size: ContextSize = tier === 'full' || tier === 'lite' || tier === 'min' ? tier : 'min'
     let maxTokens = tier === 'full' || tier === 'lite' || tier === 'min' ? MAX_TOKENS[tier] : 0
+    let candidates: number | undefined
     if (c.answerTo !== undefined) {
+      candidates = ANSWER_CANDIDATES[size]
       // Only the conversation: with race events in the prompt the small model talks about those instead.
       const lines = this.talks.get(c.answerTo)?.lines ?? []
       ctx.chat = lines.map((l): [string, string] => [l.name, l.text])
@@ -468,6 +472,7 @@ export class ChatDirector {
       size,
       maxTokens,
       answer: c.answerTo !== undefined,
+      ...(candidates !== undefined ? { candidates } : {}),
     }
     // Lull talk has nothing to anchor it, and the model drifts most there: half of it comes from
     // the canned lines (written by the teacher models for the same kids and moments).

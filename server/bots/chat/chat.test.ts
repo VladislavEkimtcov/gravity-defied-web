@@ -274,6 +274,7 @@ test('a lone human always gets an answer, even right after a burst of race chatt
       assert.equal(answers.length, 1, `seed ${seed}: ${text}`)
       assert.deepEqual(answers[0].ctx.chat.at(-1), ['Vasya0', text])
       assert.deepEqual(answers[0].ctx.events, [])
+      assert.equal(answers[0].candidates, 4, 'several candidates to rank, whatever the prompt size')
       assert.ok(s.said.slice(said).some((l) => s.kids[s.botIds.indexOf(l.id)].id === answers[0].kid.id), `seed ${seed}: said it`)
     }
   }

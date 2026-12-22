@@ -149,6 +149,7 @@ export class ModelClient implements ChatBackend {
         // Answers stay closer to the point when sampled colder.
         temp: req.answer ? 0.5 : 0.7 + 0.2 * req.kid.talk,
         ...(req.answer ? { answer: true } : {}),
+        ...(req.candidates !== undefined ? { n: req.candidates } : {}),
       },
       REPLY_TIMEOUT_MS,
       req.answer,

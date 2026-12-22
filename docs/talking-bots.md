@@ -28,7 +28,7 @@ several humans, unaddressed lines get an answer 60% of the time and lines naming
 Lines sent while an answer is being typed are answered next (the latest one, within 12 s). The
 prompt holds only that conversation (last 3 lines) and no race events; the map and standings are
 added only when the line is about the race (`ABOUT_RACE`). The worker ranks the candidates by fluency
-plus relevance: how much likelier the reply is with the human's line than with it blanked out. If
+plus relevance (4 candidates on the full tier, 2 on lite, 1 on min, whatever the prompt size): how much likelier the reply is with the human's line than with it blanked out. If
 nothing usable comes out, or there is no model, the kid says a neutral canned line ("хз", "dunno").
 
 Measured live on 2026-12-22 (7 bots, a line every 7 s): 9 of 9 lines answered in Russian and in
