@@ -3,11 +3,12 @@
 > [!IMPORTANT]
 > **Status:** Shipped. `rainbow-ai` is selectable on an Apple Silicon Mac whose agent finds the
 > built worker (`npm run ane:build`) and the weights at `server/bots/weights/track_builder.bin`
-> (v1: 90-minute ANE run, val 6.558 nats/segment; override with `GD_TRACK_WEIGHTS`). Any other
+> (`day4` of the taste-and-fun run since 2026-12-22, v1 before that, §11.5; override with `GD_TRACK_WEIGHTS`). Any other
 > host that asks for it gets Rainbow Road - Next track. A panel of bots rides every chunk before
 > it is served, and the road is drawn green (easy) to red (hard): §8.1. A small "road critic" picks which drafts the bots ride:
-> §8.2. v2, which practices against the critics (§11), lays about a third as many bridges but **missed one
-> of its five ship rules**, so v1 still serves (§11.1); it also turned out to repeat one hill forever (§11.2).
+> §8.2. v2, which practices against the critics (§11), was not shipped: it missed one
+> of its five ship rules (§11.1) and turned out to repeat one hill forever (§11.2). Its successor also practiced for
+> taste and fun. It missed two rules (§11.4), and **serves by the owner's decision** (§11.5).
 > Since 2026-12-22 the road is **planned in sections**, and pieces of real tracks compete with the model's
 > drafts for each one: §12. Open todos: §13.
 
@@ -703,7 +704,7 @@ Two more critics pay the builder while it practices (`ml/track_builder_v2.py`, `
    is clearly worse (90% interval) than with v1, and at least one is clearly better.
 4. The roads are drawn and looked at, and don't repeat themselves.
 
-### 11.4 Result (2026-12-22): varied at last, but not shipped
+### 11.4 Result (2026-12-22): varied at last, but two rules missed
 
 Five rounds ran, 08:37 to 10:49. 900 raw drafts of each round, ridden by the bots:
 
@@ -731,10 +732,23 @@ same tracks and same road critic (v1's), 90% intervals over roads:
 3. **Served: failed.** Nothing clearly worse, nothing clearly better.
 4. **Drawn: passed.** Drops, slots, ramps and rough stretches, no repeating.
 
-v1 keeps serving. The taste critic did its job: "one hill, forever" (§11.2) is gone, and the model's pieces win a
+By the rules, v1 would keep serving; §11.5 says what happened instead. The taste critic did its job: "one hill, forever" (§11.2) is gone, and the model's pieces win a
 place about twice as often. But on target didn't climb over five rounds, and the practice critics believed about
 46% where the bots found 34 to 38%. More rounds of the same are not likely to fix that. The served road also
 leaves little to gain here, since picking among 16 drafts a round from two authors already hides a weaker author.
+
+### 11.5 Shipped anyway, by the owner's decision (2026-12-22)
+
+The owner liked the new tracks and chose to ship `day4` despite the two missed rules. The results in §11.4 stand: expect
+more pieces written by the model (about 30% instead of 16%), and otherwise a road that measures like v1's.
+
+- `server/bots/weights/track_builder.bin` is now `runs/track_builder_fun/policy/day4/policy_f16.bin` (14.5 MB, sha256
+  `1e1b63b7...`). The road critic is still v1's, as in the §11.4 test.
+- It takes a difficulty to aim for, so the server now sends it one (`takesDifficulty`).
+- **Back to v1:** `git show 4f38495:server/bots/weights/track_builder.bin > server/bots/weights/track_builder.bin`, or
+  for one run `GD_TRACK_WEIGHTS=<v1 file>`. Restart the server after either.
+- **"v1" in the commands of §8 to §9** meant the shipped file. To repeat those numbers, use
+  `runs/track_builder_v1/best_f16.bin` (same bytes), as `ml/track_builder_v2.py` and `scripts/v2_night.sh` now do.
 
 ## 12. Sections, Memory, and Two Authors (2026-12-22)
 

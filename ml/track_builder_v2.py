@@ -41,7 +41,7 @@ from tbnet import LEAD, PIECE, ROOT  # noqa: E402
 
 DIR = Path(os.environ.get("V2_DIR") or ROOT / "runs/track_builder_v2").resolve()
 FAST = float(os.environ.get("V2_FAST", 1))  # dry runs: divides minutes and draft counts
-V1 = ROOT / "server/bots/weights/track_builder.bin"
+V1 = ROOT / "runs/track_builder_v1/best_f16.bin"  # not the shipped file: that is a later model now
 OLD_LABELS = ROOT / "runs/track_builder/difficulty.tsv"
 TOL = 0.15  # RAINBOW_AI_TOLERANCE
 

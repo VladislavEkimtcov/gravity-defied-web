@@ -39,7 +39,7 @@ touch $D/stop
 wait $BOTS
 if [[ -f $D/winner.json && ! -f $D/final_seed2.json ]]; then
   W=$(python3 -c "import json; print(json.load(open('$D/winner.json'))['weights'])")
-  OLD=server/bots/weights/road_critic.bin NEW=$D/critics/final/road_critic.bin V1=server/bots/weights/track_builder.bin
+  OLD=server/bots/weights/road_critic.bin NEW=$D/critics/final/road_critic.bin V1=runs/track_builder_v1/best_f16.bin
   # Seed 1 is the runbook's 150 chunks; seed 2 is 150 the night never looked at either.
   for seed in 1 2; do
     [[ -f $D/final_seed$seed.json ]] || run node scripts/eval_track_builder.ts --mode served --n ${FINAL_N:-150} --jobs 4 --threads 7 --seed $seed \
