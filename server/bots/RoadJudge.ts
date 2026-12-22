@@ -7,8 +7,10 @@
 // fails: 0 = every rider finishes, 1 = none get anywhere.
 import { LevelLoader } from '../../src/LevelLoader.ts'
 import { ENGINE_SCALE, fixStart, newTrack, singleTrackPack, type Track } from '../../src/editor/mrg.ts'
-import { TICK_MS } from '../../src/mp/protocol.ts'
+import type { GamePhysics } from '../../src/GamePhysics.ts'
+import { RUN_MS_PER_STEP, TICK_MS } from '../../src/mp/protocol.ts'
 import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
+import { StuntTracker } from '../../src/mp/StuntTracker.ts'
 import { FileStream } from '../../src/utils/FileStream.ts'
 import { RiderSim } from '../RiderSim.ts'
 import { policyFor } from './skill.ts'
@@ -33,6 +35,85 @@ export type RideResult = {
   stall: number | null
   /** Simulated time when it finished (respawns included), else the whole budget. */
   ms: number
+  /** What the last attempt was like on the piece itself. */
+  feel: RideFeel
+}
+
+export type RideFeel = {
+  /** Simulated time on the piece. */
+  ms: number
+  /** Of it, with both wheels off the ground. */
+  airMs: number
+  /** Whole turns in the air. */
+  flips: number
+  /** How much the speed varied: its standard deviation over its mean. */
+  speedSwing: number
+}
+
+/**
+ * How lively a ride was, 0..1: time in the air, changes of speed, flips. A guess at fun until players can
+ * vote (docs/neural-track-builder.md §12); it only chooses between pieces that are otherwise fine.
+ */
+export function rideFun(f: RideFeel): number {
+  if (f.ms === 0) return 0
+  return 0.5 * Math.min(1, f.airMs / f.ms / 0.4) + 0.4 * Math.min(1, f.speedSwing / 0.6) + 0.1 * Math.min(1, f.flips)
+}
+
+/** The panel's fun: the mean over the riders that finished, 0 when none did. */
+export function panelFun(rides: readonly RideResult[]): number {
+  const done = rides.filter((r) => r.done)
+  return done.length === 0 ? 0 : done.reduce((a, r) => a + rideFun(r.feel), 0) / done.length
+}
+
+/** Collects a RideFeel, one physics step at a time. */
+class FeelMeter {
+  private readonly stunts: StuntTracker
+  private steps = 0
+  private airSteps = 0
+  private flips = 0
+  private sum = 0
+  private sumSq = 0
+  private last: [number, number] | null = null
+  private readonly physics: GamePhysics
+  private readonly startX: number
+  private readonly endX: number
+
+  constructor(physics: GamePhysics, startX: number, endX: number) {
+    this.physics = physics
+    this.startX = startX
+    this.endX = endX
+    this.stunts = new StuntTracker(physics)
+  }
+
+  reset(): void {
+    this.stunts.reset()
+    this.steps = this.airSteps = this.flips = this.sum = this.sumSq = 0
+    this.last = null
+  }
+
+  step(): void {
+    const c = this.physics.getSimPart(0)
+    const x = c.xF16 / 2 / ENGINE_SCALE
+    const y = c.yF16 / 2 / ENGINE_SCALE
+    this.stunts.step()
+    const flips = this.stunts.takeReports().reduce((a, r) => a + (r.kind === 'flip' ? r.count : 0), 0)
+    if (x >= this.startX && x <= this.endX) {
+      this.steps++
+      this.flips += flips
+      if (this.stunts.isAirborne()) this.airSteps++
+      const v = this.last === null ? 0 : Math.hypot(x - this.last[0], y - this.last[1])
+      this.sum += v
+      this.sumSq += v * v
+    }
+    this.last = [x, y]
+  }
+
+  read(): RideFeel {
+    const n = Math.max(1, this.steps)
+    const mean = this.sum / n
+    const swing = mean > 0 ? Math.sqrt(Math.max(0, this.sumSq / n - mean * mean)) / mean : 0
+    return { ms: this.steps * RUN_MS_PER_STEP, airMs: this.airSteps * RUN_MS_PER_STEP, flips: this.flips, speedSwing: swing }
+  }
 }
 export type Judgement = {
   /** 0 (every rider finishes) .. 1 (no rider gets anywhere). */
@@ -100,6 +181,12 @@ export function rideTrack(track: Track, startX: number, endX: number, skill: num
     sim.physics.setMode(1)
     sim.physics.setMotoLeague(opts.league ?? 1)
     const policy = policyFor(skill, null, mulberry32((opts.seed ?? 1) ^ Math.round(skill * 1000)))
+    const feel = new FeelMeter(sim.physics, startX, endX)
+    const afterStep = policy.afterStep?.bind(policy)
+    policy.afterStep = (p) => {
+      afterStep?.(p)
+      feel.step()
+    }
     const limit = (opts.secs ?? 60) * 1000
     let now = 0
     let maxX = -Infinity
@@ -120,6 +207,7 @@ export function rideTrack(track: Track, startX: number, endX: number, skill: num
       for (const ev of sim.tick(now, policy)) {
         if (ev.type === 'runStart') {
           attempts++
+          feel.reset()
           runMaxX = -Infinity
           advancedAt = now
           fell = false
@@ -139,7 +227,7 @@ export function rideTrack(track: Track, startX: number, endX: number, skill: num
     }
     const stall = !done && !fell && now - advancedAt >= STALL_MS ? Math.round(runMaxX - startX) : null
     const reach = done ? 1 : Math.max(0, Math.min(1, (maxX - startX) / Math.max(1, endX - startX)))
-    return { skill, done, reach, attempts, entered: done || maxX >= startX, falls, stall, ms: now }
+    return { skill, done, reach, attempts, entered: done || maxX >= startX, falls, stall, ms: now, feel: feel.read() }
   } finally {
     LevelLoader.isEnabledPerspective = persp
   }

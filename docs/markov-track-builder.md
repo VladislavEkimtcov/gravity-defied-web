@@ -6,6 +6,8 @@ this one looks up real road: it finds chunks of archived tracks that followed ro
 end of ours, and picks one of the best fits at random. That is a Markov chain whose state is the
 shape of the last stretch, and whose transitions are what track authors really built next.
 
+Its pieces also compete with the model's in the AI builder's road ([§12](neural-track-builder.md)).
+
 Everything around the generator is shared with the AI builder: chunks of up to 32 segments, the bot
 panel that rides each candidate from the live road, the flat bridge when none pass, `rainbowChunk`
 sync, late-join replay, and the green-to-red color (`server/RainbowAi.ts`).

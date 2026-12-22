@@ -6,6 +6,7 @@ import path from 'node:path'
 import { createInterface } from 'node:readline'
 import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
 import { ANE_REPO_ROOT, isAppleSilicon } from './AneClient.ts'
+import type { RoadTheme } from './RoadTaste.ts'
 
 export const TRACK_WORKER_PATH = path.join(ANE_REPO_ROOT, 'native/build/ane_track_builder_worker')
 export const TRACK_WEIGHTS_PATH = path.join(ANE_REPO_ROOT, 'server/bots/weights/track_builder.bin')
@@ -76,6 +77,8 @@ export type TrackGenRequest = {
   difficulty?: number
   /** How hard to push toward `difficulty` (classifier-free guidance): 1 = the model as trained. */
   guidance?: number
+  /** The kind of section wanted next. Only the Markov-style builder looks for it; drafts are also ranked by it. */
+  theme?: RoadTheme
 }
 
 export type TrackGenReply = { deltas: RainbowDelta[]; ms: number; backend: string }

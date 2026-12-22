@@ -7,7 +7,9 @@
 > host that asks for it gets Rainbow Road - Next track. A panel of bots rides every chunk before
 > it is served, and the road is drawn green (easy) to red (hard): §8.1. A small "road critic" picks which drafts the bots ride:
 > §8.2. v2, which practices against the critics (§11), lays about a third as many bridges but **missed one
-> of its five ship rules**, so v1 still serves (§11.1).
+> of its five ship rules**, so v1 still serves (§11.1); it also turned out to repeat one hill forever (§11.2).
+> Since 2026-12-22 the road is **planned in sections**, and pieces of real tracks compete with the model's
+> drafts for each one: §12. Open todos: §13.
 
 ## 1. Goal
 
@@ -37,6 +39,7 @@ everything here but the generator: see [markov-track-builder.md](markov-track-bu
 | [scripts/eval_track_builder.ts](../scripts/eval_track_builder.ts) | Rideability checks: `--mode scratch` (a bot rides AI-built vs real held-out road, paired by track) and `--mode served` (the server's own chunk picking: bridges, candidates, difficulty hit). |
 | [server/bots/RoadJudge.ts](../server/bots/RoadJudge.ts), [RoadJudgePool.ts](../server/bots/RoadJudgePool.ts) | The bot panel that rides a piece of road and scores it (passable, difficulty 0..1), and the worker threads the server runs it on. |
 | [server/bots/RoadCritic.ts](../server/bots/RoadCritic.ts), [ml/train_road_critic.py](../ml/train_road_critic.py) | The road critic: guesses the panel's verdict in about 2 ms, to pick which drafts the bots ride (§8.2). Weights: `server/bots/weights/road_critic.bin`. |
+| [server/bots/RoadTaste.ts](../server/bots/RoadTaste.ts), [MixedBuilder.ts](../server/bots/MixedBuilder.ts) | Kinds of section, the section plan, and how much a piece repeats recent road; the model and the Markov-style builder drafting in turn (§12). |
 | [scripts/label_track_difficulty.ts](../scripts/label_track_difficulty.ts) | Labels every 32-segment corpus window with the panel's difficulty for training (`--difficulty` in the trainer; features 16–17, §9). |
 
 ## 3. Why This Low-Level ANE Design
@@ -656,3 +659,81 @@ The new critic alone changed nothing clearly (bridge share +0.010, -0.003 to 0.0
   picked after seeing the results, so it can't overturn the rule; use it for the next run.
 
 Winner: `runs/track_builder_v2/policy/r11/policy_f16.bin` with `critics/final/road_critic.bin` (local only).
+
+### 11.2 Why v2 shouldn't ship after all: one hill, forever (2026-12-22)
+
+Six long roads per builder, grown as the server does, drawn and measured. v2 lays the same smooth step up,
+a plateau, and the step again. Practice paid for "passable and as hard as asked", and that shape always is.
+In raw drafts, walls fell from 8.6 per chunk (pretrained) to 0.2-0.5 (every round from 2 on).
+The ship rules counted bridges, difficulty and flat road; none looked at more than one chunk at a time.
+
+Each chunk against the 160 segments before it (`sameness`), and the bots' rides (`rideFun`):
+
+| | Sameness | Ride fun | Share of the ride in the air |
+| :--- | ---: | ---: | ---: |
+| Most-copied real tracks | 0.44 | 0.72 | 74% |
+| Markov-style builder | 0.49 | 0.75 | 60% |
+| v1 | 0.56 | 0.52 | 41% |
+| v2 | 0.77 | 0.48 | 26% |
+
+The order matches what players said on seeing the roads (Markov more fun than v1), but nobody has rated
+roads one by one: see §13.
+
+**Is there a secret in tracks that went viral?** Not in their shape, as far as this could see. 48,119 tracks
+in the archive are copies of others, so "in how many packs is it" measures what people passed on. Compared
+with the other tracks of the same pack and level (19,638 tracks), none of 13 shape measures (height,
+roughness, walls, falls, variety of sections, contrast ...) correlates with it by more than 0.05. What
+authors and players wrote is of more use: split a track into visible sections ("a descent, then stairs, then a
+jump to the finish", WikiGD, *Как рисовать качественные треки*), and don't repeat (complaints about "combs
+everywhere" and "40 jumps in a row", seclub.org).
+
+## 12. Sections, Memory, and Two Authors (2026-12-22)
+
+What the server does for `rainbow-ai` on top of the critic (§8.2) and the bots (§8.1):
+
+- **Plan.** Every chunk has a kind of section to be: hills, drop, climb, stairs, pits, bumps or jagged, in
+  shuffled rounds (`plannedTheme`). `roadTheme` tells what a piece is.
+- **Memory.** `sameness` compares a piece with the last 160 segments. Repeats lose points, and a chunk that
+  is only a repeat gets one more round of drafts.
+- **Two authors.** The model and the Markov-style builder draft in turn (`MixedBuilder`), 8 pieces each per
+  round. The choice doesn't know whose a piece is.
+- **Livelier rides win.** Among pieces the bots passed near the asked difficulty, the score adds the plan,
+  freshness, and `rideFun`: time in the air, changes of speed, flips. Missing the difficulty by more than
+  0.15 costs more than all of that can pay.
+
+`rainbow-markov` is unchanged: with the plan it was not clearly better (48 chunks), and its fit decides more.
+`scripts/eval_track_builder.ts` doesn't use any of this, so its reference numbers stay comparable.
+
+**Result**, 96 chunks each (12 roads from 12 built-in tracks, 8 chunks per road; the difference has a 90% interval from
+resampling roads):
+
+| | v1 alone (before) | v1 + Markov, planned (now) | Difference |
+| :--- | ---: | ---: | :--- |
+| Sameness | 0.52 | 0.42 | -0.10 (-0.16 to -0.03) |
+| Ride fun | 0.59 | 0.68 | +0.09 (0.05 to 0.14) |
+| Within 0.15 of the target, of all chunks | 55% | 75% | +20 points (12 to 29) |
+| Flat pieces | 19% | 0% | -19 points (-29 to -10) |
+| Bridges | 15% | 9% | -5 points (-12 to +1): not clear |
+| Pieces the bots ride per chunk | 5.7 | 4.0 | -1.6 (-2.2 to -1.1) |
+
+About three pieces in four come from real tracks, and about three in four are the kind that was planned. Sameness, fun
+and the plan are what the server now selects for, so those rows show that the selection works, not that players agree.
+A live server (4 bots, medium) laid chunks in 1.2 to 5.5 s.
+
+The parts of `rideFun` were picked by hand. Only votes can say whether it means fun (§13).
+
+## 13. Todos
+
+- [ ] **Votes on the road (approve / disapprove).** Players say whether they like the stretch they are on;
+  that is the only direct measure of fun, and it replaces the guess in `rideFun`. **Support needed first: an
+  approval/disapproval emitter**, end to end:
+  - client: a control (key and touch button) that emits "like" or "dislike" for the road under the rider;
+  - protocol: a C2S message with `mapSeq`, the road segment index and the vote, validated and rate-limited,
+    one vote per player and chunk (the last one counts);
+  - server: turn the segment into its chunk and store the vote with what is needed to learn from it: lead,
+    piece, asked and measured difficulty, planned and actual section, `sameness`, the bots' rides, and
+    which builder made it (`MixedBuilder` doesn't report that yet);
+  - then: compare votes with `rideFun` and `sameness`, and train a taste critic on them.
+- [ ] **Color the road per skill** (low, mid, pro): the v2 critics predict each bot's crashes per segment
+  (§11); the server still sends one difficulty per chunk.
+- [ ] **Easy road is too hard** (§11.1).

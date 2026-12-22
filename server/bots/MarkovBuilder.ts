@@ -12,6 +12,7 @@ import path from 'node:path'
 import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
 import { ANE_REPO_ROOT } from './AneClient.ts'
 import { mulberry32 } from './RoadJudge.ts'
+import { roadTheme, type RoadTheme } from './RoadTaste.ts'
 import type { RoadBuilder, TrackGenReply, TrackGenRequest } from './TrackBuilderClient.ts'
 
 export const MARKOV_BANK_PATH = path.join(ANE_REPO_ROOT, 'server/bots/markov_chunks.bin')
@@ -137,6 +138,8 @@ const COST = {
   level: 0.02,
   /** Per 1000 file units the road would end up beyond DRIFT_FREE from the height it should stay near. */
   drift: 0.3,
+  /** For another kind of section than the one asked for. About two SPREADs: a clearly better fit still wins. */
+  theme: 0.08,
 } as const
 const DRIFT_FREE = 200
 
@@ -147,7 +150,7 @@ const SPREAD = 0.04
 /** Chunks from the last this many tracks picked are not picked again. */
 const RECENT = 64
 
-type Entry = { chunk: MarkovChunk; shape: number[]; meanDx: number; roughness: number; net: number }
+type Entry = { chunk: MarkovChunk; shape: number[]; meanDx: number; roughness: number; net: number; theme: RoadTheme }
 
 export class MarkovBuilder implements RoadBuilder {
   readonly backend: string
@@ -169,7 +172,7 @@ export class MarkovBuilder implements RoadBuilder {
         slope += Math.min(SLOPE_CAP, Math.abs(dy / dx))
       }
       const n = chunk.deltas.length
-      return { chunk, shape: leadShape(chunk.lead), meanDx: x / n, roughness: slope / n, net }
+      return { chunk, shape: leadShape(chunk.lead), meanDx: x / n, roughness: slope / n, net, theme: roadTheme(chunk.deltas) }
     })
     const sources = new Set(chunks.map((c) => c.source)).size
     this.recentMax = Math.min(RECENT, sources - 1)
@@ -206,6 +209,7 @@ export class MarkovBuilder implements RoadBuilder {
         (req.difficulty === undefined ? 0 : COST.difficulty * Math.abs(e.chunk.difficulty - req.difficulty)) +
         COST.segmentLength * Math.abs(Math.log2(e.meanDx / Math.max(1, req.meanDx))) +
         COST.roughness * Math.abs(e.roughness - roughness) +
+        (req.theme === undefined || req.theme === e.theme ? 0 : COST.theme) +
         COST.level * Math.abs(e.chunk.level - req.level) +
         (COST.drift * Math.max(0, drift - DRIFT_FREE)) / 1000
       fits.push({ chunk: e.chunk, cost })

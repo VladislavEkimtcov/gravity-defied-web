@@ -209,6 +209,11 @@ export class StuntTracker {
     this.airSteps = 0
   }
 
+  /** Both wheels were off the ground at the last step. */
+  isAirborne(): boolean {
+    return this.phase === 'air'
+  }
+
   /** Reports completed since the last call (each stunt is reported exactly once). */
   takeReports(): StuntReport[] {
     if (this.reports.length === 0) return []

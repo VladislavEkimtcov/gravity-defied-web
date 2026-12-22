@@ -161,7 +161,7 @@ test('the server never serves a chunk the strongest bot cannot pass, and bridges
 test('when the road before the piece is what stops the bots, the Markov road bridges after one round', async () => {
   for (const [quitIfLeadBlocks, judged] of [[true, 2], [false, 8]] as const) {
     let calls = 0
-    const blocked = { skill: 1, done: false, reach: 0, attempts: 3, entered: false, falls: [], stall: null, ms: 15000 }
+    const blocked = { skill: 1, done: false, reach: 0, attempts: 3, entered: false, falls: [], stall: null, ms: 15000, feel: { ms: 0, airMs: 0, flips: 0, speedSwing: 0 } }
     const pick = await pickChunk({
       gen: async () => [[10, 0]],
       judge: async () => {

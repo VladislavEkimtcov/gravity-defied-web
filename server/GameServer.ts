@@ -41,7 +41,8 @@ import { ModelClient, probeChatModel } from './bots/chat/ModelClient.ts'
 import type { Judgement } from './bots/RoadJudge.ts'
 import { RoadCritic } from './bots/RoadCritic.ts'
 import { RoadJudgePool, type JudgeRequest } from './bots/RoadJudgePool.ts'
-import { MarkovBuilder } from './bots/MarkovBuilder.ts'
+import { MarkovBuilder, markovBankAvailable } from './bots/MarkovBuilder.ts'
+import { MixedBuilder } from './bots/MixedBuilder.ts'
 import { TrackBuilderClient, type RoadBuilder } from './bots/TrackBuilderClient.ts'
 import { RainbowAi } from './RainbowAi.ts'
 
@@ -106,6 +107,12 @@ async function listenFirstFree(server: http.Server, host: string): Promise<numbe
     if (ok) return port
   }
   throw new Error(`No free game port in ${GAME_PORT_RANGE[0]}-${GAME_PORT_RANGE[1]}`)
+}
+
+/** The AI builder's model, with the Markov-style builder drafting next to it when its bank is there. */
+async function startAiBuilder(): Promise<RoadBuilder> {
+  const model = await TrackBuilderClient.start()
+  return markovBankAvailable() ? new MixedBuilder(model, await MarkovBuilder.start()) : model
 }
 
 export class HostedServer {
@@ -178,7 +185,9 @@ export class HostedServer {
       this.rainbowAi = new RainbowAi({
         loader: this.loader,
         ...(markov ? { name: 'rainbow-markov', quitIfLeadBlocks: true } : {}),
-        client: (opts.trackBuilder ?? (() => (markov ? MarkovBuilder.start() : TrackBuilderClient.start())))(),
+        // The AI road is planned in sections, which the model and pieces of real tracks compete to fill.
+        ...(markov ? {} : { sections: true }),
+        client: (opts.trackBuilder ?? (() => (markov ? MarkovBuilder.start() : startAiBuilder())))(),
         ...(judge !== null ? { judge } : {}),
         ...(critic !== null ? { critic } : {}),
         broadcast: (msg) => this.broadcast(msg),
