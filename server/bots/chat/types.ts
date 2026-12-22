@@ -32,6 +32,8 @@ export type ChatRequest = {
   ctx: ChatContext
   size: ContextSize
   maxTokens: number
+  /** Answers a human's line (the last one in ctx.chat): goes first, and must be about that line. */
+  answer: boolean
 }
 
 export type ChatReply = { text: string; ms: number; tokens: number }

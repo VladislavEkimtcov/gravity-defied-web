@@ -12,6 +12,8 @@ export type Kid = {
   id: string
   lang: ChatLang
   handle: string
+  /** What people call the kid in chat besides the handle (lowercase, е for ё). */
+  call: string[]
   ride: Ride
   /** 0..1: how readily the director lets this kid speak. */
   talk: number

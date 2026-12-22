@@ -17,6 +17,8 @@ const FALLBACK: Partial<Record<ReactionKind, ReactionKind>> = {
   banter: 'reply',
 }
 const RECENT_MAX = 60
+/** Neutral answers may come back after this many other lines. */
+const NEUTRAL_GAP = 6
 
 export class LineBank implements ChatBackend {
   readonly name = 'lines'
@@ -48,7 +50,23 @@ export class LineBank implements ChatBackend {
     return null
   }
 
+  /** A line that fits after anything ("хз", "dunno"): a specific canned line would answer some other question. */
+  private neutral(lang: ChatLang, ok: (t: string) => boolean): string | null {
+    const all = (this.bank[lang].reply ?? []).filter((l) => l.p === null && ok(l.t))
+    const last = this.recent.slice(-NEUTRAL_GAP)
+    const fresh = all.filter((l) => !last.includes(l.t))
+    if (fresh.length === 0) return null
+    const t = fresh[Math.min(fresh.length - 1, Math.floor(this.rand() * fresh.length))].t
+    this.recent.push(t)
+    if (this.recent.length > RECENT_MAX) this.recent.shift()
+    return t
+  }
+
   async generate(req: ChatRequest): Promise<ChatReply | null> {
+    if (req.answer) {
+      const t = this.neutral(req.lang, (x) => screen(x, req.mat) !== null)
+      if (t !== null) return { text: t, ms: 0, tokens: 0 }
+    }
     const text = this.pick(req.kid, req.lang, req.kind, req.subject, req.ctx.map.track, (t) => screen(t, req.mat) !== null)
     return text === null ? null : { text, ms: 0, tokens: 0 }
   }

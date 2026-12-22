@@ -35,12 +35,15 @@ export function probeChatModel(env: NodeJS.ProcessEnv = process.env): ModelProbe
 }
 
 type Pending = { resolve: (r: ChatReply | null) => void; timer: NodeJS.Timeout }
+type Queued = { req: object; timeoutMs: number; resolve: (r: ChatReply | null) => void }
 
 export class ModelClient implements ChatBackend {
   readonly name = 'model'
   private proc: ChildProcessWithoutNullStreams | null = null
   private nextId = 1
   private readonly pending = new Map<number, Pending>()
+  /** Waiting for the worker, which takes one request at a time; answers to humans go in front. */
+  private readonly queue: Queued[] = []
   private timeouts = 0
   private healthy = false
   /** Called when the worker becomes unusable (exit, stall). */
@@ -103,22 +106,33 @@ export class ModelClient implements ChatBackend {
     this.pending.delete(r.id as number)
     clearTimeout(p.timer)
     this.timeouts = 0
+    this.next()
     p.resolve(typeof r.text === 'string' && r.text.length > 0 ? { text: r.text, ms: r.ms ?? 0, tokens: r.tokens ?? 0 } : null)
   }
 
-  private call(req: object, timeoutMs: number): Promise<ChatReply | null> {
-    const proc = this.proc
-    if (proc === null || !this.healthy) return Promise.resolve(null)
-    const id = this.nextId++
+  private call(req: object, timeoutMs: number, first = false): Promise<ChatReply | null> {
+    if (this.proc === null || !this.healthy) return Promise.resolve(null)
     return new Promise((resolve) => {
-      const timer = setTimeout(() => {
-        this.pending.delete(id)
-        resolve(null)
-        if (++this.timeouts >= MAX_TIMEOUTS) this.down('worker stalled')
-      }, timeoutMs)
-      this.pending.set(id, { resolve, timer })
-      proc.stdin.write(JSON.stringify({ id, ...req }) + '\n')
+      if (first) this.queue.unshift({ req, timeoutMs, resolve })
+      else this.queue.push({ req, timeoutMs, resolve })
+      this.next()
     })
+  }
+
+  /** Hands the worker its next request, so the timeout covers only that request's own work. */
+  private next(): void {
+    if (this.proc === null || !this.healthy || this.pending.size > 0) return
+    const q = this.queue.shift()
+    if (q === undefined) return
+    const id = this.nextId++
+    const timer = setTimeout(() => {
+      this.pending.delete(id)
+      q.resolve(null)
+      if (++this.timeouts >= MAX_TIMEOUTS) this.down('worker stalled')
+      else this.next()
+    }, q.timeoutMs)
+    this.pending.set(id, { resolve: q.resolve, timer })
+    this.proc.stdin.write(JSON.stringify({ id, ...q.req }) + '\n')
   }
 
   generate(req: ChatRequest): Promise<ChatReply | null> {
@@ -132,9 +146,12 @@ export class ModelClient implements ChatBackend {
         size: req.size,
         max_tokens: req.maxTokens,
         mix: personaMix(req.kid),
-        temp: 0.7 + 0.2 * req.kid.talk,
+        // Answers stay closer to the point when sampled colder.
+        temp: req.answer ? 0.5 : 0.7 + 0.2 * req.kid.talk,
+        ...(req.answer ? { answer: true } : {}),
       },
       REPLY_TIMEOUT_MS,
+      req.answer,
     )
   }
 
@@ -146,6 +163,7 @@ export class ModelClient implements ChatBackend {
       p.resolve(null)
     }
     this.pending.clear()
+    for (const q of this.queue.splice(0)) q.resolve(null)
     this.onDown?.(reason)
     this.close()
   }

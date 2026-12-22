@@ -1,6 +1,6 @@
 # Talking bots
 
-**Updated:** 2026-12-20
+**Updated:** 2026-12-22
 
 Bots in a multiplayer lobby chat like the kids who played Gravity Defied on their phones around
 2006–2010: short, reactive, competitive, each with their own voice. Russian by default, English
@@ -12,7 +12,7 @@ Off; dedicated server `--talk ru|en|off --swear`).
 | Part | File | Job |
 | :--- | :--- | :--- |
 | Kids | `server/bots/chat/kids.json` | 24 Russian + 12 English profiles: persona mix, talkativeness, riding match, profile card, typing habits. A talking bot is `Bot <handle>`. |
-| Director | `server/bots/chat/ChatDirector.ts` | **When and who.** Silent without humans; ~3 bot lines a minute (more while humans chat); per-kid cooldowns; per-event odds; mentions answered; bot-to-bot exchanges stop after 2 replies; typing delays. |
+| Director | `server/bots/chat/ChatDirector.ts` | **When and who.** Silent without humans; ~3 bot lines a minute (more while humans chat); per-kid cooldowns; per-event odds; humans answered (below); bot-to-bot exchanges stop after 2 replies; typing delays. |
 | Governor | `server/bots/chat/Governor.ts` | **How expensive.** Model with full / lite / min prompt, canned lines, or mute, from the bots' tick time, event-loop lag and ms per token. Steps down at once, up one tier per 20 s of calm. |
 | Line bank | `server/bots/chat/lines.json` (`ml/build_linebank.py`) | Canned lines per reaction kind: what kids say without the model. |
 | Model | `ml/chat_worker.py` + `server/bots/chat/ModelClient.ts` | **What.** Qwen2.5-0.5B + LoRA + persona vectors on the GPU (MLX), low CPU priority. |
@@ -20,6 +20,19 @@ Off; dedicated server `--talk ru|en|off --swear`).
 
 Events come from `Match.onChatter` (crashes, finishes with lead changes and records, finished
 stunt combos, stunt of the minute, results, joins and leaves) and human chat.
+
+**Answering humans.** A human's line gets an answer outside the budget and cooldowns, and other bot
+talk waits meanwhile. Who answers: the kid it names (handle or `call` names in `kids.json`, so
+"Колян" finds `Kolyan_K750`), else usually the kid already talking with that human, else anyone. With
+several humans, unaddressed lines get an answer 60% of the time and lines naming another human 10%.
+Lines sent while an answer is being typed are answered next (the latest one, within 12 s). The
+prompt holds only that conversation (last 3 lines) and no race events; the map and standings are
+added only when the line is about the race (`ABOUT_RACE`). The worker ranks the candidates by fluency
+plus relevance: how much likelier the reply is with the human's line than with it blanked out. If
+nothing usable comes out, or there is no model, the kid says a neutral canned line ("хз", "dunno").
+
+Measured live on 2026-12-22 (7 bots, a line every 7 s): 9 of 9 lines answered in Russian and in
+English, 1.2–4.5 s after the line. Before: 6 of 11 and 5 of 11 (a line every 14 s), 5–7 s.
 
 **Hardware check.** The model runs only on Apple silicon with 8 GB+ RAM, with `ml/.venv` and a
 trained run (`GD_CHAT_MODEL=<run dir>`, default `ml/runs/chat`; `GD_CHAT_MODEL=off` disables).
@@ -79,7 +92,8 @@ training or eval job run at a time.
 
 ## Next
 
-- Answers to direct human questions are hit-and-miss ("how do you get past it?" got praise).
+- Answers to humans are mostly on topic now, but the 0.5B model still gets facts wrong ("who is
+  winning?") and its Russian is often clumsy.
   More teacher data aimed at human questions, or a stronger "answer the question" task text.
 - Shorter sequences or a quantized base for faster training and inference.
 - `ml/export_coreml.py` (uncommitted, untested) is the route to the Neural Engine. The GPU

@@ -2,9 +2,11 @@
 // canned lines) only decides WHAT. Deterministic rules keep the lobby from getting chatty:
 //
 // - nobody talks unless a human is connected;
+// - a human's line gets an answer: outside the budget, ahead of all other talk, from the kid it
+//   names, the kid already talking with that human, or anyone (lines between humans mostly pass);
 // - a shared budget (a token bucket: ~3 messages a minute, more while humans are chatting);
 // - a per-kid cooldown scaled by how talkative the kid is, and a minimum gap between bot lines;
-// - each event kind has its own chance, higher for things humans did and for direct mentions;
+// - each event kind has its own chance, higher for things humans did;
 // - bot-to-bot exchanges stop after two replies;
 // - lines appear after a typing delay, which also hides the generation time.
 //
@@ -16,7 +18,7 @@ import { applyQuirks, screen } from './filter.ts'
 import type { ChatGovernor, ChatTier } from './Governor.ts'
 import type { ChatLang, Kid, Persona } from './kids.ts'
 import type { LineBank } from './LineBank.ts'
-import type { ChatBackend, ChatContext, ChatRequest, ChatterEvent, ReactionKind } from './types.ts'
+import type { ChatBackend, ChatContext, ChatRequest, ContextSize, ChatterEvent, ReactionKind } from './types.ts'
 
 export type { ChatterEvent }
 
@@ -43,6 +45,8 @@ type Job = {
   dueAt: number
   mapSeq: number
   depth: number
+  /** The human this line answers, if any. */
+  answerTo: string | null
   text: string | null
   done: boolean
 }
@@ -51,7 +55,7 @@ type Consider = {
   kind: ReactionKind
   task: string
   base: number
-  /** Only this kid may speak (self events, mentions). */
+  /** Only this kid may speak (self events, a named kid). */
   only?: string
   /** Never this player (the subject of a reaction). */
   not?: string
@@ -59,9 +63,12 @@ type Consider = {
   prefer?: Persona[]
   joy?: boolean
   depth?: number
-  /** May borrow from the budget (direct mentions). */
-  urgent?: boolean
+  /** Answers this human: `base` is the whole chance, and budget and cooldowns don't apply. */
+  answerTo?: string
 }
+
+/** A human's conversation with the kids. */
+type Talk = { kidId: string | null; at: number; lines: { name: string; text: string }[] }
 
 const BUCKET_MAX = 2
 const REFILL_MS = 20000
@@ -72,14 +79,29 @@ const COOLDOWN_MS = 25000
 const STALE_MS = 15000
 const MAX_DEPTH = 2
 const MAX_JOBS = 2
+/** Answers to humans being written at once; further lines wait their turn. */
+const MAX_ANSWERS = 2
+const ANSWER_GAP_MS = 1000
+const ANSWER_STALE_MS = 20000
+/** A line that waited longer than this no longer gets an answer. */
+const UNANSWERED_MS = 12000
+/** A human's next line within this time carries on the same conversation. */
+const TALK_MS = 40000
+const TALK_LINES = 3
+const ANSWER_MAX_TOKENS = 32
 const IDLE_MIN_MS = 45000
 const IDLE_SPREAD_MS = 55000
-/** Enough for nearly every Russian line (p99 of the teacher lines is ~36 tokens); a capped line is trimmed to its last whole word. */
 /** Share of idle and mods lines taken from the canned lines even when the model is up. */
 const LULL_BANK_P = 0.5
+/** Enough for nearly every Russian line (p99 of the teacher lines is ~36 tokens); a capped line is trimmed to its last whole word. */
 const MAX_TOKENS: Record<'full' | 'lite' | 'min', number> = { full: 40, lite: 36, min: 28 }
 const TASK_IDLE = 'nothing is happening; say something idle (in character)'
 const TASK_MODS = 'lull: bring up mods, track packs, skins, editors or phones'
+
+/** Speaks to the bots, or to everyone (JS's \b doesn't know Cyrillic). */
+const TO_ALL = /(?<!\p{L})(bots?|бот(ы|а|у|ов|ам|ами)?|all|every(one|body)|any(one|body)|guys|все|всем|всех|вы|вас|вам|кто|пацаны|народ|ребят\p{L}*)(?!\p{L})/iu
+/** About the race: the answer needs the map and the standings. */
+const ABOUT_RACE = /(?<!\p{L})(win|lead|first|1st|last|place|time|record|fast|slow|track|map|hill|jump|gap|ramp|finish|crash|pass|past|beat|перв|лид|мест|врем|рекорд|быстр|медлен|трас|карт|гор[аыкуо]|прыж|прыг|ям[аыуе]|финиш|упал|пад|про[йехш]|обог|выигр|побед)/iu
 
 export function chatName(name: string): string {
   return name.startsWith('Bot ') ? name.slice(4) : name
@@ -101,6 +123,10 @@ export class ChatDirector {
   private readonly combos = new Map<string, { id: string; text: string; points: number; at: number }>()
   private events: string[] = []
   private readonly chat: { name: string; text: string }[] = []
+  /** Human id -> their conversation with the kids. */
+  private readonly talks = new Map<string, Talk>()
+  /** Human id -> their latest line, until a kid takes it. */
+  private readonly unanswered = new Map<string, { text: string; at: number }>()
   private readonly lastSpoke = new Map<string, number>()
   private readonly jobs: Job[] = []
   private tokens = 1
@@ -237,20 +263,57 @@ export class ChatDirector {
     this.chat.push({ name: who, text })
     if (this.chat.length > 8) this.chat.shift()
     this.lastLineAt = now
-    const human = this.isHuman(id)
-    if (human) this.lastHumanChatAt = now
-    if (!human && depth >= MAX_DEPTH) return
-    const low = text.toLowerCase()
-    const mentioned = [...this.o.talkers].find(([pid, kid]) => pid !== id && mentions(low, kid.handle))
-    if (mentioned !== undefined) {
-      this.consider({ kind: 'reply', task: `reply to ${who}`, base: human ? 0.95 : 0.5, only: mentioned[0], subject: who, urgent: human, depth }, now)
+    if (this.isHuman(id)) {
+      this.lastHumanChatAt = now
+      const old = this.talks.get(id)
+      const t = old !== undefined && now - old.at < TALK_MS ? old : { kidId: null, at: now, lines: [] }
+      this.talks.set(id, t)
+      t.at = now
+      this.addLine(t, who, text)
+      this.unanswered.set(id, { text, at: now })
+      this.answerHumans(now)
       return
     }
-    if (human && /\b(bots?|бот[аыу]?)\b/i.test(text)) {
-      this.consider({ kind: 'reply', task: `reply to ${who}`, base: 0.8, not: id, subject: who, urgent: true, depth }, now)
-      return
+    if (depth >= MAX_DEPTH) return
+    const named = this.namedKid(text, id)
+    this.consider({ kind: 'reply', task: `reply to ${who}`, base: named !== null ? 0.5 : 0.15, not: id, subject: who, depth, ...(named !== null ? { only: named } : {}) }, now)
+  }
+
+  private addLine(t: Talk, name: string, text: string): void {
+    t.lines.push({ name, text })
+    if (t.lines.length > TALK_LINES) t.lines.shift()
+  }
+
+  /** The kid a line names, if any. */
+  private namedKid(text: string, speaker: string): string | null {
+    for (const [pid, kid] of this.o.talkers) if (pid !== speaker && mentions(text, kid)) return pid
+    return null
+  }
+
+  /** Finds a kid for each human line that has none yet; what can't be taken now waits for the next tick. */
+  private answerHumans(now: number): void {
+    for (const [id, u] of this.unanswered) {
+      if (now - u.at > UNANSWERED_MS || this.o.match.get(id) === undefined) {
+        this.unanswered.delete(id)
+        continue
+      }
+      const answers = this.jobs.filter((j) => j.answerTo !== null)
+      if (answers.length >= MAX_ANSWERS || answers.some((j) => j.answerTo === id)) continue
+      let only = this.namedKid(u.text, id)
+      let base = 1
+      if (only === null && !TO_ALL.test(u.text)) {
+        const low = u.text.toLowerCase()
+        const kidId = this.talks.get(id)?.kidId ?? null
+        const others = this.o.match.all().filter((p) => !p.isBot && p.connected && p.id !== id)
+        if (others.some((p) => p.name.length >= 3 && low.includes(p.name.toLowerCase()))) base = 0.1
+        else if (kidId !== null && (u.text.trim().split(/\s+/).length <= 3 || this.rand() < 0.7)) only = kidId
+        else if (others.length > 0) base = 0.6
+      }
+      if (only !== null && answers.some((j) => j.kidId === only)) continue // busy with another human
+      this.unanswered.delete(id)
+      const who = this.name(id)
+      this.consider({ kind: 'reply', task: `reply to ${who}`, base, subject: who, answerTo: id, ...(only !== null ? { only } : {}) }, now)
     }
-    this.consider({ kind: 'reply', task: `reply to ${who}`, base: human ? 0.45 : 0.15, not: id, subject: who, depth }, now)
   }
 
   // --- the clock ----------------------------------------------------------------------
@@ -284,6 +347,7 @@ export class ChatDirector {
       this.idleAt = now + IDLE_MIN_MS + this.rand() * IDLE_SPREAD_MS
       if (now - this.lastLineAt >= IDLE_MIN_MS) this.idle(now)
     }
+    this.answerHumans(now)
     this.deliver(now)
   }
 
@@ -317,15 +381,18 @@ export class ChatDirector {
     if (this.o.match.connectedHumans() === 0) return
     const tier = this.o.governor.current(now)
     if (tier === 'mute') return
-    if (this.jobs.length >= MAX_JOBS) return
-    if (this.tokens < 1 && !(c.urgent && this.tokens > -1)) return
+    const answering = c.answerTo !== undefined
+    // Other talk keeps to the budget and stays quiet while a human waits for an answer.
+    if (!answering && (this.jobs.length >= MAX_JOBS || this.tokens < 1 || this.jobs.some((j) => j.answerTo !== null))) return
     const kid = this.pickSpeaker(c, now)
     if (kid === null) return
     const [kidId, k] = kid
-    // Direct mentions don't depend on how talkative the kid is.
-    const p = c.urgent ? c.base : Math.min(0.95, c.base * (0.4 + k.talk))
+    const p = answering ? c.base : Math.min(0.95, c.base * (0.4 + k.talk))
     if (this.rand() >= p) return
-    this.tokens -= 1
+    this.tokens = Math.max(0, this.tokens - 1)
+    // The kid drops whatever else it was about to say.
+    const other = this.jobs.findIndex((j) => j.kidId === kidId)
+    if (other >= 0) this.jobs.splice(other, 1)
     this.lastSpoke.set(kidId, now)
     this.speak(kidId, k, c, tier, now)
   }
@@ -335,9 +402,9 @@ export class ChatDirector {
     for (const [id, kid] of this.o.talkers) {
       if (c.only !== undefined && id !== c.only) continue
       if (c.not !== undefined && id === c.not) continue
-      if (this.jobs.some((j) => j.kidId === id)) continue
+      if (this.jobs.some((j) => j.kidId === id && (c.answerTo === undefined || j.answerTo !== null))) continue
       const last = this.lastSpoke.get(id) ?? -Infinity
-      const cool = (c.urgent ? 5000 : COOLDOWN_MS * (1.5 - kid.talk))
+      const cool = c.answerTo !== undefined ? 0 : COOLDOWN_MS * (1.5 - kid.talk)
       if (now - last < cool) continue
       const aff = c.prefer === undefined ? 1 : 0.4 + c.prefer.reduce((a, p) => a + (kid.persona[p] ?? 0), 0)
       cands.push([id, kid, kid.talk * aff])
@@ -378,17 +445,29 @@ export class ChatDirector {
   }
 
   private speak(kidId: string, kid: Kid, c: Consider, tier: ChatTier, now: number): void {
-    const job: Job = { kidId, kind: c.kind, createdAt: now, dueAt: Infinity, mapSeq: this.o.match.getMap().mapSeq, depth: c.depth ?? 0, text: null, done: false }
+    const job: Job = { kidId, kind: c.kind, createdAt: now, dueAt: Infinity, mapSeq: this.o.match.getMap().mapSeq, depth: c.depth ?? 0, answerTo: c.answerTo ?? null, text: null, done: false }
     this.jobs.push(job)
+    const ctx = this.context(kidId, c.task, now)
+    let size: ContextSize = tier === 'full' || tier === 'lite' || tier === 'min' ? tier : 'min'
+    let maxTokens = tier === 'full' || tier === 'lite' || tier === 'min' ? MAX_TOKENS[tier] : 0
+    if (c.answerTo !== undefined) {
+      // Only the conversation: with race events in the prompt the small model talks about those instead.
+      const lines = this.talks.get(c.answerTo)?.lines ?? []
+      ctx.chat = lines.map((l): [string, string] => [l.name, l.text])
+      ctx.events = []
+      if (!ABOUT_RACE.test(lines[lines.length - 1]?.text ?? '')) size = 'min'
+      maxTokens = Math.min(maxTokens, ANSWER_MAX_TOKENS)
+    }
     const req: ChatRequest = {
       kid,
       lang: this.o.lang,
       mat: this.o.mat,
       kind: c.kind,
       subject: c.subject ?? null,
-      ctx: this.context(kidId, c.task, now),
-      size: tier === 'full' || tier === 'lite' || tier === 'min' ? tier : 'min',
-      maxTokens: tier === 'full' || tier === 'lite' || tier === 'min' ? MAX_TOKENS[tier] : 0,
+      ctx,
+      size,
+      maxTokens,
+      answer: c.answerTo !== undefined,
     }
     // Lull talk has nothing to anchor it, and the model drifts most there: half of it comes from
     // the canned lines (written by the teacher models for the same kids and moments).
@@ -398,7 +477,7 @@ export class ChatDirector {
       job.done = true
       if (text === null) return
       job.text = applyQuirks(text, kid.quirks, c.joy === true, this.rand)
-      job.dueAt = now + this.typingMs(job.text, c.urgent === true)
+      job.dueAt = now + this.typingMs(job.text, c.answerTo !== undefined)
     })
   }
 
@@ -416,8 +495,9 @@ export class ChatDirector {
   }
 
   /** Think, then type at a kid's pace. */
-  private typingMs(text: string, urgent: boolean): number {
-    const think = (urgent ? 500 : 900) + this.rand() * 1500
+  private typingMs(text: string, answering: boolean): number {
+    if (answering) return Math.min(4500, Math.max(1200, 300 + this.rand() * 700 + (text.length / (9 + this.rand() * 5)) * 1000))
+    const think = 900 + this.rand() * 1500
     const type = (text.length / (5 + this.rand() * 4)) * 1000
     return Math.min(7000, Math.max(1200, think + type))
   }
@@ -425,15 +505,25 @@ export class ChatDirector {
   private deliver(now: number): void {
     for (let i = 0; i < this.jobs.length; i++) {
       const j = this.jobs[i]
-      const stale = now - j.createdAt > STALE_MS || (j.mapSeq !== this.o.match.getMap().mapSeq && j.kind !== 'results')
+      const answer = j.answerTo !== null
+      const stale = answer ? now - j.createdAt > ANSWER_STALE_MS : now - j.createdAt > STALE_MS || (j.mapSeq !== this.o.match.getMap().mapSeq && j.kind !== 'results')
       if (j.done && (j.text === null || stale)) {
         this.jobs.splice(i--, 1)
         continue
       }
-      if (j.text === null || now < j.dueAt || now - this.lastBotLineAt < MIN_GAP_MS) continue
+      if (j.text === null || now < j.dueAt || now - this.lastBotLineAt < (answer ? ANSWER_GAP_MS : MIN_GAP_MS)) continue
       this.jobs.splice(i--, 1)
       this.lastBotLineAt = now
       this.o.post(j.kidId, j.text)
+      const talk = j.answerTo === null ? undefined : this.talks.get(j.answerTo)
+      if (talk !== undefined) {
+        talk.kidId = j.kidId
+        talk.at = now
+        // A line the human sent meanwhile stays last: it is the next one to answer.
+        const open = j.answerTo !== null && this.unanswered.has(j.answerTo) ? talk.lines.pop() : undefined
+        this.addLine(talk, this.name(j.kidId), j.text)
+        if (open !== undefined) this.addLine(talk, open.name, open.text)
+      }
       this.onChat(j.kidId, j.text, now, j.depth + 1)
     }
   }
@@ -444,11 +534,11 @@ export class ChatDirector {
   }
 }
 
-/** Does the message address this kid (handle, or its first letters before a digit or underscore)? */
-export function mentions(lowText: string, handle: string): boolean {
-  const h = handle.toLowerCase()
-  if (lowText.includes(h)) return true
+/** Does the message address this kid: by handle, its first letters before a digit or underscore, or a name people call it? */
+export function mentions(text: string, kid: Pick<Kid, 'handle' | 'call'>): boolean {
+  const low = text.toLowerCase().replaceAll('ё', 'е')
+  const h = kid.handle.toLowerCase()
+  if (low.includes(h)) return true
   const stem = h.split(/[_\d]/)[0]
-  return stem.length >= 4 && new RegExp(`(^|[^a-zа-я])${stem}`).test(lowText)
+  return low.split(/[^\p{L}\d]+/u).some((w) => (stem.length >= 4 && w.startsWith(stem)) || kid.call.some((c) => w === c || (c.length >= 5 && w.startsWith(c))))
 }
-
