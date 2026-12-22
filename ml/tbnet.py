@@ -1,7 +1,7 @@
 """The Rainbow Road track builder and road critic in MLX (GPU), for ml/track_builder_v2.py.
 
 Same network, features and weights file (ANET) as native/gd_track_model.hpp, so what is trained here
-runs in the game's ANE worker unchanged. `python ml/tbnet.py --check` compares the two.
+runs in the game's ANE worker unchanged.
 """
 from __future__ import annotations
 

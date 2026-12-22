@@ -6,7 +6,8 @@
 > (v1: 90-minute ANE run, val 6.558 nats/segment; override with `GD_TRACK_WEIGHTS`). Any other
 > host that asks for it gets Rainbow Road - Next track. A panel of bots rides every chunk before
 > it is served, and the road is drawn green (easy) to red (hard): §8.1. A small "road critic" picks which drafts the bots ride:
-> §8.2. v2, trained on the bots' difficulty labels (§9), is **on hold**: its go/no-go failed (§10.1).
+> §8.2. v2, which practices against the critics (§11), lays about a third as many bridges but **missed one
+> of its five ship rules**, so v1 still serves (§11.1).
 
 ## 1. Goal
 
@@ -176,7 +177,7 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   AdamW, IOSurface copies) dominates a step at this size.
 - [x] **Wire multiplayer `rainbowChunk` sync** (§4.3). Unlocking needs only the weights file.
 - [x] **Let a small model pre-pick drafts for the bots** (the road critic): §8.2.
-- [ ] **v2: bigger model, then practice against the critics.** Running: §11 (replaces §9).
+- [ ] **v2: bigger model, then practice against the critics.** Ran 2026-12-21; missed ship rule 2, not shipped: §11.1.
 - [ ] **Later, only if v2 is not enough: reinforcement fine-tuning.** Reward the builder for chunks
   the panel finds passable and near the asked difficulty, while a penalty keeps it close to the
   imitation model so the road still looks like Gravity Defied. Score each chunk on its own: an
@@ -618,3 +619,40 @@ flat, averages under 340 units per chunk, or has less than 70% of the pretrained
 
 If v2 fails but the new critic alone beats the old one with v1 on rules 1 to 3 (any clear gain on 1 or
 2, none lost), the critic ships by itself.
+
+### 11.1 Result (2026-12-22): four rules of five, not shipped
+
+Both 150-chunk sets together (300 paired chunks; differences are against v1 + old critic, with 90%
+intervals from resampling chunks):
+
+| | v1 + old critic | v1 + new critic | v2 (round 11) + new critic |
+| :--- | ---: | ---: | ---: |
+| Bridges | 45 | 48 | **14** |
+| Off target (bridges aside) | 0.148 | 0.144 | 0.135 |
+| Within 0.15 of the target (of all 300) | 59.7% | 61.3% | **71.0%** |
+| Nearly flat | 25.9% | 25.4% | **0%** |
+| Average length | 235 | 224 | **415** |
+| Drafts ridden per chunk | 44 | 43 | 35 |
+
+| Rule | Result | |
+| :--- | :--- | :--- |
+| 1. Bridges a third fewer | 69% fewer; share -0.103 (-0.140 to -0.067) | pass |
+| 2. Off target 0.03 lower | -0.013 (-0.024 to -0.002) | **fail** |
+| 3. Not flatter or shorter | 0% flat, 1.8x the length | pass |
+| 4. At most 5.0 s, one at a time | 3.3 s (30 chunks) | pass |
+| 5. Validation loss under 6.65 | 6.47 | pass |
+
+The new critic alone changed nothing clearly (bridge share +0.010, -0.003 to 0.023; off target -0.004,
+-0.011 to 0.003), so it doesn't ship by itself either.
+
+**What to know before the next run:**
+- *Easy road is the gap.* Off target by level, v1 to v2: easy 0.187 to 0.187, medium 0.131 to 0.114, pro
+  0.124 to 0.101. When v2 misses an easy target the road is too hard (+0.16 on average).
+- *Practice levelled off.* The bots' on-target share of raw drafts went 18% (base), 42% (round 2), 49%
+  (round 3), then 47-53% for rounds 4 to 15. Load was halved from round 8 on, but the levelling came first.
+- *Pretraining overfits early.* Its best validation loss came 27 of 75 minutes in.
+- *Rule 2 may be a poor yardstick.* The server stops at the first draft within 0.15, and chunks where v1
+  gave up aren't counted. "Within 0.15, of all chunks" (+0.113, 0.070 to 0.157) avoids both. It was
+  picked after seeing the results, so it can't overturn the rule; use it for the next run.
+
+Winner: `runs/track_builder_v2/policy/r11/policy_f16.bin` with `critics/final/road_critic.bin` (local only).
