@@ -77,7 +77,7 @@ export type GhostFx = 'rainbow'
 export type RosterEntry = { id: string; name: string; hue: number; isBot: boolean; connected: boolean; fx?: GhostFx }
 /** All times are server ms. */
 export type MapInfo = { mapSeq: number; level: number; track: number; trackName: string; league: number; startsAt: number; endsAt: number; resultsUntil: number }
-export type StandingRow = { id: string; name: string; isBot: boolean; bestTimeCs: number | null; bestProgressF16: number; achievedAt: number; progressAt?: number }
+export type StandingRow = { id: string; name: string; isBot: boolean; bestTimeCs: number | null; bestProgressF16: number; achievedAt: number; progressAt?: number; /** Battle Royale: knocked out, riding on unseen. */ out?: true }
 export type Leader = { kind: 'time'; id: string; name: string; timeCs: number } | { kind: 'distance'; id: string; name: string; progressF16: number }
 export type Standings = { leader: Leader | null; rows: StandingRow[] }
 export type SplitStandings = { completers: StandingRow[]; speed: StandingRow[] }
@@ -85,6 +85,7 @@ export type SplitStandings = { completers: StandingRow[]; speed: StandingRow[] }
 /** Splits standings into completion order (progress desc, earliest reached) and speed order (fastest finish first). */
 export function splitStandings(rows: readonly StandingRow[]): SplitStandings {
   const completers = [...rows].sort((a, b) => {
+    if (a.out !== b.out) return a.out ? 1 : -1
     if (a.bestProgressF16 !== b.bestProgressF16) return b.bestProgressF16 - a.bestProgressF16
     const aAt = a.progressAt ?? a.achievedAt
     const bAt = b.progressAt ?? b.achievedAt
@@ -104,7 +105,8 @@ export type BotMode = 'classic' | 'neural'
 /**
  * What happens past the finish: nothing, or Rainbow Road made of the pack's next tracks (every client
  * appends them itself), of chunks of archived tracks, or by the AI builder's model (both sent by the server).
- * Career Runner is a mode of its own: the whole career as one road, every flag a checkpoint (career.ts).
+ * 'career-runner' is a mode of its own, shown as Battle Royale: the whole career as one road, every flag a
+ * checkpoint, and a knockout at every new track (career.ts). It keeps its old id so saved settings still work.
  */
 export const AFTER_FINISH_MODES = ['vanilla', 'rainbow-next', 'rainbow-markov', 'career-runner', 'rainbow-ai'] as const
 export type AfterFinishMode = (typeof AFTER_FINISH_MODES)[number]
@@ -651,6 +653,7 @@ function parseStandingRow(x: unknown): StandingRow | null {
   if (!isObj(x) || !isId(x.id) || !isStr(x.name, 64) || !isBool(x.isBot) || !isInt(x.bestProgressF16, 0, MAX_PROGRESS_F16) || !isNum(x.achievedAt)) return null
   if (x.bestTimeCs !== null && !isInt(x.bestTimeCs, 0, TIME_CS_MAX)) return null
   if (x.progressAt !== undefined && !isNum(x.progressAt)) return null
+  if (x.out !== undefined && x.out !== true) return null
   return {
     id: x.id,
     name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'),
@@ -659,6 +662,7 @@ function parseStandingRow(x: unknown): StandingRow | null {
     bestProgressF16: x.bestProgressF16,
     achievedAt: x.achievedAt,
     ...(x.progressAt !== undefined ? { progressAt: x.progressAt } : {}),
+    ...(x.out === true ? { out: true as const } : {}),
   }
 }
 

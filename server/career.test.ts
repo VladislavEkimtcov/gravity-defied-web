@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { WebSocket } from 'ws'
 import { HostedServer } from './GameServer.ts'
-import { Match, type MatchEvent } from './Match.ts'
+import { BATTLE_DROP_MS, Match, type MatchEvent } from './Match.ts'
 import { RiderSim, type RiderEvent } from './RiderSim.ts'
 import { policyFor } from './bots/skill.ts'
 import { mulberry32, openLoader, readPack } from './testUtil.ts'
@@ -137,6 +137,109 @@ test('match: the next map starts on the furthest track the leader got to', () =>
   assert.equal(next(at(4, 0.1), { level: 1, track: 1 }), 'E1', 'wraps after Pro')
 })
 
+/** A battle with riders A, B, C... at the start, and a clock that moves on with every step. */
+function battle(n: number, over: Partial<HostConfig> = {}) {
+  const m = new Match(cfg(over), NAMES, 0)
+  m.takeEvents()
+  let now = m.getMap().startsAt
+  const riders = Array.from({ length: n }, (_, i) => m.addHuman({ clientId: `c${i}`, name: 'ABCDEFGH'[i], hue: i }))
+  const step = (ms = 30) => m.update((now += ms))
+  const ride = (i: number, seg: number, fraction = 0) => {
+    m.reportState(riders[i].id, 1, at(seg, fraction), SNAP, now)
+    return step()
+  }
+  const out = () => riders.filter((p) => p.out).map((p) => p.name).join('')
+  return { m, riders, step, ride, out, now: () => now }
+}
+
+test('battle: each new track the lead reaches knocks out the last, and one left ends the map', () => {
+  const { m, step, ride, out, now } = battle(4)
+  ride(1, 0, 0.5)
+  ride(2, 0, 0.4)
+  ride(3, 0, 0.1)
+  ride(0, 1, 0.9)
+  assert.equal(out(), '', 'the stretch between tracks is no new track')
+  const said = ride(0, 2).filter((e) => e.type === 'record')
+  assert.equal(out(), 'D')
+  assert.deepEqual(said.map((e) => e.type === 'record' && e.text), ['D is out! 3 left standing'])
+  ride(1, 2, 0.1)
+  ride(0, 3)
+  assert.equal(out(), 'D', 'only the first to start a track counts')
+  ride(0, 4)
+  assert.equal(out(), 'CD')
+  assert.equal(m.phase(now()), 'racing')
+  const rows = m.standings().rows
+  assert.deepEqual(rows.map((r) => [r.name, r.out]), [['A', undefined], ['B', undefined], ['C', true], ['D', true]])
+  ride(0, 6)
+  assert.equal(m.phase(now()), 'results')
+  const res = step(300).find((e): e is Extract<MatchEvent, { type: 'results' }> => e.type === 'results')
+  assert.equal(res?.winner?.name, 'A')
+  assert.equal(res?.nextAt, m.getMap().resultsUntil)
+  assert.ok(m.getMap().resultsUntil - now() < 10000)
+  step(10000)
+  assert.equal(m.getMap().trackName, 'M1', 'on from where the winner was')
+  assert.equal(out(), '')
+  assert.equal(m.phase(now()), 'countdown')
+})
+
+test('battle: passing the leader is the way out of the afterlife', () => {
+  const { m, ride, out } = battle(4)
+  ride(1, 0, 0.5)
+  ride(2, 0, 0.4)
+  ride(0, 2, 0.2)
+  assert.equal(out(), 'D')
+  ride(3, 2, 0.1)
+  assert.equal(out(), 'D', 'ahead of others, but not of the leader')
+  ride(3, 2, 0.2)
+  assert.equal(out(), 'D', 'level with the leader is not past them')
+  ride(3, 2, 0.3)
+  assert.equal(out(), '')
+  assert.equal(m.leader()?.name, 'D')
+  ride(3, 4)
+  assert.equal(out(), 'C')
+  // Back and first on a new track in one go: somebody else goes.
+  ride(2, 6)
+  assert.equal(out(), 'B')
+  assert.equal(m.leader()?.name, 'C')
+})
+
+test('battle: time running out leaves the furthest one standing as the winner', () => {
+  const { m, ride, step, out } = battle(3)
+  ride(1, 0, 0.5)
+  ride(0, 2)
+  assert.equal(out(), 'C')
+  const res = step(m.getMap().endsAt).find((e) => e.type === 'results')
+  assert.ok(res?.type === 'results' && res.winner?.name === 'A' && res.rows.filter((r) => !r.out).length === 2)
+})
+
+test('battle: alone there is none; latecomers, leavers and spectators end up in the afterlife', () => {
+  const solo = battle(1)
+  solo.ride(0, 6)
+  assert.equal(solo.m.phase(solo.now()), 'racing')
+  assert.equal(solo.out(), '')
+
+  const { m, riders, ride, step, out, now } = battle(5)
+  ride(1, 0, 0.5)
+  ride(2, 0, 0.4)
+  ride(3, 0, 0.3)
+  ride(0, 2)
+  assert.equal(out(), 'E')
+  assert.equal(m.addHuman({ clientId: 'late', name: 'Late', hue: 9 }).out, true)
+  m.disconnect(riders[1].id, now())
+  step()
+  assert.equal(out(), 'E', 'a dropped connection gets a moment to come back')
+  step(BATTLE_DROP_MS)
+  assert.equal(out(), 'BE')
+  m.reportSpectate(riders[2].id, true)
+  step()
+  assert.equal(out(), 'BCE')
+  assert.equal(m.phase(now()), 'racing', 'A and D are left')
+  m.disconnect(riders[3].id, now())
+  step(BATTLE_DROP_MS)
+  assert.equal(m.phase(now()), 'results')
+  assert.equal(m.leader()?.name, 'A')
+})
+
 test('protocol: career messages survive the wire', () => {
   const j = JSON.stringify
   assert.equal(clampHostConfig({ afterFinish: 'career-runner' }, [1, 1, 1]).afterFinish, 'career-runner')
@@ -149,6 +252,9 @@ test('protocol: career messages survive the wire', () => {
   assert.equal(parseS2C(j({ t: 'segments', mapSeq: 2, best: [{ seg: 0, id: 'p1' }] })), null)
   const results = parseS2C(j({ t: 'results', mapSeq: 2, winner: { kind: 'distance', id: 'p1', name: 'A', progressF16: at(150) }, rows: [], nextAt: 1, stuntWinner: null, segments: best }))
   assert.ok(results?.t === 'results' && results.segments?.length === 1)
+  const row = { id: 'p1', name: 'A', isBot: false, bestTimeCs: null, bestProgressF16: 5, achievedAt: 1, out: true }
+  const standings = parseS2C(j({ t: 'standings', standings: { leader: null, rows: [row] } }))
+  assert.deepEqual(standings?.t === 'standings' && standings.standings.rows, [row])
   assert.ok(MAX_PROGRESS_F16 > at(300))
 })
 
@@ -175,6 +281,58 @@ test('a rider goes from checkpoint to checkpoint and respawns at the last one', 
   const x = sim.physics.getSimPart(1).xF16
   assert.ok(x < road.gates[3].startX && x > road.gates[3].startX - (100 << 14))
   assert.equal(sim.isBehindCheckpoint(), false)
+})
+
+test('battle server: a knocked-out rider sees the others, and nobody sees them', { timeout: 20000 }, async () => {
+  const server = await HostedServer.start(cfg(), new Uint8Array(readPack()), { log: () => {} })
+  const sockets: WebSocket[] = []
+  const join = async (name: string) => {
+    const ws = new WebSocket(`ws://127.0.0.1:${server.port}/`)
+    sockets.push(ws)
+    const seen: S2C[] = []
+    ws.on('message', (d) => seen.push(parseS2C(d.toString())!))
+    await new Promise((r) => ws.once('open', r))
+    ws.send(JSON.stringify({ t: 'hello', v: PROTOCOL_VERSION, name, clientId: name }))
+    return { ws, seen, progress: 0, sees: (id: string) => seen.some((m) => m.t === 'ghosts' && m.g.some((g) => g.id === id)) }
+  }
+  let timer: NodeJS.Timeout | null = null
+  const wait = async (what: string, ok: () => boolean) => {
+    for (let i = 0; i < 800; i++) {
+      if (ok()) return
+      await new Promise((r) => setTimeout(r, 10))
+    }
+    throw new Error(`no ${what}`)
+  }
+  try {
+    const riders = [await join('Ann'), await join('Bob'), await join('Cat')]
+    const [ann, bob, cat] = riders
+    await wait('welcomes', () => riders.every((r) => r.seen.some((m) => m.t === 'welcome')))
+    const idOf = (r: typeof ann) => r.seen.flatMap((m) => (m.t === 'welcome' ? [m.playerId] : []))[0]
+    const isOut = (r: typeof ann) => {
+      const last = ann.seen.filter((m) => m.t === 'standings').at(-1)
+      return last?.t === 'standings' && last.standings.rows.some((x) => x.id === idOf(r) && x.out === true)
+    }
+    ann.progress = at(0, 0.5)
+    bob.progress = at(0, 0.4)
+    cat.progress = at(0, 0.1)
+    timer = setInterval(() => {
+      for (const r of riders) r.ws.send(JSON.stringify({ t: 'state', runId: 1, runCs: 1, progressF16: r.progress, s: SNAP }))
+    }, 40)
+    await wait('Cat in sight', () => ann.sees(idOf(cat)))
+    ann.progress = at(2, 0.1)
+    await wait('knockout', () => isOut(cat))
+    for (const r of riders) r.seen.length = r === cat ? 0 : r.seen.findIndex((m) => m.t === 'welcome') + 1
+    const catId = server['match'].all().find((p) => p.name === 'Cat')!.id
+    await wait('others still riding', () => cat.seen.filter((m) => m.t === 'ghosts').length > 5)
+    assert.equal(ann.sees(catId) || bob.sees(catId), false)
+    assert.ok(cat.sees(idOf(ann)) && cat.sees(idOf(bob)))
+    cat.progress = at(2, 0.2)
+    await wait('Cat back in sight', () => ann.sees(catId))
+  } finally {
+    if (timer !== null) clearInterval(timer)
+    server.stop('stopped')
+    for (const ws of sockets) ws.close()
+  }
 })
 
 test('career server: segments reach everyone, and a returning rider resumes', { timeout: 20000 }, async () => {

@@ -144,11 +144,14 @@ LAN play needs the **desktop launcher** (`./run.sh` on macOS/Linux, `run.ps1` on
 
 On those last two, the road's color shows how hard it is for the bots, from green (easy) to red (hard).
 
-- **Career Runner:** the whole career as one road, from the host's starting track on, where every start and finish flag is a checkpoint.
+- **Battle Royale:** the whole career as one road, from the host's starting track on, where every start and finish flag is a checkpoint.
+  - Each time the lead reaches a new track, the rider furthest behind is knocked out. They ride on in the afterlife, where they see the riders still in, but nobody sees them: only they see their own faint bike.
+  - The only way back is to pass the leader. When one rider is left standing, they win and the round ends. If the time runs out first, the furthest of those left wins.
+  - Joining once the knockouts have begun starts you in the afterlife. Spectating, or being gone for more than 5 seconds, puts you there too.
   - Each track is timed from its start flag to its finish flag, and so is each stretch between two tracks (shown as `Intro -> Shorty`). The clock restarts at every flag while you ride on, so carrying speed through pays off.
   - `R` (or a crash) puts you right before the last checkpoint you reached, from a standstill. You can't go back any further; rolling back does the same.
   - Each track has its own random color, blending into the next one between tracks. The ground between tracks is flattened where the original has walls that can't be ridden over.
-  - The results name the fastest rider of every segment, one top explorer (who got furthest) and one stunt king. The next round starts everyone on the furthest track the top explorer got to.
+  - The results name the fastest rider of every segment, the winner and one stunt king. The next round starts everyone on the furthest track the winner got to.
   - Bots ride along, but don't study your runs in this mode.
 
 The server runs inside the host's launcher, not the browser tab, so the host can reload or close the tab and use **Rejoin server** to get back with host controls. It stops when the host chooses **Stop server**, when no human has been connected for 10 minutes, or when the launcher exits (Ctrl-C). Restarting the dev server (for example after editing `vite.config.ts`) also ends a hosted game.
@@ -156,7 +159,7 @@ The server runs inside the host's launcher, not the browser tab, so the host can
 Headless server without a browser:
 
 ```bash
-npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--rainbow next|markov|ai | --career] [--pack path/to/file.mrg]
+npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--rainbow next|markov|ai | --battle-royale] [--pack path/to/file.mrg]
 ```
 
 ### Bots learn from you

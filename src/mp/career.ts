@@ -1,4 +1,5 @@
-// Career Runner: the whole career as one road, with every flag a checkpoint. Pure pieces shared by the
+// Battle Royale (called Career Runner in the code): the whole career as one road, with every flag a checkpoint,
+// where each new track the leader starts knocks out whoever is last (Match.updateBattle). Pure pieces shared by the
 // server, its bots and the browser (LevelLoader.loadCareerRoad builds the road itself).
 //
 // Flags are numbered along the road: 2i is track i's start, 2i + 1 its finish. Segment k runs from flag k

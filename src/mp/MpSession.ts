@@ -51,6 +51,7 @@ const SPECTATE_MODE_LABELS: Record<SpectateMode, string> = {
 }
 const SPECTATE_BANNER_MS = 2000
 const CHECKPOINT_BANNER_MS = 3000
+const BATTLE_BANNER_MS = 4000
 /** How long the HUD keeps showing the time of the segment just completed. */
 const SPLIT_SHOWN_MS = 5000
 const SPEEDSTER_SWITCH_COOLDOWN_MS = 750
@@ -179,8 +180,11 @@ export class MpSession {
       client.on('map', (m) => this.applyMap(m.map)),
       client.on('roster', (m) => this.setRoster(m.roster)),
       client.on('standings', (m) => {
-        this.standings = m.standings
-        for (const cb of this.standingsListeners) cb()
+        const wasOut = this.isOut()
+        this.setStandings(m.standings)
+        if (this.state === 'racing' && !this.spectating && this.isOut() !== wasOut) {
+          this.deps.gameCanvas.scheduleGameTimerTask(wasOut ? 'Back from the afterlife!' : "You're out!", BATTLE_BANNER_MS)
+        }
       }),
       client.on('ghosts', (m) => {
         for (const g of m.g) this.ghosts.push(g.id, g.runId, g.at, g.s)
@@ -207,6 +211,13 @@ export class MpSession {
     ]
   }
 
+  private setStandings(standings: Standings): void {
+    this.standings = standings
+    // Riders in the afterlife vanish at once rather than when their last position goes stale.
+    for (const r of standings.rows) if (r.out) this.ghosts.remove(r.id)
+    for (const cb of this.standingsListeners) cb()
+  }
+
   private setRoster(roster: RosterEntry[]): void {
     const keep = new Set(roster.map((r) => r.id))
     for (const id of this.ghosts.ids()) if (!keep.has(id)) this.ghosts.remove(id)
@@ -224,8 +235,7 @@ export class MpSession {
     this.playerId = w.playerId
     this.hostFlag = w.isHost
     this.server = w.server
-    this.standings = w.standings
-    for (const cb of this.standingsListeners) cb()
+    this.setStandings(w.standings)
     this.setRoster(w.roster)
     this.setChatHistory(w.chat)
     this.stuntRows = w.stunts ?? []
@@ -247,8 +257,7 @@ export class MpSession {
     this.playerId = w.playerId
     this.hostFlag = w.isHost
     this.server = w.server
-    this.standings = w.standings
-    for (const cb of this.standingsListeners) cb()
+    this.setStandings(w.standings)
     this.setRoster(w.roster)
     if (w.stunts !== undefined) this.stuntRows = w.stunts
     if (w.chat !== undefined) this.setChatHistory(w.chat)
@@ -257,6 +266,7 @@ export class MpSession {
       this.resumeCareer(w)
       return
     }
+    this.map = w.map // Battle Royale may have ended it early
     if (w.segments !== undefined) this.segmentBests = w.segments
     if (this.spectating) {
       this.client?.send({ t: 'spectate', on: true })
@@ -835,6 +845,11 @@ export class MpSession {
     if (ep == null) return null
     const host = ep.address.includes(':') && !ep.address.startsWith('[') ? `[${ep.address}]` : ep.address
     return `${host}:${ep.port}`
+  }
+
+  /** Battle Royale: the local rider is in the afterlife, where only they see themselves. */
+  isOut(): boolean {
+    return this.standings.rows.some((r) => r.id === this.playerId && r.out === true)
   }
 
   getStandings(): Standings {

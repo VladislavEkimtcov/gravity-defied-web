@@ -9,7 +9,7 @@ import { FontStorage } from '../lcdui/FontStorage.ts'
 import { Graphics } from '../lcdui/Graphics.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { FLAG_DOWN_SEQUENCE } from './hudIconData.ts'
-import { GHOST_INTERP_DELAY_MS, nextTrack, splitStandings } from './protocol.ts'
+import { GHOST_INTERP_DELAY_MS, RESULTS_MS, nextTrack, splitStandings } from './protocol.ts'
 import type { MpSession } from './MpSession.ts'
 
 const GHOST_MARGIN_PX = 24
@@ -23,6 +23,8 @@ function rainbowHue(id: string): number {
   return Math.floor(offset + (performance.now() % RAINBOW_PERIOD_MS) * (360 / RAINBOW_PERIOD_MS)) % 360
 }
 const ICON_H = 13
+/** Opacity of your own bike in Battle Royale's afterlife. */
+const AFTERLIFE_ALPHA = 0.4
 
 export class MpRenderer implements MpRenderHooks {
   private readonly session: MpSession
@@ -90,7 +92,7 @@ export class MpRenderer implements MpRenderHooks {
       if (snap === null) continue
       this.puppet.copyDisplaySettingsFrom(this.primary)
       this.puppet.applyRenderSnapshot(snap)
-      const bbox = this.ghostBBox()
+      const bbox = this.bikeBBox(this.puppet)
       if (bbox === null) continue
       c.beginGhostLayer(bbox)
       try {
@@ -101,15 +103,31 @@ export class MpRenderer implements MpRenderHooks {
     }
   }
 
-  /** Screen bounds of the puppet's parts ±24 px, or null when off-screen. */
-  private ghostBBox(): Rect | null {
+  /** Battle Royale: in the afterlife your bike is a faint ghost, which nobody else sees at all. */
+  drawLocalBike(): boolean {
+    if (this.session.isSpectating() || !this.session.isOut()) return false
+    const bbox = this.bikeBBox(this.primary)
+    if (bbox === null) return true
+    const c = this.gameCanvas
+    const [r, g, b] = c.getForegroundRgb()
+    c.beginGhostLayer(bbox)
+    try {
+      this.primary.renderBikeOnly(c)
+    } finally {
+      c.endGhostLayer(`rgb(${r} ${g} ${b})`, AFTERLIFE_ALPHA)
+    }
+    return true
+  }
+
+  /** Screen bounds of a bike's parts ±24 px, or null when off-screen. */
+  private bikeBBox(bike: GamePhysics): Rect | null {
     const c = this.gameCanvas
     let minX = Infinity
     let minY = Infinity
     let maxX = -Infinity
     let maxY = -Infinity
     for (let i = 0; i < 6; i++) {
-      const part = this.puppet.bikeParts[i].motoComponents[5]
+      const part = bike.bikeParts[i].motoComponents[5]
       const x = c.addDx(part.xF16 >> 14)
       const y = c.addDy(part.yF16 >> 14)
       minX = Math.min(minX, x)
@@ -210,13 +228,24 @@ export class MpRenderer implements MpRenderHooks {
     c.drawHudIcon('hourglass', 6 + font.stringWidth(text) + 4, iconY)
   }
 
-  /** Career Runner, above the run timer: what is being timed, and for a moment the time just set. */
+  /** Battle Royale: how many are left once the knockouts have begun, or for those knocked out, whom to pass. */
+  private battleText(): string | null {
+    const { leader, rows } = this.session.getStandings()
+    if (!rows.some((r) => r.out)) return null
+    if (this.session.isOut() && !this.session.isSpectating()) return leader === null ? 'Afterlife' : `Afterlife: pass ${leader.name}`
+    return `${rows.filter((r) => !r.out).length} left standing`
+  }
+
+  /** Career Runner, above the run timer: who is still in, what is being timed, and for a moment the time just set. */
   private drawSegmentHud(bottom: number): void {
     const g = this.gameCanvas.getGraphics()
     const small = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_SMALL)
     const right = this.gameCanvas.width - 6
     g.setFont(small)
     this.fg(g)
+    const lineH = small.getHeight() + 2
+    const battle = this.battleText()
+    if (battle !== null) g.drawString(battle, right, bottom - lineH, Graphics.RIGHT | Graphics.BOTTOM)
     if (this.session.isSpectating()) {
       const cam = this.getCameraPhysics()
       if (cam !== null) g.drawString(this.session.getSegmentName(Math.floor(cam.getRunProgressF16() / 65536)), right, bottom, Graphics.RIGHT | Graphics.BOTTOM)
@@ -225,7 +254,7 @@ export class MpRenderer implements MpRenderHooks {
     g.drawString(this.session.getRunName(), right, bottom, Graphics.RIGHT | Graphics.BOTTOM)
     const split = this.session.getLastSplit()
     if (split !== null) {
-      g.drawString(`${this.session.getSegmentName(split.seg)}: ${formatRunTime(split.timeCs)}`, right, bottom - small.getHeight() - 2, Graphics.RIGHT | Graphics.BOTTOM)
+      g.drawString(`${this.session.getSegmentName(split.seg)}: ${formatRunTime(split.timeCs)}`, right, bottom - lineH * (battle === null ? 1 : 2), Graphics.RIGHT | Graphics.BOTTOM)
     }
   }
 
@@ -268,7 +297,7 @@ export class MpRenderer implements MpRenderHooks {
   }
 
   /**
-   * Career Runner results: the one top explorer (who got furthest) and stunt king, then the fastest rider of
+   * Battle Royale results: the winner (last one standing, or furthest of those left) and stunt king, then the fastest rider of
    * every segment, in as many columns as fit; what doesn't fit on one page takes turns until the next map.
    */
   private drawCareerResults(): void {
@@ -284,9 +313,10 @@ export class MpRenderer implements MpRenderHooks {
     const small = FontStorage.getFont(Font.STYLE_PLAIN, Font.SIZE_SMALL)
     const cx = c.width >> 1
     const explorer = res.winner !== null && res.winner.kind === 'distance' ? res.winner : null
+    const lastStanding = res.rows.length > 1 && res.rows.filter((r) => !r.out).length === 1
     const head: Array<[string, Font]> = [
-      ["Time's up!", large],
-      [explorer === null ? 'No explorers yet' : `Top explorer: ${explorer.name}`, medium],
+      [lastStanding ? 'Last one standing!' : "Time's up!", large],
+      [explorer === null ? 'No winner' : `Winner: ${explorer.name}`, medium],
     ]
     if (explorer !== null) head.push([this.session.getPlaceText(explorer.progressF16), small])
     if (res.stuntWinner !== null) head.push([`Stunt king: ${res.stuntWinner.name} (${res.stuntWinner.points} pts)`, small])
@@ -301,7 +331,7 @@ export class MpRenderer implements MpRenderHooks {
     const maxRows = Math.max(1, Math.floor((c.height2 - 8 - headH - footH) / rowH))
     const maxCols = Math.max(1, Math.floor((c.width - 12 + colGap) / (colW + colGap)))
     const pages = Math.max(1, Math.ceil(rows.length / (maxRows * maxCols)))
-    const shownFor = Math.max(1, res.nextAt - map.endsAt)
+    const shownFor = RESULTS_MS // the map may have ended before its time
     const left = Math.max(0, res.nextAt - this.session.serverNow())
     const page = Math.min(pages - 1, Math.max(0, Math.floor(((shownFor - left) * pages) / shownFor)))
     const shown = rows.slice(page * maxRows * maxCols, (page + 1) * maxRows * maxCols)
@@ -329,7 +359,7 @@ export class MpRenderer implements MpRenderHooks {
       g.drawString(rider, x + colW, rowY, Graphics.RIGHT | Graphics.TOP)
     })
     y += perCol * rowH + 6
-    // Everyone starts the next map on the furthest track anyone got to.
+    // Everyone starts the next map on the furthest track the winner got to.
     const next = career.tracks[explorer === null ? 0 : Math.floor(explorer.progressF16 / 65536) >> 1]
     g.drawString(`Next: from ${next?.name ?? '---'} in ${Math.ceil(left / 1000)}`, cx, y, Graphics.HCENTER | Graphics.TOP)
   }

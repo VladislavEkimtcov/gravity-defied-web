@@ -411,7 +411,8 @@ export class HostedServer {
     if (phase === 'results') return
     const frames: GhostFrame[] = []
     for (const p of this.match.all()) {
-      if (p.lastSnap !== null && now - p.lastSnapAt < GHOST_STALE_MS) {
+      // Riders in Battle Royale's afterlife are seen by nobody but themselves.
+      if (p.lastSnap !== null && !p.out && now - p.lastSnapAt < GHOST_STALE_MS) {
         frames.push({ id: p.id, runId: p.lastSnapRunId, at: p.lastSnapAt, s: p.lastSnap })
       }
     }

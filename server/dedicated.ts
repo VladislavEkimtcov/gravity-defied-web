@@ -1,4 +1,4 @@
-// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--talk ru|en|off] [--swear] [--rainbow next|markov|ai | --career] [--pack file.mrg]
+// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--talk ru|en|off] [--swear] [--rainbow next|markov|ai | --battle-royale] [--pack file.mrg]
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -23,6 +23,8 @@ const { values } = parseArgs({
     talk: { type: 'string', default: 'ru' },
     swear: { type: 'boolean', default: false },
     rainbow: { type: 'string' },
+    'battle-royale': { type: 'boolean', default: false },
+    /** The mode's old name. */
     career: { type: 'boolean', default: false },
     pack: { type: 'string' },
   },
@@ -50,8 +52,9 @@ if (values.rainbow !== undefined && !['next', 'markov', 'ai'].includes(values.ra
   console.error(`[gdmp] --rainbow takes next, markov or ai (got ${values.rainbow})`)
   process.exit(1)
 }
-if (values.career && values.rainbow !== undefined) {
-  console.error('[gdmp] choose one of --career and --rainbow')
+const battleRoyale = values['battle-royale'] || values.career
+if (battleRoyale && values.rainbow !== undefined) {
+  console.error('[gdmp] choose one of --battle-royale and --rainbow')
   process.exit(1)
 }
 if (values.rainbow === 'ai') {
@@ -78,7 +81,7 @@ const config = clampHostConfig(
     ...(values.neural ? { botMode: 'neural' } : {}),
     botTalk: values.talk,
     botSwear: values.swear,
-    ...(values.rainbow !== undefined ? { afterFinish: `rainbow-${values.rainbow}` } : values.career ? { afterFinish: 'career-runner' } : {}),
+    ...(values.rainbow !== undefined ? { afterFinish: `rainbow-${values.rainbow}` } : battleRoyale ? { afterFinish: 'career-runner' } : {}),
   },
   trackCounts,
 )

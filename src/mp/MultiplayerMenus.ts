@@ -28,7 +28,7 @@ const AFTER_FINISH_LABELS: Record<AfterFinishMode, string> = {
   vanilla: 'Vanilla',
   'rainbow-next': 'Rainbow Road - Next track',
   'rainbow-markov': 'Rainbow Road - Markov-style builder',
-  'career-runner': 'Career Runner',
+  'career-runner': 'Battle Royale',
   'rainbow-ai': 'Rainbow Road - AI builder',
 }
 const NO_LAUNCHER_TEXT = 'LAN play needs the desktop launcher (run.sh / run.ps1)'
@@ -515,13 +515,13 @@ export class MultiplayerMenus implements IMenuManager {
     const { completers, speed } = splitStandings(this.session.getStandings().rows)
     const stuntRows = this.session.getStuntRows()
     const dx = GameCanvas.spriteSizeX[5] + 1
-    m.addMenuElement(new TextRender(career ? 'Top explorers:' : 'Top completers:', this.micro))
+    m.addMenuElement(new TextRender(career ? 'Riders:' : 'Top completers:', this.micro))
     if (completers.length === 0) {
       m.addMenuElement(new TextRender('No rides yet', this.micro))
     } else {
       for (let i = 0; i < completers.length; i++) {
         const r = completers[i]
-        const row = new TextRender(`${i + 1}. ${r.name}  ${career ? this.session.getPlaceText(r.bestProgressF16) : formatPercent(r.bestProgressF16)}`, this.micro)
+        const row = new TextRender(`${i + 1}. ${r.name}  ${career ? this.session.getPlaceText(r.bestProgressF16) : formatPercent(r.bestProgressF16)}${r.out ? ' (out)' : ''}`, this.micro)
         row.setDx(dx)
         if (i < 3) row.setDrawSprite(true, 5 + i)
         m.addMenuElement(row)

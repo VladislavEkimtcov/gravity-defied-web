@@ -23,6 +23,8 @@ export type RenderHooks = {
   beforeLocalBike?(): void
   afterForeground?(): void
   skipLocalBike?: boolean
+  /** Draws the local bike instead of the usual way when it returns true. */
+  drawLocalBike?: () => boolean
 }
 
 function max3(a: number, b: number, c: number): number {
@@ -1306,7 +1308,7 @@ export class GamePhysics {
     }
 
     hooks?.beforeLocalBike?.()
-    if (!hooks?.skipLocalBike) {
+    if (!hooks?.skipLocalBike && !hooks?.drawLocalBike?.()) {
       this.renderBikeOnly(gameCanvas)
     }
     this.levelLoader.renderTrackNearestLine(gameCanvas)

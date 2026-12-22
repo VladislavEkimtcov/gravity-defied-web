@@ -27,6 +27,8 @@ export type Rect = { x: number; y: number; w: number; h: number }
 /** Multiplayer drawing hooks (implemented by mp/MpRenderer). */
 export type MpRenderHooks = {
   drawGhosts(): void
+  /** Draws the local bike its own way (Battle Royale's afterlife); false: draw it as usual. */
+  drawLocalBike(): boolean
   drawWorldOverlays(): void
   drawHud(): void
   drawScreenOverlays(): void
@@ -539,6 +541,7 @@ export class GameCanvas {
         ? null
         : {
             beforeLocalBike: () => r.drawGhosts(),
+            drawLocalBike: () => r.drawLocalBike(),
             afterForeground: () => r.drawWorldOverlays(),
           }
   }

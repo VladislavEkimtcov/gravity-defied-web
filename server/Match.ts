@@ -29,6 +29,11 @@ import {
 import { CAREER_MAX_SEGMENTS, careerPlace, careerTrackAt, isLinkSegment, type SegmentBest } from '../src/mp/career.ts'
 import type { ChatterEvent } from './bots/chat/types.ts'
 
+/** Battle Royale: how long a rider whose connection dropped still counts as standing (a page reload fits). */
+export const BATTLE_DROP_MS = 5000
+/** Battle Royale: chat author of the announcements. */
+export const BATTLE_AUTHOR = 'Battle Royale'
+
 export type Phase = 'countdown' | 'racing' | 'results'
 
 export type PlayerRecord = {
@@ -53,6 +58,8 @@ export type PlayerRecord = {
   stuntPoints: number
   /** Career Runner: the segment this player is on, i.e. how many checkpoints they have passed. */
   careerSeg: number
+  /** Battle Royale: knocked out. Rides on unseen by the others until they pass the leader. */
+  out: boolean
   /** The combo still open for chat updates: its event id, run, parts, points and when it last grew. */
   combo?: StuntCombo
   /** Ghost effect shown to clients (the stunt bot's rainbow). */
@@ -92,6 +99,10 @@ export class Match {
   readonly career: boolean
   /** Career Runner: the fastest rider of each segment on this map. */
   private readonly segmentBests = new Map<number, SegmentBest>()
+  /** Battle Royale: the furthest track of the road a leader has started; each new one knocks somebody out. */
+  private battleTrack = 0
+  /** Battle Royale: somebody has been knocked out on this map, so it ends when one rider is left. */
+  private battleOn = false
   /** Career Runner: where the next map starts, settled when the results go out. */
   private careerNext: { level: number; track: number } | null = null
   /** Hears what happened, for the bots' chat (ChatDirector). */
@@ -138,10 +149,13 @@ export class Match {
       p.finishedRunId = -1
       p.stuntPoints = 0
       p.careerSeg = 0
+      p.out = false
       p.combo = undefined
     }
     this.segmentBests.clear()
     this.careerNext = null
+    this.battleTrack = 0
+    this.battleOn = false
     // First whole minute left on the clock after the start (0:00, the end, if the race is shorter).
     this.nextMinuteMarkAt = endsAt - Math.floor((endsAt - startsAt - 1) / 60000) * 60000
     this.minuteBest = null
@@ -158,6 +172,7 @@ export class Match {
 
   /** Advances the clock; returns the events to broadcast (in order). */
   update(now: number): MatchEvent[] {
+    if (this.career && this.phase(now) === 'racing') this.updateBattle(now)
     this.announceStuntOfMinute(now)
     // Wait out the finish grace so a finish accepted just after endsAt is in the broadcast standings.
     if (now >= this.map.endsAt + FINISH_GRACE_MS && this.resultsEmittedFor !== this.map.mapSeq) {
@@ -208,6 +223,8 @@ export class Match {
       spectating: false,
       stuntPoints: 0,
       careerSeg: 0,
+      // Joining a battle under way starts in the afterlife, or latecomers would be knocked out in place of others.
+      out: this.battleOn,
     }
     this.players.set(id, rec)
     this.dirty = true
@@ -365,6 +382,54 @@ export class Match {
   }
 
   // --- Career Runner -----------------------------------------------------------
+
+  /** Battle Royale: here and riding (or gone only a moment ago). */
+  private isPresent(p: PlayerRecord, now: number): boolean {
+    return !p.spectating && (p.connected || now - p.disconnectedAt < BATTLE_DROP_MS)
+  }
+
+  /**
+   * Battle Royale: whoever passes the leader comes back from the afterlife; when the lead reaches a new track,
+   * the last rider standing on the road is knocked out; and when one rider is left, the map is over.
+   */
+  private updateBattle(now: number): void {
+    const present = this.all().filter((p) => this.isPresent(p, now))
+    const standing = present.filter((p) => !p.out).sort(compareProgress)
+    const back = present.filter((p) => p.out).sort(compareProgress)[0]
+    if (back !== undefined && standing.length > 0 && back.bestProgressF16 > standing[0].bestProgressF16) {
+      this.announceBattle(back, `${back.name} passed ${standing[0].name} and is back from the afterlife!`, now)
+      back.out = false
+      standing.unshift(back)
+      this.dirty = true
+    }
+    const track = standing.length > 0 ? Math.floor(standing[0].bestProgressF16 / 65536) >> 1 : 0
+    if (track > this.battleTrack) {
+      this.battleTrack = track
+      if (standing.length > 1) {
+        const last = standing.pop()!
+        last.out = true
+        this.battleOn = true
+        this.dirty = true
+        this.announceBattle(last, `${last.name} is out!${standing.length > 1 ? ` ${standing.length} left standing` : ''}`, now)
+      }
+    }
+    if (!this.battleOn) return
+    // Leaving or watching is no way to sit out the knockouts.
+    for (const p of this.players.values()) {
+      if (!p.out && !this.isPresent(p, now)) {
+        p.out = true
+        this.dirty = true
+      }
+    }
+    if (standing.length > 1) return
+    if (standing.length === 1) this.announceBattle(standing[0], `${standing[0].name} is the last one standing!`, now)
+    this.map = { ...this.map, endsAt: now, resultsUntil: now + RESULTS_MS }
+    this.nextMinuteMarkAt = now
+  }
+
+  private announceBattle(p: PlayerRecord, text: string, now: number): void {
+    this.pendingEvents.push({ type: 'record', id: p.id, name: BATTLE_AUTHOR, hue: p.hue, text, at: now })
+  }
 
   /** Track i of this map's road. */
   private careerTrack(i: number): { level: number; track: number } {
@@ -534,14 +599,21 @@ export class Match {
       bestProgressF16: p.bestProgressF16,
       achievedAt: p.bestTimeCs !== null ? p.bestTimeAt : p.bestProgressAt,
       progressAt: p.bestProgressAt,
+      ...(p.out ? { out: true as const } : {}),
     }))
-    rows.sort(compareRows)
+    // Battle Royale: nobody in the afterlife leads or wins.
+    rows.sort((a, b) => Number(a.out ?? false) - Number(b.out ?? false) || compareRows(a, b))
     return { leader: leaderOf(rows), rows }
   }
 
   leader(): Leader | null {
     return this.standings().leader
   }
+}
+
+/** Furthest first; of two at the same place, the one who got there first. */
+function compareProgress(a: PlayerRecord, b: PlayerRecord): number {
+  return b.bestProgressF16 - a.bestProgressF16 || a.bestProgressAt - b.bestProgressAt
 }
 
 /** §1.5: finishers by time then earlier; others by progress desc then earlier; ties by name. */
