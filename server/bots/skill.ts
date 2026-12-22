@@ -28,7 +28,7 @@ export function assignSkills(n: number, rand: () => number = Math.random): numbe
  * Mid-tier bots all use the robust `attack` profile; skill comes from the speed cap and rare
  * mistakes. Measured with the bot ladder: blending steady → flow → attack numerically stalls
  * early on many tracks, and any reaction delay destabilises this bang-bang pitch controller,
- * making it weaker than the s = 0 demo AI.
+ * making it weaker than the s = 0 demo AI. The cap in fact never acts (docs/neural-track-builder.md §12.3).
  */
 export function heuristicProfile(t: number): BotProfile {
   return { ...PROFILES.attack, speedCap: lerp(40, 75, t) }

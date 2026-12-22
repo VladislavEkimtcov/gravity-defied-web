@@ -790,6 +790,30 @@ Riding in front all the way, on 12 generated roads, 20 seconds each, with the 3D
 
 The weakest classic bots (skill under 0.2, the menu's demo AI) steer inside the physics step and are not held back.
 
+### 12.3 Classic Bots Think They Always Fly (2026-12-22): measured, not changed
+
+With the 3D perspective on, as the server runs, bikes ride 8 units above the drawn line. `HeuristicController`
+doesn't know that, so it always steers as if in the air. The judge panel rides with the perspective off, so road
+difficulty and training labels are not affected.
+
+Correcting the height makes mid-level bots worse. On 30 tracks not used for tuning, 2 seeds, 40 seconds each,
+corrected against today (95% intervals over tracks):
+
+| Skill | Best progress, points | Finishes | Crash rate |
+| :--- | ---: | ---: | ---: |
+| 0.45 (heuristic) | -2 (-10 to 6) | -2% (-35 to 60) | +40% (-16 to 101) |
+| 0.75 (light planner) | +1 (-3 to 5) | +14% (-4 to 43) | -6% (-31 to 28) |
+| 1.0 (full planner) | -2 (-7 to 3) | +1% (-8 to 10) | +2% (-29 to 46) |
+
+On the first 30 tracks the heuristic's crash rate rose 57%. On the AI road, with caution on, crashes went up for
+every skill.
+
+A second fault: `speedCap` (40 to 75) is compared with a velocity about 0.35 times the real speed, so it never
+acts and heuristic bots of skill 0.2 to 0.65 ride alike, apart from rare mistakes. Working caps with corrected
+height and other on-ground rules looked better on the tracks they were tuned on and didn't hold up on the others.
+Both faults should be fixed together, by retuning the on-ground rules. Change them for racing bots only: the judge
+panel uses the same controller, and its difficulty scale depends on it.
+
 ## 13. Todos
 
 - [ ] **Votes on the road (approve / disapprove).** Players say whether they like the stretch they are on;
@@ -805,3 +829,4 @@ The weakest classic bots (skill under 0.2, the menu's demo AI) steer inside the 
 - [ ] **Color the road per skill** (low, mid, pro): the v2 critics predict each bot's crashes per segment
   (§11); the server still sends one difficulty per chunk.
 - [ ] **Easy road is too hard** (§11.1).
+- [ ] **Retune the classic bots' on-ground riding**, then correct their ride height and speed cap (§12.3).

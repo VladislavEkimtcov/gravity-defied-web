@@ -4,19 +4,17 @@
 // above a careful speed, which lets the others catch up; on road someone has already ridden they ride as ever.
 // The weakest classic bots (the menu's demo AI, SimplePolicy) steer inside the physics step and aren't held back.
 import type { GamePhysics } from '../../src/GamePhysics.ts'
-import { PERSPECTIVE_Y_OFFSET_F16 } from '../../src/mp/protocol.ts'
 import { WARP_SOLID_AHEAD, WARP_ZONE, type GameLevel } from '../../src/GameLevel.ts'
-import { LevelLoader } from '../../src/LevelLoader.ts'
 import { readPose } from './HeuristicPolicy.ts'
 import { STEP_S } from './Mimic.ts'
-import { inspectAhead } from './terrain.ts'
+import { inspectAhead, rideLineLift } from './terrain.ts'
 
 /**
  * Speed (file units per second) a bot allows itself when it sees no further than the settled road; the usual
  * is 40 to 110. In front all the way, neural bots average 46 instead of 69, the others 43 instead of 64.
  */
 const CAREFUL_SPEED = 30
-/** Rear wheel height above the line (file units) from which it no longer drives the bike; the 3D view's ride line lies higher. */
+/** Rear wheel height above the ride line (file units) from which it no longer drives the bike. */
 const AIRBORNE = 12
 /** With no progress for this long (physics steps), caution is what's in the way: drop it. */
 const PATIENCE_STEPS = 150
@@ -68,8 +66,7 @@ export class TrailCaution {
     if (level === null) return
     const ahead = inspectAhead(level, fx, rx)
     // Off the ground the throttle only turns the bike (a wheelie still drives it); climbs, steps and gaps need the run-up.
-    const airborne = AIRBORNE + (LevelLoader.isEnabledPerspective ? PERSPECTIVE_Y_OFFSET_F16 / 16384 : 0)
-    if (ry - ahead.rearGroundY > airborne) return
+    if (ry - ahead.rearGroundY - rideLineLift() > AIRBORNE) return
     if (ahead.avgAheadAngle > 0.2 || ahead.maxStepRise > 0 || ahead.hasGap) return
     p.releaseThrottle()
   }

@@ -1,6 +1,8 @@
 // Track geometry queries for the heuristic bots, ported from scripts/verify_career.mjs.
 // World units: level pointPositions / 8192 == physics xF16 / 16384.
 import type { GameLevel } from '../../src/GameLevel.ts'
+import { LevelLoader } from '../../src/LevelLoader.ts'
+import { PERSPECTIVE_Y_OFFSET_F16 } from '../../src/mp/protocol.ts'
 
 export type GroundInfo = { y: number; slope: number; idx: number }
 
@@ -16,6 +18,14 @@ export type AheadInfo = {
   hasGap: boolean
   gapDrop: number
   distToGap: number
+}
+
+/**
+ * How far above the level's line (world units) bikes really ride: the 3D view's road surface lies higher than
+ * the line. Subtract it from wheel heights. Neural bots learned without it, so obs.ts must not use it.
+ */
+export function rideLineLift(): number {
+  return LevelLoader.isEnabledPerspective ? PERSPECTIVE_Y_OFFSET_F16 / 16384 : 0
 }
 
 export function getGroundYAndSlope(level: GameLevel, worldX: number): GroundInfo {

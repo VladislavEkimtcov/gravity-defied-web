@@ -126,6 +126,9 @@ export class HeuristicController {
 
     const profile = this.profile
     const ahead = inspectAhead(level, fx, rx)
+    // Knowingly wrong with the 3D view on (as the server runs): the ride line is rideLineLift() higher, so this is
+    // always "in the air" and the on-ground rules below never act. Correcting it alone made mid-level bots crash
+    // about 40% more, with no more finishes: those rules need work first (docs/neural-track-builder.md §12.3).
     const frontClear = fy - ahead.frontGroundY - 7
     const rearClear = ry - ahead.rearGroundY - 7
     const inAir = frontClear > 5.0 && rearClear > 5.0
