@@ -305,7 +305,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
           micro.gameTimeMs -= 10
         }
 
-        if (mpSession.isActive() && mpSession.isCareer()) {
+        if (mpSession.isActive() && mpSession.ridesCheckpoints()) {
           // A checkpoint: the clock restarts for the next stretch and the ride goes on.
           mpSession.onCheckpoint(micro.gameTimeMs / 10)
           micro.gameTimeMs = 0

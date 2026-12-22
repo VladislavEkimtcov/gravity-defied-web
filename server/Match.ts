@@ -1,4 +1,5 @@
-// Pure match rules: clock, rotation, standings. No I/O (multi.md §6.6).
+// A match: the clock, the riders and their reports, stunts, records and standings. No I/O (multi.md §6.6).
+// Who wins, who is out and where the next map starts is up to the goal (goals/Goal.ts).
 import {
   COUNTDOWN_MS,
   FINISH_GRACE_MS,
@@ -8,7 +9,6 @@ import {
   STUNT_COMBO_GAP_MS,
   STUNT_MIN,
   STUNT_OF_MINUTE_AUTHOR,
-  nextTrack,
   stuntComboText,
   stuntPoints,
   type GhostFx,
@@ -25,14 +25,10 @@ import {
   type StandingRow,
   type Standings,
 } from '../src/mp/protocol.ts'
-import { CAREER_MAX_SEGMENTS, careerPlace, careerTrackAt, isLinkSegment, type SegmentBest } from '../src/mp/career.ts'
+import { MAX_SEGMENTS, joinedTracksPlan, roadPlace, type RoadPlan, type RoadTrack, type SegmentBest, type TrackRef } from '../src/mp/road.ts'
 import { modeOf, ridesCheckpoints, type Mode } from '../src/mp/modes.ts'
 import type { ChatterEvent } from './bots/chat/types.ts'
-
-/** Battle Royale: how long a rider whose connection dropped still counts as standing (a page reload fits). */
-export const BATTLE_DROP_MS = 5000
-/** Battle Royale: chat author of the announcements. */
-export const BATTLE_AUTHOR = 'Battle Royale'
+import { createGoal, type GoalRules, type Round } from './goals/Goal.ts'
 
 export type Phase = 'countdown' | 'racing' | 'results'
 
@@ -56,8 +52,8 @@ export type PlayerRecord = {
   spectating: boolean
   /** Stunt points this map. */
   stuntPoints: number
-  /** Career Runner: the segment this player is on, i.e. how many checkpoints they have passed. */
-  careerSeg: number
+  /** Checkpoints: the segment this player is on, i.e. how many checkpoints they have passed. */
+  seg: number
   /** Battle Royale: knocked out. Rides on unseen by the others until they pass the leader. */
   out: boolean
   /** The combo still open for chat updates: its event id, run, parts, points and when it last grew. */
@@ -71,7 +67,7 @@ type StuntCombo = { id: string; runId: number; parts: StuntComboPart[]; points: 
 export type MatchEvent =
   | { type: 'map'; map: MapInfo }
   | { type: 'results'; mapSeq: number; winner: Leader | null; rows: StandingRow[]; nextAt: number; stuntWinner: StuntWinner; segments?: SegmentBest[] }
-  /** Career Runner: someone became the fastest on a segment. */
+  /** Checkpoints: someone became the fastest on a segment. */
   | { type: 'segments'; mapSeq: number; best: SegmentBest[] }
   | { type: 'stunt'; stunt: StuntEvent }
   /** A stunt changed the tallies: broadcast the new stunt rows. */
@@ -96,16 +92,15 @@ export class Match {
   private trackRecords = new Map<string, number>()
   private stuntSeq = 0
   readonly mode: Mode
-  /** Raced from checkpoint to checkpoint along one road through the career. */
-  readonly career: boolean
-  /** Career Runner: the fastest rider of each segment on this map. */
+  private readonly goal: GoalRules
+  /** Riders go from checkpoint to checkpoint, each segment is timed, and nobody finishes. */
+  readonly checkpoints: boolean
+  /** This map's round, as the goal sees it: the riders, and the road from the map's track on. */
+  private round!: Round
+  /** Checkpoints: the fastest rider of each segment on this map. */
   private readonly segmentBests = new Map<number, SegmentBest>()
-  /** Battle Royale: the furthest track of the road a leader has started; each new one knocks somebody out. */
-  private battleTrack = 0
-  /** Battle Royale: somebody has been knocked out on this map, so it ends when one rider is left. */
-  private battleOn = false
-  /** Career Runner: where the next map starts, settled when the results go out. */
-  private careerNext: { level: number; track: number } | null = null
+  /** Where the next map starts, settled when the results go out. */
+  private nextStart: TrackRef | null = null
   /** Hears what happened, for the bots' chat (ChatDirector). */
   onChatter: ((ev: ChatterEvent, now: number) => void) | null = null
 
@@ -113,17 +108,14 @@ export class Match {
     this.config = config
     this.trackNames = trackNames
     this.mode = modeOf(config)
-    this.career = ridesCheckpoints(this.mode)
+    this.goal = createGoal(this.mode.goal)
+    this.checkpoints = ridesCheckpoints(this.mode)
     this.map = { mapSeq: 0, level: 0, track: 0, trackName: '', league: config.league, startsAt: 0, endsAt: 0, resultsUntil: 0 }
     this.startMap(config.level, config.track, now)
   }
 
   getMap(): MapInfo {
     return this.map
-  }
-
-  trackCounts(): number[] {
-    return this.trackNames.map((names) => names.length)
   }
 
   startMap(level: number, track: number, now: number): void {
@@ -150,14 +142,14 @@ export class Match {
       p.lastSnapAt = 0
       p.finishedRunId = -1
       p.stuntPoints = 0
-      p.careerSeg = 0
+      p.seg = 0
       p.out = false
       p.combo = undefined
     }
     this.segmentBests.clear()
-    this.careerNext = null
-    this.battleTrack = 0
-    this.battleOn = false
+    this.nextStart = null
+    this.round = this.openRound(joinedTracksPlan({ level, track: t }, this.trackNames))
+    this.goal.start()
     // First whole minute left on the clock after the start (0:00, the end, if the race is shorter).
     this.nextMinuteMarkAt = endsAt - Math.floor((endsAt - startsAt - 1) / 60000) * 60000
     this.minuteBest = null
@@ -174,19 +166,19 @@ export class Match {
 
   /** Advances the clock; returns the events to broadcast (in order). */
   update(now: number): MatchEvent[] {
-    if (this.mode.goal === 'battle-royale' && this.phase(now) === 'racing') this.updateBattle(now)
+    if (this.phase(now) === 'racing') this.goal.update(this.round, now)
     this.announceStuntOfMinute(now)
     // Wait out the finish grace so a finish accepted just after endsAt is in the broadcast standings.
     if (now >= this.map.endsAt + FINISH_GRACE_MS && this.resultsEmittedFor !== this.map.mapSeq) {
       this.resultsEmittedFor = this.map.mapSeq
       const s = this.standings()
       const stuntWinner = this.stuntWinner()
-      this.pendingEvents.push({ type: 'results', mapSeq: this.map.mapSeq, winner: s.leader, rows: s.rows, nextAt: this.map.resultsUntil, stuntWinner, ...(this.career ? { segments: this.segments() } : {}) })
-      if (this.career) this.careerNext = this.careerTrack(s.leader?.kind === 'distance' ? Math.floor(s.leader.progressF16 / 65536) >> 1 : 0)
+      this.pendingEvents.push({ type: 'results', mapSeq: this.map.mapSeq, winner: s.leader, rows: s.rows, nextAt: this.map.resultsUntil, stuntWinner, ...(this.checkpoints ? { segments: this.segments() } : {}) })
+      this.nextStart = this.goal.nextStart(this.round, s.leader)
       this.onChatter?.({ k: 'results', winnerId: s.leader?.id ?? null, stuntWinnerId: stuntWinner?.id ?? null, stuntPoints: stuntWinner?.points ?? 0 }, now)
     }
     if (now >= this.map.resultsUntil) {
-      const next = this.career ? (this.careerNext ?? this.map) : nextTrack(this.map.level, this.map.track, this.trackCounts())
+      const next = this.nextStart ?? this.map // always settled by now
       this.startMap(next.level, next.track, now)
     }
     const out = this.pendingEvents
@@ -224,9 +216,8 @@ export class Match {
       lastSnapRunId: -1,
       spectating: false,
       stuntPoints: 0,
-      careerSeg: 0,
-      // Joining a battle under way starts in the afterlife, or latecomers would be knocked out in place of others.
-      out: this.battleOn,
+      seg: 0,
+      out: this.goal.newcomersOut(),
     }
     this.players.set(id, rec)
     this.dirty = true
@@ -352,13 +343,13 @@ export class Match {
     const p = this.players.get(id)
     if (p === undefined || this.phase(now) !== 'racing' || !this.acceptRun(p, runId)) return
     this.updateProgress(p, progressF16, now)
-    this.onChatter?.({ k: 'crash', id, pct: Math.min(100, Math.floor(((this.career ? progressF16 % 65536 : Math.max(0, progressF16)) * 100) / 65536)) }, now)
+    this.onChatter?.({ k: 'crash', id, pct: Math.min(100, Math.floor(((this.checkpoints ? progressF16 % 65536 : Math.max(0, progressF16)) * 100) / 65536)) }, now)
   }
 
   /** Returns false when the finish is rejected (late, stale run, or before the start). */
   reportFinish(id: string, runId: number, timeCs: number, now: number): boolean {
     const p = this.players.get(id)
-    if (p === undefined || this.career || now < this.map.startsAt || now > this.map.endsAt + FINISH_GRACE_MS || !this.acceptRun(p, runId) || p.finishedRunId === runId) {
+    if (p === undefined || this.checkpoints || now < this.map.startsAt || now > this.map.endsAt + FINISH_GRACE_MS || !this.acceptRun(p, runId) || p.finishedRunId === runId) {
       return false
     }
     p.finishedRunId = runId
@@ -383,69 +374,28 @@ export class Match {
     return true
   }
 
-  // --- Career Runner -----------------------------------------------------------
+  // --- the goal and its road -----------------------------------------------------------
 
-  /** Battle Royale: here and riding (or gone only a moment ago). */
-  private isPresent(p: PlayerRecord, now: number): boolean {
-    return !p.spectating && (p.connected || now - p.disconnectedAt < BATTLE_DROP_MS)
-  }
-
-  /**
-   * Battle Royale: whoever passes the leader comes back from the afterlife; when the lead reaches a new track,
-   * the last rider standing on the road is knocked out; and when one rider is left, the map is over.
-   */
-  private updateBattle(now: number): void {
-    const present = this.all().filter((p) => this.isPresent(p, now))
-    const standing = present.filter((p) => !p.out).sort(compareProgress)
-    const back = present.filter((p) => p.out).sort(compareProgress)[0]
-    if (back !== undefined && standing.length > 0 && back.bestProgressF16 > standing[0].bestProgressF16) {
-      this.announceBattle(back, `${back.name} passed ${standing[0].name} and is back from the afterlife!`, now)
-      back.out = false
-      standing.unshift(back)
-      this.dirty = true
-    }
-    const track = standing.length > 0 ? Math.floor(standing[0].bestProgressF16 / 65536) >> 1 : 0
-    if (track > this.battleTrack) {
-      this.battleTrack = track
-      if (standing.length > 1) {
-        const last = standing.pop()!
-        last.out = true
-        this.battleOn = true
+  /** What the goal sees of this map's round, and can do to it. */
+  private openRound(plan: RoadPlan): Round {
+    return {
+      plan,
+      riders: () => this.all(),
+      setOut: (p, out) => {
+        p.out = out
         this.dirty = true
-        this.announceBattle(last, `${last.name} is out!${standing.length > 1 ? ` ${standing.length} left standing` : ''}`, now)
-      }
+      },
+      announce: (p, author, text, now) => this.pendingEvents.push({ type: 'record', id: p.id, name: author, hue: p.hue, text, at: now }),
+      end: (now) => {
+        this.map = { ...this.map, endsAt: now, resultsUntil: now + RESULTS_MS }
+        this.nextMinuteMarkAt = now
+      },
     }
-    if (!this.battleOn) return
-    // Leaving or watching is no way to sit out the knockouts.
-    for (const p of this.players.values()) {
-      if (!p.out && !this.isPresent(p, now)) {
-        p.out = true
-        this.dirty = true
-      }
-    }
-    if (standing.length > 1) return
-    if (standing.length === 1) this.announceBattle(standing[0], `${standing[0].name} is the last one standing!`, now)
-    this.map = { ...this.map, endsAt: now, resultsUntil: now + RESULTS_MS }
-    this.nextMinuteMarkAt = now
   }
 
-  private announceBattle(p: PlayerRecord, text: string, now: number): void {
-    this.pendingEvents.push({ type: 'record', id: p.id, name: BATTLE_AUTHOR, hue: p.hue, text, at: now })
-  }
-
-  /** Track i of this map's road. */
-  private careerTrack(i: number): { level: number; track: number } {
-    return careerTrackAt(this.map.level, this.map.track, i, this.trackCounts())
-  }
-
-  private careerTrackName(i: number): string {
-    const t = this.careerTrack(i)
-    return this.trackNames[t.level][t.track]
-  }
-
-  /** How far a progress value is, in words: "63%", or "Intro 63%" in Career Runner. */
+  /** How far a progress value is, in words: "63%", or "Intro 63%" with checkpoints. */
   placeText(progressF16: number): string {
-    if (this.career) return careerPlace(progressF16, (i) => this.careerTrackName(i))
+    if (this.checkpoints) return roadPlace(this.round.plan, progressF16)
     return `${Math.floor((progressF16 * 100) / 65536)}%`
   }
 
@@ -455,14 +405,14 @@ export class Match {
   }
 
   /**
-   * Career Runner: a rider reached the flag that ends segment `seg`. Nobody goes back past a checkpoint, so
+   * Checkpoints: a rider reached the flag that ends segment `seg`. Nobody goes back past a checkpoint, so
    * each segment counts once per rider. Returns false when rejected.
    */
   reportSegment(id: string, runId: number, seg: number, timeCs: number, now: number): boolean {
     const p = this.players.get(id)
-    if (p === undefined || !this.career || seg < p.careerSeg || seg >= CAREER_MAX_SEGMENTS) return false
+    if (p === undefined || !this.checkpoints || seg < p.seg || seg >= MAX_SEGMENTS) return false
     if (now < this.map.startsAt || now > this.map.endsAt + FINISH_GRACE_MS || !this.acceptRun(p, runId)) return false
-    p.careerSeg = seg + 1
+    p.seg = seg + 1
     this.updateProgress(p, (seg + 1) * 65536, now)
     const t = Math.max(0, Math.trunc(timeCs))
     const best = this.segmentBests.get(seg)
@@ -471,31 +421,32 @@ export class Match {
       this.segmentBests.set(seg, { seg, id: p.id, name: p.name, timeCs: t })
       this.pendingEvents.push({ type: 'segments', mapSeq: this.map.mapSeq, best: this.segments() })
     }
-    if (!isLinkSegment(seg)) {
-      const record = this.noteTrackRecord(p, t, now, seg >> 1)
+    const track = this.round.plan.trackOf(seg)
+    if (track !== null) {
+      const record = this.noteTrackRecord(p, t, now, track)
       this.onChatter?.({ k: 'finish', id, timeCs: t, personalBest: true, tookLeadFrom: null, record }, now)
     }
     return true
   }
 
   /**
-   * Announces a new all-time track time record (time only; distance is visible on screen). In Career Runner,
-   * for track `careerIndex` of the road, and only when it beats someone: first times come in all the time.
+   * Announces a new all-time track time record (time only; distance is visible on screen). With checkpoints,
+   * for a track along the road, and only when it beats someone: first times come in all the time.
    */
-  private noteTrackRecord(p: PlayerRecord, timeCs: number, now: number, careerIndex?: number): boolean {
-    const at = careerIndex === undefined ? this.map : this.careerTrack(careerIndex)
-    const key = `${at.level}/${at.track}`
+  private noteTrackRecord(p: PlayerRecord, timeCs: number, now: number, along?: RoadTrack): boolean {
+    const { level, track } = along ?? this.map
+    const key = `${level}/${track}`
     const prev = this.trackRecords.get(key)
     if (prev !== undefined && prev <= timeCs) return false
     this.trackRecords.set(key, timeCs)
-    if (careerIndex !== undefined && prev === undefined) return false
+    if (along !== undefined && prev === undefined) return false
     this.onChatter?.({ k: 'record', id: p.id, timeCs, prevCs: prev ?? null }, now)
     this.pendingEvents.push({
       type: 'record',
       id: p.id,
       name: p.name,
       hue: p.hue,
-      text: `${p.name} set ${prev === undefined ? 'the first' : 'a new'} ${careerIndex === undefined ? 'track' : this.careerTrackName(careerIndex)} record: ${stuntTimeText(timeCs)}!`,
+      text: `${p.name} set ${prev === undefined ? 'the first' : 'a new'} ${along === undefined ? 'track' : along.name} record: ${stuntTimeText(timeCs)}!`,
       at: now,
     })
     return true
@@ -603,32 +554,13 @@ export class Match {
       progressAt: p.bestProgressAt,
       ...(p.out ? { out: true as const } : {}),
     }))
-    // Battle Royale: nobody in the afterlife leads or wins.
-    rows.sort((a, b) => Number(a.out ?? false) - Number(b.out ?? false) || compareRows(a, b))
+    rows.sort((a, b) => this.goal.compare(a, b))
     return { leader: leaderOf(rows), rows }
   }
 
   leader(): Leader | null {
     return this.standings().leader
   }
-}
-
-/** Furthest first; of two at the same place, the one who got there first. */
-function compareProgress(a: PlayerRecord, b: PlayerRecord): number {
-  return b.bestProgressF16 - a.bestProgressF16 || a.bestProgressAt - b.bestProgressAt
-}
-
-/** §1.5: finishers by time then earlier; others by progress desc then earlier; ties by name. */
-export function compareRows(a: StandingRow, b: StandingRow): number {
-  if (a.bestTimeCs !== null || b.bestTimeCs !== null) {
-    if (a.bestTimeCs === null) return 1
-    if (b.bestTimeCs === null) return -1
-    if (a.bestTimeCs !== b.bestTimeCs) return a.bestTimeCs - b.bestTimeCs
-    return a.achievedAt - b.achievedAt
-  }
-  if (a.bestProgressF16 !== b.bestProgressF16) return b.bestProgressF16 - a.bestProgressF16
-  if (a.bestProgressF16 > 0 && a.achievedAt !== b.achievedAt) return a.achievedAt - b.achievedAt
-  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
 }
 
 export function leaderOf(rows: StandingRow[]): Leader | null {

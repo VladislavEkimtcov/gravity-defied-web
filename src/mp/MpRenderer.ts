@@ -9,7 +9,8 @@ import { FontStorage } from '../lcdui/FontStorage.ts'
 import { Graphics } from '../lcdui/Graphics.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { FLAG_DOWN_SEQUENCE } from './hudIconData.ts'
-import { GHOST_INTERP_DELAY_MS, RESULTS_MS, nextTrack, splitStandings } from './protocol.ts'
+import { segmentAt } from './road.ts'
+import { GHOST_INTERP_DELAY_MS, RESULTS_MS, splitStandings } from './protocol.ts'
 import type { MpSession } from './MpSession.ts'
 
 const GHOST_MARGIN_PX = 24
@@ -64,10 +65,10 @@ export class MpRenderer implements MpRenderHooks {
     return this.spectatePuppet
   }
 
-  /** The spectated rider's progress bar: along the track, or along their segment in Career Runner. */
+  /** The spectated rider's progress bar: along the track, or along their segment with checkpoints. */
   getBarProgressF16(rider: GamePhysics): number {
     const progress = rider.getRunProgressF16()
-    return this.session.isCareer() ? progress % 65536 : progress
+    return this.session.ridesCheckpoints() ? progress % 65536 : progress
   }
 
   private tint(hue: number): string {
@@ -159,17 +160,17 @@ export class MpRenderer implements MpRenderHooks {
     g.drawString(`${name} (${formatRunTime(timeCs)})`, anchor.x, anchor.topY - 6 - 4, Graphics.HCENTER | Graphics.BOTTOM)
   }
 
-  /** Career Runner: above each flag, the fastest rider of the segment that ends there. */
+  /** Checkpoints: above each flag, the fastest rider of the segment that ends there. */
   private drawSegmentLabels(): void {
-    const career = this.session.getCareer()
+    const road = this.session.getRoad()
     const level = this.levelLoader.gameLevel
-    if (career === null || level === null) return
+    if (road === null || level === null) return
     const c = this.gameCanvas
     const g = c.getGraphics()
     // In 3D a second flag stands on the far edge of the road, higher up on screen.
     const flagTop = LevelLoader.isEnabledPerspective ? 74 : 42
     for (const best of this.session.getSegmentBests()) {
-      const point = level.pointPositions[career.flagPoints[best.seg + 1]]
+      const point = level.pointPositions[road.checkpoints[best.seg + 1]?.point]
       if (point === undefined) continue
       const sx = c.addDx(point[0] >> 13)
       if (sx < -100 || sx > c.getWidth() + 100) continue
@@ -212,7 +213,7 @@ export class MpRenderer implements MpRenderHooks {
       const prefix = run.slice(0, run.indexOf('.') + 1)
       c.drawHudIcon('stopwatch', c.width - 25 - font.stringWidth(prefix) - 4 - 11, iconY)
     }
-    if (this.session.isCareer()) this.drawSegmentHud(B - font.getHeight() - 2)
+    if (this.session.ridesCheckpoints()) this.drawSegmentHud(B - font.getHeight() - 2)
 
     // Bottom left: time left on the map, then the hourglass.
     const left = this.session.getTimeLeftMs()
@@ -236,7 +237,7 @@ export class MpRenderer implements MpRenderHooks {
     return `${rows.filter((r) => !r.out).length} left standing`
   }
 
-  /** Career Runner, above the run timer: who is still in, what is being timed, and for a moment the time just set. */
+  /** With checkpoints, above the run timer: who is still in, what is being timed, and for a moment the time just set. */
   private drawSegmentHud(bottom: number): void {
     const g = this.gameCanvas.getGraphics()
     const small = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_SMALL)
@@ -263,7 +264,7 @@ export class MpRenderer implements MpRenderHooks {
     if (state === 'countdown') this.drawCountdown()
     else if (state === 'results') {
       this.dimScreen()
-      if (this.session.isCareer()) this.drawCareerResults()
+      if (this.session.ridesCheckpoints()) this.drawRoadResults()
       else this.drawResults()
     }
     if (this.session.isReconnecting()) {
@@ -300,13 +301,13 @@ export class MpRenderer implements MpRenderHooks {
    * Battle Royale results: the winner (last one standing, or furthest of those left) and stunt king, then the fastest rider of
    * every segment, in as many columns as fit; what doesn't fit on one page takes turns until the next map.
    */
-  private drawCareerResults(): void {
+  private drawRoadResults(): void {
     const c = this.gameCanvas
     const g = c.getGraphics()
     const res = this.session.getResults()
     const map = this.session.getMap()
-    const career = this.session.getCareer()
-    if (res === null || map === null || career === null) return
+    const road = this.session.getRoad()
+    if (res === null || map === null || road === null) return
     const large = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_LARGE)
     const medium = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_MEDIUM)
     const smallBold = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_SMALL)
@@ -360,8 +361,9 @@ export class MpRenderer implements MpRenderHooks {
     })
     y += perCol * rowH + 6
     // Everyone starts the next map on the furthest track the winner got to.
-    const next = career.tracks[explorer === null ? 0 : Math.floor(explorer.progressF16 / 65536) >> 1]
-    g.drawString(`Next: from ${next?.name ?? '---'} in ${Math.ceil(left / 1000)}`, cx, y, Graphics.HCENTER | Graphics.TOP)
+    const plan = this.session.getPlan()
+    const next = plan.stageStart(explorer === null ? 0 : plan.stageOf(segmentAt(explorer.progressF16)))
+    g.drawString(`Next: from ${next.name} in ${Math.ceil(left / 1000)}`, cx, y, Graphics.HCENTER | Graphics.TOP)
   }
 
   private drawResults(): void {
@@ -458,12 +460,11 @@ export class MpRenderer implements MpRenderHooks {
     }
 
     if (map !== null) {
-      const counts = this.levelLoader.levelNames.map((n) => n.length)
-      const next = nextTrack(map.level, map.track, counts)
+      const next = this.session.getPlan().stageStart(1)
       const n = Math.max(0, Math.ceil(((res?.nextAt ?? map.resultsUntil) - this.session.serverNow()) / 1000))
       this.fg(g)
       g.setFont(small)
-      g.drawString(`Next: ${this.levelLoader.getName(next.level, next.track)} in ${n}`, cx, y, Graphics.HCENTER | Graphics.TOP)
+      g.drawString(`Next: ${next.name} in ${n}`, cx, y, Graphics.HCENTER | Graphics.TOP)
     }
   }
 }

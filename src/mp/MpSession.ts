@@ -11,7 +11,7 @@ import { MpClient, MpConnectError } from './MpClient.ts'
 import { MpRenderer } from './MpRenderer.ts'
 import { StuntTracker } from './StuntTracker.ts'
 import type { RainbowDelta } from './rainbowAi.ts'
-import { careerPlace, careerSegmentName, isBehindGate, type CareerRoad, type SegmentBest } from './career.ts'
+import { isBehindGate, joinedTracksPlan, roadPlace, type Road, type RoadPlan, type SegmentBest } from './road.ts'
 import { goesPastFinish, isBuiltRoad, modeOf, ridesCheckpoints, type Mode } from './modes.ts'
 import {
   CHAT_HISTORY_LIMIT,
@@ -93,9 +93,9 @@ export class MpSession {
   private map: MapInfo | null = null
   /** Rainbow Road built by the server: segments of it applied on the current map. */
   private serverRoadSegments = 0
-  /** Career Runner: the road, the segment the local rider is on, and the fastest rider of each segment. */
-  private career: CareerRoad | null = null
-  private careerSeg = 0
+  /** Checkpoints: the road, the segment the local rider is on, and the fastest rider of each segment. */
+  private road: Road | null = null
+  private seg = 0
   private segmentBests: SegmentBest[] = []
   private lastSplit: { seg: number; timeCs: number; at: number } | null = null
   private standings: Standings = { leader: null, rows: [] }
@@ -239,7 +239,7 @@ export class MpSession {
     this.stuntRows = w.stunts ?? []
     gameCanvas.setMultiplayerRenderer(this.renderer)
     this.applyMap(w.map)
-    this.resumeCareer(w)
+    this.resumeRoad(w)
     if (this.serverNow() >= w.map.endsAt) {
       this.state = 'results'
       this.results = { winner: w.standings.leader, rows: w.standings.rows, nextAt: w.map.resultsUntil, stuntWinner: this.stuntWinnerOf(), segments: this.segmentBests }
@@ -261,7 +261,7 @@ export class MpSession {
     if (w.chat !== undefined) this.setChatHistory(w.chat)
     if (this.map === null || this.map.mapSeq !== w.map.mapSeq) {
       this.applyMap(w.map)
-      this.resumeCareer(w)
+      this.resumeRoad(w)
       return
     }
     this.map = w.map // Battle Royale may have ended it early
@@ -273,19 +273,19 @@ export class MpSession {
     }
   }
 
-  /** Career Runner: back on this map (a reloaded tab), go on from the last checkpoint. */
-  private resumeCareer(w: Welcome): void {
-    if (this.career === null) return
+  /** Checkpoints: back on this map (a reloaded tab), go on from the last checkpoint. */
+  private resumeRoad(w: Welcome): void {
+    if (this.road === null) return
     this.segmentBests = w.segments ?? []
-    this.enterSegment(w.careerSeg ?? 0)
+    this.enterSegment(w.seg ?? 0)
     this.deps.restart(false)
   }
 
-  /** Career Runner: moves the local rider's flags and respawn point to a segment of the road. */
+  /** Checkpoints: moves the local rider's flags and respawn point to a segment of the road. */
   private enterSegment(seg: number): void {
-    if (this.career === null) return
-    this.careerSeg = Math.min(seg, this.career.gates.length - 1)
-    this.deps.gamePhysics.setGate(this.career.gates[this.careerSeg])
+    if (this.road === null) return
+    this.seg = Math.min(seg, this.road.gates.length - 1)
+    this.deps.gamePhysics.setGate(this.road.gates[this.seg])
   }
 
   private applyMap(map: MapInfo): void {
@@ -296,12 +296,12 @@ export class MpSession {
     this.spectateTargetId = null
     this.resetFrontier()
     // The start time is the same for everyone, so everyone sees the same random track colors.
-    this.career = this.isCareer() ? levelLoader.loadCareerRoad(map.level, map.track, map.startsAt) : null
+    this.road = this.ridesCheckpoints() ? levelLoader.loadJoinedTracks(map.level, map.track, map.startsAt) : null
     this.segmentBests = []
     this.lastSplit = null
     gamePhysics.setGate(null)
     this.enterSegment(0)
-    if (this.career === null) levelLoader.loadLevel(map.level, map.track)
+    if (this.road === null) levelLoader.loadLevel(map.level, map.track)
     this.serverRoadSegments = 0
     if (this.isRainbowNext()) {
       levelLoader.appendNextTrack()
@@ -342,7 +342,7 @@ export class MpSession {
     }
   }
 
-  /** Career Runner: rolling back past the last checkpoint puts the rider on it again. */
+  /** Checkpoints: rolling back past the last checkpoint puts the rider on it again. */
   private keepAheadOfCheckpoint(): void {
     const { gamePhysics } = this.deps
     const gate = gamePhysics.getGate()
@@ -498,7 +498,7 @@ export class MpSession {
   private updateFrontierTarget(): void {
     const sn = this.serverNow()
     const renderAt = sn - GHOST_INTERP_DELAY_MS
-    const openEnded = this.isRainbow() || this.isCareer()
+    const openEnded = this.isRainbow() || this.ridesCheckpoints()
     const hundredAlready = !openEnded && (this.frontierReached100 || this.standings.rows.some((r) => r.bestTimeCs !== null || r.bestProgressF16 >= 65536))
 
     let bestLive: { entry: RosterEntry; snap: GhostSnap; x: number; prog: number } | null = null
@@ -651,7 +651,7 @@ export class MpSession {
 
   /** Called right before each run physics step with what that step will read (bots learn from it). */
   recordInput(bits: number): void {
-    if (this.state !== 'racing' || this.runVoided || this.isCareer()) return // bots don't study career runs
+    if (this.state !== 'racing' || this.runVoided || this.ridesCheckpoints()) return // bots don't study runs between checkpoints
     this.pendingInputs += bits.toString(16)
   }
 
@@ -701,14 +701,14 @@ export class MpSession {
     this.client?.send({ t: 'finish', runId: this.runId, timeCs: Math.max(0, Math.trunc(timeCs)), ...this.takeInputs() })
   }
 
-  /** Career Runner: the local rider reached the flag at the end of their segment and rides on into the next. */
+  /** Checkpoints: the local rider reached the flag at the end of their segment and rides on into the next. */
   onCheckpoint(timeCs: number): void {
-    if (this.career === null || this.state !== 'racing' || this.runVoided) return
+    if (this.road === null || this.state !== 'racing' || this.runVoided) return
     const t = Math.max(0, Math.trunc(timeCs))
-    this.client?.send({ t: 'segment', runId: this.runId, seg: this.careerSeg, timeCs: t })
-    this.lastSplit = { seg: this.careerSeg, timeCs: t, at: performance.now() }
-    if (this.careerSeg + 1 >= this.career.gates.length) return // the end of the road
-    this.enterSegment(this.careerSeg + 1)
+    this.client?.send({ t: 'segment', runId: this.runId, seg: this.seg, timeCs: t })
+    this.lastSplit = { seg: this.seg, timeCs: t, at: performance.now() }
+    if (this.seg + 1 >= this.road.gates.length) return // the end of the road
+    this.enterSegment(this.seg + 1)
     this.deps.gameCanvas.scheduleGameTimerTask(this.getRunName(), CHECKPOINT_BANNER_MS)
   }
 
@@ -769,9 +769,9 @@ export class MpSession {
     return this.map?.trackName ?? ''
   }
 
-  /** What the local rider is riding: the track, or in Career Runner their segment of the road. */
+  /** What the local rider is riding: the track, or with checkpoints their segment of the road. */
   getRunName(): string {
-    return this.career === null ? this.getTrackName() : this.getSegmentName(this.careerSeg)
+    return this.road === null ? this.getTrackName() : this.getSegmentName(this.seg)
   }
 
   /** The server's goal and road. */
@@ -779,35 +779,36 @@ export class MpSession {
     return modeOf(this.server ?? {})
   }
 
-  /** Career Runner after the finish: one road through the whole career, every flag a checkpoint. */
-  isCareer(): boolean {
+  /** Riders go from checkpoint to checkpoint (Furthest, Battle Royale). */
+  ridesCheckpoints(): boolean {
     return ridesCheckpoints(this.getMode())
   }
 
-  getCareer(): CareerRoad | null {
-    return this.career
+  getRoad(): Road | null {
+    return this.road
   }
 
-  /** Career Runner: "Intro" on a track, "Intro -> Shorty" between two. */
+  /** Checkpoints: "Intro" on a track, "Intro -> Shorty" between two. */
   getSegmentName(seg: number): string {
-    return careerSegmentName(seg, (i) => this.careerTrackName(i))
+    return this.getPlan().segmentName(seg)
   }
 
-  /** Career Runner: how far a progress value is, "Intro 63%". */
+  /** Checkpoints: how far a progress value is, "Intro 63%". */
   getPlaceText(progressF16: number): string {
-    return careerPlace(progressF16, (i) => this.careerTrackName(i))
+    return roadPlace(this.getPlan(), progressF16)
   }
 
-  private careerTrackName(i: number): string {
-    return this.career?.tracks[i]?.name ?? '---'
+  /** The segments of the road from this map's track on, and their names. */
+  getPlan(): RoadPlan {
+    return joinedTracksPlan(this.map ?? { level: 0, track: 0 }, this.deps.levelLoader.levelNames)
   }
 
-  /** Career Runner: the fastest rider of each segment so far, in road order. */
+  /** Checkpoints: the fastest rider of each segment so far, in road order. */
   getSegmentBests(): readonly SegmentBest[] {
     return this.segmentBests
   }
 
-  /** Career Runner: the local rider's time on the segment just completed, for a few seconds. */
+  /** Checkpoints: the local rider's time on the segment just completed, for a few seconds. */
   getLastSplit(): { seg: number; timeCs: number } | null {
     const s = this.lastSplit
     return s !== null && performance.now() - s.at < SPLIT_SHOWN_MS ? s : null
@@ -950,7 +951,7 @@ export class MpSession {
     this.ghosts.clear()
     this.map = null
     this.results = null
-    this.career = null
+    this.road = null
     this.segmentBests = []
     this.deps.gamePhysics.setGate(null)
     this.stuntRows = []

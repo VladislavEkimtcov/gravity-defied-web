@@ -2,22 +2,23 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { WebSocket } from 'ws'
 import { HostedServer } from './GameServer.ts'
-import { BATTLE_DROP_MS, Match, type MatchEvent } from './Match.ts'
+import { BATTLE_DROP_MS } from './goals/BattleRoyale.ts'
+import { Match, type MatchEvent } from './Match.ts'
 import { RiderSim, type RiderEvent } from './RiderSim.ts'
 import { policyFor } from './bots/skill.ts'
 import { mulberry32, openLoader, readPack } from './testUtil.ts'
 import { MAX_PROGRESS_F16, PROTOCOL_VERSION, parseC2S, parseS2C, type GhostSnap, type HostConfig, type S2C } from '../src/mp/protocol.ts'
 import {
-  CAREER_LINK_MAX_UP,
+  LINK_MAX_UP,
   blendHue,
-  careerHues,
-  careerPlace,
-  careerProgressToLevelX,
-  careerRgb,
-  careerSegmentName,
-  careerTrackAt,
+  trackHues,
+  joinedTracksPlan,
+  roadPlace,
+  roadProgressToLevelX,
+  trackRgb,
+  roadTrackAt,
   luminance,
-} from '../src/mp/career.ts'
+} from '../src/mp/road.ts'
 
 const NAMES = [['E1', 'E2', 'E3'], ['M1', 'M2'], ['P1']]
 const SNAP: GhostSnap = { p: new Array(12).fill(0), w: [0, 0], r: 32768, c: 0 }
@@ -26,23 +27,24 @@ const at = (seg: number, fraction = 0) => Math.floor((seg + fraction) * 65536)
 
 test('career order wraps, and segments are named after their tracks', () => {
   const counts = [3, 2, 1]
-  const order = Array.from({ length: 7 }, (_, i) => careerTrackAt(0, 1, i, counts)).map((t) => NAMES[t.level][t.track])
+  const order = Array.from({ length: 7 }, (_, i) => roadTrackAt(0, 1, i, counts)).map((t) => NAMES[t.level][t.track])
   assert.deepEqual(order, ['E2', 'E3', 'M1', 'M2', 'P1', 'E1', 'E2'])
-  const name = (i: number) => order[i]
-  assert.equal(careerSegmentName(0, name), 'E2')
-  assert.equal(careerSegmentName(1, name), 'E2 -> E3')
-  assert.equal(careerPlace(at(1, 0.255), name), 'E2 -> E3 25%')
+  const plan = joinedTracksPlan({ level: 0, track: 1 }, NAMES)
+  assert.equal(plan.segmentName(0), 'E2')
+  assert.equal(plan.segmentName(1), 'E2 -> E3')
+  assert.equal(roadPlace(plan, at(1, 0.255)), 'E2 -> E3 25%')
+  assert.deepEqual([plan.trackOf(1), plan.trackOf(2)?.name, plan.stageOf(3), plan.stageStart(3).name], [null, 'E3', 1, 'M2'])
 })
 
 for (const pack of ['src/assets/levels.mrg', 'src/assets/alt-career.mrg']) {
-  test(`career road of ${pack}: tracks intact, flags in order, gentle in between`, () => {
+  test(`joined road of ${pack}: tracks intact, flags in order, gentle in between`, () => {
     const loader = openLoader(pack)
-    const road = loader.loadCareerRoad(1, 4, 7)
+    const road = loader.loadJoinedTracks(1, 4, 7)
     const level = loader.gameLevel!
     assert.equal(road.tracks[0].name, loader.levelNames[1][4])
     assert.ok(road.tracks.length > 30, 'more than one lap of the career')
     assert.equal(road.gates.length, road.tracks.length * 2 - 1)
-    for (let k = 1; k < road.flagX.length; k++) assert.ok(road.flagX[k] > road.flagX[k - 1], `flag ${k}`)
+    for (let k = 1; k < road.checkpoints.length; k++) assert.ok(road.checkpoints[k].x > road.checkpoints[k - 1].x, `flag ${k}`)
     for (const [k, g] of road.gates.entries()) {
       assert.ok(g.spawnX + 229376 < g.startX, `respawn ${k} has the front wheel before its flag`)
       assert.ok(g.startX - g.spawnX < 120 << 14, `respawn ${k} is right before its flag`)
@@ -53,40 +55,40 @@ for (const pack of ['src/assets/levels.mrg', 'src/assets/alt-career.mrg']) {
       const t = road.tracks[i]
       single.loadLevel(t.level, t.track)
       const own = single.gameLevel!
-      const from = road.flagPoints[i * 2]
+      const from = road.checkpoints[i * 2].point
       const n = own.finishFlagPoint - own.startFlagPoint
-      assert.equal(road.flagPoints[i * 2 + 1] - from, n)
+      assert.equal(road.checkpoints[i * 2 + 1].point - from, n)
       for (let j = 1; j <= n; j++) {
         for (const axis of [0, 1]) {
           assert.equal(level.pointPositions[from + j][axis] - level.pointPositions[from][axis], own.pointPositions[own.startFlagPoint + j][axis] - own.pointPositions[own.startFlagPoint][axis])
         }
       }
     }
-    for (let k = 1; k < road.flagPoints.length - 1; k += 2) {
-      for (let p = road.flagPoints[k]; p < road.flagPoints[k + 1]; p++) {
+    for (let k = 1; k < road.checkpoints.length - 1; k += 2) {
+      for (let p = road.checkpoints[k].point; p < road.checkpoints[k + 1].point; p++) {
         const [a, b] = [level.pointPositions[p], level.pointPositions[p + 1]]
-        assert.ok((b[1] - a[1]) / (b[0] - a[0]) <= CAREER_LINK_MAX_UP + 1e-6)
+        assert.ok((b[1] - a[1]) / (b[0] - a[0]) <= LINK_MAX_UP + 1e-6)
       }
     }
     // Progress: whole numbers of 65536 at the flags, and back again.
-    assert.equal(level.getProgressF16(road.flagX[5]), at(5))
-    const x = Math.round((road.flagX[8] + road.flagX[9]) / 2)
-    assert.ok(Math.abs(careerProgressToLevelX(road, level.getProgressF16(x)) - x) < 8192)
+    assert.equal(level.getProgressF16(road.checkpoints[5].x), at(5))
+    const x = Math.round((road.checkpoints[8].x + road.checkpoints[9].x) / 2)
+    assert.ok(Math.abs(roadProgressToLevelX(road, level.getProgressF16(x)) - x) < 8192)
     // Loading a plain track afterwards leaves nothing behind.
     loader.loadLevel(0, 0)
-    assert.equal(loader.gameLevel!.career, null)
+    assert.equal(loader.gameLevel!.road, null)
   })
 }
 
 test('track colors: random but shared, apart from their neighbours, readable on both backgrounds', () => {
-  const hues = careerHues(200, 12345)
-  assert.deepEqual(hues, careerHues(200, 12345))
-  assert.notDeepEqual(hues, careerHues(200, 12346))
+  const hues = trackHues(200, 12345)
+  assert.deepEqual(hues, trackHues(200, 12345))
+  assert.notDeepEqual(hues, trackHues(200, 12346))
   for (let i = 1; i < hues.length; i++) assert.ok(Math.abs(((hues[i] - hues[i - 1] + 540) % 360) - 180) >= 59)
   for (let h = 0; h < 360; h++) {
     for (const far of [false, true]) {
-      assert.ok(1.05 / (luminance(careerRgb(h, false, far)) + 0.05) >= 2.5, `hue ${h} on white`)
-      assert.ok((luminance(careerRgb(h, true, far)) + 0.05) / 0.058 >= 4, `hue ${h} on dark`)
+      assert.ok(1.05 / (luminance(trackRgb(h, false, far)) + 0.05) >= 2.5, `hue ${h} on white`)
+      assert.ok((luminance(trackRgb(h, true, far)) + 0.05) / 0.058 >= 4, `hue ${h} on dark`)
     }
   }
   assert.equal(blendHue(350, 30, 0.5), 10)
@@ -126,7 +128,7 @@ test('match: the next map starts on the furthest track the leader got to', () =>
     const p = m.addHuman({ clientId: 'c', name: 'A', hue: 0 })
     if (progress > 0) m.reportState(p.id, 0, progress, SNAP, m.getMap().startsAt + 1)
     m.update(m.getMap().resultsUntil)
-    assert.equal(p.careerSeg, 0)
+    assert.equal(p.seg, 0)
     assert.deepEqual(m.segments(), [])
     return m.getMap().trackName
   }
@@ -255,7 +257,7 @@ test('battle: alone there is none; latecomers, leavers and spectators end up in 
   assert.equal(m.leader()?.name, 'A')
 })
 
-test('protocol: career messages survive the wire', () => {
+test('protocol: checkpoint messages survive the wire', () => {
   const j = JSON.stringify
   assert.deepEqual(parseC2S(j({ t: 'segment', runId: 3, seg: 7, timeCs: 1234 })), { t: 'segment', runId: 3, seg: 7, timeCs: 1234 })
   assert.equal(parseC2S(j({ t: 'segment', runId: 3, seg: -1, timeCs: 1234 })), null)
@@ -273,10 +275,10 @@ test('protocol: career messages survive the wire', () => {
 
 test('a rider goes from checkpoint to checkpoint and respawns at the last one', () => {
   const loader = openLoader()
-  const road = loader.loadCareerRoad(0, 0)
+  const road = loader.loadJoinedTracks(0, 0)
   const sim = new RiderSim(loader)
   sim.physics.setMode(1)
-  sim.setCareer(road.gates)
+  sim.setRoad(road.gates)
   sim.physics.setMotoLeague(1)
   const policy = policyFor(0.64, null, mulberry32(3))
   const events: RiderEvent[] = []
@@ -348,7 +350,7 @@ test('battle server: a knocked-out rider sees the others, and nobody sees them',
   }
 })
 
-test('career server: segments reach everyone, and a returning rider resumes', { timeout: 20000 }, async () => {
+test('checkpoint server: segments reach everyone, and a returning rider resumes', { timeout: 20000 }, async () => {
   const server = await HostedServer.start(cfg({ bots: 1 }), new Uint8Array(readPack()), { log: () => {} })
   const sockets: WebSocket[] = []
   const join = async (clientId: string) => {
@@ -376,7 +378,7 @@ test('career server: segments reach everyone, and a returning rider resumes', { 
     const a = await join('Ann')
     const w = await a.until('welcome')
     assert.equal(w.server.goal, 'battle-royale')
-    assert.equal(w.careerSeg, 0)
+    assert.equal(w.seg, 0)
     const b = await join('Bob')
     await b.until('welcome')
     await a.until('ghosts') // the bot rides, so the race is on
@@ -386,7 +388,7 @@ test('career server: segments reach everyone, and a returning rider resumes', { 
     a.ws.close()
     await b.until('roster', (m) => m.roster.some((r) => r.name === 'Ann' && !r.connected))
     const again = await (await join('Ann')).until('welcome')
-    assert.equal(again.careerSeg, 1)
+    assert.equal(again.seg, 1)
     assert.equal(again.segments?.[0].name, 'Ann')
   } finally {
     server.stop('stopped')

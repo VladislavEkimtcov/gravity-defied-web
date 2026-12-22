@@ -1,7 +1,7 @@
 // Headless run state machine mirroring app.ts outerStep / goalLoopStep (multi.md §6.7).
 import { GamePhysics } from '../src/GamePhysics.ts'
 import type { LevelLoader } from '../src/LevelLoader.ts'
-import { isBehindGate, type CareerGate } from '../src/mp/career.ts'
+import { isBehindGate, type RoadGate } from '../src/mp/road.ts'
 import { PHYSICS_STEPS_PER_TICK, RUN_MS_PER_STEP, type GhostSnap } from '../src/mp/protocol.ts'
 
 export interface BotPolicy {
@@ -39,22 +39,22 @@ export class RiderSim {
   /** Optional predicate called on finish; returning true keeps riding instead of entering the goal respawn loop. */
   continueOnFinish: (() => boolean) | null = null
 
-  /** Career Runner: the road's segments and the one this rider is on. */
-  private gates: CareerGate[] | null = null
+  /** Checkpoints: the road's segments and the one this rider is on. */
+  private gates: RoadGate[] | null = null
   seg = 0
 
   constructor(loader: LevelLoader) {
     this.physics = new GamePhysics(loader, 'sim')
   }
 
-  /** Career Runner: puts the rider on the first segment of a road (null: back to one track). */
-  setCareer(gates: CareerGate[] | null): void {
+  /** Checkpoints: puts the rider on the first segment of a road (null: back to one track). */
+  setRoad(gates: RoadGate[] | null): void {
     this.gates = gates
     this.seg = 0
     this.physics.setGate(gates === null ? null : gates[0])
   }
 
-  /** Career Runner: the rider rolled back past the last checkpoint. */
+  /** Checkpoints: the rider rolled back past the last checkpoint. */
   isBehindCheckpoint(): boolean {
     const gate = this.physics.getGate()
     return gate !== null && isBehindGate(gate, this.physics.getSimPart(0).xF16)

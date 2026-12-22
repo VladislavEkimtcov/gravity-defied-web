@@ -524,24 +524,24 @@ export class MultiplayerMenus implements IMenuManager {
     }
 
     m.addMenuElement(new TextRender('', this.micro))
-    const career = this.session.isCareer()
+    const checkpoints = this.session.ridesCheckpoints()
     const { completers, speed } = splitStandings(this.session.getStandings().rows)
     const stuntRows = this.session.getStuntRows()
     const dx = GameCanvas.spriteSizeX[5] + 1
-    m.addMenuElement(new TextRender(career ? 'Riders:' : 'Top completers:', this.micro))
+    m.addMenuElement(new TextRender(checkpoints ? 'Riders:' : 'Top completers:', this.micro))
     if (completers.length === 0) {
       m.addMenuElement(new TextRender('No rides yet', this.micro))
     } else {
       for (let i = 0; i < completers.length; i++) {
         const r = completers[i]
-        const row = new TextRender(`${i + 1}. ${r.name}  ${career ? this.session.getPlaceText(r.bestProgressF16) : formatPercent(r.bestProgressF16)}${r.out ? ' (out)' : ''}`, this.micro)
+        const row = new TextRender(`${i + 1}. ${r.name}  ${checkpoints ? this.session.getPlaceText(r.bestProgressF16) : formatPercent(r.bestProgressF16)}${r.out ? ' (out)' : ''}`, this.micro)
         row.setDx(dx)
         if (i < 3) row.setDrawSprite(true, 5 + i)
         m.addMenuElement(row)
       }
     }
-    m.addMenuElement(new TextRender(career ? 'Fastest riders:' : 'Top speed:', this.micro))
-    if (career) {
+    m.addMenuElement(new TextRender(checkpoints ? 'Fastest riders:' : 'Top speed:', this.micro))
+    if (checkpoints) {
       const bests = this.session.getSegmentBests()
       if (bests.length === 0) m.addMenuElement(new TextRender('No checkpoints reached', this.micro))
       for (const s of bests) {

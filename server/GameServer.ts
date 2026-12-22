@@ -538,7 +538,7 @@ export class HostedServer {
       standings: this.match.standings(),
       ...(this.match.stuntRows().length > 0 ? { stunts: this.match.stuntRows() } : {}),
       ...(this.chatHistory.length > 0 ? { chat: this.chatHistory } : {}),
-      ...(this.match.career ? { segments: this.match.segments(), careerSeg: rec.careerSeg } : {}),
+      ...(this.match.checkpoints ? { segments: this.match.segments(), seg: rec.seg } : {}),
       serverNow: now,
     })
     const road = this.rainbowAi?.replay()

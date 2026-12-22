@@ -183,8 +183,8 @@ export class BotDriver {
   private readonly rainbow: boolean
   /** Rainbow Road - Next track: this driver appends the pack's next tracks itself (the AI and Markov-style builders' road comes from the server). */
   private readonly rainbowNext: boolean
-  /** Career Runner: bots ride the one long road from checkpoint to checkpoint, on their own (no teacher). */
-  private readonly career: boolean
+  /** Checkpoints: bots ride the one long road from checkpoint to checkpoint, on their own (no teacher). */
+  private readonly checkpoints: boolean
   private ane: AneInferenceClient | null = null
   private batcher: NeuralBatcher | null = null
   /** Talking bots (config.botTalk): player id -> the kid it plays. */
@@ -196,7 +196,7 @@ export class BotDriver {
     const mode = modeOf(config)
     this.rainbow = goesPastFinish(mode)
     this.rainbowNext = this.rainbow && mode.road === 'next-tracks'
-    this.career = ridesCheckpoints(mode)
+    this.checkpoints = ridesCheckpoints(mode)
     const neural = config.botMode === 'neural'
     if (neural && skills.length > 0) {
       this.ane = new AneInferenceClient()
@@ -299,22 +299,22 @@ export class BotDriver {
   // --- watching the humans (call only for accepted human messages while racing) ---
 
   observeRunStart(id: string, name: string, runId: number, persp?: 0 | 1): void {
-    if (this.career) return // a run here starts at any checkpoint: nothing to compare or replay
+    if (this.checkpoints) return // a run here starts at any checkpoint: nothing to compare or replay
     this.board.runStart(id, name, runId, persp)
   }
 
   observeState(id: string, name: string, runId: number, runCs: number, s: GhostSnap, inputs?: string): void {
-    if (this.career) return
+    if (this.checkpoints) return
     this.board.state(id, name, runId, runCs, s, inputs)
   }
 
   observeCrash(id: string, runId: number, inputs?: string): void {
-    if (this.career) return
+    if (this.checkpoints) return
     this.board.crash(id, runId, inputs)
   }
 
   observeFinish(id: string, runId: number, timeCs: number, inputs?: string): void {
-    if (this.career) return
+    if (this.checkpoints) return
     this.board.finish(id, runId, timeCs, inputs)
   }
 
@@ -326,7 +326,7 @@ export class BotDriver {
   }
 
   onMap(map: MapInfo): void {
-    const road = this.career ? this.loader.loadCareerRoad(map.level, map.track) : null
+    const road = this.checkpoints ? this.loader.loadJoinedTracks(map.level, map.track) : null
     if (road === null) this.loader.loadLevel(map.level, map.track)
     if (this.rainbowNext) {
       this.loader.appendNextTrack()
@@ -334,7 +334,7 @@ export class BotDriver {
     this.league = map.league
     this.trail = -Infinity
     for (const b of this.bots) {
-      b.sim.setCareer(road?.gates ?? null)
+      b.sim.setRoad(road?.gates ?? null)
       b.sim.physics.setMotoLeague(map.league)
       b.sim.state = 'waiting'
       b.policy.reset()

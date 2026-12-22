@@ -174,7 +174,7 @@ export class PlannerPolicy implements BotPolicy {
         maxAbsOmega = Math.max(maxAbsOmega, Math.abs(pose.pitch - prevPitch))
         prevPitch = pose.pitch
         if (res === 3 || res === 5) return { score: CRASH_SCORE + (pose.fx - start.fx), recorded: pad(recorded, D) }
-        // A Career Runner checkpoint is no finish: what comes after it matters as much.
+        // A checkpoint is no finish: what comes after it matters as much.
         if ((res === 1 || res === 2) && s.getGate() === null) return { score: FINISH_SCORE - stepIndex * 1000, recorded: pad(recorded, D) }
       }
     }

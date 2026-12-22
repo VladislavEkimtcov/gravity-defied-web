@@ -1,6 +1,6 @@
 // LAN multiplayer protocol shared by the browser and the Node launcher (multi.md §5).
 // Everything here is pure (no DOM, no Node APIs) so both sides can import it.
-import { CAREER_MAX_SEGMENTS, type SegmentBest } from './career.ts'
+import { MAX_SEGMENTS, type SegmentBest } from './road.ts'
 import { isModeValid, modeFields, type Mode } from './modes.ts'
 import { isRainbowDelta, RAINBOW_AI_MAX_FILE_X, type RainbowDelta } from './rainbowAi.ts'
 
@@ -55,8 +55,8 @@ export const IDLE_SHUTDOWN_MS = 600000
 export const RECONNECT_HOLD_MS = 60000
 export const PERSPECTIVE_Y_OFFSET_F16 = 131072
 export const MAX_PACK_BYTES = 1048576
-/** Upper sanity bound on progressF16: Rainbow Road goes on past 100%, and Career Runner counts 100% per segment. */
-export const MAX_PROGRESS_F16 = 65536 * CAREER_MAX_SEGMENTS
+/** Upper sanity bound on progressF16: Rainbow Road goes on past 100%, and checkpoints count 100% per segment. */
+export const MAX_PROGRESS_F16 = 65536 * MAX_SEGMENTS
 export const LEAGUE_NAMES = ['100cc', '175cc', '220cc', '325cc'] as const
 export const LEVEL_NAMES = ['Easy', 'Medium', 'Pro'] as const
 
@@ -278,7 +278,7 @@ export type C2S =
   | { t: 'state'; runId: number; runCs: number; progressF16: number; s: GhostSnap; in?: string }
   | { t: 'crash'; runId: number; progressF16: number; in?: string }
   | { t: 'finish'; runId: number; timeCs: number; in?: string }
-  /** Career Runner: reached the flag that ends segment `seg`, `timeCs` after the one that starts it. */
+  /** Checkpoints: reached the flag that ends segment `seg`, `timeCs` after the one that starts it. */
   | { t: 'segment'; runId: number; seg: number; timeCs: number }
   | { t: 'stunt'; runId: number; s: StuntReport }
   | { t: 'spectate'; on: boolean }
@@ -303,10 +303,10 @@ export type Welcome = {
   /** Stunt points this map, per player (sorted, most first). */
   stunts?: StuntRow[]
   chat?: ChatMessage[]
-  /** Career Runner: the fastest rider of each segment ridden so far on this map. */
+  /** Checkpoints: the fastest rider of each segment ridden so far on this map. */
   segments?: SegmentBest[]
-  /** Career Runner: the segment this player had reached (they were here before and came back). */
-  careerSeg?: number
+  /** Checkpoints: the segment this player had reached (they were here before and came back). */
+  seg?: number
   serverNow: number
 }
 export type ResultsMsg = {
@@ -317,7 +317,7 @@ export type ResultsMsg = {
   nextAt: number
   /** Most stunt points on this map (null when nobody scored). */
   stuntWinner: StuntWinner
-  /** Career Runner: the fastest rider of each segment. */
+  /** Checkpoints: the fastest rider of each segment. */
   segments?: SegmentBest[]
 }
 
@@ -330,7 +330,7 @@ export type S2C =
   | { t: 'standings'; standings: Standings }
   | { t: 'stunt'; stunt: StuntEvent }
   | { t: 'stunts'; stunts: StuntRow[] }
-  /** Career Runner: the fastest rider of each segment so far, in road order. */
+  /** Checkpoints: the fastest rider of each segment so far, in road order. */
   | { t: 'segments'; mapSeq: number; best: SegmentBest[] }
   | ResultsMsg
   | { t: 'chat'; msg: ChatMessage }
@@ -398,15 +398,6 @@ export function sanitizeChatText(raw: unknown, max = CHAT_MESSAGE_MAX): string |
   }
   out = out.trim()
   return out.length > 0 ? out : null
-}
-
-/** Career order (multi.md §0): next track in the level, then next level's first, wrapping Pro → Easy. */
-export function nextTrack(level: number, track: number, trackCounts: readonly number[]): { level: number; track: number } {
-  const count = trackCounts[level] ?? 0
-  if (track + 1 < count) {
-    return { level, track: track + 1 }
-  }
-  return { level: (level + 1) % 3, track: 0 }
 }
 
 export function timeLimitIndexOf(timeLimitS: number): number {
@@ -555,7 +546,7 @@ export function parseC2S(raw: string): C2S | null {
       if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.timeCs, 0, TIME_CS_MAX) || !isInputs(o.in)) return null
       return { t: 'finish', runId: o.runId, timeCs: o.timeCs, ...inputsField(o.in) }
     case 'segment':
-      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.seg, 0, CAREER_MAX_SEGMENTS - 1) || !isInt(o.timeCs, 0, TIME_CS_MAX)) return null
+      if (!isInt(o.runId, 0, RUN_ID_MAX) || !isInt(o.seg, 0, MAX_SEGMENTS - 1) || !isInt(o.timeCs, 0, TIME_CS_MAX)) return null
       return { t: 'segment', runId: o.runId, seg: o.seg, timeCs: o.timeCs }
     case 'stunt': {
       if (!isInt(o.runId, 0, RUN_ID_MAX)) return null
@@ -697,7 +688,7 @@ function parseStuntRow(x: unknown): StuntRow | null {
 }
 
 function parseSegmentBest(x: unknown): SegmentBest | null {
-  if (!isObj(x) || !isInt(x.seg, 0, CAREER_MAX_SEGMENTS - 1) || !isId(x.id) || !isStr(x.name, 64) || !isInt(x.timeCs, 0, TIME_CS_MAX)) return null
+  if (!isObj(x) || !isInt(x.seg, 0, MAX_SEGMENTS - 1) || !isId(x.id) || !isStr(x.name, 64) || !isInt(x.timeCs, 0, TIME_CS_MAX)) return null
   return { seg: x.seg, id: x.id, name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'), timeCs: x.timeCs }
 }
 
@@ -749,8 +740,8 @@ export function parseS2C(raw: string): S2C | null {
       const standings = parseStandings(o.standings)
       const stunts = o.stunts === undefined ? undefined : parseList(o.stunts, MAX_ROSTER, parseStuntRow)
       const chat = o.chat === undefined ? undefined : parseList(o.chat, CHAT_HISTORY_LIMIT, parseChatMessage)
-      const segments = o.segments === undefined ? undefined : parseList(o.segments, CAREER_MAX_SEGMENTS, parseSegmentBest)
-      if (o.careerSeg !== undefined && !isInt(o.careerSeg, 0, CAREER_MAX_SEGMENTS)) return null
+      const segments = o.segments === undefined ? undefined : parseList(o.segments, MAX_SEGMENTS, parseSegmentBest)
+      if (o.seg !== undefined && !isInt(o.seg, 0, MAX_SEGMENTS)) return null
       if (
         !isInt(o.v, 0, 1e6) ||
         !isId(o.playerId) ||
@@ -780,7 +771,7 @@ export function parseS2C(raw: string): S2C | null {
         ...(stunts !== undefined ? { stunts } : {}),
         ...(chat !== undefined ? { chat } : {}),
         ...(segments !== undefined ? { segments } : {}),
-        ...(o.careerSeg !== undefined ? { careerSeg: o.careerSeg } : {}),
+        ...(o.seg !== undefined ? { seg: o.seg } : {}),
         serverNow: o.serverNow,
       }
     }
@@ -812,14 +803,14 @@ export function parseS2C(raw: string): S2C | null {
       return stunts === null ? null : { t: 'stunts', stunts }
     }
     case 'segments': {
-      const best = parseList(o.best, CAREER_MAX_SEGMENTS, parseSegmentBest)
+      const best = parseList(o.best, MAX_SEGMENTS, parseSegmentBest)
       return best === null || !isInt(o.mapSeq, 0, 1e9) ? null : { t: 'segments', mapSeq: o.mapSeq, best }
     }
     case 'results': {
       const winner = parseLeader(o.winner)
       const rows = parseList(o.rows, MAX_ROSTER, parseStandingRow)
       const stuntWinner = parseStuntWinner(o.stuntWinner)
-      const segments = o.segments === undefined ? undefined : parseList(o.segments, CAREER_MAX_SEGMENTS, parseSegmentBest)
+      const segments = o.segments === undefined ? undefined : parseList(o.segments, MAX_SEGMENTS, parseSegmentBest)
       if (segments === null || winner === undefined || rows === null || stuntWinner === undefined || !isInt(o.mapSeq, 0, 1e9) || !isNum(o.nextAt)) return null
       return { t: 'results', mapSeq: o.mapSeq, winner, rows, nextAt: o.nextAt, stuntWinner, ...(segments !== undefined ? { segments } : {}) }
     }

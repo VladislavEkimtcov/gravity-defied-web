@@ -4,7 +4,7 @@ import { GamePhysics } from './GamePhysics.ts'
 import { LevelLoader } from './LevelLoader.ts'
 import { themeManager } from './ThemeManager.ts'
 import { FileStream } from './utils/FileStream.ts'
-import { careerProgressF16, careerProgressToLevelX, careerRgb, type CareerRoad } from './mp/career.ts'
+import { roadProgressF16, roadProgressToLevelX, trackRgb, type Road } from './mp/road.ts'
 import { difficultyRgb, rainbowRgb } from './utils/rainbow.ts'
 
 /** Rainbow Road fly-in: length of road (level units, 40 file units) that flies in as one piece. */
@@ -40,8 +40,8 @@ export class GameLevel {
    * rainbowStartIndex. Such segments are drawn green to red instead of shimmering.
    */
   rainbowDifficulty: number[] = []
-  /** Career Runner: this level is the whole career as one road, with a flag at every checkpoint. */
-  career: CareerRoad | null = null
+  /** Tracks joined into one road, with a flag at every checkpoint (LevelLoader.loadJoinedTracks). */
+  road: Road | null = null
   pointPositions: number[][] = []
 
   constructor() {
@@ -58,12 +58,12 @@ export class GameLevel {
     this.rainbowRevealActive = false
     this.rainbowLeaderX = 0
     this.rainbowDifficulty = []
-    this.career = null
+    this.road = null
   }
 
-  /** The road goes on past the finish flag (Rainbow Road, Career Runner), so progress does not stop at 100%. */
+  /** The road goes on past the finish flag (past the finish, or from checkpoint to checkpoint), so progress does not stop at 100%. */
   isOpenEnded(): boolean {
-    return this.rainbowStartIndex !== -1 || this.career !== null
+    return this.rainbowStartIndex !== -1 || this.road !== null
   }
 
   /** Puts the flags that aren't placed yet on their points: the start on the second point past startPosX, the finish on the first past finishPosX. */
@@ -225,8 +225,8 @@ export class GameLevel {
   }
 
   getProgressF16(var1: number): number {
-    if (this.career !== null) {
-      return careerProgressF16(this.career, var1)
+    if (this.road !== null) {
+      return roadProgressF16(this.road, var1)
     }
     const var2 = var1 - this.pointPositions[this.startFlagPoint][0]
     const var3 = this.pointPositions[this.finishFlagPoint][0] - this.pointPositions[this.startFlagPoint][0]
@@ -242,8 +242,8 @@ export class GameLevel {
 
   /** Level x (F16, level units) of a progress value between the start and finish flags. */
   progressToLevelX(progressF16: number): number {
-    if (this.career !== null) {
-      return careerProgressToLevelX(this.career, progressF16)
+    if (this.road !== null) {
+      return roadProgressToLevelX(this.road, progressF16)
     }
     const x0 = this.pointPositions[this.startFlagPoint][0]
     const x1 = this.pointPositions[this.finishFlagPoint][0]
@@ -378,9 +378,9 @@ export class GameLevel {
     }
   }
 
-  /** Career Runner: each track in its own color, blending into the next one between tracks. */
-  private setCareerSegmentColor(gameCanvas: GameCanvas, career: CareerRoad, pointNo: number, far: boolean): void {
-    const [r, g, b] = careerRgb(career.hues[pointNo], themeManager.isDark(), far)
+  /** With checkpoints, each track in its own color, blending into the next one between tracks. */
+  private setTrackSegmentColor(gameCanvas: GameCanvas, road: Road, pointNo: number, far: boolean): void {
+    const [r, g, b] = trackRgb(road.hues[pointNo], themeManager.isDark(), far)
     gameCanvas.setColor(r, g, b)
   }
 
@@ -418,8 +418,8 @@ export class GameLevel {
 
   /** Whether this kind of flag stands on a point. */
   private hasFlag(kind: 'start' | 'finish', pointNo: number): boolean {
-    if (this.career !== null) {
-      return this.career.flagAt.get(pointNo) === kind
+    if (this.road !== null) {
+      return this.road.flagAt.get(pointNo) === kind
     }
     return pointNo === (kind === 'start' ? this.startFlagPoint : this.finishFlagPoint)
   }
@@ -464,8 +464,8 @@ export class GameLevel {
         }
         warpY = off
         this.setRainbowSegmentColor(gameCanvas, segIdx, nowMs)
-      } else if (this.career !== null) {
-        this.setCareerSegmentColor(gameCanvas, this.career, lineNo, true)
+      } else if (this.road !== null) {
+        this.setTrackSegmentColor(gameCanvas, this.road, lineNo, true)
       } else {
         this.setLevel3DColor(gameCanvas)
       }
@@ -556,8 +556,8 @@ export class GameLevel {
         }
         warpY = off
         this.setRainbowSegmentColor(gameCanvas, segIdx, nowMs)
-      } else if (this.career !== null) {
-        this.setCareerSegmentColor(gameCanvas, this.career, pointNo, false)
+      } else if (this.road !== null) {
+        this.setTrackSegmentColor(gameCanvas, this.road, pointNo, false)
       } else {
         this.setTrackNearestColor(gameCanvas)
       }

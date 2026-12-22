@@ -8,7 +8,7 @@ import { CollisionCursor } from './CollisionCursor.ts'
 import { FlagAnimation } from './FlagAnimation.ts'
 import type { GameCanvas } from './GameCanvas.ts'
 import { themeManager } from './ThemeManager.ts'
-import type { CareerGate } from './mp/career.ts'
+import type { RoadGate } from './mp/road.ts'
 import { PERSPECTIVE_Y_OFFSET_F16, type GhostSnap } from './mp/protocol.ts'
 
 /**
@@ -104,8 +104,8 @@ export class GamePhysics {
   static curentMotoLeague = 0
   isTrackFinished = false
   isGenerateInputAI = false
-  /** Career Runner: the segment this rider is on (its flags and respawn point); null = the loaded track's own. */
-  private gate: CareerGate | null = null
+  /** Checkpoints: the segment this rider is on (its flags and respawn point); null = the loaded track's own. */
+  private gate: RoadGate | null = null
 
   constructor(levelLoader: LevelLoader, role: PhysicsRole = 'primary') {
     this.role = role
@@ -246,13 +246,13 @@ export class GamePhysics {
     }
   }
 
-  /** Moves the rider's flags and respawn point to a Career Runner segment (null: back to the track's own) without stopping the ride. */
-  setGate(gate: CareerGate | null): void {
+  /** Moves the rider's flags and respawn point to a segment of the road (null: back to the track's own) without stopping the ride. */
+  setGate(gate: RoadGate | null): void {
     this.gate = gate
     this.finishTriggerLatched = false
   }
 
-  getGate(): CareerGate | null {
+  getGate(): RoadGate | null {
     return this.gate
   }
 
@@ -951,7 +951,7 @@ export class GamePhysics {
   getProgressF16(): number {
     const var1 = this.motoComponents[1].xF16 < this.motoComponents[2].xF16 ? this.motoComponents[2].xF16 : this.motoComponents[1].xF16
     if (this.gate !== null) {
-      // Career Runner: how far into the current segment.
+      // Checkpoints: how far into the current segment.
       const { startX, finishX } = this.gate
       return Math.max(0, Math.min(65536, Math.floor(((var1 - startX) * 65536) / (finishX - startX))))
     }

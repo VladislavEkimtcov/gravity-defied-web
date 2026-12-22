@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Match, type MatchEvent } from './Match.ts'
-import { COUNTDOWN_MS, FINISH_GRACE_MS, RECONNECT_HOLD_MS, RESULTS_MS, nextTrack, splitStandings, type GhostSnap, type HostConfig } from '../src/mp/protocol.ts'
+import { joinedTracksPlan } from '../src/mp/road.ts'
+import { COUNTDOWN_MS, FINISH_GRACE_MS, RECONNECT_HOLD_MS, RESULTS_MS, splitStandings, type GhostSnap, type HostConfig } from '../src/mp/protocol.ts'
 
 const NAMES = [
   ['E1', 'E2', 'E3'],
@@ -55,11 +56,8 @@ test('a long stall goes straight to results and the next map', () => {
 })
 
 test('career-order rotation wraps levels and Pro-last → Easy-first with uneven counts', () => {
-  const counts = NAMES.map((n) => n.length)
-  assert.deepEqual(nextTrack(0, 0, counts), { level: 0, track: 1 })
-  assert.deepEqual(nextTrack(0, 2, counts), { level: 1, track: 0 })
-  assert.deepEqual(nextTrack(1, 1, counts), { level: 2, track: 0 })
-  assert.deepEqual(nextTrack(2, 3, counts), { level: 0, track: 0 })
+  const next = (level: number, track: number) => joinedTracksPlan({ level, track }, NAMES).stageStart(1).name
+  assert.deepEqual([next(0, 0), next(0, 2), next(1, 1), next(2, 3)], ['E2', 'M1', 'P1', 'E1'])
   const m = new Match(cfg({ level: 2, track: 3 }), NAMES, 0)
   m.update(m.getMap().resultsUntil)
   assert.deepEqual([m.getMap().level, m.getMap().track], [0, 0])

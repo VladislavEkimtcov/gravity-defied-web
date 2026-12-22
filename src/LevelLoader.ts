@@ -6,17 +6,18 @@ import { GamePhysics } from './GamePhysics.ts'
 import { themeManager } from './ThemeManager.ts'
 import { TimerOrMotoPartOrMenuElem } from './TimerOrMotoPartOrMenuElem.ts'
 import {
-  CAREER_LINK_MAX_DOWN,
-  CAREER_LINK_MAX_UP,
-  CAREER_MAX_FILE_X,
-  CAREER_MAX_TRACKS,
+  LINK_MAX_DOWN,
+  LINK_MAX_UP,
+  JOINED_MAX_FILE_X,
+  JOINED_MAX_TRACKS,
   blendHue,
-  careerHues,
-  careerTrackAt,
-  type CareerGate,
-  type CareerRoad,
-  type CareerTrack,
-} from './mp/career.ts'
+  trackHues,
+  roadTrackAt,
+  gatesOf,
+  type Checkpoint,
+  type Road,
+  type RoadTrack,
+} from './mp/road.ts'
 import { FileStream } from './utils/FileStream.ts'
 
 export class LevelLoader {
@@ -324,7 +325,7 @@ export class LevelLoader {
   }
 
   /** A track of the pack with usable flags (faulty ones moved as the pause menu's "Fix track" does), for the career road. */
-  private readCareerTrack(level: number, track: number): GameLevel {
+  private readRoadTrack(level: number, track: number): GameLevel {
     const t = new GameLevel()
     const savedPos = this.levelFileStream.getPos()
     this.levelFileStream.setPos(this.levelOffsetInFile[level][track])
@@ -363,30 +364,32 @@ export class LevelLoader {
   }
 
   /**
-   * Career Runner: loads the career as one road, starting at a track and going on in career order (wrapping
+   * Checkpoints: loads the career as one road, starting at a track and going on in career order (wrapping
    * from Pro back to Easy) for longer than anyone can ride in a round. Tracks are unchanged between their
    * flags; the ground between two tracks is flattened where it is too steep to ride over. Everyone
    * builds the same road from the same pack; the seed only picks the colors.
    */
-  loadCareerRoad(level: number, track: number, seed = 0): CareerRoad {
+  loadJoinedTracks(level: number, track: number, seed = 0): Road {
     this.loadLevel(level, track)
     const counts = this.levelNames.map((n) => n.length)
     const road = new GameLevel()
-    const tracks: CareerTrack[] = []
-    const flagPoints: number[] = []
-    const spawns: Array<[number, number]> = []
+    const tracks: RoadTrack[] = []
+    const checkpoints: Checkpoint[] = []
+    const addCheckpoint = (point: number, flag: 'start' | 'finish', spawnX: number, spawnY: number) => {
+      checkpoints.push({ point, x: road.pointPositions[point][0], flag, spawnX, spawnY })
+    }
     let x = 0
     let y = 0
-    while (tracks.length < CAREER_MAX_TRACKS) {
-      const at = careerTrackAt(this.currentLeagueIndex, this.currentTrackIndex, tracks.length, counts)
-      const t = this.readCareerTrack(at.level, at.track)
+    while (tracks.length < JOINED_MAX_TRACKS) {
+      const at = roadTrackAt(this.currentLeagueIndex, this.currentTrackIndex, tracks.length, counts)
+      const t = this.readRoadTrack(at.level, at.track)
       const pts = t.pointPositions
       const first = tracks.length === 0
       if (first) {
         x = pts[0][0]
         y = pts[0][1]
         road.addPoint(x, y)
-      } else if (x + pts[t.pointsCount - 1][0] - pts[0][0] > CAREER_MAX_FILE_X << 13) {
+      } else if (x + pts[t.pointsCount - 1][0] - pts[0][0] > JOINED_MAX_FILE_X << 13) {
         break
       }
       const base = road.pointsCount - 1
@@ -395,7 +398,7 @@ export class LevelLoader {
         const dx = pts[i][0] - pts[i - 1][0]
         let dy = pts[i][1] - pts[i - 1][1]
         if ((i <= t.startFlagPoint && !first) || i > t.finishFlagPoint) {
-          dy = Math.max(-Math.floor(dx * CAREER_LINK_MAX_DOWN), Math.min(Math.floor(dx * CAREER_LINK_MAX_UP), dy))
+          dy = Math.max(-Math.floor(dx * LINK_MAX_DOWN), Math.min(Math.floor(dx * LINK_MAX_UP), dy))
         }
         x += dx
         y += dy
@@ -403,38 +406,34 @@ export class LevelLoader {
       }
       const startX = t.startPosX + offsetX
       const clearance = t.startPosY - t.groundUnderWheels(t.startPosX)
-      spawns.push([startX, road.groundUnderWheels(startX) + clearance])
-      flagPoints.push(base + t.startFlagPoint, base + t.finishFlagPoint)
-      spawns.push(road.spawnBefore(flagPoints[flagPoints.length - 1]))
+      const finish = base + t.finishFlagPoint
+      addCheckpoint(base + t.startFlagPoint, 'start', startX, road.groundUnderWheels(startX) + clearance)
+      addCheckpoint(finish, 'finish', ...road.spawnBefore(finish))
       tracks.push({ ...at, name: this.levelNames[at.level][at.track] })
     }
 
-    const flagX = flagPoints.map((i) => road.pointPositions[i][0])
-    const gates: CareerGate[] = []
-    for (let k = 0; k + 1 < flagX.length; ++k) {
-      gates.push({ startX: flagX[k] << 1, finishX: flagX[k + 1] << 1, spawnX: spawns[k][0] << 1, spawnY: spawns[k][1] << 1 })
-    }
-    const trackHues = careerHues(tracks.length, seed)
+    const huesByTrack = trackHues(tracks.length, seed)
     const hues: number[] = []
     for (let i = 0, flag = -1; i < road.pointsCount; ++i) {
-      while (flag + 1 < flagPoints.length && i >= flagPoints[flag + 1]) ++flag
+      while (flag + 1 < checkpoints.length && i >= checkpoints[flag + 1].point) ++flag
       const from = Math.max(0, flag) >> 1
       if ((flag & 1) === 0 || flag === -1 || from + 1 >= tracks.length) {
-        hues.push(trackHues[from])
+        hues.push(huesByTrack[from])
       } else {
         const mid = i + 1 < road.pointsCount ? (road.pointPositions[i][0] + road.pointPositions[i + 1][0]) / 2 : road.pointPositions[i][0]
-        hues.push(blendHue(trackHues[from], trackHues[from + 1], (mid - flagX[flag]) / (flagX[flag + 1] - flagX[flag])))
+        hues.push(blendHue(huesByTrack[from], huesByTrack[from + 1], (mid - checkpoints[flag].x) / (checkpoints[flag + 1].x - checkpoints[flag].x)))
       }
     }
 
-    road.startPosX = spawns[0][0]
-    road.startPosY = spawns[0][1]
-    road.startFlagPoint = flagPoints[0]
-    road.finishFlagPoint = flagPoints[1]
-    road.finishPosX = flagX[1] - 1
-    road.career = { tracks, flagPoints, flagX, gates, flagAt: new Map(flagPoints.map((p, k) => [p, (k & 1) === 0 ? 'start' : 'finish'])), hues }
+    const [start, finish] = checkpoints
+    road.startPosX = start.spawnX
+    road.startPosY = start.spawnY
+    road.startFlagPoint = start.point
+    road.finishFlagPoint = finish.point
+    road.finishPosX = finish.x - 1
+    road.road = { tracks, checkpoints, gates: gatesOf(checkpoints), flagAt: new Map(checkpoints.map((c) => [c.point, c.flag])), hues }
     this.prepareLevelGeometry(road)
-    return road.career
+    return road.road
   }
 
   /** True if the loaded track has a flag fault (see GameLevel.flagIssue) that fixCurrentTrack can repair. */
