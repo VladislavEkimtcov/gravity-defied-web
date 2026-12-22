@@ -703,6 +703,39 @@ Two more critics pay the builder while it practices (`ml/track_builder_v2.py`, `
    is clearly worse (90% interval) than with v1, and at least one is clearly better.
 4. The roads are drawn and looked at, and don't repeat themselves.
 
+### 11.4 Result (2026-12-22): varied at last, but not shipped
+
+Five rounds ran, 08:37 to 10:49. 900 raw drafts of each round, ridden by the bots:
+
+| Round | Passable | On target | Ride fun | Kinds, bits |
+| :--- | ---: | ---: | ---: | ---: |
+| day1 | 82.7% | 32.3% | 0.65 | 1.02 |
+| day2 | 74.7% | 35.1% | 0.68 | 1.83 |
+| day3 | 82.4% | 34.4% | 0.70 | 2.27 |
+| **day4** | 80.2% | **37.8%** | 0.69 | 2.22 |
+| day5 | 83.1% | 34.4% | 0.65 | 2.31 |
+
+`day4` was best on target and went on to the other rules. Served inside the mixed, planned road, 24 roads of 8 chunks,
+same tracks and same road critic (v1's), 90% intervals over roads:
+
+| | With v1 | With day4 | Difference |
+| :--- | ---: | ---: | ---: |
+| Sameness | 0.437 | 0.442 | +0.005 (-0.011 to 0.020) |
+| Ride fun | 0.691 | 0.681 | -0.010 (-0.029 to 0.008) |
+| Within 0.15 of target | 85.9% | 84.9% | -1.0 points (-4.7 to 2.6) |
+| Bridges | 1.0% | 1.0% | 0 (-1.0 to 1.0) |
+| Pieces the model wrote | 16% | 30% | +14 points (7 to 19) |
+
+1. **Raw drafts: failed.** Passable enough, but 37.8% on target, not 40%.
+2. **Varied: passed.** 2.22 bits, largest kind 42%. Real track is 2.25, v2 was 1.18.
+3. **Served: failed.** Nothing clearly worse, nothing clearly better.
+4. **Drawn: passed.** Drops, slots, ramps and rough stretches, no repeating.
+
+v1 keeps serving. The taste critic did its job: "one hill, forever" (§11.2) is gone, and the model's pieces win a
+place about twice as often. But on target didn't climb over five rounds, and the practice critics believed about
+46% where the bots found 34 to 38%. More rounds of the same are not likely to fix that. The served road also
+leaves little to gain here, since picking among 16 drafts a round from two authors already hides a weaker author.
+
 ## 12. Sections, Memory, and Two Authors (2026-12-22)
 
 What the server does for `rainbow-ai` on top of the critic (§8.2) and the bots (§8.1):
