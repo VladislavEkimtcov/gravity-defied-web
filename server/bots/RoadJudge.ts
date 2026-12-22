@@ -1,4 +1,4 @@
-// Rainbow Road - AI builder: how hard a piece of road is, judged by bots of different skill riding it.
+// The AI road builder: how hard a piece of road is, judged by bots of different skill riding it.
 // Used by the server to pick chunks (never serve one nobody can get through) and to color the road,
 // and by scripts/eval_track_builder.ts and scripts/label_track_difficulty.ts.
 //
@@ -9,7 +9,7 @@ import { LevelLoader } from '../../src/LevelLoader.ts'
 import { ENGINE_SCALE, fixStart, newTrack, singleTrackPack, type Track } from '../../src/editor/mrg.ts'
 import type { GamePhysics } from '../../src/GamePhysics.ts'
 import { RUN_MS_PER_STEP, TICK_MS } from '../../src/mp/protocol.ts'
-import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
+import type { RoadDelta } from '../../src/mp/builtRoad.ts'
 import { StuntTracker } from '../../src/mp/StuntTracker.ts'
 import { FileStream } from '../../src/utils/FileStream.ts'
 import { RiderSim } from '../RiderSim.ts'
@@ -132,7 +132,7 @@ export type JudgeOptions = {
   /** Per-ride RNG seed (planner sampling); same seed, same verdict. */
   seed?: number
   /** Real road before the piece, ridden too but not scored (the model's seed). */
-  lead?: readonly RainbowDelta[]
+  lead?: readonly RoadDelta[]
 }
 
 /** A rider that gets no further for this long is stuck. */
@@ -150,7 +150,7 @@ export function mulberry32(seed: number): () => number {
 }
 
 /** Run-up, optional lead-in, the piece, then a flat run-out with the finish on it. File units. */
-export function buildJudgeTrack(piece: readonly RainbowDelta[], lead: readonly RainbowDelta[] = []): { track: Track; startX: number; endX: number } {
+export function buildJudgeTrack(piece: readonly RoadDelta[], lead: readonly RoadDelta[] = []): { track: Track; startX: number; endX: number } {
   const t = newTrack('judge')
   const pts: [number, number][] = []
   let x = 0
@@ -241,7 +241,7 @@ export function panelDifficulty(rides: readonly RideResult[]): number {
   return fail / rides.length
 }
 
-export function judgePiece(piece: readonly RainbowDelta[], opts: JudgeOptions = {}): Judgement {
+export function judgePiece(piece: readonly RoadDelta[], opts: JudgeOptions = {}): Judgement {
   const { track, startX, endX } = buildJudgeTrack(piece, opts.lead)
   const panel = opts.panel ?? JUDGE_PANEL
   const rides = panel.map((skill) => rideTrack(track, startX, endX, skill, opts))

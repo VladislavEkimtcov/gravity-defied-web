@@ -7,7 +7,7 @@ const HOST_TIMEOUT_MS = 15000
 export class AgentClient {
   hosting: HostingInfo | null = null
   aneAvailable = false
-  /** The local agent can run the Rainbow Road AI builder (track builder model on the ANE). */
+  /** The local agent can run the AI road builder (track builder model on the ANE). */
   trackAiAvailable = false
   private ws: WebSocket | null = null
   private connecting: Promise<boolean> | null = null

@@ -30,7 +30,7 @@ export function hslToRgb(hue: number, sat: number, light: number): [number, numb
 }
 
 /**
- * Rainbow Road - AI builder: color for how hard a stretch of road is (0 = easy, 100 = hardest the
+ * AI road builder: color for how hard a stretch of road is (0 = easy, 100 = hardest the
  * server serves), green through yellow to red.
  */
 export function difficultyRgb(difficulty: number, dark: boolean): [number, number, number] {

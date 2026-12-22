@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { test } from 'node:test'
-import { isRainbowDelta, type RainbowDelta } from '../../src/mp/rainbowAi.ts'
+import { isRoadDelta, type RoadDelta } from '../../src/mp/builtRoad.ts'
 import { decodeBank, encodeBank, leadShape, MARKOV_BANK_PATH, MarkovBuilder, shapeDistance, type MarkovChunk } from './MarkovBuilder.ts'
 import type { TrackGenRequest } from './TrackBuilderClient.ts'
 
-const run = (n: number, dx: number, dy: number): RainbowDelta[] => Array.from({ length: n }, () => [dx, dy])
+const run = (n: number, dx: number, dy: number): RoadDelta[] => Array.from({ length: n }, () => [dx, dy])
 
-const chunk = (source: number, lead: RainbowDelta[], over: Partial<MarkovChunk> = {}): MarkovChunk => ({
+const chunk = (source: number, lead: RoadDelta[], over: Partial<MarkovChunk> = {}): MarkovChunk => ({
   source,
   level: 1,
   difficulty: 0.4,
@@ -102,9 +102,9 @@ test('the shipped bank is valid road for every level', async () => {
   assert.ok(chunks.length > 3000)
   for (const lv of [0, 1, 2]) assert.ok(chunks.filter((c) => c.level === lv).length > 500)
   assert.ok(chunks.every((c) => c.deltas.length > 0 && c.deltas.length <= 32 && c.lead.length <= 16))
-  assert.ok(chunks.every((c) => [...c.lead, ...c.deltas].every(isRainbowDelta)))
+  assert.ok(chunks.every((c) => [...c.lead, ...c.deltas].every(isRoadDelta)))
   assert.ok(chunks.every((c) => c.difficulty >= 0 && c.difficulty <= 1))
   const b = await MarkovBuilder.start()
   const reply = await b.gen(request())
-  assert.ok(reply.deltas.length > 0 && reply.deltas.every(isRainbowDelta))
+  assert.ok(reply.deltas.length > 0 && reply.deltas.every(isRoadDelta))
 })

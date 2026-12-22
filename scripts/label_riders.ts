@@ -21,8 +21,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
-import type { RainbowDelta } from '../src/mp/rainbowAi.ts'
-import { RAINBOW_AI_JUDGE_SECS } from '../server/RainbowAi.ts'
+import type { RoadDelta } from '../src/mp/builtRoad.ts'
+import { ROAD_JUDGE_SECS } from '../server/RoadGrower.ts'
 import { JUDGE_PANEL, mulberry32, rideFun, type RideResult } from '../server/bots/RoadJudge.ts'
 import { RoadJudgePool } from '../server/bots/RoadJudgePool.ts'
 
@@ -45,7 +45,7 @@ const labelDir = path.join(dir, 'labels')
 const threads = Math.max(1, Number(values.threads))
 const limit = Number(values.limit)
 
-type Job = { out: string; key: Record<string, number>; piece: RainbowDelta[]; lead: RainbowDelta[]; seed: number }
+type Job = { out: string; key: Record<string, number>; piece: RoadDelta[]; lead: RoadDelta[]; seed: number }
 
 /** Lines of a JSONL file that parse: a kill can leave the last one cut short. */
 function readLines<T>(file: string): T[] {
@@ -92,7 +92,7 @@ function* corpusJobs(): Generator<Job> {
     if (done.has(`${t} ${w}`)) continue
     const off = Number(b.readBigUInt64LE(64 + t * 24))
     const len = b.readUInt32LE(64 + t * 24 + 8)
-    const cut = (from: number, to: number): RainbowDelta[] =>
+    const cut = (from: number, to: number): RoadDelta[] =>
       Array.from({ length: to - from }, (_, k) => [b[segBase + (off + from + k) * 2], b.readInt8(segBase + (off + from + k) * 2 + 1)])
     const from = w * WINDOW
     yield { out, key: { t, w }, piece: cut(from, Math.min(len, from + WINDOW)), lead: cut(Math.max(0, from - LEAD), from), seed: t * 131 + w }
@@ -113,7 +113,7 @@ function nextDraft(): Job | undefined {
       const out = path.join(labelDir, f)
       mendTail(out)
       const done = new Set(readLines<{ i: number }>(out).map((l) => l.i))
-      const jobs = readLines<{ lead: RainbowDelta[]; piece: RainbowDelta[] }>(path.join(queueDir, f)).flatMap((d, i) =>
+      const jobs = readLines<{ lead: RoadDelta[]; piece: RoadDelta[] }>(path.join(queueDir, f)).flatMap((d, i) =>
         done.has(i) ? [] : [{ out, key: { i }, piece: d.piece, lead: d.lead, seed: 1_000_003 + i }],
       )
       console.log(`[riders] ${f}: ${jobs.length} drafts to judge, ${done.size} done`)
@@ -124,14 +124,14 @@ function nextDraft(): Job | undefined {
 }
 
 /** The segment of the piece that holds x (file units past its start). */
-function segmentAt(piece: readonly RainbowDelta[], x: number): number {
+function segmentAt(piece: readonly RoadDelta[], x: number): number {
   if (x < 0) return -1
   let at = 0
   for (let k = 0; k < piece.length; k++) if (x < (at += piece[k][0])) return k
   return piece.length - 1
 }
 
-const rider = (piece: readonly RainbowDelta[], r: RideResult) => [
+const rider = (piece: readonly RoadDelta[], r: RideResult) => [
   r.done ? 1 : 0,
   Number(r.reach.toFixed(3)),
   r.attempts,
@@ -147,7 +147,7 @@ const rider = (piece: readonly RainbowDelta[], r: RideResult) => [
  * its own, from the flat run-up: "alone":1 in the output.
  */
 async function ride(pool: RoadJudgePool, job: Job): Promise<{ rides: RideResult[]; alone: boolean }> {
-  const base = { piece: job.piece, league: 1, secs: RAINBOW_AI_JUDGE_SECS, seed: job.seed }
+  const base = { piece: job.piece, league: 1, secs: ROAD_JUDGE_SECS, seed: job.seed }
   const weaker = JUDGE_PANEL.slice(0, -1)
   const best = (await pool.judge({ ...base, lead: job.lead, panel: JUDGE_PANEL.slice(-1) })).rides[0]
   if (!best.entered && job.lead.length > 0) return { rides: (await pool.judge({ ...base, lead: [] })).rides, alone: true }

@@ -4,19 +4,19 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { WebSocket } from 'ws'
 import { PROTOCOL_VERSION, clampHostConfig, parseS2C, type MapInfo, type S2C } from '../src/mp/protocol.ts'
-import { rainbowLevelDeltas, rainbowSeedDeltas, type RainbowDelta } from '../src/mp/rainbowAi.ts'
+import { levelDeltas, seedDeltasOf, type RoadDelta } from '../src/mp/builtRoad.ts'
 import { HostedServer, loaderFromPack } from './GameServer.ts'
 import {
-  RAINBOW_AI_BRIDGE,
-  RAINBOW_AI_CHUNK_SEGS,
-  RAINBOW_AI_LANDING,
-  RAINBOW_AI_MARGIN,
-  RAINBOW_AI_SERVE_SEED,
-  RainbowAi,
+  ROAD_BRIDGE,
+  ROAD_CHUNK_SEGS,
+  ROAD_LANDING,
+  ROAD_MARGIN,
+  ROAD_SERVE_SEED,
+  RoadGrower,
   pickChunk,
   targetDifficulty,
   trackStyle,
-} from './RainbowAi.ts'
+} from './RoadGrower.ts'
 import { judgePiece, type Judgement } from './bots/RoadJudge.ts'
 import type { JudgeRequest } from './bots/RoadJudgePool.ts'
 import type { TrackBuilderClient, TrackGenRequest } from './bots/TrackBuilderClient.ts'
@@ -25,18 +25,18 @@ import { openLoader, repoRoot } from './testUtil.ts'
 const pack = new Uint8Array(fs.readFileSync(path.join(repoRoot, 'src/assets/levels.mrg')))
 const j = (o: unknown) => JSON.stringify(o)
 
-test('rainbowChunk frames are validated', () => {
-  const ok = parseS2C(j({ t: 'rainbowChunk', mapSeq: 2, from: 64, deltas: [[1, -128], [127, 127], [16, 0]], d: [0, 55, 100] }))
-  assert.deepEqual(ok, { t: 'rainbowChunk', mapSeq: 2, from: 64, deltas: [[1, -128], [127, 127], [16, 0]], d: [0, 55, 100] })
+test('roadChunk frames are validated', () => {
+  const ok = parseS2C(j({ t: 'roadChunk', mapSeq: 2, from: 64, deltas: [[1, -128], [127, 127], [16, 0]], d: [0, 55, 100] }))
+  assert.deepEqual(ok, { t: 'roadChunk', mapSeq: 2, from: 64, deltas: [[1, -128], [127, 127], [16, 0]], d: [0, 55, 100] })
   for (const deltas of [[], [[0, 0]], [[128, 0]], [[5, -129]], [[5, 128]], [[1.5, 0]], [[5]], [[5, 0, 1]], 'x']) {
-    assert.equal(parseS2C(j({ t: 'rainbowChunk', mapSeq: 2, from: 0, deltas, d: [0] })), null, j(deltas))
+    assert.equal(parseS2C(j({ t: 'roadChunk', mapSeq: 2, from: 0, deltas, d: [0] })), null, j(deltas))
   }
   // One difficulty (an int 0..100) per segment.
   for (const d of [undefined, [], [0, 0], [101], [-1], [0.5], ['x']]) {
-    assert.equal(parseS2C(j({ t: 'rainbowChunk', mapSeq: 2, from: 0, deltas: [[1, 0]], d })), null, j(d))
+    assert.equal(parseS2C(j({ t: 'roadChunk', mapSeq: 2, from: 0, deltas: [[1, 0]], d })), null, j(d))
   }
-  assert.equal(parseS2C(j({ t: 'rainbowChunk', mapSeq: -1, from: 0, deltas: [[1, 0]], d: [0] })), null)
-  assert.equal(parseS2C(j({ t: 'rainbowChunk', mapSeq: 0, from: -1, deltas: [[1, 0]], d: [0] })), null)
+  assert.equal(parseS2C(j({ t: 'roadChunk', mapSeq: -1, from: 0, deltas: [[1, 0]], d: [0] })), null)
+  assert.equal(parseS2C(j({ t: 'roadChunk', mapSeq: 0, from: -1, deltas: [[1, 0]], d: [0] })), null)
 })
 
 test('host config keeps the AI builder', () => {
@@ -49,27 +49,27 @@ test('AI segments append in file units with their difficulty, and seed the next 
   const level = loader.gameLevel!
   const n = level.pointsCount
   const [lx, ly] = level.pointPositions[n - 1]
-  const seed = rainbowSeedDeltas(level)
+  const seed = seedDeltasOf(level)
   assert.ok(seed.length > 0 && seed.length <= 63)
   // The seed is the track's own tail.
   let x = lx
   for (let i = seed.length - 1; i >= 0; i--) x -= seed[i][0] << 13
   assert.equal(x, level.pointPositions[n - 1 - seed.length][0])
 
-  assert.ok(loader.appendRainbowDeltas([[10, 5], [20, -3]], [30, 30]))
+  assert.ok(loader.appendRoad([[10, 5], [20, -3]], [30, 30]))
   assert.equal(level.pointsCount, n + 2)
   assert.equal(level.rainbowStartIndex, n - 1)
   assert.deepEqual(level.pointPositions[n + 1].slice(0, 2), [lx + (30 << 13), ly + (2 << 13)])
-  assert.deepEqual(rainbowSeedDeltas(level).slice(-2), [[10, 5], [20, -3]])
+  assert.deepEqual(seedDeltasOf(level).slice(-2), [[10, 5], [20, -3]])
   // A second chunk keeps the seam where the road started; difficulty is per segment from the seam.
-  assert.ok(loader.appendRainbowDeltas([[1, -128]], [90]))
+  assert.ok(loader.appendRoad([[1, -128]], [90]))
   assert.equal(level.rainbowStartIndex, n - 1)
   assert.deepEqual(level.rainbowDifficulty, [30, 30, 90])
   // Reloading the track forgets the road.
   loader.loadLevel(0, 0)
   assert.deepEqual(loader.gameLevel!.rainbowDifficulty, [])
 
-  const style = trackStyle(rainbowLevelDeltas(level))
+  const style = trackStyle(levelDeltas(level))
   assert.ok(style.meanDx >= 1 && style.meanDx <= 127)
   assert.ok(style.roughness >= 0)
 })
@@ -83,17 +83,17 @@ test('target difficulty follows the level and varies along the road', () => {
 })
 
 test('the bot panel passes flat road and the bridge, and rejects a comb of tall spikes', () => {
-  const bridge = judgePiece(RAINBOW_AI_BRIDGE, { secs: 15 })
+  const bridge = judgePiece(ROAD_BRIDGE, { secs: 15 })
   assert.equal(bridge.passable, true)
   assert.ok(bridge.difficulty < 0.2)
 
-  const flat: RainbowDelta[] = Array.from({ length: 24 }, () => [15, 0])
+  const flat: RoadDelta[] = Array.from({ length: 24 }, () => [15, 0])
   const easy = judgePiece(flat, { secs: 15 })
   assert.equal(easy.passable, true)
   assert.equal(easy.difficulty, 0)
   assert.ok(easy.rides.every((r) => r.done))
 
-  const comb: RainbowDelta[] = []
+  const comb: RoadDelta[] = []
   for (let i = 0; i < 8; i++) comb.push([1, 127], [1, -128], [10, 0])
   const spikes = judgePiece(comb, { secs: 15 })
   assert.equal(spikes.passable, false)
@@ -108,7 +108,7 @@ function fakeBuilder(requests: TrackGenRequest[], takesDifficulty = false): Trac
     isDead: () => false,
     gen: async (req: TrackGenRequest) => {
       requests.push(req)
-      const deltas: RainbowDelta[] = []
+      const deltas: RoadDelta[] = []
       for (let i = 0; i < req.count; i++) deltas.push([8 + ((req.seed + i) % 17), ((req.seed >>> 3) + i * 7) % 41 - 20])
       return { deltas, ms: 1, backend: 'fake' }
     },
@@ -117,7 +117,7 @@ function fakeBuilder(requests: TrackGenRequest[], takesDifficulty = false): Trac
 }
 
 /** A stand-in panel: the verdict comes from the piece's first segment, so tests can steer it. */
-function fakeJudge(verdict: (piece: RainbowDelta[]) => { passable: boolean; difficulty: number }, calls: JudgeRequest[] = []) {
+function fakeJudge(verdict: (piece: RoadDelta[]) => { passable: boolean; difficulty: number }, calls: JudgeRequest[] = []) {
   return async (req: JudgeRequest): Promise<Judgement> => {
     calls.push(req)
     return { ...verdict(req.piece), rides: [] }
@@ -126,7 +126,7 @@ function fakeJudge(verdict: (piece: RainbowDelta[]) => { passable: boolean; diff
 
 const mapInfo = (mapSeq = 1, level = 1): MapInfo => ({ mapSeq, level, track: 0, trackName: 't', league: 1, startsAt: 0, endsAt: 1e12, resultsUntil: 0 })
 
-async function growOne(ai: RainbowAi, before: number): Promise<void> {
+async function growOne(ai: RoadGrower, before: number): Promise<void> {
   ai.tick(0)
   for (let i = 0; i < 200 && ai.segments() === before; i++) await new Promise((r) => setTimeout(r, 5))
 }
@@ -136,7 +136,7 @@ test('the server never serves a chunk the strongest bot cannot pass, and bridges
   loader.loadLevel(0, 0)
   const sent: S2C[] = []
   const calls: JudgeRequest[] = []
-  const ai = new RainbowAi({
+  const ai = new RoadGrower({
     loader,
     client: Promise.resolve(fakeBuilder([])),
     judge: fakeJudge(() => ({ passable: false, difficulty: 1 }), calls),
@@ -147,13 +147,13 @@ test('the server never serves a chunk the strongest bot cannot pass, and bridges
   ai.onMap(mapInfo())
   await growOne(ai, 0)
   const m = sent[0]
-  assert.ok(m?.t === 'rainbowChunk')
+  assert.ok(m?.t === 'roadChunk')
   // Every round's candidates were judged, none passed: the gentle bridge goes in instead, as easy.
   assert.equal(calls.length, 8)
-  assert.deepEqual(m.deltas, RAINBOW_AI_BRIDGE)
+  assert.deepEqual(m.deltas, ROAD_BRIDGE)
   assert.ok(m.d.every((d) => d === 0))
   // The bots rode in from the road's own tail.
-  assert.equal(calls[0].lead.length, RAINBOW_AI_SERVE_SEED)
+  assert.equal(calls[0].lead.length, ROAD_SERVE_SEED)
   assert.equal(calls[0].league, 1)
 })
 
@@ -184,7 +184,7 @@ test('the server takes the passable candidate nearest its target difficulty', as
   const sent: S2C[] = []
   const requests: TrackGenRequest[] = []
   // Passable with difficulty from the piece's first dx (8..24 -> 0.08..0.24), impassable when dx is odd.
-  const ai = new RainbowAi({
+  const ai = new RoadGrower({
     loader,
     client: Promise.resolve(fakeBuilder(requests)),
     judge: fakeJudge((p) => ({ passable: p[0][0] % 2 === 0, difficulty: p[0][0] / 100 })),
@@ -195,12 +195,12 @@ test('the server takes the passable candidate nearest its target difficulty', as
   ai.onMap(mapInfo(1, 1))
   await growOne(ai, 0)
   const m = sent[0]
-  assert.ok(m?.t === 'rainbowChunk')
-  assert.equal(m.deltas.length, RAINBOW_AI_CHUNK_SEGS)
+  assert.ok(m?.t === 'roadChunk')
+  assert.equal(m.deltas.length, ROAD_CHUNK_SEGS)
   assert.equal(m.deltas[0][0] % 2, 0, 'an impassable candidate was served')
   assert.ok(m.d.every((d) => d === m.deltas[0][0]))
   // Seeded with the road's tail, not the whole context.
-  assert.equal(requests[0].seedDeltas.length, RAINBOW_AI_SERVE_SEED)
+  assert.equal(requests[0].seedDeltas.length, ROAD_SERVE_SEED)
 })
 
 test('with difficulty-trained weights the server asks for its target and shows it', async () => {
@@ -208,7 +208,7 @@ test('with difficulty-trained weights the server asks for its target and shows i
   loader.loadLevel(0, 0)
   const sent: S2C[] = []
   const requests: TrackGenRequest[] = []
-  const ai = new RainbowAi({
+  const ai = new RoadGrower({
     loader,
     client: Promise.resolve(fakeBuilder(requests, true)),
     // The panel agrees with whatever was asked for, give or take 0.05.
@@ -220,7 +220,7 @@ test('with difficulty-trained weights the server asks for its target and shows i
   ai.onMap(mapInfo(1, 2))
   await growOne(ai, 0)
   const m = sent[0]
-  assert.ok(m?.t === 'rainbowChunk')
+  assert.ok(m?.t === 'roadChunk')
   const target = targetDifficulty(2, 0)
   assert.equal(requests[0].difficulty, target)
   assert.ok(m.d.every((d) => d === Math.round(target * 100)))
@@ -265,11 +265,11 @@ test('the Markov-style builder grows the road from the shipped bank, with no mod
     const w = await a.next('welcome')
     assert.ok(w.t === 'welcome')
     assert.equal(w.server.road, 'markov')
-    const m = await a.next('rainbowChunk')
-    assert.ok(m.t === 'rainbowChunk')
+    const m = await a.next('roadChunk')
+    assert.ok(m.t === 'roadChunk')
     assert.equal(m.from, 0)
-    assert.ok(m.deltas.length > 0 && m.deltas.length <= RAINBOW_AI_CHUNK_SEGS)
-    assert.ok(log.some((l) => l.includes('rainbow-markov: track builder ready (cpu')), log.join('\n'))
+    assert.ok(m.deltas.length > 0 && m.deltas.length <= ROAD_CHUNK_SEGS)
+    assert.ok(log.some((l) => l.includes('markov road: track builder ready (cpu')), log.join('\n'))
     a.ws.close()
   } finally {
     server.stop('stopped')
@@ -294,16 +294,16 @@ test('server grows the AI road ahead of the leader and replays it to late joiner
     ref.loadLevel(w.map.level, w.map.track)
     const before = ref.gameLevel!.pointsCount
     const endX = ref.gameLevel!.pointPositions[before - 1][0]
-    const chunks: { deltas: RainbowDelta[]; d: number[] }[] = []
+    const chunks: { deltas: RoadDelta[]; d: number[] }[] = []
     const roadX = () => endX / 8192 + chunks.flatMap((c) => c.deltas).reduce((s, d) => s + d[0], 0)
     const take = async () => {
-      const m = await a.next('rainbowChunk')
-      assert.ok(m.t === 'rainbowChunk')
+      const m = await a.next('roadChunk')
+      assert.ok(m.t === 'roadChunk')
       assert.equal(m.mapSeq, w.map.mapSeq)
       assert.equal(m.from, chunks.flatMap((c) => c.deltas).length)
       // The fifth of every five pieces is the breather, which comes with the landing strip.
-      const strip = chunks.length % 5 === 4 ? RAINBOW_AI_LANDING : []
-      assert.equal(m.deltas.length, strip.length + RAINBOW_AI_CHUNK_SEGS)
+      const strip = chunks.length % 5 === 4 ? ROAD_LANDING : []
+      assert.equal(m.deltas.length, strip.length + ROAD_CHUNK_SEGS)
       assert.deepEqual(m.deltas.slice(0, strip.length), strip)
       assert.ok(m.d.every((d) => d === 25))
       chunks.push({ deltas: m.deltas, d: m.d })
@@ -314,13 +314,13 @@ test('server grows the AI road ahead of the leader and replays it to late joiner
         n = a.seen.length + chunks.length
         await new Promise((r) => setTimeout(r, 250))
       }
-      while (a.seen.some((m) => m.t === 'rainbowChunk')) await take()
+      while (a.seen.some((m) => m.t === 'roadChunk')) await take()
     }
 
     // Built-in tracks are short: the road grows a margin past x = 0 before anyone rides.
     await settle()
     assert.ok(chunks.length > 0)
-    assert.ok(roadX() >= RAINBOW_AI_MARGIN)
+    assert.ok(roadX() >= ROAD_MARGIN)
     // Requests are conditioned on the map's level and anchored at the seam.
     assert.equal(requests[0].level, w.map.level)
     assert.equal(requests[0].anchorY, ref.gameLevel!.pointPositions[before - 1][1] / 8192)
@@ -336,14 +336,14 @@ test('server grows the AI road ahead of the leader and replays it to late joiner
     await take()
     await settle()
     assert.ok(chunks.length > had)
-    assert.ok(roadX() - riderX >= RAINBOW_AI_MARGIN)
+    assert.ok(roadX() - riderX >= ROAD_MARGIN)
 
     // A late joiner gets the whole road in one replay, difficulty included, with the same geometry.
     const b = await connect(server.port)
     b.ws.send(j({ t: 'hello', v: PROTOCOL_VERSION, name: 'Bob', clientId: 'tabB' }))
     await b.next('welcome')
-    const replay = await b.next('rainbowChunk')
-    assert.ok(replay.t === 'rainbowChunk')
+    const replay = await b.next('roadChunk')
+    assert.ok(replay.t === 'roadChunk')
     assert.equal(replay.from, 0)
     const live = chunks.flatMap((c) => c.deltas)
     assert.deepEqual(replay.deltas.slice(0, live.length), live)
@@ -351,10 +351,10 @@ test('server grows the AI road ahead of the leader and replays it to late joiner
 
     const viaChunks = loaderFromPack(pack)
     viaChunks.loadLevel(w.map.level, w.map.track)
-    for (const c of chunks) viaChunks.appendRainbowDeltas(c.deltas, c.d)
+    for (const c of chunks) viaChunks.appendRoad(c.deltas, c.d)
     const viaReplay = loaderFromPack(pack)
     viaReplay.loadLevel(w.map.level, w.map.track)
-    viaReplay.appendRainbowDeltas(replay.deltas.slice(0, live.length), replay.d.slice(0, live.length))
+    viaReplay.appendRoad(replay.deltas.slice(0, live.length), replay.d.slice(0, live.length))
     const pts = (l: typeof viaChunks) => l.gameLevel!.pointPositions.slice(0, l.gameLevel!.pointsCount).map((p) => `${p[0]},${p[1]}`)
     assert.deepEqual(pts(viaReplay), pts(viaChunks))
     assert.deepEqual(viaReplay.gameLevel!.rainbowDifficulty, viaChunks.gameLevel!.rainbowDifficulty)

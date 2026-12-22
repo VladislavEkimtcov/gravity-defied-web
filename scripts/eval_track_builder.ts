@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Rideability checks for the Rainbow Road AI builder (docs/neural-track-builder.md §8).
+// Rideability checks for the AI road builder (docs/neural-track-builder.md §8).
 //
 // --mode scratch (default): for held-out (val split) corpus tracks, one bot (--skill; 1 = the
 // planner, 0.45 = heuristic) rides a flat run-up, the first --seed-segs segments of the real track,
@@ -8,10 +8,10 @@
 // --secs of simulated time with respawns; the score is how far into the built road it got. Style
 // lines compare the roads: mean |dy/dx|, walls (dx <= 2, |dy| >= 8), vertical range (file units).
 //
-// --mode served: does exactly what the server does for each chunk (server/RainbowAi.ts pickChunk):
+// --mode served: does exactly what the server does for each chunk (server/RoadGrower.ts pickChunk):
 // seeds the model with a val track's 16-segment tail, judges candidates with the bot panel, takes
 // one near the target difficulty, or lays a gentle bridge when none pass. --temp is ignored here:
-// the server starts each chunk at RAINBOW_AI_TEMP and lets the bots' verdicts move it. Reports how many candidates
+// the server starts each chunk at ROAD_TEMP and lets the bots' verdicts move it. Reports how many candidates
 // a chunk takes, how often the bridge is needed, and the spread of difficulty served. Two --weights
 // or more: each later one is also compared with the first, paired by chunk, with 90% intervals.
 // "First round" lines are about the candidates the bots rode in each chunk's first round. The road
@@ -27,14 +27,14 @@
 //        [--secs 90] [--temp 0.9] [--top-p 0.92] [--skill 1] [--league 1] [--seed 1] [--threads 2] [--json out.json]
 //        [--fixed-target 0.4] [--guidance 1] [--jobs 1]
 //        [--no-critic] [--critic file.bin] [--targets 0.15,0.65] [--guidances 1,3]
-// "--weights markov" is Rainbow Road's Markov-style builder (server/bots/MarkovBuilder.ts), no model.
+// "--weights markov" is the Markov-style road builder (server/bots/MarkovBuilder.ts), no model.
 // Served mode with --jobs J rides J chunks at once (give it --threads J or so): same picks, sooner,
 // but the seconds per chunk then say nothing about the server; measure those with --jobs 1.
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
-import type { RainbowDelta } from '../src/mp/rainbowAi.ts'
-import { pickChunk, RAINBOW_AI_CANDIDATES, RAINBOW_AI_CHUNK_SEGS, RAINBOW_AI_JUDGE_SECS, RAINBOW_AI_SERVE_SEED, RAINBOW_AI_TEMP, RAINBOW_AI_TOLERANCE, targetDifficulty } from '../server/RainbowAi.ts'
+import type { RoadDelta } from '../src/mp/builtRoad.ts'
+import { pickChunk, ROAD_CANDIDATES, ROAD_CHUNK_SEGS, ROAD_JUDGE_SECS, ROAD_SERVE_SEED, ROAD_TEMP, ROAD_TOLERANCE, targetDifficulty } from '../server/RoadGrower.ts'
 import { RoadCritic } from '../server/bots/RoadCritic.ts'
 import { buildJudgeTrack, mulberry32, rideTrack, type Judgement, type RideResult } from '../server/bots/RoadJudge.ts'
 import { RoadJudgePool } from '../server/bots/RoadJudgePool.ts'
@@ -79,7 +79,7 @@ const JOBS = Math.max(1, Number(values.jobs))
 const FIXED_TARGET = values['fixed-target'] === undefined ? null : Number(values['fixed-target'])
 if (FIXED_TARGET !== null && !(FIXED_TARGET >= 0 && FIXED_TARGET <= 1)) throw new Error('--fixed-target must be 0..1')
 
-type CorpusTrack = { level: number; meanDx: number; roughness: number; segs: RainbowDelta[] }
+type CorpusTrack = { level: number; meanDx: number; roughness: number; segs: RoadDelta[] }
 
 /** GDTK v1 (scripts/build_track_corpus.mjs): the val split only. */
 function readValTracks(file: string): CorpusTrack[] {
@@ -93,7 +93,7 @@ function readValTracks(file: string): CorpusTrack[] {
     if (b[o + 13] !== 1) continue
     const off = Number(b.readBigUInt64LE(o))
     const len = b.readUInt32LE(o + 8)
-    const segs: RainbowDelta[] = []
+    const segs: RoadDelta[] = []
     for (let k = 0; k < len; k++) segs.push([b[segBase + (off + k) * 2], b.readInt8(segBase + (off + k) * 2 + 1)])
     out.push({ level: b[o + 12], meanDx: b.readFloatLE(o + 16), roughness: b.readFloatLE(o + 20), segs })
   }
@@ -116,7 +116,7 @@ function pickTracks(all: CorpusTrack[], minLen: number): CorpusTrack[] {
 const mean = (xs: number[]) => (xs.length === 0 ? NaN : xs.reduce((a, b) => a + b, 0) / xs.length)
 const label = (w: string) => w === 'markov' ? w : `${path.basename(path.dirname(w))}/${path.basename(w)}`
 
-function style(cont: RainbowDelta[]): { slope: number; walls: number; range: number } {
+function style(cont: RoadDelta[]): { slope: number; walls: number; range: number } {
   let y = 0
   let lo = 0
   let hi = 0
@@ -141,7 +141,7 @@ async function scratch(clients: RoadBuilder[]): Promise<Record<string, unknown>>
   const byLevel: Record<string, Row[][]> = Object.fromEntries(names.map((n) => [n, [[], [], []]]))
   for (const [i, t] of picks.entries()) {
     const seed = t.segs.slice(0, SEED_SEGS)
-    const conts: RainbowDelta[][] = [t.segs.slice(SEED_SEGS, SEED_SEGS + SEGS)]
+    const conts: RoadDelta[][] = [t.segs.slice(SEED_SEGS, SEED_SEGS + SEGS)]
     for (const c of clients) {
       // targetY = anchorY: the drift governor keeps the road level overall, as the server does.
       const anchorY = seed.reduce((s, d) => s + d[1], 0)
@@ -196,9 +196,9 @@ async function rideableTails(all: CorpusTrack[], pool: RoadJudgePool): Promise<C
   const full = (t: CorpusTrack) => ok.filter((o) => o.level === t.level).length >= perLevel
   const BATCH = 24
   for (let from = 0; from < shuffled.length && ok.length < 3 * perLevel; from += BATCH) {
-    const batch = shuffled.slice(from, from + BATCH).filter((t) => t.segs.length >= RAINBOW_AI_SERVE_SEED && !full(t))
+    const batch = shuffled.slice(from, from + BATCH).filter((t) => t.segs.length >= ROAD_SERVE_SEED && !full(t))
     const verdicts = await Promise.all(
-      batch.map((t) => pool.judge({ piece: t.segs.slice(t.segs.length - RAINBOW_AI_SERVE_SEED), lead: [], league: LEAGUE, secs: 15, seed: 1, panel: [1] })),
+      batch.map((t) => pool.judge({ piece: t.segs.slice(t.segs.length - ROAD_SERVE_SEED), lead: [], league: LEAGUE, secs: 15, seed: 1, panel: [1] })),
     )
     for (const [k, t] of batch.entries()) if (verdicts[k].passable && !full(t)) ok.push(t)
   }
@@ -238,12 +238,12 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
   const names = values.weights.map((w, k) => label(w) + (values.critic.length > 1 ? ` + ${label(values.critic[k])}` : ''))
   if (values.critic.length > 1 && values.critic.length !== values.weights.length) throw new Error('give one --critic, or one per --weights')
   try {
-    const picks = pickTracks(await rideableTails(all, pool), RAINBOW_AI_SERVE_SEED)
+    const picks = pickTracks(await rideableTails(all, pool), ROAD_SERVE_SEED)
     for (const [k, c] of clients.entries()) {
       const critic = critics[k]
       const rows: ServedRow[] = []
       const rideOne = async (i: number, t: CorpusTrack) => {
-        const lead = t.segs.slice(t.segs.length - RAINBOW_AI_SERVE_SEED)
+        const lead = t.segs.slice(t.segs.length - ROAD_SERVE_SEED)
         const target = FIXED_TARGET ?? targetDifficulty(t.level, i)
         const verdicts: Promise<Judgement>[] = []
         const t0 = Date.now()
@@ -253,7 +253,7 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
               await c.gen({
                 ...(c.takesDifficulty ? { difficulty: target, guidance: Number(values.guidance) } : {}),
                 level: t.level,
-                count: RAINBOW_AI_CHUNK_SEGS,
+                count: ROAD_CHUNK_SEGS,
                 anchorY: 0,
                 targetY: 0,
                 meanDx: t.meanDx,
@@ -270,14 +270,14 @@ async function served(clients: RoadBuilder[]): Promise<Record<string, unknown>> 
             return v
           },
           quitIfLeadBlocks: values.weights[k] === 'markov',
-          ...(critic ? { score: (piece: RainbowDelta[]) => critic.score(piece, lead, target, RAINBOW_AI_TOLERANCE) } : {}),
+          ...(critic ? { score: (piece: RoadDelta[]) => critic.score(piece, lead, target, ROAD_TOLERANCE) } : {}),
           lead,
           league: LEAGUE,
           target,
         })
         if (pick === null) return
         const ms = Date.now() - t0
-        const first = (await Promise.all(verdicts)).slice(0, RAINBOW_AI_CANDIDATES)
+        const first = (await Promise.all(verdicts)).slice(0, ROAD_CANDIDATES)
         const st = style(pick.deltas)
         rows.push({
           flat: st.range < 20,
@@ -354,7 +354,7 @@ async function steer(clients: TrackBuilderClient[]): Promise<Record<string, unkn
   const pool = new RoadJudgePool(Number(values.threads))
   const results: Record<string, unknown>[] = []
   try {
-    const picks = pickTracks(await rideableTails(readValTracks(path.resolve(values.corpus)), pool), RAINBOW_AI_SERVE_SEED)
+    const picks = pickTracks(await rideableTails(readValTracks(path.resolve(values.corpus)), pool), ROAD_SERVE_SEED)
     for (const [k, c] of clients.entries()) {
       for (const guidance of nums(values.guidances)) {
         const cells: number[][] = []
@@ -363,15 +363,15 @@ async function steer(clients: TrackBuilderClient[]): Promise<Record<string, unkn
           let turn: Promise<unknown> = Promise.resolve()
           const cands = await Promise.all(
             picks.map(async (t, i) => {
-              const lead = t.segs.slice(t.segs.length - RAINBOW_AI_SERVE_SEED)
+              const lead = t.segs.slice(t.segs.length - ROAD_SERVE_SEED)
               const gen = turn.then(() => c.gen({
                 ...(c.takesDifficulty ? { difficulty: target, guidance } : {}),
-                level: t.level, count: RAINBOW_AI_CHUNK_SEGS, anchorY: 0, targetY: 0, meanDx: t.meanDx, roughness: t.roughness,
-                seed: 7000 + i * 31, seedDeltas: lead, temp: RAINBOW_AI_TEMP, topP: TOP_P,
+                level: t.level, count: ROAD_CHUNK_SEGS, anchorY: 0, targetY: 0, meanDx: t.meanDx, roughness: t.roughness,
+                seed: 7000 + i * 31, seedDeltas: lead, temp: ROAD_TEMP, topP: TOP_P,
               }))
               turn = gen
               const { deltas } = await gen
-              const v = await pool.judge({ piece: deltas, lead, league: LEAGUE, secs: RAINBOW_AI_JUDGE_SECS, seed: i })
+              const v = await pool.judge({ piece: deltas, lead, league: LEAGUE, secs: ROAD_JUDGE_SECS, seed: i })
               return { d: v.passable ? v.difficulty : 1, passable: v.passable, len: deltas.reduce((a, x) => a + x[0], 0), ...style(deltas) }
             }),
           )

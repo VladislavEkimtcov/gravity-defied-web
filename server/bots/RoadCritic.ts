@@ -1,10 +1,10 @@
-// Rainbow Road - AI builder: a small conv net that guesses what the bot panel (RoadJudge.ts) will say
+// The AI road builder: a small conv net that guesses what the bot panel (RoadJudge.ts) will say
 // about a piece of road, in a couple of milliseconds instead of seconds. The server drafts many
 // candidates and lets the bots ride only the ones the critic likes; the bots still have the last word.
 // Trained on the panel's verdicts by ml/train_road_critic.py, which also writes the weights file.
 import fs from 'node:fs'
 import path from 'node:path'
-import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
+import type { RoadDelta } from '../../src/mp/builtRoad.ts'
 import { ANE_REPO_ROOT } from './AneClient.ts'
 
 export const ROAD_CRITIC_PATH = path.join(ANE_REPO_ROOT, 'server/bots/weights/road_critic.bin')
@@ -24,7 +24,7 @@ export class RoadCritic {
   private readonly channels: number
   private readonly hidden: number
   /** An input and the output the trainer got for it, to check this port against (server/roadCritic.test.ts). */
-  readonly example: { lead: RainbowDelta[]; piece: RainbowDelta[]; probs: number[] }
+  readonly example: { lead: RoadDelta[]; piece: RoadDelta[]; probs: number[] }
 
   constructor(file: Uint8Array) {
     const view = new DataView(file.buffer, file.byteOffset, file.byteLength)
@@ -57,7 +57,7 @@ export class RoadCritic {
   }
 
   /** Probability of each difficulty band (0..0.1, ... 0.9..1), then of "impassable". */
-  predict(piece: readonly RainbowDelta[], lead: readonly RainbowDelta[]): Float64Array {
+  predict(piece: readonly RoadDelta[], lead: readonly RoadDelta[]): Float64Array {
     const c = this.channels
     const x = this.conv(0, features(piece, lead), FEATURES, 1)
     for (const layer of [1, 2]) {
@@ -90,7 +90,7 @@ export class RoadCritic {
   }
 
   /** How likely the bots are to pass this piece and find it within `tolerance` of `target`: 0..1. */
-  score(piece: readonly RainbowDelta[], lead: readonly RainbowDelta[], target: number, tolerance: number): number {
+  score(piece: readonly RoadDelta[], lead: readonly RoadDelta[], target: number, tolerance: number): number {
     const p = this.predict(piece, lead)
     const lo = (target - tolerance) * BANDS
     const hi = (target + tolerance) * BANDS
@@ -145,9 +145,9 @@ function linear(x: Float64Array, w: Float32Array, bias: Float32Array, size: numb
 }
 
 /** Same as features() in ml/train_road_critic.py: the lead right-aligned, the piece after it, gaps 0. */
-function features(piece: readonly RainbowDelta[], lead: readonly RainbowDelta[]): Float64Array {
+function features(piece: readonly RoadDelta[], lead: readonly RoadDelta[]): Float64Array {
   const f = new Float64Array(FEATURES * LEN)
-  const put = (p: number, [rawDx, dy]: RainbowDelta, isLead: boolean) => {
+  const put = (p: number, [rawDx, dy]: RoadDelta, isLead: boolean) => {
     const dx = Math.max(1, rawDx)
     const v = [dx / 32, Math.log(dx) / 3, dy / 32, (Math.sign(dy) * Math.log1p(Math.abs(dy))) / 3, Math.atan(dy / dx), isLead ? 1 : 0, 1, dx <= 2 && Math.abs(dy) >= 8 ? 1 : 0]
     for (let k = 0; k < FEATURES; k++) f[k * LEN + p] = v[k]

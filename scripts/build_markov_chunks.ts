@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the chunk bank of Rainbow Road - Markov-style builder (server/bots/MarkovBuilder.ts): every
+// Builds the chunk bank of the Markov-style road builder (server/bots/MarkovBuilder.ts): every
 // corpus window the bot panel has ridden to the end, with the road that led into it and its difficulty.
 //
 // Needs the corpus (scripts/build_track_corpus.mjs) and the panel's labels for it
@@ -19,8 +19,8 @@ import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { encodeBank, MARKOV_BANK_PATH, type MarkovChunk } from '../server/bots/MarkovBuilder.ts'
 import { RoadJudgePool } from '../server/bots/RoadJudgePool.ts'
-import { RAINBOW_AI_BRIDGE, RAINBOW_AI_JUDGE_SECS, RAINBOW_AI_SERVE_SEED } from '../server/RainbowAi.ts'
-import type { RainbowDelta } from '../src/mp/rainbowAi.ts'
+import { ROAD_BRIDGE, ROAD_JUDGE_SECS, ROAD_SERVE_SEED } from '../server/RoadGrower.ts'
+import type { RoadDelta } from '../src/mp/builtRoad.ts'
 
 /** Shorter chunks (file units) are needle combs and track ends: too little road for the judging they cost. */
 const MIN_LENGTH = 120
@@ -66,8 +66,8 @@ for (const line of lines) {
   const o = 64 + track * 24
   const off = Number(corpus.readBigUInt64LE(o))
   const len = corpus.readUInt32LE(o + 8)
-  const segs = (from: number, to: number): RainbowDelta[] => {
-    const out: RainbowDelta[] = []
+  const segs = (from: number, to: number): RoadDelta[] => {
+    const out: RoadDelta[] = []
     for (let k = from; k < to; k++) out.push([corpus[segBase + (off + k) * 2], corpus.readInt8(segBase + (off + k) * 2 + 1)])
     return out
   }
@@ -118,8 +118,8 @@ if (todo.length > 0) {
   const worker = async () => {
     while (next < todo.length) {
       const c = todo[next++]
-      const tail = [...c.lead, ...c.deltas].slice(-RAINBOW_AI_SERVE_SEED)
-      const v = await pool.judge({ piece: RAINBOW_AI_BRIDGE, lead: tail, league: 1, secs: RAINBOW_AI_JUDGE_SECS, seed: 1, panel: [1] })
+      const tail = [...c.lead, ...c.deltas].slice(-ROAD_SERVE_SEED)
+      const v = await pool.judge({ piece: ROAD_BRIDGE, lead: tail, league: 1, secs: ROAD_JUDGE_SECS, seed: 1, panel: [1] })
       exits.set(c.id, v.passable)
       fs.appendFileSync(exitsPath, `${c.id} ${v.passable ? 1 : 0}\n`)
       if (++done % 500 === 0) console.log(`[markov] ${done}/${todo.length}`)

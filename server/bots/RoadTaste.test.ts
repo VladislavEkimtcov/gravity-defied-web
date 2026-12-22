@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
-import { liftedDifficulty, pickChunk, RAINBOW_AI_LANDING } from '../RainbowAi.ts'
+import type { RoadDelta } from '../../src/mp/builtRoad.ts'
+import { liftedDifficulty, pickChunk, ROAD_LANDING } from '../RoadGrower.ts'
 import { MixedBuilder } from './MixedBuilder.ts'
 import { judgePiece, panelFun, rideFun, type Judgement } from './RoadJudge.ts'
 import { plannedSection, ROAD_THEMES, roadTheme, sameness, type RoadTheme } from './RoadTaste.ts'
 import type { RoadBuilder, TrackGenRequest } from './TrackBuilderClient.ts'
 
-const times = (n: number, piece: RainbowDelta[]): RainbowDelta[] => Array.from({ length: n }, () => piece).flat()
-const EXAMPLES: Record<RoadTheme, RainbowDelta[]> = {
+const times = (n: number, piece: RoadDelta[]): RoadDelta[] => Array.from({ length: n }, () => piece).flat()
+const EXAMPLES: Record<RoadTheme, RoadDelta[]> = {
   flat: times(20, [[20, 0]]),
   hills: [[40, 5], [40, 20], [40, 10], [40, -5], [40, -20], [40, -10], [40, 0], [40, 10]],
   climb: times(12, [[30, 10]]),
@@ -19,14 +19,14 @@ const EXAMPLES: Record<RoadTheme, RainbowDelta[]> = {
   jagged: times(8, [[3, 14], [20, -2], [3, -12], [20, 0]]),
 }
 /** pickChunk hands the judge copies, so by shape, not identity. */
-const isClimb = (piece: readonly RainbowDelta[]) => roadTheme(piece) === 'climb'
+const isClimb = (piece: readonly RoadDelta[]) => roadTheme(piece) === 'climb'
 
 test('sections are told apart', () => {
   for (const [theme, piece] of Object.entries(EXAMPLES)) assert.equal(roadTheme(piece), theme)
 })
 
 test('a repeated hill is noticed wherever it was, and other road is not', () => {
-  const hill: RainbowDelta[] = [[40, 0], [30, 10], [30, 25], [30, 30], [30, 10], [40, 0], [60, 0], [60, -2]]
+  const hill: RoadDelta[] = [[40, 0], [30, 10], [30, 25], [30, 30], [30, 10], [40, 0], [60, 0], [60, -2]]
   assert.ok(sameness(hill, [...EXAMPLES.stairs, ...hill, ...EXAMPLES.pits]) > 0.85)
   assert.ok(sameness(hill, [...EXAMPLES.drop, ...EXAMPLES.pits, ...EXAMPLES.drop]) < 0.6)
   assert.ok(sameness(EXAMPLES.flat, times(30, [[25, 0]])) > 0.95)
@@ -51,8 +51,8 @@ test('the plan builds up to a peak, then a breather, with every kind of section 
 
 test('when the end of the track stops the bots, the piece starts afresh from a landing strip', async () => {
   const ride = { skill: 1, done: false, reach: 0, attempts: 3, entered: false, falls: [], stall: null, ms: 15000, feel: { ms: 0, airMs: 0, flips: 0, speedSwing: 0 } }
-  const wall: RainbowDelta[] = [[1, 120]]
-  const leads: RainbowDelta[][] = []
+  const wall: RoadDelta[] = [[1, 120]]
+  const leads: RoadDelta[][] = []
   const pick = (landing: boolean) =>
     pickChunk({
       gen: async (_attempt, _temp, lead) => {
@@ -70,10 +70,10 @@ test('when the end of the track stops the bots, the piece starts afresh from a l
   leads.length = 0
   const got = await pick(true)
   assert.equal(got?.bridge, false)
-  assert.deepEqual(got?.deltas, [...RAINBOW_AI_LANDING, ...EXAMPLES.stairs])
+  assert.deepEqual(got?.deltas, [...ROAD_LANDING, ...EXAMPLES.stairs])
   // The new drafts were made to follow the strip, not the wall.
   assert.deepEqual(leads[0], wall)
-  assert.deepEqual(leads.at(-1), RAINBOW_AI_LANDING)
+  assert.deepEqual(leads.at(-1), ROAD_LANDING)
 })
 
 test('a breather starts on the landing strip', async () => {
@@ -88,12 +88,12 @@ test('a breather starts on the landing strip', async () => {
       wish: { theme: 'hills', role, past: [] },
     })
   assert.deepEqual((await pick('peak'))?.deltas, EXAMPLES.hills)
-  assert.deepEqual((await pick('breather'))?.deltas, [...RAINBOW_AI_LANDING, ...EXAMPLES.hills])
+  assert.deepEqual((await pick('breather'))?.deltas, [...ROAD_LANDING, ...EXAMPLES.hills])
 })
 
 test('a ride with air and changes of speed is livelier than flat road', () => {
-  const kicker: RainbowDelta[] = [[60, 0], [30, 8], [30, 16], [30, 24], [4, -40], [60, -20], [60, 0], [60, 0]]
-  const fun = (piece: RainbowDelta[]) => panelFun(judgePiece(piece, { secs: 15, panel: [1] }).rides)
+  const kicker: RoadDelta[] = [[60, 0], [30, 8], [30, 16], [30, 24], [4, -40], [60, -20], [60, 0], [60, 0]]
+  const fun = (piece: RoadDelta[]) => panelFun(judgePiece(piece, { secs: 15, panel: [1] }).rides)
   assert.ok(fun(kicker) > fun(EXAMPLES.flat) + 0.1)
   assert.equal(rideFun({ ms: 0, airMs: 0, flips: 0, speedSwing: 0 }), 0)
   assert.equal(panelFun([]), 0)

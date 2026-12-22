@@ -1,7 +1,7 @@
 // Runs the server's bots headlessly and feeds them into the match (multi.md §10.1).
 import type { GamePhysics } from '../../src/GamePhysics.ts'
 import { LevelLoader } from '../../src/LevelLoader.ts'
-import { goesPastFinish, modeOf, ridesCheckpoints } from '../../src/mp/modes.ts'
+import { goesPastFinish, modeOf, ridesCheckpoints, type Mode } from '../../src/mp/modes.ts'
 import { type GhostFx, type GhostSnap, type HostConfig, type MapInfo } from '../../src/mp/protocol.ts'
 import { StuntTracker } from '../../src/mp/StuntTracker.ts'
 import type { Match, PlayerRecord } from '../Match.ts'
@@ -69,7 +69,7 @@ export class ReplayGate implements BotPolicy {
     this.choose = choose
   }
 
-  /** Holds the bot back above its top speed, and where it breaks new ground on Rainbow Road. */
+  /** Holds the bot back above its top speed, and where it breaks new ground past the finish. */
   readonly caution = new TrailCaution()
 
   reset(): void {
@@ -159,7 +159,7 @@ type Bot = {
   judgedRunId: number
   /** Stunt-minded flavor bots report their stunts like players do. */
   stunts: StuntTracker | null
-  /** Whether this bot continues onto Rainbow Road after finishing the current map. */
+  /** Whether this bot continues past the finish of the current map. */
   continueAfterFinish: boolean
 }
 
@@ -177,12 +177,11 @@ export class BotDriver {
   onPhotoFinish: ((t: TeacherRun, o: PhotoFinishOutcome) => void) | null = null
   private league = 0
   private rr = 0
-  /** The furthest anyone has been on this map (file units): up to a little past it, Rainbow Road has settled. */
+  /** The furthest anyone has been on this map (file units): up to a little past it, the rainbow road has settled. */
   private trail = -Infinity
-  /** Rainbow Road after the finish (any mode): some bots keep riding past the flag. */
-  private readonly rainbow: boolean
-  /** Rainbow Road - Next track: this driver appends the pack's next tracks itself (the AI and Markov-style builders' road comes from the server). */
-  private readonly rainbowNext: boolean
+  private readonly mode: Mode
+  /** The road goes on past the finish: some bots keep riding. */
+  private readonly pastFinish: boolean
   /** Checkpoints: bots ride the one long road from checkpoint to checkpoint, on their own (no teacher). */
   private readonly checkpoints: boolean
   private ane: AneInferenceClient | null = null
@@ -193,10 +192,9 @@ export class BotDriver {
   constructor(loader: LevelLoader, match: Match, config: HostConfig, skills = assignSkills(config.bots)) {
     this.loader = loader
     this.match = match
-    const mode = modeOf(config)
-    this.rainbow = goesPastFinish(mode)
-    this.rainbowNext = this.rainbow && mode.road === 'next-tracks'
-    this.checkpoints = ridesCheckpoints(mode)
+    this.mode = modeOf(config)
+    this.pastFinish = goesPastFinish(this.mode)
+    this.checkpoints = ridesCheckpoints(this.mode)
     const neural = config.botMode === 'neural'
     if (neural && skills.length > 0) {
       this.ane = new AneInferenceClient()
@@ -226,7 +224,7 @@ export class BotDriver {
         const stunts = flavor?.stunts ? new StuntTracker(sim.physics) : null
         if (stunts !== null) policy.stepHook = () => stunts.step()
         const bot: Bot = { rec, skill: skills[i], sim, policy, index, runBestProgress: 0, lastImproveAt: 0, mimic, runMaxX: -Infinity, judgedRunId: 0, stunts, continueAfterFinish: false }
-        if (this.rainbow) {
+        if (this.pastFinish) {
           sim.continueOnFinish = () => bot.continueAfterFinish
         }
         this.bots.push(bot)
@@ -326,11 +324,7 @@ export class BotDriver {
   }
 
   onMap(map: MapInfo): void {
-    const road = this.checkpoints ? this.loader.loadJoinedTracks(map.level, map.track) : null
-    if (road === null) this.loader.loadLevel(map.level, map.track)
-    if (this.rainbowNext) {
-      this.loader.appendNextTrack()
-    }
+    const road = this.loader.loadRoad(this.mode, map.level, map.track)
     this.league = map.league
     this.trail = -Infinity
     for (const b of this.bots) {
@@ -341,9 +335,9 @@ export class BotDriver {
       b.runBestProgress = 0
       b.mimic.reset()
       b.runMaxX = -Infinity
-      b.continueAfterFinish = this.rainbow && Math.random() < 0.5
+      b.continueAfterFinish = this.pastFinish && Math.random() < 0.5
     }
-    if (this.rainbow && this.bots.length >= 2) {
+    if (this.pastFinish && this.bots.length >= 2) {
       const continuers = this.bots.filter((b) => b.continueAfterFinish).length
       if (continuers === 0) {
         this.bots[Math.floor(Math.random() * this.bots.length)].continueAfterFinish = true
@@ -363,7 +357,7 @@ export class BotDriver {
     }
     this.scheduler.beginTick()
     this.updateUrgency()
-    if (this.rainbow) this.updateCaution()
+    if (this.pastFinish) this.updateCaution()
     const n = this.bots.length
     this.rr = (this.rr + 1) % Math.max(1, n)
     const basePersp = LevelLoader.isEnabledPerspective
@@ -380,16 +374,6 @@ export class BotDriver {
       }
     } finally {
       LevelLoader.isEnabledPerspective = basePersp
-    }
-    if (this.rainbowNext && n > 0) {
-      let maxX = -Infinity
-      for (const b of this.bots) {
-        const front = b.sim.physics.bikeParts[1].motoComponents[5].xF16
-        const rear = b.sim.physics.bikeParts[2].motoComponents[5].xF16
-        const x = Math.max(front, rear) >> 1
-        if (x > maxX) maxX = x
-      }
-      if (maxX > -Infinity) this.loader.ensureRainbowAhead(maxX)
     }
     this.runPhotoJob(Math.min(PHOTO_JOB_MS, Math.max(0.5, BOT_CPU_BUDGET_MS - this.scheduler.spent())))
   }
@@ -410,7 +394,7 @@ export class BotDriver {
     }
   }
 
-  /** Rainbow Road flies into place ahead of the front rider: tells each bot how much settled road it has. */
+  /** The road past the finish flies into place ahead of the front rider: tells each bot how much settled road it has. */
   private updateCaution(): void {
     const level = this.loader.gameLevel
     if (level === null) return

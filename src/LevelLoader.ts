@@ -18,6 +18,7 @@ import {
   type Road,
   type RoadTrack,
 } from './mp/road.ts'
+import { ridesCheckpoints, type Mode } from './mp/modes.ts'
 import { FileStream } from './utils/FileStream.ts'
 
 export class LevelLoader {
@@ -35,8 +36,6 @@ export class LevelLoader {
   private levelOffsetInFile: number[][] = [[], [], []]
   private edgeNormalsCapacity = 0
   private levelFileStream: FileStream
-  private nextAppendLevel = -1
-  private nextAppendTrack = -1
 
   /** Collision window used by the primary (player) physics; also drives shadow projection. */
   readonly defaultCursor = new CollisionCursor(true)
@@ -206,8 +205,6 @@ export class LevelLoader {
     if (this.currentTrackIndex >= this.levelNames[this.currentLeagueIndex].length) {
       this.currentTrackIndex = 0
     }
-    this.nextAppendLevel = -1
-    this.nextAppendTrack = -1
 
     this.readLevelFromArchive(this.currentLeagueIndex + 1, this.currentTrackIndex + 1)
     return this.currentTrackIndex
@@ -224,84 +221,11 @@ export class LevelLoader {
   }
 
   /**
-   * Appends another track's points right after the last point of the currently loaded track,
-   * shifting them so the seam connects seamlessly and marking them as Rainbow Road.
-   * Preserves the original start/finish flags so time & completion continue to apply.
-   */
-  appendTrack(level: number, track: number): boolean {
-    const base = this.gameLevel
-    if (base === null || base.pointsCount < 2) {
-      return false
-    }
-    const offsets = this.levelOffsetInFile[level]
-    if (offsets === undefined || track < 0 || track >= offsets.length) {
-      return false
-    }
-
-    const next = new GameLevel()
-    const savedPos = this.levelFileStream.getPos()
-    this.levelFileStream.setPos(offsets[track])
-    next.load(this.levelFileStream)
-    this.levelFileStream.setPos(savedPos)
-
-    if (next.pointsCount < 2) {
-      return false
-    }
-
-    const lastBase = base.pointPositions[base.pointsCount - 1]
-    const firstNext = next.pointPositions[0]
-    const offsetX = lastBase[0] - firstNext[0]
-    const offsetY = lastBase[1] - firstNext[1]
-
-    if (base.rainbowStartIndex === -1) {
-      base.rainbowStartIndex = base.pointsCount - 1
-    }
-    for (let i = 1; i < next.pointsCount; ++i) {
-      const p = next.pointPositions[i]
-      base.addPoint(p[0] + offsetX, p[1] + offsetY)
-    }
-
-    this.prepareLevelGeometry(base)
-    return true
-  }
-
-  /**
-   * Appends the next track in career order (wrapping from the last track of the last difficulty
-   * back to the first track of Easy). Returns true if a track was appended.
-   */
-  appendNextTrack(): boolean {
-    const counts = this.levelNames.map((n) => n.length)
-    const fromLevel = this.nextAppendLevel === -1 ? this.currentLeagueIndex : this.nextAppendLevel
-    const fromTrack = this.nextAppendTrack === -1 ? this.currentTrackIndex : this.nextAppendTrack
-    const count = counts[fromLevel] ?? 0
-    let nl = fromLevel
-    let nt = fromTrack + 1
-    if (nt >= count) {
-      nl = (fromLevel + 1) % counts.length
-      nt = 0
-    }
-    this.nextAppendLevel = nl
-    this.nextAppendTrack = nt
-    return this.appendTrack(nl, nt)
-  }
-
-  /** Ensures Rainbow Road geometry extends well ahead of the given level-space X coordinate. */
-  ensureRainbowAhead(levelX: number): void {
-    const margin = 1600 << 13
-    for (let guard = 0; guard < 8; ++guard) {
-      const lvl = this.gameLevel
-      if (lvl === null || lvl.pointsCount < 2) return
-      if (lvl.pointPositions[lvl.pointsCount - 1][0] - levelX >= margin) return
-      if (!this.appendNextTrack()) return
-    }
-  }
-
-  /**
-   * Rainbow Road built by the server: appends its (dx, dy) segments, in track-file units, after the last
-   * point of the loaded track and marks them as Rainbow Road. The server and every client apply the
+   * Road built by the server: appends its (dx, dy) segments, in track-file units, after the last
+   * point of the loaded track and marks them as road past the finish. The server and every client apply the
    * same chunks in the same order, so they all end up with identical geometry.
    */
-  appendRainbowDeltas(deltas: readonly (readonly [number, number])[], difficulty?: readonly number[]): boolean {
+  appendRoad(deltas: readonly (readonly [number, number])[], difficulty?: readonly number[]): boolean {
     const base = this.gameLevel
     if (base === null || base.pointsCount < 2 || deltas.length === 0) {
       return false
@@ -324,7 +248,21 @@ export class LevelLoader {
     return true
   }
 
-  /** A track of the pack with usable flags (faulty ones moved as the pause menu's "Fix track" does), for the career road. */
+  /**
+   * Loads what a round is ridden on: one track (which the server's builders may add to, see appendRoad), or the
+   * pack's tracks from there on. Returns the road's checkpoints if riders go from one to the next, else null.
+   */
+  loadRoad(mode: Mode, level: number, track: number, seed = 0): Road | null {
+    const checkpoints = ridesCheckpoints(mode)
+    if (mode.road !== 'next-tracks') {
+      this.loadLevel(level, track)
+      return null
+    }
+    const road = this.loadJoinedTracks(level, track, seed, checkpoints)
+    return checkpoints ? road : null
+  }
+
+  /** A track of the pack with usable flags (faulty ones moved as the pause menu's "Fix track" does), to join to others. */
   private readRoadTrack(level: number, track: number): GameLevel {
     const t = new GameLevel()
     const savedPos = this.levelFileStream.getPos()
@@ -364,12 +302,15 @@ export class LevelLoader {
   }
 
   /**
-   * Checkpoints: loads the career as one road, starting at a track and going on in career order (wrapping
+   * Loads the pack's tracks joined into one road, starting at a track and going on in career order (wrapping
    * from Pro back to Easy) for longer than anyone can ride in a round. Tracks are unchanged between their
    * flags; the ground between two tracks is flattened where it is too steep to ride over. Everyone
    * builds the same road from the same pack; the seed only picks the colors.
+   *
+   * With checkpoints, every flag along the road counts. Without, only the first track's do, and the road past
+   * that track is the rainbow road that flies in once somebody has finished.
    */
-  loadJoinedTracks(level: number, track: number, seed = 0): Road {
+  loadJoinedTracks(level: number, track: number, seed = 0, withCheckpoints = true): Road {
     this.loadLevel(level, track)
     const counts = this.levelNames.map((n) => n.length)
     const road = new GameLevel()
@@ -378,6 +319,7 @@ export class LevelLoader {
     const addCheckpoint = (point: number, flag: 'start' | 'finish', spawnX: number, spawnY: number) => {
       checkpoints.push({ point, x: road.pointPositions[point][0], flag, spawnX, spawnY })
     }
+    let firstTrackEnd = 0
     let x = 0
     let y = 0
     while (tracks.length < JOINED_MAX_TRACKS) {
@@ -409,6 +351,7 @@ export class LevelLoader {
       const finish = base + t.finishFlagPoint
       addCheckpoint(base + t.startFlagPoint, 'start', startX, road.groundUnderWheels(startX) + clearance)
       addCheckpoint(finish, 'finish', ...road.spawnBefore(finish))
+      if (first) firstTrackEnd = road.pointsCount - 1
       tracks.push({ ...at, name: this.levelNames[at.level][at.track] })
     }
 
@@ -431,9 +374,11 @@ export class LevelLoader {
     road.startFlagPoint = start.point
     road.finishFlagPoint = finish.point
     road.finishPosX = finish.x - 1
-    road.road = { tracks, checkpoints, gates: gatesOf(checkpoints), flagAt: new Map(checkpoints.map((c) => [c.point, c.flag])), hues }
+    const joined: Road = { tracks, checkpoints, gates: gatesOf(checkpoints), flagAt: new Map(checkpoints.map((c) => [c.point, c.flag])), hues }
+    if (withCheckpoints) road.road = joined
+    else road.rainbowStartIndex = firstTrackEnd
     this.prepareLevelGeometry(road)
-    return road.road
+    return joined
   }
 
   /** True if the loaded track has a flag fault (see GameLevel.flagIssue) that fixCurrentTrack can repair. */

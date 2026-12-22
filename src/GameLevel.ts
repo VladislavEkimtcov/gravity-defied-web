@@ -7,7 +7,7 @@ import { FileStream } from './utils/FileStream.ts'
 import { roadProgressF16, roadProgressToLevelX, trackRgb, type Road } from './mp/road.ts'
 import { difficultyRgb, rainbowRgb } from './utils/rainbow.ts'
 
-/** Rainbow Road fly-in: length of road (level units, 40 file units) that flies in as one piece. */
+/** Rainbow road fly-in: length of road (level units, 40 file units) that flies in as one piece. */
 const RAINBOW_WARP_PIECE = 40 << 13
 /** Road this far (file units) ahead of the leader has settled; over the next WARP_ZONE it is still flying in. */
 export const WARP_SOLID_AHEAD = 95
@@ -29,14 +29,14 @@ export class GameLevel {
   finishPosY = 0
   pointsCount = 0
   unusedLevelFlag = 0
-  /** First point index appended as Rainbow Road; segments starting at or after it shimmer rainbow. -1 when none. */
+  /** First point of the road past the raced track (time attack); segments from it on shimmer in rainbow colors. -1 when none. */
   rainbowStartIndex = -1
-  /** True once anyone has finished and the Rainbow Road warp-in trail begins revealing ahead of the leader. */
+  /** True once anyone has finished and the rainbow road begins revealing ahead of the leader. */
   rainbowRevealActive = false
-  /** Furthest level-space X reached by any rider blazing the Rainbow Road trail. */
+  /** Furthest level-space X reached by any rider on the rainbow road. */
   rainbowLeaderX = 0
   /**
-   * Rainbow Road built by the server: difficulty (0..100) of each appended segment, by segment index from
+   * Road built by the server: difficulty (0..100) of each appended segment, by segment index from
    * rainbowStartIndex. Such segments are drawn green to red instead of shimmering.
    */
   rainbowDifficulty: number[] = []
@@ -391,7 +391,7 @@ export class GameLevel {
   }
 
   /**
-   * Vertical warp-in offset (in level units) for a Rainbow Road segment ahead of the leader.
+   * Vertical warp-in offset (in level units) for a rainbow road segment ahead of the leader.
    * Returns null when the segment should be hidden (before anyone finishes, or far ahead of the trail frontier).
    */
   private rainbowWarpOffsetY(segStartX: number): number | null {

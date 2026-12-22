@@ -1,10 +1,10 @@
-# ANE AI Track Builder (`rainbow-ai`) — Scaffolding & Review Guide
+# ANE AI Track Builder (`ai`) — Scaffolding & Review Guide
 
 > [!IMPORTANT]
-> **Status:** Shipped. `rainbow-ai` is selectable on an Apple Silicon Mac whose agent finds the
+> **Status:** Shipped. `ai` is selectable on an Apple Silicon Mac whose agent finds the
 > built worker (`npm run ane:build`) and the weights at `server/bots/weights/track_builder.bin`
 > (`day4` of the taste-and-fun run since 2026-12-22, v1 before that, §11.5; override with `GD_TRACK_WEIGHTS`). Any other
-> host that asks for it gets Rainbow Road - Next track. A panel of bots rides every chunk before
+> host that asks for it gets the next tracks. A panel of bots rides every chunk before
 > it is served, and the road is drawn green (easy) to red (hard): §8.1. A small "road critic" picks which drafts the bots ride:
 > §8.2. v2, which practices against the critics (§11), was not shipped: it missed one
 > of its five ship rules (§11.1) and turned out to repeat one hill forever (§11.2). Its successor also practiced for
@@ -14,13 +14,13 @@
 
 ## 1. Goal
 
-When a multiplayer host selects **After finish → Rainbow Road - AI builder** (`rainbow-ai`) on an
+When a multiplayer host selects **Road → AI builder** (`ai`) on an
 Apple Silicon Mac, the host runs a small autoregressive Transformer on the Apple Neural Engine
 (ANE) trained on the deduplicated archived `.mrg` corpus (~1,557 playable unique packs / ~110,717
 raw tracks before geometric track-level deduplication). Once anyone finishes, the model extends
-Rainbow Road seamlessly ahead of the leader instead of appending the next track in the pack.
+the road seamlessly ahead of the leader instead of appending the next track in the pack.
 
-For hosts without the Neural Engine there is a model-free sibling, `rainbow-markov`, which shares
+For hosts without the Neural Engine there is a model-free sibling, `markov`, which shares
 everything here but the generator: see [markov-track-builder.md](markov-track-builder.md).
 
 ## 2. Files Added / Modified
@@ -32,11 +32,11 @@ everything here but the generator: see [markov-track-builder.md](markov-track-bu
 | [native/gd_track_model.hpp](../native/gd_track_model.hpp) | Pre-RMSNorm causal Transformer with SiLU FFN and factorized `(dx, dy | context, dx)` dual head, pluggable `LinearBackend`, Accelerate fp32 reference backend, AdamW with weight decay/clipping/EMA, dynamic window sampler (start-of-track BOS + mid-track continuation), top-p sampler with vertical drift governor, and vocab + central finite-difference gradient self-tests. |
 | [native/ane_track_kernels.hpp](../native/ane_track_kernels.hpp) | Low-level ANE backend (`ane-native` v0.2.0 / `AppleNeuralEngine.framework`, zero CoreML): persistent dynamic-weight MIL kernels compiled once at startup (`AneTrackTrainEngine`, 10–11 total compiles, compile-budget guard vs macOS's ~119/process cap) + frozen-weight `BLOBFILE` deployment trunk (`AneTrackFrozenInfer`, 1 compile). |
 | [native/track_builder_trainer.cpp](../native/track_builder_trainer.cpp) | CLI trainer with `--selftest`, `--eval`, `--export-f16`, `--mins`/`--steps`, dynamic FP16 loss scaling, resumable `state.bin`, JSONL metrics, atomic `best.bin` / `best_f16.bin` / `latest_f16.bin`. |
-| [native/ane_track_builder_worker.cpp](../native/ane_track_builder_worker.cpp) | Separate inference worker (does not touch `ane_bot_worker.cpp`) with `--probe`, `--generate`, and JSONL `--serve` mode for host-side Rainbow Road generation. |
+| [native/ane_track_builder_worker.cpp](../native/ane_track_builder_worker.cpp) | Separate inference worker (does not touch `ane_bot_worker.cpp`) with `--probe`, `--generate`, and JSONL `--serve` mode for host-side road generation. |
 | [native/CMakeLists.txt](../native/CMakeLists.txt) | `option(GD_BUILD_TRACK_BUILDER ... OFF)`; [scripts/ane_build.mjs](../scripts/ane_build.mjs) turns it on and builds `ane_track_builder_worker` after `ane_bot_worker` (a failure there only leaves the AI builder off). |
-| [src/mp/rainbowAi.ts](../src/mp/rainbowAi.ts) | Shared rules: segment ranges, seed extraction (last ≤63 in-range segments of the road), the x cap. `LevelLoader.appendRainbowDeltas` applies a chunk identically on server and clients. |
+| [src/mp/builtRoad.ts](../src/mp/builtRoad.ts) | Shared rules: segment ranges, seed extraction (last ≤63 in-range segments of the road), the x cap. `LevelLoader.appendRoad` applies a chunk identically on server and clients. |
 | [server/bots/TrackBuilderClient.ts](../server/bots/TrackBuilderClient.ts) | Probe (Apple Silicon, worker built, weights present, ANE up) and the `--serve` JSONL client. |
-| [server/RainbowAi.ts](../server/RainbowAi.ts) | Server-side road growth: one 64-segment chunk at a time until the road is 1600 file units ahead of the frontmost rider (humans and bots, from their latest states); applies it to the server's level (the bots ride it) and broadcasts it; replays the log to joiners. |
+| [server/RoadGrower.ts](../server/RoadGrower.ts) | Server-side road growth: one 64-segment chunk at a time until the road is 1600 file units ahead of the frontmost rider (humans and bots, from their latest states); applies it to the server's level (the bots ride it) and broadcasts it; replays the log to joiners. |
 | [scripts/eval_track_builder.ts](../scripts/eval_track_builder.ts) | Rideability checks: `--mode scratch` (a bot rides AI-built vs real held-out road, paired by track) and `--mode served` (the server's own chunk picking: bridges, candidates, difficulty hit). |
 | [server/bots/RoadJudge.ts](../server/bots/RoadJudge.ts), [RoadJudgePool.ts](../server/bots/RoadJudgePool.ts) | The bot panel that rides a piece of road and scores it (passable, difficulty 0..1), and the worker threads the server runs it on. |
 | [server/bots/RoadCritic.ts](../server/bots/RoadCritic.ts), [ml/train_road_critic.py](../ml/train_road_critic.py) | The road critic: guesses the panel's verdict in about 2 ms, to pick which drafts the bots ride (§8.2). Weights: `server/bots/weights/road_critic.bin`. |
@@ -103,30 +103,30 @@ already-linked `paoloanzn/ane-native` v0.2.0 (`_ANEInMemoryModelDescriptor` + `_
 - **Tensors:** exact order defined by `TrackWeights::tensor_refs()` in
   [native/gd_track_vocab.hpp](../native/gd_track_vocab.hpp).
 
-### 4.3 Multiplayer `rainbow-ai` Integration (wired)
+### 4.3 Multiplayer `ai` Integration (wired)
 
-As built: the server owns generation (`server/RainbowAi.ts`), starting during the countdown, since
+As built: the server owns generation (`server/RoadGrower.ts`), starting during the countdown, since
 the built-in tracks are shorter than the margin. It sends
-`{ t: 'rainbowChunk', mapSeq, from, deltas }` (`from` = AI segment index, so a reconnect replay at
+`{ t: 'roadChunk', mapSeq, from, deltas }` (`from` = AI segment index, so a reconnect replay at
 `from = 0` skips what a client already has). The drift governor's target is the seam's Y, and
 `meanDx` / `roughness` come from the raced track, so the road keeps its style. Seeds are
 deterministic per (server salt, map, chunk). If the worker dies, the road stops growing; nothing
 else changes. The original plan follows.
 
-Unlike `rainbow-next` (where every client deterministically appends local pack tracks),
-`rainbow-ai` must keep every client (including non-Mac browsers) and server bots on the **exact
+Unlike `next-tracks` (where every client joins the pack's tracks itself, `LevelLoader.loadJoinedTracks`),
+`ai` must keep every client (including non-Mac browsers) and server bots on the **exact
 same** generated geometry:
 
 1. Host spawns `ane_track_builder_worker --serve server/bots/weights/track_builder.bin` when
-   `config.afterFinish === 'rainbow-ai'` and ANE probe succeeds.
+   `config.road === 'ai'` and ANE probe succeeds.
 2. When anyone finishes (or `leaderX` approaches `lastPointX - 1600 * 8192`), the server sends a
    `gen` JSONL request seeded with the last `<= 63` `(dx, dy)` segments of the active level,
    `anchorY = lastY / 8192`, `targetY = 0` (soft vertical drift governor).
 3. Server appends the returned chunk via `base.addPoint(lastX + dx * 8192, lastY + dy * 8192)`,
    calls `prepareLevelGeometry(base)`, stores the generated chunk log for late joiners/reconnects,
    and broadcasts a new S2C message:
-   `{ t: 'rainbowChunk', mapSeq, startSeq, anchorX, anchorY, deltas: [dx, dy][] }`.
-4. **Long-run coordinate safety:** `LevelLoader.appendTrack` bypasses `addPointSimple`'s 16-bit
+   `{ t: 'roadChunk', mapSeq, startSeq, anchorX, anchorY, deltas: [dx, dy][] }`.
+4. **Long-run coordinate safety:** `LevelLoader.appendRoad` bypasses `addPointSimple`'s 16-bit
    wrap, so `levelX` uses `sim_x_f16 = levelX << 1` (safe up to `fileX < 131,072` world units,
    ~100+ screens). Keep `targetY = 0` and `max_abs_y = 20000` so Y never wraps `int16`.
 
@@ -179,7 +179,7 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   sharing the machine): ANE **~9.5k**, CPU fp32 Accelerate **~9.1k**, ANE with CPU attention
   (`--no-ane-attn`) **~8.2k**. The ANE is only ~5% ahead: host-side work (norms, softmax backward,
   AdamW, IOSurface copies) dominates a step at this size.
-- [x] **Wire multiplayer `rainbowChunk` sync** (§4.3). Unlocking needs only the weights file.
+- [x] **Wire multiplayer `roadChunk` sync** (§4.3). Unlocking needs only the weights file.
 - [x] **Let a small model pre-pick drafts for the bots** (the road critic): §8.2.
 - [ ] **v2: bigger model, then practice against the critics.** Ran 2026-12-21; missed ship rule 2, not shipped: §11.1.
 - [ ] **Later, only if v2 is not enough: reinforcement fine-tuning.** Reward the builder for chunks
@@ -252,7 +252,7 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   makes about 2.6x as many. Seeded like the server first did, with the road's last 63 segments, the
   planner got through 1/24 64-segment chunks; with 16 segments, 8/24 (real stretches: 10/24). The
   scratch eval above started from nothing and missed this.
-- **What the server does now (`server/RainbowAi.ts`, `server/bots/RoadJudge.ts`):** chunks of 32
+- **What the server does now (`server/RoadGrower.ts`, `server/bots/RoadJudge.ts`):** chunks of 32
   segments, seeded with the road's last 16. Each candidate is ridden, in worker threads, by four
   bots from the server's skill scale: demo AI 0.1, heuristic 0.45, light planner 0.75, full planner
   1.0, with 15 simulated seconds each, coming in over the 16 seed segments. If the full planner
@@ -263,7 +263,7 @@ native/build/ane_track_builder_worker --generate runs/track_builder/best_f16.bin
   passable one, and if none passed, a gentle 400-unit bridge. Sampling starts at temperature 0.75:
   a round that was all too easy raises it 0.15, a round where nothing passed lowers it (range
   0.5..1.2). Without that, a flat stretch seeds more flat road forever. Each segment's difficulty
-  (0..100) goes out in `rainbowChunk.d`, and clients draw AI road green to red instead of
+  (0..100) goes out in `roadChunk.d`, and clients draw AI road green to red instead of
   shimmering.
 - **The fly-in animation** alternated every segment up and down, which drew a comb of spikes over
   the AI builder's short segments. It now alternates per 40 units of road.
@@ -469,8 +469,8 @@ the todo item with "not shipped".
 
 1. `cp runs/track_builder_v2/best_f16.bin server/bots/weights/track_builder.bin`
 2. Start a headless game and read the server's log for a minute:
-   `node server/dedicated.ts --rainbow ai --bots 4 --time 120 --talk off`. The log should say
-   `rainbow-ai: track builder ready (ane, bot-judged)` and then print `rainbow-ai: chunk N ...`
+   `node server/dedicated.ts --road ai --bots 4 --time 120 --talk off`. The log should say
+   `ai road: track builder ready (ane, bot-judged)` and then print `ai road: chunk N ...`
    lines with mostly `d=` values, not `bridge`. Stop it with Ctrl-C.
 3. Run `npx tsc -b`, `npx eslint .` and `npm test`; all must pass.
 4. Add a v2 entry to §8.1: the training run (steps, minutes, best val loss) and the step 5 lines for
@@ -494,9 +494,9 @@ code.
 | `9fe593e` | Difficulty labeler, 18-wide inputs (v1 still loads, output unchanged), trainer `--difficulty`, worker difficulty target, runbook §9. |
 | `116634d`, `52d2762` | Earlier runbook drafts (superseded by §9). |
 
-Seen working: headless games with neural bots (`node server/dedicated.ts --rainbow ai --bots 4`), and
+Seen working: headless games with neural bots (`node server/dedicated.ts --road ai --bots 4`), and
 in the browser (bots reached 376% on judged road; colors green → yellow → orange as expected). Tests:
-`server/rainbowAi.test.ts` (9 tests, one rides the real bot panel), 108 in the suite.
+`server/roadGrower.test.ts` (9 tests, one rides the real bot panel), 108 in the suite.
 
 ### 10.1 Blocking: before spending the nights of §9
 
@@ -529,7 +529,7 @@ in the browser (bots reached 376% on judged road; colors green → yellow → or
 
      It doesn't meet step 5 (off target not lower; val loss 6.78, over 6.65), so it isn't shipped. But a
      full v2 looks more promising than the first two checks suggested. To ship one with guidance, the
-     server must pass `guidance` in `RainbowAi.buildChunk`, and step 5's eval needs `--guidance 4`.
+     server must pass `guidance` in `RoadGrower.buildChunk`, and step 5's eval needs `--guidance 4`.
    - Not tried: training on all 172k labels.
 
 ### 10.2 Known weaknesses and things I'm not happy with
@@ -752,7 +752,7 @@ more pieces written by the model (about 30% instead of 16%), and otherwise a roa
 
 ## 12. Sections, Memory, and Two Authors (2026-12-22)
 
-What the server does for `rainbow-ai` on top of the critic (§8.2) and the bots (§8.1):
+What the server does for `ai` on top of the critic (§8.2) and the bots (§8.1):
 
 - **Plan.** Every chunk has a kind of section to be: hills, drop, climb, stairs, pits, bumps or jagged, and a
   place in a story of five (§12.1). `roadTheme` tells what a piece is.
@@ -764,7 +764,7 @@ What the server does for `rainbow-ai` on top of the critic (§8.2) and the bots 
   freshness, and `rideFun`: time in the air, changes of speed, flips. Missing the difficulty by more than
   0.15 costs more than all of that can pay.
 
-`rainbow-markov` is unchanged: with the plan it was not clearly better (48 chunks), and its fit decides more.
+`markov` is unchanged: with the plan it was not clearly better (48 chunks), and its fit decides more.
 `scripts/eval_track_builder.ts` doesn't use any of this, so its reference numbers stay comparable.
 
 **Result**, 96 chunks each (12 roads from 12 built-in tracks, 8 chunks per road; the difference has a 90% interval from
@@ -792,7 +792,7 @@ The parts of `rideFun` were picked by hand. Only votes can say whether it means 
 - **Story** (`plannedSection`): warm-up, build, build, peak, breather, and again with other kinds of section. Each brings its own
   difficulty next to the map's (-0.05, +0.03, +0.09, +0.15, -0.15) in place of the old sine wave. The peak
   prefers tall pieces and counts ride fun double; the breather doesn't count it.
-- **Landing strip** (`RAINBOW_AI_LANDING`, 100 flat units). 8 of the 9 bridges in the table above were at piece 1:
+- **Landing strip** (`ROAD_LANDING`, 100 flat units). 8 of the 9 bridges in the table above were at piece 1:
   the strongest bot couldn't get over the *end of the raced track* from a short run-up, so every piece
   failed before it was tried (even flat road did). When that happens, the piece now starts afresh from the strip, for the
   Markov-style road as well. Breathers always start on it: ridden straight off the peak, they
@@ -825,7 +825,7 @@ in front slowed down and a bot in front didn't.
 `TrailCaution.ts` gives bots the same doubt. A bot at the front lets go of the throttle above 30 units per
 second, except with the rear wheel off the ground, on climbs, and before steps and gaps, where it needs the speed. The doubt fades with
 distance behind the front, and 305 units back the bot rides as ever, so the pack closes up. It applies to every
-Rainbow Road mode, only past the finish flag, and not to the panel that judges pieces.
+On a road that goes on past the finish, only past the finish flag, and not to the panel that judges pieces.
 
 Riding in front all the way, on 12 generated roads, 20 seconds each, with the 3D perspective on as the server runs
 (it lifts the ride line 8 units above the drawn one, so measure with it on):

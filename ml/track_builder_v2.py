@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rainbow Road track builder v2: the GPU half of the night (docs/neural-track-builder.md §11).
+"""Track builder v2: the GPU half of the night (docs/neural-track-builder.md §11).
 
   1. pretrain  imitate real tracks, with the bots' difficulty as an input
   2. rounds    a) critics learn the bots' verdicts (labels/*.jsonl, written by scripts/label_riders.ts)
@@ -43,7 +43,7 @@ DIR = Path(os.environ.get("V2_DIR") or ROOT / "runs/track_builder_v2").resolve()
 FAST = float(os.environ.get("V2_FAST", 1))  # dry runs: divides minutes and draft counts
 V1 = ROOT / "runs/track_builder_v1/best_f16.bin"  # not the shipped file: that is a later model now
 OLD_LABELS = ROOT / "runs/track_builder/difficulty.tsv"
-TOL = 0.15  # RAINBOW_AI_TOLERANCE
+TOL = 0.15  # ROAD_TOLERANCE
 
 
 def log(*a):
@@ -323,7 +323,7 @@ class Prompts:
             cols = [np.concatenate(z) for z in zip(pick(self.real, n - n // 2), pick(self.own, n // 2))]
         n = len(cols[0])
         base = np.array([0.25, 0.4, 0.55])[cols[2]]
-        wave = base + 0.15 * np.sin(rng.random(n) * 2 * np.pi)  # RainbowAi.targetDifficulty
+        wave = base + 0.15 * np.sin(rng.random(n) * 2 * np.pi)  # RoadGrower.targetDifficulty
         target = np.where(rng.random(n) < (0 if val else 0.25), rng.uniform(0.05, 0.8, n), wave)
         bias = np.where(rng.random(n) < 0.5, 0, rng.uniform(-0.35, 0.35, n))
         return dict(dx=cols[0], dy=cols[1], level=cols[2], mean_dx=cols[3], rough=cols[4], track=cols[5], target=target, bias=bias)

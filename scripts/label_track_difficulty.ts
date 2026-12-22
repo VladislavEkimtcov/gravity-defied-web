@@ -2,7 +2,7 @@
 // Labels the track builder's training corpus with how hard each stretch is for the bots, so the model
 // can learn difficulty (docs/neural-track-builder.md §9). Each track is cut into 32-segment windows;
 // the bot panel (server/bots/RoadJudge.ts: demo AI, heuristic, light and full planner) rides each one,
-// coming in from the 16 segments before it, exactly as the server judges Rainbow Road chunks.
+// coming in from the 16 segments before it, exactly as the server judges road chunks.
 //
 // Output: text, one line per window, appended as it goes:
 //   # GDDF v1 tracks=61179 window=32 ...     (header; the trainer checks the track count)
@@ -15,7 +15,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
-import type { RainbowDelta } from '../src/mp/rainbowAi.ts'
+import type { RoadDelta } from '../src/mp/builtRoad.ts'
 import { JUDGE_PANEL, mulberry32 } from '../server/bots/RoadJudge.ts'
 import { RoadJudgePool } from '../server/bots/RoadJudgePool.ts'
 
@@ -35,7 +35,7 @@ const { values } = parseArgs({
   },
 })
 
-type Window = { track: number; w: number; piece: RainbowDelta[]; lead: RainbowDelta[] }
+type Window = { track: number; w: number; piece: RoadDelta[]; lead: RoadDelta[] }
 
 function readWindows(file: string): { tracks: number; windows: Window[] } {
   const b = fs.readFileSync(file)
@@ -47,14 +47,14 @@ function readWindows(file: string): { tracks: number; windows: Window[] } {
     const o = 64 + t * 24
     const off = Number(b.readBigUInt64LE(o))
     const len = b.readUInt32LE(o + 8)
-    const seg = (k: number): RainbowDelta => [b[segBase + (off + k) * 2], b.readInt8(segBase + (off + k) * 2 + 1)]
+    const seg = (k: number): RoadDelta => [b[segBase + (off + k) * 2], b.readInt8(segBase + (off + k) * 2 + 1)]
     for (let w = 0; w * WINDOW < len; w++) {
       const from = w * WINDOW
       const to = Math.min(len, from + WINDOW)
       if (to - from < MIN_PIECE) continue
-      const piece: RainbowDelta[] = []
+      const piece: RoadDelta[] = []
       for (let k = from; k < to; k++) piece.push(seg(k))
-      const lead: RainbowDelta[] = []
+      const lead: RoadDelta[] = []
       for (let k = Math.max(0, from - LEAD); k < from; k++) lead.push(seg(k))
       windows.push({ track: t, w, piece, lead })
     }

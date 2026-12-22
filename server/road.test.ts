@@ -80,6 +80,30 @@ for (const pack of ['src/assets/levels.mrg', 'src/assets/alt-career.mrg']) {
   })
 }
 
+test('time attack on the next tracks: the raced track is untouched, and the rest is rainbow road', () => {
+  const mode = { goal: 'time-attack', road: 'next-tracks' } as const
+  for (const pack of ['src/assets/levels.mrg', 'src/assets/alt-career.mrg']) {
+    const loader = openLoader(pack)
+    const single = openLoader(pack)
+    for (const [level, track] of [[0, 0], [1, 4], [2, 9]]) {
+      assert.equal(loader.loadRoad(mode, level, track), null, 'no checkpoints')
+      single.loadRoad({ goal: 'time-attack', road: 'track' }, level, track)
+      const [road, own] = [loader.gameLevel!, single.gameLevel!]
+      assert.equal(road.road, null)
+      assert.equal(road.startFlagPoint, own.startFlagPoint)
+      assert.equal(road.finishFlagPoint, own.finishFlagPoint)
+      assert.deepEqual([loader.getStartPosX(), loader.getStartPosY()], [single.getStartPosX(), single.getStartPosY()])
+      for (let i = 0; i <= own.finishFlagPoint; i++) assert.deepEqual(road.pointPositions[i], own.pointPositions[i])
+      assert.equal(road.rainbowStartIndex, own.pointsCount - 1)
+      assert.ok(road.isOpenEnded() && road.pointsCount > own.pointsCount * 5)
+      // The same ground as with checkpoints, so nothing past the flag is too steep to ride on to the next track.
+      const points = road.pointPositions.slice(0, road.pointsCount).map((p) => [...p])
+      loader.loadRoad({ goal: 'furthest', road: 'next-tracks' }, level, track)
+      assert.deepEqual(points, loader.gameLevel!.pointPositions.slice(0, loader.gameLevel!.pointsCount))
+    }
+  }
+})
+
 test('track colors: random but shared, apart from their neighbours, readable on both backgrounds', () => {
   const hues = trackHues(200, 12345)
   assert.deepEqual(hues, trackHues(200, 12345))

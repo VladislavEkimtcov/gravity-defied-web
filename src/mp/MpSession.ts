@@ -10,7 +10,7 @@ import { GhostStore } from './GhostStore.ts'
 import { MpClient, MpConnectError } from './MpClient.ts'
 import { MpRenderer } from './MpRenderer.ts'
 import { StuntTracker } from './StuntTracker.ts'
-import type { RainbowDelta } from './rainbowAi.ts'
+import type { RoadDelta } from './builtRoad.ts'
 import { isBehindGate, joinedTracksPlan, roadPlace, type Road, type RoadPlan, type SegmentBest } from './road.ts'
 import { goesPastFinish, isBuiltRoad, modeOf, ridesCheckpoints, type Mode } from './modes.ts'
 import {
@@ -91,7 +91,7 @@ export class MpSession {
   private hostFlag = false
   private server: ServerInfo | null = null
   private map: MapInfo | null = null
-  /** Rainbow Road built by the server: segments of it applied on the current map. */
+  /** Road built by the server: segments of it applied on the current map. */
   private serverRoadSegments = 0
   /** Checkpoints: the road, the segment the local rider is on, and the fastest rider of each segment. */
   private road: Road | null = null
@@ -202,7 +202,7 @@ export class MpSession {
         }
       }),
       client.on('chat', (m) => this.pushChat(m.msg)),
-      client.on('rainbowChunk', (m) => this.applyRainbowChunk(m.mapSeq, m.from, m.deltas, m.d)),
+      client.on('roadChunk', (m) => this.applyRoadChunk(m.mapSeq, m.from, m.deltas, m.d)),
       client.on('closed', (m) => this.leave(m.reason === 'idle' ? 'idle' : m.reason === 'stopped' ? 'stopped' : 'lost')),
       client.on('lost', () => this.leave('lost')),
       client.on('reconnected', (w) => this.onReconnected(w)),
@@ -296,16 +296,12 @@ export class MpSession {
     this.spectateTargetId = null
     this.resetFrontier()
     // The start time is the same for everyone, so everyone sees the same random track colors.
-    this.road = this.ridesCheckpoints() ? levelLoader.loadJoinedTracks(map.level, map.track, map.startsAt) : null
+    this.road = levelLoader.loadRoad(this.getMode(), map.level, map.track, map.startsAt)
     this.segmentBests = []
     this.lastSplit = null
     gamePhysics.setGate(null)
     this.enterSegment(0)
-    if (this.road === null) levelLoader.loadLevel(map.level, map.track)
     this.serverRoadSegments = 0
-    if (this.isRainbowNext()) {
-      levelLoader.appendNextTrack()
-    }
     gamePhysics.setMotoLeague(map.league)
     this.stunts = new StuntTracker(gamePhysics)
     this.deps.restart(false)
@@ -335,7 +331,7 @@ export class MpSession {
       if (this.spectating) {
         this.updateSpectateTarget()
       }
-      if (this.isRainbow()) {
+      if (this.goesPastFinish()) {
         this.updateRainbowRoad(sn)
       }
       this.keepAheadOfCheckpoint()
@@ -381,10 +377,6 @@ export class MpSession {
     }
     if (leaderX > level.rainbowLeaderX) {
       level.rainbowLeaderX = leaderX
-    }
-    // A server-built road arrives from the server (applyRainbowChunk) instead.
-    if (level.rainbowRevealActive && this.isRainbowNext()) {
-      levelLoader.ensureRainbowAhead(level.rainbowLeaderX)
     }
   }
 
@@ -498,7 +490,7 @@ export class MpSession {
   private updateFrontierTarget(): void {
     const sn = this.serverNow()
     const renderAt = sn - GHOST_INTERP_DELAY_MS
-    const openEnded = this.isRainbow() || this.ridesCheckpoints()
+    const openEnded = this.goesPastFinish() || this.ridesCheckpoints()
     const hundredAlready = !openEnded && (this.frontierReached100 || this.standings.rows.some((r) => r.bestTimeCs !== null || r.bestProgressF16 >= 65536))
 
     let bestLive: { entry: RosterEntry; snap: GhostSnap; x: number; prog: number } | null = null
@@ -521,7 +513,7 @@ export class MpSession {
       }
     }
 
-    // Non-rainbow track with 100% achieved: freeze at the furthest point.
+    // Track that ends at the flag, with 100% achieved: freeze at the furthest point.
     if (hundredAlready) {
       this.frontierReached100 = true
       if (bestLive !== null && bestLive.prog >= 65536 && this.frontierSnap === null) {
@@ -695,7 +687,7 @@ export class MpSession {
 
   onLocalFinish(timeCs: number): void {
     if (this.state !== 'racing' || this.runVoided) return
-    if (this.isRainbow() && this.deps.levelLoader.gameLevel !== null) {
+    if (this.goesPastFinish() && this.deps.levelLoader.gameLevel !== null) {
       this.deps.levelLoader.gameLevel.rainbowRevealActive = true
     }
     this.client?.send({ t: 'finish', runId: this.runId, timeCs: Math.max(0, Math.trunc(timeCs)), ...this.takeInputs() })
@@ -715,7 +707,7 @@ export class MpSession {
   /** The "Finished" goal loop ended: respawn instead of opening the Finished menu. */
   onGoalLoopEnded(): void {
     if (this.state === 'racing') {
-      if (this.isRainbow()) {
+      if (this.goesPastFinish()) {
         return
       }
       this.deps.restart(true)
@@ -822,26 +814,21 @@ export class MpSession {
     return this.server
   }
 
-  /** Rainbow Road after the finish: riders keep going on road appended past the flag. */
-  isRainbow(): boolean {
+  /** Time attack on a road that goes on past the finish flag. */
+  goesPastFinish(): boolean {
     return goesPastFinish(this.getMode())
   }
 
-  /** Rainbow Road - Next track: every client appends the pack's next tracks itself. */
-  isRainbowNext(): boolean {
-    return this.isRainbow() && this.getMode().road === 'next-tracks'
-  }
-
   /**
-   * Rainbow Road built by the server (AI or Markov-style builder): appends its segments for this map. Chunks come in order;
+   * Road built by the server (AI or Markov-style builder): appends its segments for this map. Chunks come in order;
    * a replay (after joining or reconnecting) starts at 0, so the part already applied is skipped.
    */
-  private applyRainbowChunk(mapSeq: number, from: number, deltas: RainbowDelta[], difficulty: number[]): void {
+  private applyRoadChunk(mapSeq: number, from: number, deltas: RoadDelta[], difficulty: number[]): void {
     if (!isBuiltRoad(this.getMode().road) || this.map === null || mapSeq !== this.map.mapSeq) return
     const skip = this.serverRoadSegments - from
     if (skip < 0 || skip >= deltas.length) return
     const fresh = deltas.slice(skip)
-    if (this.deps.levelLoader.appendRainbowDeltas(fresh, difficulty.slice(skip))) this.serverRoadSegments += fresh.length
+    if (this.deps.levelLoader.appendRoad(fresh, difficulty.slice(skip))) this.serverRoadSegments += fresh.length
   }
 
   getServerEndpoint(): string | null {

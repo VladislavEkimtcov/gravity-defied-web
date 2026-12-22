@@ -2,7 +2,7 @@
 // Everything here is pure (no DOM, no Node APIs) so both sides can import it.
 import { MAX_SEGMENTS, type SegmentBest } from './road.ts'
 import { isModeValid, modeFields, type Mode } from './modes.ts'
-import { isRainbowDelta, RAINBOW_AI_MAX_FILE_X, type RainbowDelta } from './rainbowAi.ts'
+import { isRoadDelta, ROAD_MAX_FILE_X, type RoadDelta } from './builtRoad.ts'
 
 /** 2: goal and road replaced afterFinish. */
 export const PROTOCOL_VERSION = 2
@@ -55,7 +55,7 @@ export const IDLE_SHUTDOWN_MS = 600000
 export const RECONNECT_HOLD_MS = 60000
 export const PERSPECTIVE_Y_OFFSET_F16 = 131072
 export const MAX_PACK_BYTES = 1048576
-/** Upper sanity bound on progressF16: Rainbow Road goes on past 100%, and checkpoints count 100% per segment. */
+/** Upper sanity bound on progressF16: the road can go on past 100%, and checkpoints count 100% per segment. */
 export const MAX_PROGRESS_F16 = 65536 * MAX_SEGMENTS
 export const LEAGUE_NAMES = ['100cc', '175cc', '220cc', '325cc'] as const
 export const LEVEL_NAMES = ['Easy', 'Medium', 'Pro'] as const
@@ -335,11 +335,11 @@ export type S2C =
   | ResultsMsg
   | { t: 'chat'; msg: ChatMessage }
   /**
-   * Rainbow Road built by the server (AI or Markov-style builder): segments added on map `mapSeq`, in track-file
+   * Road built by the server (AI or Markov-style builder): segments added on map `mapSeq`, in track-file
    * units, starting at AI segment index `from` (late joiners get everything so far with from = 0),
    * with each segment's difficulty `d` (0..100) as judged by the bots.
    */
-  | { t: 'rainbowChunk'; mapSeq: number; from: number; deltas: RainbowDelta[]; d: number[] }
+  | { t: 'roadChunk'; mapSeq: number; from: number; deltas: RoadDelta[]; d: number[] }
   | { t: 'closed'; reason: ClosedReason }
   | { t: 'error'; code: ErrorCode; message: string }
 
@@ -818,13 +818,13 @@ export function parseS2C(raw: string): S2C | null {
       const msg = parseChatMessage(o.msg)
       return msg === null ? null : { t: 'chat', msg }
     }
-    case 'rainbowChunk': {
+    case 'roadChunk': {
       if (!isInt(o.mapSeq, 0, 1e9) || !isInt(o.from, 0, 1e7) || !Array.isArray(o.deltas)) return null
       // Late joiners get the whole log in one message: allow up to the longest road the server builds.
-      if (o.deltas.length === 0 || o.deltas.length > RAINBOW_AI_MAX_FILE_X) return null
-      if (!o.deltas.every(isRainbowDelta)) return null
+      if (o.deltas.length === 0 || o.deltas.length > ROAD_MAX_FILE_X) return null
+      if (!o.deltas.every(isRoadDelta)) return null
       if (!Array.isArray(o.d) || o.d.length !== o.deltas.length || !o.d.every((v) => isInt(v, 0, 100))) return null
-      return { t: 'rainbowChunk', mapSeq: o.mapSeq, from: o.from, deltas: o.deltas.map(([dx, dy]) => [dx, dy]), d: (o.d as number[]).slice() }
+      return { t: 'roadChunk', mapSeq: o.mapSeq, from: o.from, deltas: o.deltas.map(([dx, dy]) => [dx, dy]), d: (o.d as number[]).slice() }
     }
     case 'closed':
       return o.reason === 'stopped' || o.reason === 'idle' || o.reason === 'error' ? { t: 'closed', reason: o.reason } : null

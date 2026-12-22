@@ -1,9 +1,9 @@
 // Worker thread for RoadJudgePool: judges pieces of road off the server's game loop.
 import { parentPort } from 'node:worker_threads'
-import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
+import type { RoadDelta } from '../../src/mp/builtRoad.ts'
 import { judgePiece } from './RoadJudge.ts'
 
-type Req = { id: number; piece: RainbowDelta[]; lead: RainbowDelta[]; league: number; secs: number; seed: number; panel?: readonly number[] }
+type Req = { id: number; piece: RoadDelta[]; lead: RoadDelta[]; league: number; secs: number; seed: number; panel?: readonly number[] }
 
 parentPort?.on('message', (req: Req) => {
   try {

@@ -1,10 +1,10 @@
-// A few worker threads that judge Rainbow Road chunks with the bot panel (RoadJudge.ts), so the
+// A few worker threads that judge road chunks with the bot panel (RoadJudge.ts), so the
 // physics runs off the game loop. Requests go to the least busy thread.
 import { Worker } from 'node:worker_threads'
-import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
+import type { RoadDelta } from '../../src/mp/builtRoad.ts'
 import type { Judgement } from './RoadJudge.ts'
 
-export type JudgeRequest = { piece: RainbowDelta[]; lead: RainbowDelta[]; league: number; secs: number; seed: number; panel?: readonly number[] }
+export type JudgeRequest = { piece: RoadDelta[]; lead: RoadDelta[]; league: number; secs: number; seed: number; panel?: readonly number[] }
 
 type Pending = { resolve: (j: Judgement) => void; reject: (e: Error) => void }
 

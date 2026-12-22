@@ -1,15 +1,15 @@
-// Rainbow Road - Markov-style builder: grows the road out of real tracks, on any CPU. Where the AI
+// The Markov-style road builder: grows the road out of real tracks, on any CPU. Where the AI
 // builder's model invents road, this one looks up chunks of archived tracks that followed road shaped
 // like the road's current end, and picks one of the best fits at random: a Markov chain whose state is
 // the shape of the last stretch and whose transitions are what real track authors built next.
 //
 // The chunks come from a bank (markov_chunks.bin, built by scripts/build_markov_chunks.ts) of corpus
 // windows the bot panel has already ridden to the end, each stored with the road that led into it and
-// its difficulty. The server still has the panel ride each pick from the live road (RainbowAi.ts), since
+// its difficulty. The server still has the panel ride each pick from the live road (RoadGrower.ts), since
 // a chunk that was passable after its own lead-in may not be after ours.
 import fs from 'node:fs'
 import path from 'node:path'
-import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
+import type { RoadDelta } from '../../src/mp/builtRoad.ts'
 import { ANE_REPO_ROOT } from './AneClient.ts'
 import { mulberry32 } from './RoadJudge.ts'
 import { roadTheme, type RoadTheme } from './RoadTaste.ts'
@@ -25,8 +25,8 @@ export type MarkovChunk = {
   /** The bot panel's difficulty, 0..1. */
   difficulty: number
   /** The road just before it in its own track (up to 16 segments); empty at a track's start. */
-  lead: RainbowDelta[]
-  deltas: RainbowDelta[]
+  lead: RoadDelta[]
+  deltas: RoadDelta[]
 }
 
 // ---------------------------------------------------------------------------
@@ -66,8 +66,8 @@ export function decodeBank(b: Buffer): MarkovChunk[] {
   const count = b.readUInt32LE(8)
   const chunks: MarkovChunk[] = []
   let o = 16
-  const segs = (n: number): RainbowDelta[] => {
-    const out: RainbowDelta[] = []
+  const segs = (n: number): RoadDelta[] => {
+    const out: RoadDelta[] = []
     for (let i = 0; i < n; i++, o += 2) out.push([b[o], b.readInt8(o + 1)])
     return out
   }
@@ -99,7 +99,7 @@ const SLOPE_CAP = 3
  * The shape of the road leading up to a seam: its mean slope over each REACH distance back. Road missing
  * further back counts as flat, which is what the bots rode in on when they judged a track's start.
  */
-export function leadShape(lead: readonly RainbowDelta[]): number[] {
+export function leadShape(lead: readonly RoadDelta[]): number[] {
   const out: number[] = []
   let back = 0
   let height = 0

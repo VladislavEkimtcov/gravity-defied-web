@@ -10,7 +10,7 @@ import { STEP_S, type Mimic } from './Mimic.ts'
 import { policyFor, topSpeedFor } from './skill.ts'
 import { settledRoadAhead, TrailCaution } from './TrailCaution.ts'
 
-/** A level of 20-unit segments with the given heights; the finish flag is on point 5, Rainbow Road starts at point 10. */
+/** A level of 20-unit segments with the given heights; the finish flag is on point 5, the rainbow road starts at point 10. */
 function levelOf(ys: number[], rainbowStartIndex = 10): GameLevel {
   return { pointPositions: ys.map((y, i) => [i * 20 * 8192, y * 8192]), pointsCount: ys.length, finishFlagPoint: 5, rainbowStartIndex } as unknown as GameLevel
 }
@@ -44,7 +44,7 @@ test('the front rider has the settled stretch ahead, those behind have more, and
   assert.equal(settledRoadAhead(FLAT, 1000, 1000), 95)
   assert.equal(settledRoadAhead(FLAT, 700, 1000), 395)
   assert.equal(settledRoadAhead(FLAT, 90, 90), Infinity, 'before the finish flag')
-  assert.equal(settledRoadAhead(levelOf(new Array(200).fill(0), -1), 1000, 1000), Infinity, 'no Rainbow Road')
+  assert.equal(settledRoadAhead(levelOf(new Array(200).fill(0), -1), 1000, 1000), Infinity, 'no rainbow road')
 })
 
 test('a fast bot breaking new ground lets go of the throttle; on ridden road, or slow, it does not', () => {

@@ -1,6 +1,6 @@
-// Rainbow Road - AI builder: two authors for one road. The model invents pieces, the Markov-style builder
+// The AI road builder: two authors for one road. The model invents pieces, the Markov-style builder
 // brings pieces of real tracks, turn by turn; the server's critic, plan and bots then choose without
-// knowing whose a piece is (RainbowAi.ts pickChunk).
+// knowing whose a piece is (RoadGrower.ts pickChunk).
 import type { MarkovBuilder } from './MarkovBuilder.ts'
 import type { RoadBuilder, TrackGenReply, TrackGenRequest } from './TrackBuilderClient.ts'
 

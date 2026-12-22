@@ -1,10 +1,10 @@
-// Rainbow Road - AI builder: the host's track builder model (native/ane_track_builder_worker, see
+// The AI road builder: the host's track builder model (native/ane_track_builder_worker, see
 // docs/neural-track-builder.md), run as a child process speaking line-delimited JSON.
 import { execFileSync, spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createInterface } from 'node:readline'
-import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
+import type { RoadDelta } from '../../src/mp/builtRoad.ts'
 import { ANE_REPO_ROOT, isAppleSilicon } from './AneClient.ts'
 import type { RoadTheme } from './RoadTaste.ts'
 
@@ -69,7 +69,7 @@ export type TrackGenRequest = {
   meanDx: number
   roughness: number
   seed: number
-  seedDeltas: RainbowDelta[]
+  seedDeltas: RoadDelta[]
   temp?: number
   topP?: number
   maxSlope?: number
@@ -81,9 +81,9 @@ export type TrackGenRequest = {
   theme?: RoadTheme
 }
 
-export type TrackGenReply = { deltas: RainbowDelta[]; ms: number; backend: string }
+export type TrackGenReply = { deltas: RoadDelta[]; ms: number; backend: string }
 
-/** What grows a server-built Rainbow Road: the AI builder's worker below, or MarkovBuilder.ts. */
+/** What grows a server-built road: the AI builder's worker below, or MarkovBuilder.ts. */
 export type RoadBuilder = {
   readonly backend: string
   /** Takes a difficulty to aim for (TrackGenRequest.difficulty). */
@@ -218,7 +218,7 @@ export class TrackBuilderClient implements RoadBuilder {
       return
     }
     const raw = Array.isArray(msg.deltas) ? msg.deltas : []
-    const deltas: RainbowDelta[] = []
+    const deltas: RoadDelta[] = []
     for (const d of raw) {
       if (Array.isArray(d) && Number.isInteger(d[0]) && Number.isInteger(d[1])) deltas.push([d[0] as number, d[1] as number])
     }

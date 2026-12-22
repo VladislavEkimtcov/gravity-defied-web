@@ -1,6 +1,6 @@
-# Markov-Style Track Builder (`rainbow-markov`)
+# Markov-Style Track Builder (`markov`)
 
-**After finish → Rainbow Road - Markov-style builder** gives every host an endless random road,
+**Road → Markov-style builder** gives every host an endless random road,
 without a Neural Engine or a model. Where the [AI builder](neural-track-builder.md) invents road,
 this one looks up real road: it finds chunks of archived tracks that followed road shaped like the
 end of ours, and picks one of the best fits at random. That is a Markov chain whose state is the
@@ -10,8 +10,8 @@ Its pieces also compete with the model's in the AI builder's road ([§12](neural
 
 Everything around the generator is shared with the AI builder: chunks of up to 32 segments, the bot
 panel that rides each candidate from the live road, the landing strip when the end
-of the raced track stops the bots ([§12.1](neural-track-builder.md)), the flat bridge when none pass, `rainbowChunk`
-sync, late-join replay, and the green-to-red color (`server/RainbowAi.ts`).
+of the raced track stops the bots ([§12.1](neural-track-builder.md)), the flat bridge when none pass, `roadChunk`
+sync, late-join replay, and the green-to-red color (`server/RoadGrower.ts`).
 
 | File | Role |
 | :--- | :--- |

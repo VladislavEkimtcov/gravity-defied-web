@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the Apple Neural Engine worker binary (native/build/ane_bot_worker) on Apple Silicon Macs,
-// and the Rainbow Road AI builder's worker (ane_track_builder_worker); with --all also the trainers
+// and the AI road builder's worker (ane_track_builder_worker); with --all also the trainers
 // and the benchmark harness.
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -52,12 +52,12 @@ const worker = path.join(buildDir, 'ane_bot_worker')
 const probe = execFileSync(worker, ['--probe'], { encoding: 'utf8' }).trim()
 console.log(`[ane] Built ${path.relative(repoRoot, worker)} -> ${probe}`)
 
-// The track builder is optional: the game falls back to Rainbow Road - Next track without it.
+// The track builder is optional: the game falls back to the next tracks without it.
 if (!all) {
   try {
     execFileSync(cmake, ['--build', buildDir, '--target', 'ane_track_builder_worker', '-j'], { stdio: 'inherit' })
     console.log(`[ane] Built ${path.relative(repoRoot, path.join(buildDir, 'ane_track_builder_worker'))}`)
   } catch {
-    console.error('[ane] ane_track_builder_worker failed to build; Rainbow Road - AI builder stays off')
+    console.error('[ane] ane_track_builder_worker failed to build; the AI road builder stays off')
   }
 }

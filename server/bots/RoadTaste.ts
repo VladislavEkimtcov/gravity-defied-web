@@ -1,9 +1,9 @@
-// Rainbow Road's sense of variety: what kind of section a piece of road is, whether it repeats road the
+// The AI road's sense of variety: what kind of section a piece of road is, whether it repeats road the
 // riders have just been over, and a plan that asks for different kinds and builds up to a peak. The critic and the
 // bots say whether road can be ridden and how hard it is; judged on that alone, a builder ends up
 // laying one safe hill over and over (docs/neural-track-builder.md §11.2).
 import { mulberry32 } from './RoadJudge.ts'
-import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
+import type { RoadDelta } from '../../src/mp/builtRoad.ts'
 
 /** Kinds of section, as track authors talk about them; 'flat' is never asked for. */
 export const ROAD_THEMES = ['hills', 'drop', 'climb', 'stairs', 'pits', 'bumps', 'jagged', 'flat'] as const
@@ -14,7 +14,7 @@ const STEP = 5
 const SLOPE_CAP = 3
 
 /** Height every STEP units, from 0 at the start of the piece. */
-function heights(piece: readonly RainbowDelta[]): number[] {
+function heights(piece: readonly RoadDelta[]): number[] {
   const out = [0]
   let x = 0
   let y = 0
@@ -27,7 +27,7 @@ function heights(piece: readonly RainbowDelta[]): number[] {
 }
 
 /** What kind of section this is: the most telling feature wins, checked from rare to common. */
-export function roadTheme(piece: readonly RainbowDelta[]): RoadTheme {
+export function roadTheme(piece: readonly RoadDelta[]): RoadTheme {
   const h = heights(piece)
   const length = Math.max(STEP, (h.length - 1) * STEP)
   const range = Math.max(...h) - Math.min(...h)
@@ -99,7 +99,7 @@ export function roadTheme(piece: readonly RainbowDelta[]): RoadTheme {
 }
 
 /** Slopes of the road every 10 units, walls capped. */
-function slopes(road: readonly RainbowDelta[]): number[] {
+function slopes(road: readonly RoadDelta[]): number[] {
   const h = heights(road)
   const out: number[] = []
   for (let i = 2; i < h.length; i += 2) out.push(Math.max(-SLOPE_CAP, Math.min(SLOPE_CAP, (h[i] - h[i - 2]) / 10)))
@@ -110,7 +110,7 @@ function slopes(road: readonly RainbowDelta[]): number[] {
  * How much a piece repeats road from `past`: 1 = the same shape was there before, around 0.3 = nothing like
  * it. The best match over every offset, so a hill is recognised wherever it was. Flat road matches flat road.
  */
-export function sameness(piece: readonly RainbowDelta[], past: readonly RainbowDelta[]): number {
+export function sameness(piece: readonly RoadDelta[], past: readonly RoadDelta[]): number {
   const a = slopes(piece).slice(0, 40)
   const b = slopes(past)
   if (a.length < 8 || b.length < a.length) return 0
@@ -164,7 +164,7 @@ export function plannedSection(seed: number, index: number): RoadSection {
 }
 
 /** Height between the lowest and the highest point of a piece. */
-export function roadRange(piece: readonly RainbowDelta[]): number {
+export function roadRange(piece: readonly RoadDelta[]): number {
   let y = 0
   let lo = 0
   let hi = 0

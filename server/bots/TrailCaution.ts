@@ -1,4 +1,4 @@
-// Rainbow Road is drawn flying into place just ahead of the front rider (GameLevel.rainbowWarpOffsetY), so
+// Road past the finish is drawn flying into place just ahead of the front rider (GameLevel.rainbowWarpOffsetY), so
 // whoever breaks new ground can't see far and slows down. Bots read the finished road from the level
 // and would race on regardless. This gives them the same doubt: out in front they let go of the throttle
 // above a careful speed, which lets the others catch up; on road someone has already ridden they ride as ever.

@@ -28,7 +28,7 @@ import {
   type ServerInfo,
   type StuntEvent,
 } from '../src/mp/protocol.ts'
-import { isBuiltRoad, modeFields, modeOf } from '../src/mp/modes.ts'
+import { modeFields } from '../src/mp/modes.ts'
 import { Beacon } from './beacon.ts'
 import { Match, type MatchEvent } from './Match.ts'
 import { assignHue, uniqueName } from './names.ts'
@@ -37,13 +37,8 @@ import { ChatDirector } from './bots/chat/ChatDirector.ts'
 import { ChatGovernor, DEFAULT_LIMITS } from './bots/chat/Governor.ts'
 import { LineBank } from './bots/chat/LineBank.ts'
 import { ModelClient, probeChatModel } from './bots/chat/ModelClient.ts'
-import type { Judgement } from './bots/RoadJudge.ts'
-import { RoadCritic } from './bots/RoadCritic.ts'
-import { RoadJudgePool, type JudgeRequest } from './bots/RoadJudgePool.ts'
-import { MarkovBuilder, markovBankAvailable } from './bots/MarkovBuilder.ts'
-import { MixedBuilder } from './bots/MixedBuilder.ts'
-import { TrackBuilderClient, type RoadBuilder } from './bots/TrackBuilderClient.ts'
-import { RainbowAi } from './RainbowAi.ts'
+import { createRoadGrower, type RoadFactoryOptions } from './roadFactory.ts'
+import type { RoadGrower } from './RoadGrower.ts'
 
 export { assignHue, uniqueName } from './names.ts'
 
@@ -67,16 +62,12 @@ type Conn = {
   helloTimer: NodeJS.Timeout | null
 }
 
-export type HostedServerOptions = {
+export type HostedServerOptions = RoadFactoryOptions & {
   /** Called once after the server has fully stopped. */
   onStopped?: (reason: ClosedReason) => void
   log?: (line: string) => void
   /** false: talking bots use canned lines only (tests). */
   chatModel?: boolean
-  /** Rainbow Road built by the server: how to start the AI or Markov-style builder (tests pass a fake). */
-  trackBuilder?: () => Promise<RoadBuilder>
-  /** Rainbow Road built by the server: the bot panel that judges chunks (tests pass a fake; null = unjudged). */
-  roadJudge?: ((req: JudgeRequest) => Promise<Judgement>) | null
 }
 
 /** Builds a LevelLoader from raw pack bytes; throws on an invalid pack. */
@@ -108,12 +99,6 @@ async function listenFirstFree(server: http.Server, host: string): Promise<numbe
   throw new Error(`No free game port in ${GAME_PORT_RANGE[0]}-${GAME_PORT_RANGE[1]}`)
 }
 
-/** The AI builder's model, with the Markov-style builder drafting next to it when its bank is there. */
-async function startAiBuilder(): Promise<RoadBuilder> {
-  const model = await TrackBuilderClient.start()
-  return markovBankAvailable() ? new MixedBuilder(model, await MarkovBuilder.start()) : model
-}
-
 export class HostedServer {
   readonly serverId: string
   readonly hostToken: string
@@ -125,9 +110,8 @@ export class HostedServer {
   private readonly loader: LevelLoader
   private readonly match: Match
   private readonly bots: BotDriver | null
-  /** Rainbow Road built here (config.road 'ai' or 'markov'), or null. */
-  private readonly rainbowAi: RainbowAi | null = null
-  private readonly judgePool: RoadJudgePool | null = null
+  /** Builds the road past the track (config.road 'ai' or 'markov'), or null. */
+  private readonly roadGrower: RoadGrower | null
   /** The talking bots' chat (config.botTalk), or null. */
   readonly chat: ChatDirector | null = null
   private readonly chatGovernor: ChatGovernor | null = null
@@ -164,37 +148,8 @@ export class HostedServer {
     this.match.takeEvents()
     this.bots = config.bots > 0 ? new BotDriver(this.loader, this.match, config) : null
     this.bots?.onMap(this.match.getMap())
-    const { road } = modeOf(config)
-    if (isBuiltRoad(road)) {
-      const markov = road === 'markov'
-      let judge = opts.roadJudge
-      if (judge === undefined) {
-        const pool = new RoadJudgePool(2)
-        this.judgePool = pool
-        judge = (req) => pool.judge(req)
-      }
-      // The AI builder drafts many pieces and lets the critic choose which ones the bots ride.
-      let critic: RoadCritic | null = null
-      if (!markov && opts.roadJudge === undefined) {
-        try {
-          critic = RoadCritic.load()
-        } catch (err) {
-          this.log(`rainbow-ai: no road critic, the bots ride every draft: ${err instanceof Error ? err.message : String(err)}`)
-        }
-      }
-      this.rainbowAi = new RainbowAi({
-        loader: this.loader,
-        ...(markov ? { name: 'rainbow-markov', quitIfLeadBlocks: true } : {}),
-        // The AI road is planned in sections, which the model and pieces of real tracks compete to fill.
-        ...(markov ? {} : { sections: true }),
-        client: (opts.trackBuilder ?? (() => (markov ? MarkovBuilder.start() : startAiBuilder())))(),
-        ...(judge !== null ? { judge } : {}),
-        ...(critic !== null ? { critic } : {}),
-        broadcast: (msg) => this.broadcast(msg),
-        log: (l) => this.log(l),
-      })
-      this.onRainbowMap(this.match.getMap())
-    }
+    this.roadGrower = createRoadGrower(this.match.mode.road, { loader: this.loader, broadcast: (msg) => this.broadcast(msg), log: (l) => this.log(l) }, opts)
+    this.startRoad(this.match.getMap())
     if (this.bots !== null && this.bots.kids.size > 0 && (config.botTalk === 'ru' || config.botTalk === 'en')) {
       this.chatGovernor = new ChatGovernor()
       this.chat = new ChatDirector({
@@ -336,7 +291,7 @@ export class HostedServer {
     const t0 = performance.now()
     for (const ev of this.match.update(now)) this.onMatchEvent(ev)
     this.bots?.tick(now)
-    if (this.rainbowAi !== null && this.match.phase(now) !== 'results') this.rainbowAi.tick(this.frontierLevelX(), now)
+    if (this.roadGrower !== null && this.match.phase(now) !== 'results') this.roadGrower.tick(this.frontierLevelX(), now)
     this.chatGovernor?.noteTick(performance.now() - t0)
     this.chat?.tick(now)
 
@@ -380,16 +335,17 @@ export class HostedServer {
       this.logMap()
       this.bots?.onMap(ev.map)
       this.broadcast({ t: 'map', map: ev.map })
-      if (this.rainbowAi !== null) this.onRainbowMap(ev.map)
+      this.startRoad(ev.map)
       this.standingsDirty = true
     }
   }
 
-  /** Rainbow Road built here: the road restarts from the end of the new map's track. */
-  private onRainbowMap(map: MapInfo): void {
+  /** Road built here restarts from the end of the new map's track. */
+  private startRoad(map: MapInfo): void {
+    if (this.roadGrower === null) return
     // The bots' driver loads the map into the shared loader; without bots nothing else does.
-    if (this.bots === null) this.loader.loadLevel(map.level, map.track)
-    this.rainbowAi?.onMap(map)
+    if (this.bots === null) this.loader.loadRoad(this.match.mode, map.level, map.track)
+    this.roadGrower.onMap(map)
   }
 
   /** Level-space x (file units << 13) of the frontmost rider, human or bot, from their latest states. */
@@ -541,7 +497,7 @@ export class HostedServer {
       ...(this.match.checkpoints ? { segments: this.match.segments(), seg: rec.seg } : {}),
       serverNow: now,
     })
-    const road = this.rainbowAi?.replay()
+    const road = this.roadGrower?.replay()
     if (road != null) this.send(conn, road)
     this.broadcastRoster()
   }
@@ -681,8 +637,7 @@ export class HostedServer {
     if (this.tickTimer !== null) clearInterval(this.tickTimer)
     if (this.pingTimer !== null) clearInterval(this.pingTimer)
     this.bots?.dispose()
-    this.rainbowAi?.dispose()
-    this.judgePool?.close()
+    this.roadGrower?.dispose()
     this.chatGovernor?.close()
     this.chatModel?.close()
     this.beacon.stop()

@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Rainbow Road track builder v2, the whole night (docs/neural-track-builder.md §11): bots on the CPU,
+# Track builder v2, the whole night (docs/neural-track-builder.md §11): bots on the CPU,
 # training on the GPU, then the final comparison with v1. Everything is saved as it goes: if this is
 # interrupted (closed terminal, crash, reboot), run it again and it carries on.
 #
