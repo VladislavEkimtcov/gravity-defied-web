@@ -9,6 +9,9 @@ import { difficultyRgb, rainbowRgb } from './utils/rainbow.ts'
 
 /** Rainbow Road fly-in: length of road (level units, 40 file units) that flies in as one piece. */
 const RAINBOW_WARP_PIECE = 40 << 13
+/** Road this far (file units) ahead of the leader has settled; over the next WARP_ZONE it is still flying in. */
+export const WARP_SOLID_AHEAD = 95
+export const WARP_ZONE = 210
 
 export class GameLevel {
   private minX = 0
@@ -396,8 +399,8 @@ export class GameLevel {
       return null
     }
     // Convert screen-pixel distances into level units (1 px ≈ 8192 = 65536 >> 3).
-    const solidAhead = 95 << 13
-    const warpZone = 210 << 13
+    const solidAhead = WARP_SOLID_AHEAD << 13
+    const warpZone = WARP_ZONE << 13
     const dist = segStartX - this.rainbowLeaderX
     if (dist <= solidAhead) {
       return 0

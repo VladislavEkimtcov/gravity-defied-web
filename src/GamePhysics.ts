@@ -374,6 +374,11 @@ export class GamePhysics {
     this.isInputLeft = false
   }
 
+  /** Lets go of the throttle, whatever the rest of the input is. */
+  releaseThrottle(): void {
+    this.isInputUp = false
+  }
+
   setInputDirection(var1: number, var2: number): void {
     if (!this.isGenerateInputAI) {
       this.isInputUp = false

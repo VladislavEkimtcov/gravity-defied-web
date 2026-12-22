@@ -769,6 +769,27 @@ Same 12 roads as above (first 8 pieces before, 10 now, so that two peaks and bre
 from 96 segments back. Of 19 that were clean from 16, it crashed on 2 from 96. But the ride takes three times as long, and in
 a third of the rides the bot never got as far as the piece. Not worth the risk of the road falling behind.
 
+### 12.2 Bots Doubt the Unbuilt Road Too (2026-12-22)
+
+The road is drawn flying into place ahead of the front rider: settled for 95 units, in the air for the next 210.
+That is only a drawing. The server's road is finished and the bots read it straight from the level, so a person
+in front slowed down and a bot in front didn't.
+
+`TrailCaution.ts` gives bots the same doubt. A bot at the front lets go of the throttle above 30 units per
+second, except with the rear wheel off the ground, on climbs, and before steps and gaps, where it needs the speed. The doubt fades with
+distance behind the front, and 305 units back the bot rides as ever, so the pack closes up. It applies to every
+Rainbow Road mode, only past the finish flag, and not to the panel that judges pieces.
+
+Riding in front all the way, on 12 generated roads, 20 seconds each, with the 3D perspective on as the server runs
+(it lifts the ride line 8 units above the drawn one, so measure with it on):
+
+| Bots | Speed before | Speed now | Crashes per 1000 units before | now |
+| :--- | ---: | ---: | ---: | ---: |
+| Neural (4 skills, 2 seeds) | 69 | 46 | 0.44 | 0.31 |
+| Classic (4 skills, 1 seed) | 64 | 43 | 1.86 | 0.52 |
+
+The weakest classic bots (skill under 0.2, the menu's demo AI) steer inside the physics step and are not held back.
+
 ## 13. Todos
 
 - [ ] **Votes on the road (approve / disapprove).** Players say whether they like the stretch they are on;

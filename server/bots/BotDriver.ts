@@ -12,6 +12,7 @@ import { readPose } from './HeuristicPolicy.ts'
 import { Mimic, TeacherBoard, type TeacherRun } from './Mimic.ts'
 import { photoFinishJob, withPerspective, type PhotoFinish, type PhotoFinishOutcome, type ReplayPlan } from './PhotoFinish.ts'
 import { assignSkills, policyFor } from './skill.ts'
+import { settledRoadAhead, TrailCaution } from './TrailCaution.ts'
 import { pickKids, type Kid } from './chat/kids.ts'
 
 export const BOT_NAMES = ['Rusty', 'Sprocket', 'Throttle', 'Wheelie', 'Nitro', 'Flux', 'Apex'] as const
@@ -67,13 +68,18 @@ export class ReplayGate implements BotPolicy {
     this.choose = choose
   }
 
+  /** Holds the bot back where it breaks new ground on Rainbow Road. */
+  readonly caution = new TrailCaution()
+
   reset(): void {
     this.inner.reset()
+    this.caution.reset()
     this.plan = null
   }
 
   onSpawn(p: GamePhysics): void {
     this.inner.onSpawn(p)
+    this.caution.reset()
     this.plan = this.choose()
     this.stepIdx = 0
     if (this.plan !== null) {
@@ -96,7 +102,11 @@ export class ReplayGate implements BotPolicy {
 
   apply(p: GamePhysics): void {
     const plan = this.plan
-    if (plan === null) return this.inner.apply(p)
+    if (plan === null) {
+      this.inner.apply(p)
+      this.caution.apply(p)
+      return
+    }
     const n = plan.inputs.length
     p.setInputBits(n === 0 ? 0 : plan.inputs[Math.min(this.stepIdx++, n - 1)])
   }
@@ -166,6 +176,8 @@ export class BotDriver {
   onPhotoFinish: ((t: TeacherRun, o: PhotoFinishOutcome) => void) | null = null
   private league = 0
   private rr = 0
+  /** The furthest anyone has been on this map (file units): up to a little past it, Rainbow Road has settled. */
+  private trail = -Infinity
   /** Rainbow Road after the finish (any mode): some bots keep riding past the flag. */
   private readonly rainbow: boolean
   /** Rainbow Road - Next track: this driver appends the pack's next tracks itself (the AI and Markov-style builders' road comes from the server). */
@@ -314,6 +326,7 @@ export class BotDriver {
       this.loader.appendNextTrack()
     }
     this.league = map.league
+    this.trail = -Infinity
     for (const b of this.bots) {
       b.sim.setCareer(road?.gates ?? null)
       b.sim.physics.setMotoLeague(map.league)
@@ -344,6 +357,7 @@ export class BotDriver {
     }
     this.scheduler.beginTick()
     this.updateUrgency()
+    if (this.rainbow) this.updateCaution()
     const n = this.bots.length
     this.rr = (this.rr + 1) % Math.max(1, n)
     const basePersp = LevelLoader.isEnabledPerspective
@@ -388,6 +402,16 @@ export class BotDriver {
       const own = b.rec.bestTimeCs
       inner.setUrgency(leader !== null && (own === null || own > leader) ? 1 : 0)
     }
+  }
+
+  /** Rainbow Road flies into place ahead of the front rider: tells each bot how much settled road it has. */
+  private updateCaution(): void {
+    const level = this.loader.gameLevel
+    if (level === null) return
+    for (const p of this.match.all()) {
+      if (p.lastSnap !== null) this.trail = Math.max(this.trail, p.lastSnap.p[2] / 16384, p.lastSnap.p[4] / 16384)
+    }
+    for (const b of this.bots) b.policy.caution.settledAhead = settledRoadAhead(level, readPose(b.sim.physics).fx, this.trail)
   }
 
   private *tickBot(b: Bot, now: number, basePersp: boolean): Generator<void, void, void> {
