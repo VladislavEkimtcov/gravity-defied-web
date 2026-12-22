@@ -687,12 +687,28 @@ authors and players wrote is of more use: split a track into visible sections ("
 jump to the finish", WikiGD, *Как рисовать качественные треки*), and don't repeat (complaints about "combs
 everywhere" and "40 jumps in a row", seclub.org).
 
+### 11.3 Next: practice for taste and fun too (started 2026-12-22)
+
+Two more critics pay the builder while it practices (`ml/track_builder_v2.py`, `--taste`, `--fun`):
+
+- **Taste:** a net trained alongside, on real pieces the bots passed against the builder's own drafts. Road that it
+  takes for real earns more. It keeps learning, so one trick stops paying once it is overused.
+- **Fun:** nets that guess `rideFun` (§12) from the shape, trained on rides by the bots.
+
+**Ship rules, set before any result of the taste-and-fun run.** The new model replaces v1 inside the mixed, planned road (§12) if:
+1. Raw drafts, bot-judged: at least 75% passable and 40% on target.
+2. Raw drafts are varied: entropy over the kinds of section at least 2.0 bits (real track 2.25, v2 1.18), no kind
+   over 60%.
+3. Served, on at least 24 roads of 8 chunks: none of sameness, ride fun, share within 0.15 of the target, or bridges
+   is clearly worse (90% interval) than with v1, and at least one is clearly better.
+4. The roads are drawn and looked at, and don't repeat themselves.
+
 ## 12. Sections, Memory, and Two Authors (2026-12-22)
 
 What the server does for `rainbow-ai` on top of the critic (§8.2) and the bots (§8.1):
 
-- **Plan.** Every chunk has a kind of section to be: hills, drop, climb, stairs, pits, bumps or jagged, in
-  shuffled rounds (`plannedTheme`). `roadTheme` tells what a piece is.
+- **Plan.** Every chunk has a kind of section to be: hills, drop, climb, stairs, pits, bumps or jagged, and a
+  place in a story of five (§12.1). `roadTheme` tells what a piece is.
 - **Memory.** `sameness` compares a piece with the last 160 segments. Repeats lose points, and a chunk that
   is only a repeat gets one more round of drafts.
 - **Two authors.** The model and the Markov-style builder draft in turn (`MixedBuilder`), 8 pieces each per
@@ -720,7 +736,38 @@ About three pieces in four come from real tracks, and about three in four are th
 and the plan are what the server now selects for, so those rows show that the selection works, not that players agree.
 A live server (4 bots, medium) laid chunks in 1.2 to 5.5 s.
 
+(These numbers are from before §12.1, with the kinds in plain shuffled rounds.)
+
 The parts of `rideFun` were picked by hand. Only votes can say whether it means fun (§13).
+
+### 12.1 A Story, and a Landing Strip (2026-12-22)
+
+- **Story** (`plannedSection`): warm-up, build, build, peak, breather, and again with other kinds of section. Each brings its own
+  difficulty next to the map's (-0.05, +0.03, +0.09, +0.15, -0.15) in place of the old sine wave. The peak
+  prefers tall pieces and counts ride fun double; the breather doesn't count it.
+- **Landing strip** (`RAINBOW_AI_LANDING`, 100 flat units). 8 of the 9 bridges in the table above were at piece 1:
+  the strongest bot couldn't get over the *end of the raced track* from a short run-up, so every piece
+  failed before it was tried (even flat road did). When that happens, the piece now starts afresh from the strip, for the
+  Markov-style road as well. Breathers always start on it: ridden straight off the peak, they
+  measured harder than the map (+0.06 instead of -0.15).
+
+Same 12 roads as above (first 8 pieces before, 10 now, so that two peaks and breathers count):
+
+| | Before | Now | Difference (90%) |
+| :--- | ---: | ---: | :--- |
+| Bridges | 9 of 96 | 0 of 120 | -9 points (-13 to -6) |
+| Within 0.15 of the target, of all chunks | 75% | 85% | +10 points (3 to 17) |
+| Ride fun | 0.68 | 0.69 | not clear (-0.02 to 0.05) |
+| Sameness | 0.42 | 0.45 | not clear (0.00 to 0.07); watch it |
+
+| | Warm-up | Build | Peak | Breather |
+| :--- | ---: | ---: | ---: | ---: |
+| Difficulty next to the map's | +0.01 | +0.06 | +0.17 | -0.18 |
+| Ride fun | 0.68 | 0.72 | 0.73 | 0.62 |
+
+**Tried and left out: testing pieces at the speed riders arrive with.** The strongest bot rode 43 pieces from 16 and
+from 96 segments back. Of 19 that were clean from 16, it crashed on 2 from 96. But the ride takes three times as long, and in
+a third of the rides the bot never got as far as the piece. Not worth the risk of the road falling behind.
 
 ## 13. Todos
 

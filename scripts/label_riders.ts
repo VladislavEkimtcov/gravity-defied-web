@@ -9,7 +9,8 @@
 //   labels/corpus.jsonl   real track windows, judged when the queue is empty: {"t":<track>,"w":<window>,"r":[..]}
 //   pause, stop           while these files exist: judge nothing / finish and exit
 //   load                  percent of the threads to use (`echo 50 > load`), to quiet the fans; read every 5 s
-// Rider: [finished 0|1, share of the piece reached 0..1, attempts, ms, [segment of each crash], segment it was stuck on or null]
+// Rider: [finished 0|1, share of the piece reached 0..1, attempts, ms, [segment of each crash], segment it was stuck on or null,
+// how lively the ride was 0..1 (RoadJudge.rideFun), null if it didn't finish; missing in labels from before 2026-12-22]
 // (segments count from 0 at the start of the piece; -1 = on the road before it). "alone":1 = ridden without its lead.
 //
 // Everything is appended as it is done, so it can be killed at any time and run again. Windows go in the
@@ -22,7 +23,7 @@ import path from 'node:path'
 import { parseArgs } from 'node:util'
 import type { RainbowDelta } from '../src/mp/rainbowAi.ts'
 import { RAINBOW_AI_JUDGE_SECS } from '../server/RainbowAi.ts'
-import { JUDGE_PANEL, mulberry32, type RideResult } from '../server/bots/RoadJudge.ts'
+import { JUDGE_PANEL, mulberry32, rideFun, type RideResult } from '../server/bots/RoadJudge.ts'
 import { RoadJudgePool } from '../server/bots/RoadJudgePool.ts'
 
 const WINDOW = 32
@@ -137,6 +138,7 @@ const rider = (piece: readonly RainbowDelta[], r: RideResult) => [
   r.ms,
   r.falls.map((x) => segmentAt(piece, x)),
   r.stall === null ? null : segmentAt(piece, r.stall),
+  r.done ? Number(rideFun(r.feel).toFixed(3)) : null,
 ]
 
 /**

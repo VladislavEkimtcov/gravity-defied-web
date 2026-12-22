@@ -21,7 +21,7 @@ import {
 import type { RoadCritic } from './bots/RoadCritic.ts'
 import { panelFun, type Judgement } from './bots/RoadJudge.ts'
 import type { JudgeRequest } from './bots/RoadJudgePool.ts'
-import { plannedTheme, roadTheme, sameness, type RoadTheme } from './bots/RoadTaste.ts'
+import { plannedSection, roadRange, roadTheme, sameness, type RoadTheme, type SectionRole } from './bots/RoadTaste.ts'
 import type { RoadBuilder } from './bots/TrackBuilderClient.ts'
 
 /** Segments per chunk: about 400 file units. Short chunks pass the bots far more often than long ones. */
@@ -64,20 +64,31 @@ const TEMP_MAX = 1.2
 /** After a failed request, wait this long before asking again. */
 const RETRY_MS = 2000
 
+/**
+ * Laid before a piece when the road's end is what stops the bots: usually the end of the raced track, which
+ * they can't always clear from a short run-up; and before every breather. From here they, and the riders, start the piece afresh.
+ */
+export const RAINBOW_AI_LANDING: RainbowDelta[] = Array.from({ length: 4 }, () => [25, 0])
+const landingStrip = (): RainbowDelta[] => RAINBOW_AI_LANDING.map(([dx, dy]) => [dx, dy])
 /** Road (segments) the riders have just been over, that a new piece shouldn't repeat: about 2000 file units. */
 export const RAINBOW_AI_MEMORY = 160
 /** A piece this much like recent road (RoadTaste.sameness) gets one more round to find something fresher. */
 const STALE_ROAD = 0.65
 
 /** What the next piece should bring besides being passable and as hard as asked. */
-export type RoadWish = { theme: RoadTheme; past: readonly RainbowDelta[] }
+export type RoadWish = { theme: RoadTheme; past: readonly RainbowDelta[]; role?: SectionRole }
 
 /** Points for a piece on its own looks: the planned kind of section, and not what came before. */
 function looks(piece: readonly RainbowDelta[], wish: RoadWish): { points: number; same: number } {
   const same = sameness(piece, wish.past)
   const theme = roadTheme(piece)
-  return { points: (theme === wish.theme ? 0.3 : theme === 'flat' ? -0.3 : 0) - Math.max(0, same - 0.4), same }
+    // The peak of the road's story should be big, too.
+  const size = wish.role === 'peak' ? 0.3 * Math.min(1, roadRange(piece) / 200) : 0
+  return { points: (theme === wish.theme ? 0.3 : theme === 'flat' ? -0.3 : 0) + size - Math.max(0, same - 0.4), same }
 }
+
+/** How much a lively ride counts: most at the peak, not at all where the riders should catch their breath. */
+const FUN_WEIGHT: Record<SectionRole, number> = { 'warm-up': 0.5, build: 0.5, peak: 1, breather: 0 }
 
 export type RainbowAiDeps = {
   loader: LevelLoader
@@ -116,8 +127,13 @@ export function trackStyle(deltas: readonly RainbowDelta[]): { meanDx: number; r
  * the level sets the middle, and a slow wave makes stretches easier and harder in turn.
  */
 export function targetDifficulty(level: number, index: number): number {
+  return liftedDifficulty(level, 0.15 * Math.sin(index * 0.6))
+}
+
+/** The same for a planned section, which brings its own lift (RoadTaste.plannedSection). */
+export function liftedDifficulty(level: number, lift: number): number {
   const base = [0.25, 0.4, 0.55][Math.max(0, Math.min(2, level))]
-  return Math.max(0, Math.min(0.8, base + 0.15 * Math.sin(index * 0.6)))
+  return Math.max(0, Math.min(0.8, base + lift))
 }
 
 /** The strongest rider never got as far as the piece: the road before it is what stops the bots. */
@@ -144,16 +160,19 @@ export type ChunkPick = {
  * bots ride only the best-scored ones. Shared with scripts/eval_track_builder.ts --served, so it measures the real thing.
  */
 export async function pickChunk(opts: {
-  gen: (attempt: number, temp: number) => Promise<RainbowDelta[]>
+  /** A piece to follow `lead`. */
+  gen: (attempt: number, temp: number, lead: RainbowDelta[]) => Promise<RainbowDelta[]>
   judge?: (req: JudgeRequest) => Promise<Judgement>
   /** Higher = more promising for `target` (RoadCritic.score). */
-  score?: (piece: RainbowDelta[]) => number
+  score?: (piece: RainbowDelta[], lead: RainbowDelta[]) => number
   lead: RainbowDelta[]
   league: number
   target: number
   stale?: () => boolean
   /** Lay the bridge at once when the strongest rider can't even get to the piece (see RainbowAiDeps). */
   quitIfLeadBlocks?: boolean
+  /** When the strongest rider can't even get to the piece, start afresh from RAINBOW_AI_LANDING; so do breathers. */
+  landing?: boolean
   /** Choose by looks and by how lively the bots' rides were too, not only by difficulty. */
   wish?: RoadWish
 }): Promise<ChunkPick | null> {
@@ -162,13 +181,16 @@ export async function pickChunk(opts: {
   let best: { deltas: RainbowDelta[]; difficulty: number; points: number; same: number } | null = null
   let tried = 0
   let temp = RAINBOW_AI_TEMP
+  // A breather starts on the landing strip: straight off the peak, its difficulty would be the peak's.
+  let landing: RainbowDelta[] = opts.landing && wish?.role === 'breather' ? landingStrip() : []
+  let lead = landing.length > 0 ? landing : opts.lead
   for (let round = 0; round < RAINBOW_AI_ROUNDS; round++) {
     const score = opts.judge ? opts.score : undefined
     const drafts: { deltas: RainbowDelta[]; score: number }[] = []
     for (let k = 0; k < (score ? RAINBOW_AI_DRAFTS : opts.judge ? RAINBOW_AI_CANDIDATES : 1); k++) {
-      const deltas = (await opts.gen(tried++, temp)).filter(isRainbowDelta)
+      const deltas = (await opts.gen(tried++, temp, lead)).filter(isRainbowDelta)
       if (stale()) return null
-      if (deltas.length > 0) drafts.push({ deltas, score: score ? score(deltas) + (wish ? looks(deltas, wish).points : 0) : 0 })
+      if (deltas.length > 0) drafts.push({ deltas, score: score ? score(deltas, lead) + (wish ? looks(deltas, wish).points : 0) : 0 })
     }
     if (score) drafts.sort((a, b) => b.score - a.score)
     const pieces = drafts.slice(0, opts.judge ? RAINBOW_AI_CANDIDATES : 1).map((d) => d.deltas)
@@ -178,7 +200,7 @@ export async function pickChunk(opts: {
     }
     const judge = opts.judge
     const verdicts = await Promise.all(
-      pieces.map((piece, k) => judge({ piece, lead: opts.lead, league: opts.league, secs: RAINBOW_AI_JUDGE_SECS, seed: tried + k })),
+      pieces.map((piece, k) => judge({ piece, lead, league: opts.league, secs: RAINBOW_AI_JUDGE_SECS, seed: tried + k })),
     )
     if (stale()) return null
     for (let k = 0; k < verdicts.length; k++) {
@@ -187,16 +209,25 @@ export async function pickChunk(opts: {
       const miss = Math.abs(v.difficulty - opts.target)
       const look = wish ? looks(pieces[k], wish) : { points: 0, same: 0 }
       // With a wish, any miss within the tolerance is as good as none, and beyond it costs more than looks can pay.
-      const points = wish ? look.points + 0.5 * panelFun(v.rides) - 3 * Math.max(0, miss - RAINBOW_AI_TOLERANCE) : -miss
+      const points = wish ? look.points + FUN_WEIGHT[wish.role ?? 'build'] * panelFun(v.rides) - 3 * Math.max(0, miss - RAINBOW_AI_TOLERANCE) : -miss
       if (best === null || points > best.points) best = { deltas: pieces[k], difficulty: v.difficulty, points, same: look.same }
     }
     if (best !== null && Math.abs(best.difficulty - opts.target) <= RAINBOW_AI_TOLERANCE && (best.same < STALE_ROAD || round > 0)) break
-    if (opts.quitIfLeadBlocks && best === null && verdicts.length > 0 && verdicts.every(leadBlocked)) break
+    if (best === null && verdicts.length > 0 && verdicts.every(leadBlocked)) {
+      if (opts.landing && landing.length === 0) {
+        landing = landingStrip()
+        lead = landing
+        // Nothing was learned about the pieces, so this round doesn't count.
+        round = -1
+        continue
+      }
+      if (opts.quitIfLeadBlocks) break
+    }
     const passed = verdicts.filter((v) => v.passable)
     if (passed.length === 0) temp = Math.max(TEMP_MIN, temp - TEMP_STEP)
     else if (passed.every((v) => v.difficulty < opts.target - RAINBOW_AI_TOLERANCE)) temp = Math.min(TEMP_MAX, temp + TEMP_STEP)
   }
-  if (best !== null) return { deltas: best.deltas, difficulty: best.difficulty, tried, bridge: false }
+  if (best !== null) return { deltas: [...landing, ...best.deltas], difficulty: best.difficulty, tried, bridge: false }
   return { deltas: RAINBOW_AI_BRIDGE.map(([dx, dy]) => [dx, dy]), difficulty: 0, tried, bridge: true }
 }
 
@@ -302,14 +333,13 @@ export class RainbowAi {
     if (level === null) return
     const lead = rainbowSeedDeltas(level, RAINBOW_AI_SERVE_SEED)
     const anchorY = level.pointPositions[level.pointsCount - 1][1] / 8192
-    const target = targetDifficulty(map.level, index)
+    const section = this.deps.sections ? plannedSection((this.salt ^ Math.imul(map.mapSeq + 1, 0x9e3779b1)) >>> 0, index) : null
+    const target = section ? liftedDifficulty(map.level, section.lift) : targetDifficulty(map.level, index)
     const critic = this.deps.critic
-    const wish = this.deps.sections
-      ? { theme: plannedTheme((this.salt ^ Math.imul(map.mapSeq + 1, 0x9e3779b1)) >>> 0, index), past: rainbowLevelDeltas(level).slice(-RAINBOW_AI_MEMORY) }
-      : undefined
+    const wish = section ? { theme: section.theme, role: section.role, past: rainbowLevelDeltas(level).slice(-RAINBOW_AI_MEMORY) } : undefined
     const pick = await pickChunk({
-      ...(critic ? { score: (piece: RainbowDelta[]) => critic.score(piece, lead, target, RAINBOW_AI_TOLERANCE) } : {}),
-      gen: async (attempt, temp) => {
+      ...(critic ? { score: (piece: RainbowDelta[], from: RainbowDelta[]) => critic.score(piece, from, target, RAINBOW_AI_TOLERANCE) } : {}),
+      gen: async (attempt, temp, from) => {
         const reply = await client.gen({
           ...(client.takesDifficulty ? { difficulty: target } : {}),
           ...(wish ? { theme: wish.theme } : {}),
@@ -320,13 +350,14 @@ export class RainbowAi {
           meanDx: this.style.meanDx,
           roughness: this.style.roughness,
           seed: (this.salt ^ Math.imul(map.mapSeq + 1, 0x9e3779b1) ^ Math.imul(index + 1, 0x85ebca6b) ^ Math.imul(attempt + 1, 0xc2b2ae35)) >>> 0,
-          seedDeltas: lead,
+          seedDeltas: from,
           temp,
         })
         return reply.deltas
       },
       ...(this.deps.judge ? { judge: this.deps.judge } : {}),
       ...(this.deps.quitIfLeadBlocks ? { quitIfLeadBlocks: true } : {}),
+      landing: true,
       ...(wish ? { wish } : {}),
       lead,
       league: map.league,
@@ -343,7 +374,7 @@ export class RainbowAi {
       : pick.difficulty === null
         ? 'unjudged'
         : `d=${pick.difficulty.toFixed(2)} target ${target.toFixed(2)}, ${pick.tried} tried`
-    this.append(map, pick.deltas, Math.round(shown * 100), wish ? `${roadTheme(pick.deltas)} (planned ${wish.theme}), ${note}` : note, t0)
+    this.append(map, pick.deltas, Math.round(shown * 100), section ? `${roadTheme(pick.deltas)} (${section.role}: ${section.theme}), ${note}` : note, t0)
   }
 
   private append(map: MapInfo, deltas: RainbowDelta[], difficulty: number, note: string, t0: number): void {

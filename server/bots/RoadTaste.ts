@@ -1,5 +1,5 @@
 // Rainbow Road's sense of variety: what kind of section a piece of road is, whether it repeats road the
-// riders have just been over, and a plan that asks for a different kind each time. The critic and the
+// riders have just been over, and a plan that asks for different kinds and builds up to a peak. The critic and the
 // bots say whether road can be ridden and how hard it is; judged on that alone, a builder ends up
 // laying one safe hill over and over (docs/neural-track-builder.md §11.2).
 import { mulberry32 } from './RoadJudge.ts'
@@ -8,7 +8,6 @@ import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
 /** Kinds of section, as track authors talk about them; 'flat' is never asked for. */
 export const ROAD_THEMES = ['hills', 'drop', 'climb', 'stairs', 'pits', 'bumps', 'jagged', 'flat'] as const
 export type RoadTheme = (typeof ROAD_THEMES)[number]
-export const PLANNED_THEMES: readonly RoadTheme[] = ['hills', 'drop', 'climb', 'stairs', 'pits', 'bumps', 'jagged']
 
 /** File units between height samples (the bike's wheels are 28 apart). */
 const STEP = 5
@@ -130,19 +129,49 @@ export function sameness(piece: readonly RainbowDelta[], past: readonly RainbowD
   return best
 }
 
-/** The kind of section to build at each chunk of a road: shuffled rounds of all of them, no kind within two of itself. */
-export function plannedTheme(seed: number, index: number): RoadTheme {
+/** What a section is for in the road's story. */
+export type SectionRole = 'warm-up' | 'build' | 'peak' | 'breather'
+/** One section of the plan; `lift` is added to the map's difficulty. */
+export type RoadSection = { theme: RoadTheme; role: SectionRole; lift: number }
+
+/** The story, told again and again with other kinds of section: it builds up to a peak, then lets the riders breathe. */
+const STORY: readonly { role: SectionRole; lift: number; themes: readonly RoadTheme[] }[] = [
+  { role: 'warm-up', lift: -0.05, themes: ['hills', 'climb', 'bumps', 'stairs'] },
+  { role: 'build', lift: 0.03, themes: ['bumps', 'stairs', 'pits', 'jagged', 'drop'] },
+  { role: 'build', lift: 0.09, themes: ['stairs', 'pits', 'jagged', 'bumps', 'drop'] },
+  { role: 'peak', lift: 0.15, themes: ['drop', 'pits', 'jagged'] },
+  { role: 'breather', lift: -0.15, themes: ['hills', 'climb'] },
+]
+
+/**
+ * The section to build at each chunk of a road. Of the kinds that suit its place in the story, one of the
+ * least used so far, and not one of the last two where that can be helped.
+ */
+export function plannedSection(seed: number, index: number): RoadSection {
   const rand = mulberry32(seed)
   const plan: RoadTheme[] = []
-  while (plan.length <= index) {
-    const bag = [...PLANNED_THEMES]
-    while (bag.length > 0) {
-      const fresh = bag.filter((t) => !plan.slice(-2).includes(t))
-      const from = fresh.length > 0 ? fresh : bag
-      const pick = from[Math.floor(rand() * from.length)]
-      bag.splice(bag.indexOf(pick), 1)
-      plan.push(pick)
-    }
+  for (;;) {
+    const { role, lift, themes } = STORY[plan.length % STORY.length]
+    const fresh = themes.filter((t) => !plan.slice(-2).includes(t))
+    const from = fresh.length > 0 ? fresh : themes
+    const uses = (t: RoadTheme) => plan.filter((p) => p === t).length
+    const least = Math.min(...from.map(uses))
+    const pool = from.filter((t) => uses(t) === least)
+    const theme = pool[Math.floor(rand() * pool.length)]
+    if (plan.length === index) return { theme, role, lift }
+    plan.push(theme)
   }
-  return plan[index]
+}
+
+/** Height between the lowest and the highest point of a piece. */
+export function roadRange(piece: readonly RainbowDelta[]): number {
+  let y = 0
+  let lo = 0
+  let hi = 0
+  for (const [, dy] of piece) {
+    y += dy
+    lo = Math.min(lo, y)
+    hi = Math.max(hi, y)
+  }
+  return hi - lo
 }

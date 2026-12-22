@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { RainbowDelta } from '../../src/mp/rainbowAi.ts'
-import { pickChunk } from '../RainbowAi.ts'
+import { liftedDifficulty, pickChunk, RAINBOW_AI_LANDING } from '../RainbowAi.ts'
 import { MixedBuilder } from './MixedBuilder.ts'
 import { judgePiece, panelFun, rideFun, type Judgement } from './RoadJudge.ts'
-import { PLANNED_THEMES, plannedTheme, roadTheme, sameness, type RoadTheme } from './RoadTaste.ts'
+import { plannedSection, ROAD_THEMES, roadTheme, sameness, type RoadTheme } from './RoadTaste.ts'
 import type { RoadBuilder, TrackGenRequest } from './TrackBuilderClient.ts'
 
 const times = (n: number, piece: RainbowDelta[]): RainbowDelta[] => Array.from({ length: n }, () => piece).flat()
@@ -33,14 +33,62 @@ test('a repeated hill is noticed wherever it was, and other road is not', () => 
   assert.equal(sameness(hill, []), 0)
 })
 
-test('the plan uses every kind of section and never the same one twice within three', () => {
+test('the plan builds up to a peak, then a breather, with every kind of section and few repeats', () => {
   for (let seed = 0; seed < 20; seed++) {
-    const plan = Array.from({ length: 42 }, (_, i) => plannedTheme(seed, i))
-    for (const t of PLANNED_THEMES) assert.equal(plan.filter((p) => p === t).length, 6)
-    const repeats = plan.filter((t, i) => plan.slice(Math.max(0, i - 2), i).includes(t)).length
-    assert.ok(repeats <= 3, `seed ${seed}: ${repeats} repeats`)
+    const plan = Array.from({ length: 50 }, (_, i) => plannedSection(seed, i))
+    assert.deepEqual(plan.slice(0, 6).map((s) => s.role), ['warm-up', 'build', 'build', 'peak', 'breather', 'warm-up'])
+    for (let i = 0; i < 50; i += 5) {
+      const d = plan.slice(i, i + 5).map((s) => liftedDifficulty(1, s.lift))
+      assert.ok(d[0] < d[1] && d[1] < d[2] && d[2] < d[3] && d[4] < d[0])
+    }
+    const themes = plan.map((s) => s.theme)
+    for (const t of ROAD_THEMES) assert.equal(themes.includes(t), t !== 'flat', `seed ${seed}: ${t}`)
+    assert.ok(themes.every((t, i) => !themes.slice(Math.max(0, i - 2), i).includes(t)), `seed ${seed}: a kind came back within two`)
   }
-  assert.notDeepEqual(Array.from({ length: 7 }, (_, i) => plannedTheme(1, i)), Array.from({ length: 7 }, (_, i) => plannedTheme(2, i)))
+  const kinds = (seed: number) => Array.from({ length: 10 }, (_, i) => plannedSection(seed, i).theme)
+  assert.notDeepEqual(kinds(1), kinds(2))
+})
+
+test('when the end of the track stops the bots, the piece starts afresh from a landing strip', async () => {
+  const ride = { skill: 1, done: false, reach: 0, attempts: 3, entered: false, falls: [], stall: null, ms: 15000, feel: { ms: 0, airMs: 0, flips: 0, speedSwing: 0 } }
+  const wall: RainbowDelta[] = [[1, 120]]
+  const leads: RainbowDelta[][] = []
+  const pick = (landing: boolean) =>
+    pickChunk({
+      gen: async (_attempt, _temp, lead) => {
+        leads.push(lead)
+        return EXAMPLES.stairs
+      },
+      judge: async ({ lead }): Promise<Judgement> =>
+        lead[0][1] === 120 ? { passable: false, difficulty: 1, rides: [ride] } : { passable: true, difficulty: 0.4, rides: [{ ...ride, done: true, entered: true }] },
+      lead: wall,
+      league: 1,
+      target: 0.4,
+      landing,
+    })
+  assert.equal((await pick(false))?.bridge, true)
+  leads.length = 0
+  const got = await pick(true)
+  assert.equal(got?.bridge, false)
+  assert.deepEqual(got?.deltas, [...RAINBOW_AI_LANDING, ...EXAMPLES.stairs])
+  // The new drafts were made to follow the strip, not the wall.
+  assert.deepEqual(leads[0], wall)
+  assert.deepEqual(leads.at(-1), RAINBOW_AI_LANDING)
+})
+
+test('a breather starts on the landing strip', async () => {
+  const pick = (role: 'peak' | 'breather') =>
+    pickChunk({
+      gen: async () => EXAMPLES.hills,
+      judge: async (): Promise<Judgement> => ({ passable: true, difficulty: 0.2, rides: [] }),
+      lead: EXAMPLES.drop,
+      league: 1,
+      target: 0.2,
+      landing: true,
+      wish: { theme: 'hills', role, past: [] },
+    })
+  assert.deepEqual((await pick('peak'))?.deltas, EXAMPLES.hills)
+  assert.deepEqual((await pick('breather'))?.deltas, [...RAINBOW_AI_LANDING, ...EXAMPLES.hills])
 })
 
 test('a ride with air and changes of speed is livelier than flat road', () => {

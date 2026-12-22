@@ -383,7 +383,8 @@ def measure(name):
     rng_ = np.array([np.ptp(np.concatenate([[0], np.cumsum(x[:, 1])])) for x in s])
     # One-trick road: the share of three-segment patterns that are not repeats of another (same n each time).
     grams = [tuple(x[i:i + 3].ravel()) for x in s for i in range(len(x) - 2)]
-    return {"variety": round(len(set(grams)) / len(grams), 3), "n": len(rows), "pass": round(float(ok.mean()), 3), "on_target": round(float(near.mean()), 3),
+    got = [v[6] for r, k in zip(read_lines(DIR / "labels" / f"{name}.jsonl"), ok) if k for v in r["r"] if len(v) > 6 and v[6] is not None]
+    return {"fun": round(float(np.mean(got)), 3) if got else None, "variety": round(len(set(grams)) / len(grams), 3), "n": len(rows), "pass": round(float(ok.mean()), 3), "on_target": round(float(near.mean()), 3),
             "score": round(float((near + 0.25 * ok).mean()), 3), "miss": round(float(np.abs(d - t)[ok].mean()), 3) if ok.any() else None,
             "follow": round(float(np.corrcoef(d, t)[0, 1]), 3), "flat": round(float((rng_ < 20).mean()), 3), "range": round(float(np.median(rng_))),
             "len": round(float(np.mean([x[:, 0].sum() for x in s]))), "walls": round(float(np.mean([((x[:, 0] <= 2) & (np.abs(x[:, 1]) >= 8)).sum() for x in s])), 2)}
@@ -404,7 +405,7 @@ def critic_data(c: T.Corpus):
         k[LEAD - len(lead):LEAD + len(piece)] = 1
         d, ok = panel(r)
         n_, c_ = np.zeros((PIECE, 4), np.float32), np.zeros((PIECE, 4), np.float32)
-        for j, (done, _, _, _, falls, stall) in enumerate(r):
+        for j, (done, _, _, _, falls, stall, *_) in enumerate(r):
             for f in [*falls, *([] if stall is None else [stall])]:
                 if f >= 0:
                     n_[:f + 1, j] += 1
@@ -523,10 +524,91 @@ def critics(name):
 
 # ---------------------------------------------------------------- 2b. practice against the critics
 
-def practice(name, a, base, start, wide, mins, kl_target, lr=1e-4, P=32, K=16, temp=0.75, seed=1, stop_at=None, miss_weight=1.0):
+class Human:
+    """Pieces of real track behind their own lead-in that the strongest bot got through, on the builder's grid of
+    values (else the taste critic would just learn to spot numbers the builder can't write)."""
+
+    def __init__(self, c: T.Corpus):
+        rows = [(d["t"], d["w"]) for d in read_lines(DIR / "labels/corpus.jsonl")
+                if d["w"] >= 1 and not d.get("alone") and d["r"][-1][0] and (d["w"] + 1) * PIECE <= c.len[d["t"]] and c.split[d["t"]] == 0]
+        t, w = np.array(rows).T
+        i = (c.off[t] + w * PIECE - LEAD)[:, None] + np.arange(LEAD + PIECE)
+        self.dx, self.dy = T.DXT[c.bdx[i]].astype(np.float32), T.DYT[c.bdy[i]].astype(np.float32)
+        self.by_level = [np.where(c.level[t] == lv)[0] for lv in range(3)]
+
+    def take(self, rng, n):
+        i = np.concatenate([rng.choice(self.by_level[lv], (n + lv) // 3) for lv in range(3)])
+        return mx.array(self.dx[i]), mx.array(self.dy[i])
+
+
+def fun_data(c: T.Corpus):
+    """Pieces with a lively-ride label: (features' inputs [n,48], fun 0..1, held out)."""
+    dx, dy, m, fun, held = [], [], [], [], []
+
+    def add(lead, piece, r, track):
+        got = [x[6] for x in r if len(x) > 6 and x[6] is not None]
+        if not got or not r[-1][0]:
+            return
+        x, k = np.zeros((LEAD + PIECE, 2), np.float32), np.zeros(LEAD + PIECE, np.float32)
+        if len(lead):
+            x[LEAD - len(lead):LEAD] = lead
+        x[LEAD:LEAD + len(piece)] = piece
+        k[LEAD - len(lead):LEAD + len(piece)] = 1
+        dx.append(x[:, 0]); dy.append(x[:, 1]); m.append(k)
+        fun.append(float(np.mean(got))); held.append(track % 6 == 0 or c.split[track] == 1)
+
+    for d in read_lines(DIR / "labels/corpus.jsonl"):
+        t, a = d["t"], d["w"] * PIECE
+        o, b = c.off[t], min(c.len[t], a + PIECE)
+        seg = lambda i, j: np.stack([c.dx[o + i:o + j], c.dy[o + i:o + j]], 1)
+        add([] if d.get("alone") else seg(max(0, a - LEAD), a), seg(a, b), d["r"], t)
+    for q in sorted((DIR / "queue").glob("*.jsonl")):
+        rows = read_lines(q)
+        for l in read_lines(DIR / "labels" / q.name):
+            r = rows[l["i"]]
+            add([] if l.get("alone") else r["lead"], r["piece"], l["r"], r["track"])
+    return [np.array(v) for v in (dx, dy, m, fun, held)]
+
+
+def fit_fun(seed, steps=2500, B=256):
+    """A critic that guesses how lively the bots' rides will be. -> (net, held-out correlation, labels)."""
+    dx, dy, m, fun, held = fun_data(T.Corpus())
+    X, Y = T.critic_features(mx.array(dx), mx.array(dy), mx.array(m)), mx.array(fun.astype(np.float32))
+    p, tr, te = T.critic_init(seed, 64, 96), np.where(~held)[0], np.where(held)[0]
+    opt, rng = T.adam_init(p), np.random.default_rng(seed)
+    mx.eval(X, Y, p)
+    guess = mx.compile(lambda p, x: mx.sigmoid(T.critic(p, x)[0][:, 0]))
+
+    @partial(mx.compile, inputs=[mx.random.state], outputs=[mx.random.state])
+    def step(p, opt, lr, i):
+        g = mx.grad(lambda q: ((mx.sigmoid(T.critic(q, X[i], 0.2)[0][:, 0]) - Y[i]) ** 2).mean())(p)
+        p, opt, _ = T.adam_step(p, g, opt, lr, wd=0.03, b2=0.999)
+        return p, opt
+
+    def corr(p):
+        return float(np.corrcoef(np.array(guess(p, X[mx.array(te.astype(np.int32))])), fun[te])[0, 1])
+
+    best, best_p = -1.0, p
+    for k in range(steps):
+        t0 = time.time()
+        p, opt = step(p, opt, mx.array(2e-3 * min(1, (k + 1) / 200) * 0.5 * (1 + math.cos(math.pi * k / steps))), mx.array(rng.choice(tr, B).astype(np.int32)))
+        mx.eval(p, opt)
+        breathe(t0)
+        if k % 250 == 249 and (v := corr(p)) > best:
+            best, best_p = v, p
+    return best_p, best, len(tr)
+
+
+TASTE_WARM = 150  # steps the taste critic trains alone before the builder starts to move
+
+
+def practice(name, a, base, start, wide, mins, kl_target, lr=1e-4, P=32, K=16, temp=0.75, seed=1, stop_at=None, miss_weight=1.0, taste=0.0, fun=0.0, fun_nets=()):
     """Policy gradient: K drafts per prompt, each scored against its siblings. beta moves so that the
     builder stays about kl_target nats per segment from the pretrained model. "follow" in the log: how much
-    the critics' difficulty rises per unit of difficulty asked for (1 = does as told, v1 = 0)."""
+    the critics' difficulty rises per unit of difficulty asked for (1 = does as told, v1 = 0).
+    taste > 0 also pays for road that a "taste critic", trained alongside, takes for real track. Without it the
+    builder finds one safe shape and repeats it (§11.2). "human" in the log: how often it is fooled (0.5 = can't tell).
+    fun > 0 also pays for lively rides, as guessed by fun_nets (fit_fun): the lowest guess counts."""
     d = DIR / "policy" / name
     d.mkdir(parents=True, exist_ok=True)
     if (d / "done.json").exists():
@@ -539,7 +621,12 @@ def practice(name, a, base, start, wide, mins, kl_target, lr=1e-4, P=32, K=16, t
         p, meta = dict(start), {"step": 0, "active": 0.0, "beta": 0.3}
         opt = T.adam_init(p)
     mx.eval(p, opt, base, wide, T._DXT, T._DYT)
-    pool = Prompts(T.Corpus())
+    corpus = T.Corpus()
+    pool = Prompts(corpus)
+    human = Human(corpus) if taste else None
+    tp = T.critic_init(seed + 500) if taste else {}  # not saved: it warms up again after a restart
+    topt, warm = (T.adam_init(tp), TASTE_WARM) if taste else (None, 0)
+    mx.eval(tp)
     rng = np.random.default_rng(seed * 7919 + meta["step"])
     mx.random.seed(seed * 7919 + meta["step"])
 
@@ -566,7 +653,7 @@ def practice(name, a, base, start, wide, mins, kl_target, lr=1e-4, P=32, K=16, t
     # Frozen nets (critics, pretrained model) and the gradient step are compiled apart: together, MLX 0.33
     # refuses ("uncaptured inputs").
     @mx.compile
-    def judge(lx, ly, gx, gy, lv, md, ro, bi, tg):
+    def judge(tp, lx, ly, gx, gy, lv, md, ro, bi, tg):
         z = mx.zeros((lx.shape[0], 1), mx.int32)
         bx, by = mx.concatenate([z, lx, gx], 1), mx.concatenate([z, ly, gy], 1)
         B, S = bx.shape[0], bx.shape[1] - 1
@@ -574,17 +661,34 @@ def practice(name, a, base, start, wide, mins, kl_target, lr=1e-4, P=32, K=16, t
         dx, dy = mx.take(T._DXT, bx[:, 1:]), mx.take(T._DYT, by[:, 1:])
         hi = mx.cumsum(dy[:, LEAD:], 1)
         height = mx.maximum(hi.max(1), 0) - mx.minimum(hi.min(1), 0)
-        r, ok, near, hard = reward(T.critic_features(dx, dy, mx.ones_like(dx)), tg, dx[:, LEAD:].sum(1), height)
+        x = T.critic_features(dx, dy, mx.ones_like(dx))
+        r, ok, near, hard = reward(x, tg, dx[:, LEAD:].sum(1), height)
+        real = mx.zeros_like(r)
+        if taste:
+            real = T.critic(tp, x)[0][:, 0]
+            r = r + taste * mx.clip(real, -4, 4) / 4
+        lively = mx.zeros_like(r)
+        if fun:
+            lively = mx.stack([mx.sigmoid(T.critic(w, x)[0][:, 0]) for w in fun_nets]).min(0)
+            r = r + fun * lively
         cov = ((hard - hard.mean()) * (tg - tg.mean())).mean()
         g = r.reshape(P, K)
         adv = ((g - g.mean(1, keepdims=True)) / (mx.sqrt(g.var(1).mean()) + 0.05)).reshape(-1)
-        return (feats, bx[:, 1:], by[:, 1:], mx.clip(adv, -3, 3), *T.logits(a, base, feats, bx[:, 1:])), mx.stack([r.mean(), ok.mean(), near.mean(), mx.array(0.0), (height < 20).mean(), dx[:, LEAD:].sum(1).mean(), mx.sqrt(g.var(1)).mean(), cov / (tg.var() + 1e-6)])
+        return (feats, bx[:, 1:], by[:, 1:], mx.clip(adv, -3, 3), *T.logits(a, base, feats, bx[:, 1:])), mx.stack([r.mean(), ok.mean(), near.mean(), mx.array(0.0), (height < 20).mean(), dx[:, LEAD:].sum(1).mean(), mx.sqrt(g.var(1)).mean(), cov / (tg.var() + 1e-6), mx.sigmoid(real).mean(), lively.mean()]), x
 
     @mx.compile
     def update(p, opt, lr, beta, feats, tx, ty, adv, rx, ry):
         (_, kl), gr = mx.value_and_grad(loss)(p, feats, tx, ty, adv, beta, rx, ry)
         p, opt, _ = T.adam_step(p, gr, opt, lr, wd=0.0, clip=0.5)
         return p, opt, kl
+
+    @partial(mx.compile, inputs=[mx.random.state], outputs=[mx.random.state])
+    def learn_taste(tp, topt, made, hx, hy):
+        x = mx.concatenate([T.critic_features(hx, hy, mx.ones_like(hx)), made])
+        y = mx.concatenate([mx.full((hx.shape[0],), 0.9), mx.full((made.shape[0],), 0.1)])
+        g = mx.grad(lambda q: nn.losses.binary_cross_entropy(T.critic(q, x, 0.2)[0][:, 0], y).mean())(tp)
+        tp, topt, _ = T.adam_step(tp, g, topt, 1e-3, wd=0.03, b2=0.999)
+        return tp, topt
 
     stats, tick, saved, shown = [], time.time(), time.time(), time.time()
 
@@ -598,7 +702,16 @@ def practice(name, a, base, start, wide, mins, kl_target, lr=1e-4, P=32, K=16, t
         args = gen_args(q)
         gx, gy = T.generate(a, p, *args, temp=temp)
         rate = lr * min(1, (meta["step"] + 1) / 20)
-        seen, s = judge(args[0], args[1], gx, gy, *args[2:])
+        seen, s, x = judge(tp, args[0], args[1], gx, gy, *args[2:])
+        if taste:
+            # Only drafts behind real lead-ins (the first half): the critic must judge the piece, not the lead-in.
+            n = (P - P // 2) * K
+            tp, topt = learn_taste(tp, topt, x[:n], *human.take(rng, n))
+            mx.eval(tp, topt)
+            if warm > 0:
+                warm -= 1
+                tick = time.time()
+                continue
         p, opt, kl = update(p, opt, mx.array(rate), mx.array(meta["beta"]), *seen)
         mx.eval(p, opt, s, kl)
         stats.append(np.array(s))
@@ -612,12 +725,12 @@ def practice(name, a, base, start, wide, mins, kl_target, lr=1e-4, P=32, K=16, t
         tick = now
         if now - shown > 60:
             m = np.mean(stats[-40:], 0)
-            log(f"{name}: step {meta['step']} reward {m[0]:.3f} pass {m[1]:.3f} on target {m[2]:.3f} kl {m[3]:.3f} beta {meta['beta']:.2f} flat {m[4]:.2f} len {m[5]:.0f} spread {m[6]:.3f} follow {m[7]:.2f}")
+            log(f"{name}: step {meta['step']} reward {m[0]:.3f} pass {m[1]:.3f} on target {m[2]:.3f} kl {m[3]:.3f} beta {meta['beta']:.2f} flat {m[4]:.2f} len {m[5]:.0f} spread {m[6]:.3f} follow {m[7]:.2f}" + (f" human {m[8]:.2f}" if taste else "") + (f" fun {m[9]:.2f}" if fun else ""))
             shown = now
         if now - saved > 90:
             snapshot()
             saved = now
-    m = np.mean(stats[-40:], 0) if stats else np.zeros(8)
+    m = np.mean(stats[-40:], 0) if stats else np.zeros(10)
     T.save_anet(d / "policy.bin", a, p, f16=False)
     T.save_anet(d / "policy_f16.bin", a, p)
     write_json(d / "done.json", {"steps": meta["step"], "kl_target": kl_target, "critics_say": dict(zip(["reward", "pass", "on_target", "kl", "flat", "len"], [round(float(v), 3) for v in m[:6]]))})
@@ -692,9 +805,34 @@ def night(until, mins_pre, arch, drop):
     log("GPU part done")
 
 
+def day(until, base_weights, taste, fun, kl, mins=14):
+    """Rounds of practice for difficulty, taste and fun at once, each from the last (docs §11.3). The bots ride every
+    round's drafts while the next one trains, and the critics learn from them. No winner is picked here."""
+    end = datetime.now().replace(hour=int(until[:2]), minute=int(until[3:]), second=0).timestamp()
+    a, base = T.load_anet(base_weights)
+    p, r = base, 1
+    while time.time() + (mins + 6) * 60 < end or (DIR / "policy" / f"day{r}").exists():
+        name = f"day{r}"
+        if not (DIR / "policy" / name / "done.json").exists():
+            if r > 1:
+                wait_labels(f"day{r - 1}_train", 0.5)
+            wide = critics(name)
+            nets = [fit_fun(s) for s in (r * 10, r * 10 + 1)]
+            log(f"{name}: fun critics, held-out correlation {[round(n[1], 3) for n in nets]} from {nets[0][2]} labels")
+            p = practice(name, a, base, p, wide, mins, kl, seed=100 + r, taste=taste, fun=fun, fun_nets=[n[0] for n in nets])
+        else:
+            p = T.load_anet(DIR / "policy" / name / "policy.bin")[1]
+        drafts(f"{name}_train", a, p, 1500, temps=(0.6, 0.75, 0.9), seed=200 + r)
+        drafts(f"{name}_val", a, p, 900, val=True)
+        r += 1
+    for k in range(1, r):
+        wait_labels(f"day{k}_val")
+        log(f"BOTS ON day{k}: {measure(f'day{k}_val')}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["night", "pretrain", "drafts", "critics", "practice", "measure"])
+    ap.add_argument("cmd", choices=["night", "pretrain", "drafts", "critics", "practice", "measure", "day"])
     ap.add_argument("--name", default="test")
     ap.add_argument("--mins", type=float, default=75)
     ap.add_argument("--until", default="08:00")
@@ -704,6 +842,8 @@ def main():
     ap.add_argument("--critics", default="test")
     ap.add_argument("--kl", type=float, default=0.12)
     ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--taste", type=float, default=0.0)
+    ap.add_argument("--fun", type=float, default=0.0)
     for k in ("d", "layers", "heads", "ff"):
         ap.add_argument(f"--{k}", type=int, default=T.ARCH[k])
     x = ap.parse_args()
@@ -713,6 +853,8 @@ def main():
     mlxmem.heavy_job(f"track builder v2 {x.cmd}")
     if x.cmd == "night":
         night(x.until, x.mins, arch, x.drop)
+    elif x.cmd == "day":
+        day(x.until, x.weights, x.taste, x.fun, x.kl)
     elif x.cmd == "pretrain":
         print(pretrain(x.name, x.mins, arch, x.drop))
     elif x.cmd == "drafts":
@@ -721,7 +863,7 @@ def main():
         critics(x.name)
     elif x.cmd == "practice":
         a, p = T.load_anet(x.weights)
-        practice(x.name, a, p, p, critics(x.critics), x.mins, x.kl, x.lr)
+        practice(x.name, a, p, p, critics(x.critics), x.mins, x.kl, x.lr, taste=x.taste)
 
 
 if __name__ == "__main__":
