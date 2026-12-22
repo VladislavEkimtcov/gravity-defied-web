@@ -11,7 +11,7 @@ import { NeuralBatcher, NeuralPolicy, STYLE_CODES, type Personality } from './Ne
 import { readPose } from './HeuristicPolicy.ts'
 import { Mimic, TeacherBoard, type TeacherRun } from './Mimic.ts'
 import { photoFinishJob, withPerspective, type PhotoFinish, type PhotoFinishOutcome, type ReplayPlan } from './PhotoFinish.ts'
-import { assignSkills, policyFor } from './skill.ts'
+import { assignSkills, policyFor, topSpeedFor } from './skill.ts'
 import { settledRoadAhead, TrailCaution } from './TrailCaution.ts'
 import { pickKids, type Kid } from './chat/kids.ts'
 
@@ -68,7 +68,7 @@ export class ReplayGate implements BotPolicy {
     this.choose = choose
   }
 
-  /** Holds the bot back where it breaks new ground on Rainbow Road. */
+  /** Holds the bot back above its top speed, and where it breaks new ground on Rainbow Road. */
   readonly caution = new TrailCaution()
 
   reset(): void {
@@ -217,6 +217,10 @@ export class BotDriver {
         const inner = policyFor(skills[i], this.scheduler, Math.random, mimic, this.ane, this.batcher)
         if (flavor !== null && inner instanceof NeuralPolicy) inner.setFlavor(flavor.personality, Math.floor(Math.random() * STYLE_CODES))
         const policy = new ReplayGate(inner, () => this.planFor(index, mimic))
+        if (!neural) {
+          policy.caution.topSpeed = topSpeedFor(skills[i])
+          policy.caution.mimic = mimic
+        }
         const stunts = flavor?.stunts ? new StuntTracker(sim.physics) : null
         if (stunts !== null) policy.stepHook = () => stunts.step()
         const bot: Bot = { rec, skill: skills[i], sim, policy, index, runBestProgress: 0, lastImproveAt: 0, mimic, runMaxX: -Infinity, judgedRunId: 0, stunts, continueAfterFinish: false }

@@ -6,7 +6,8 @@ import type { GamePhysics } from '../../src/GamePhysics.ts'
 import { LevelLoader } from '../../src/LevelLoader.ts'
 import { FileStream } from '../../src/utils/FileStream.ts'
 import { RiderSim } from '../RiderSim.ts'
-import { policyFor } from './skill.ts'
+import { STEP_S, type Mimic } from './Mimic.ts'
+import { policyFor, topSpeedFor } from './skill.ts'
 import { settledRoadAhead, TrailCaution } from './TrailCaution.ts'
 
 /** A level of 20-unit segments with the given heights; the finish flag is on point 5, Rainbow Road starts at point 10. */
@@ -28,7 +29,7 @@ function released(c: TrailCaution, level: GameLevel, speed: number, steps: numbe
   } as unknown as GamePhysics
   for (let i = 0; i < steps; i++) {
     c.apply(p)
-    x += speed * 0.03
+    x += speed * STEP_S
   }
   return n
 }
@@ -66,6 +67,24 @@ test('caution leaves the throttle alone in the air, and on a climb', () => {
   } as unknown as GamePhysics
   for (let i = 0; i < 60; i++, x += 2.7) c.apply(p)
   assert.equal(n, 0)
+})
+
+test('a bot keeps under its top speed on any road, unless it has come to trust a human it copies', () => {
+  const slow = careful(Infinity)
+  slow.topSpeed = 50
+  assert.ok(released(slow, FLAT, 90, 60) > 30)
+  slow.reset()
+  assert.equal(released(slow, FLAT, 45, 60), 0)
+  slow.reset()
+  slow.mimic = { peakWeight: () => 1 } as unknown as Mimic
+  assert.equal(released(slow, FLAT, 90, 60), 0)
+})
+
+test('top speed rises with skill among the mid-tier bots and leaves the others alone', () => {
+  const tops = [0.2, 0.3, 0.45, 0.6].map(topSpeedFor)
+  assert.deepEqual([...tops].sort((a, b) => a - b), tops)
+  assert.equal(new Set(tops).size, tops.length)
+  for (const s of [0.1, 0.65, 1]) assert.equal(topSpeedFor(s), Infinity)
 })
 
 for (const persp of [true, false]) {

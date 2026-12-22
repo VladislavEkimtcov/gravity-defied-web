@@ -806,13 +806,35 @@ corrected against today (95% intervals over tracks):
 | 1.0 (full planner) | -2 (-7 to 3) | +1% (-8 to 10) | +2% (-29 to 46) |
 
 On the first 30 tracks the heuristic's crash rate rose 57%. On the AI road, with caution on, crashes went up for
-every skill.
+every skill. Corrected height with other on-ground rules and working caps looked better on the tracks it was
+tuned on and didn't hold up on the others. Retune those rules first, and for racing bots only: the judge panel
+uses the same controller.
 
-A second fault: `speedCap` (40 to 75) is compared with a velocity about 0.35 times the real speed, so it never
-acts and heuristic bots of skill 0.2 to 0.65 ride alike, apart from rare mistakes. Working caps with corrected
-height and other on-ground rules looked better on the tracks they were tuned on and didn't hold up on the others.
-Both faults should be fixed together, by retuning the on-ground rules. Change them for racing bots only: the judge
-panel uses the same controller, and its difficulty scale depends on it.
+### 12.4 Top Speeds That Work (2026-12-22)
+
+A second fault, now fixed for racing bots: `speedCap` (40 to 75) is compared with a velocity about 0.35 times
+the real speed, so it never acted, and heuristic bots of skill 0.2 to 0.65 rode alike apart from rare mistakes.
+`BotDriver` now gives them `topSpeedFor(skill)`, the same 40 to 75 in real units (per second of game time), and
+`TrailCaution` lets go of the throttle above it, except with the rear wheel off the ground or a gap ahead.
+Excusing climbs and steps too, as caution does, left the top speed with hardly any effect.
+
+Six bots racing for 60 seconds on 60 tracks, best time against the race winner's (median):
+
+| Skill | Before | Now | Tracks finished before | now |
+| :--- | ---: | ---: | ---: | ---: |
+| 0.1 (demo AI, not limited) | 1.37 | 1.35 | 27 | 27 |
+| 0.25 | 1.00 | 1.17 | 29 | 32 |
+| 0.35 | 1.00 | 1.13 | 31 | 30 |
+| 0.45 | 1.00 | 1.06 | 28 | 26 |
+| 0.6 | 1.01 | 1.01 | 25 | 21 |
+| 0.75 (light planner, not limited) | 1.07 | 1.00 | 35 | 33 |
+
+- A bot that copies a human loses its limit as its trust grows (`Mimic.peakWeight`). Limiting it to the human's
+  speed, or by its trust at each spot, kept bots from ever clearing the jump on Downhill.
+- Some tracks need speed: on Downhill, bots of 0.35 and 0.55 get stuck at about half way until a human shows them.
+- Finishing is still not ordered by skill among these four: riding slower also crashes no more often.
+- The controller's own check is left as it was. The judge panel uses that controller, and its difficulty scale
+  and the training labels depend on it. `bots:ladder` builds bots without `BotDriver`, so it shows no top speeds.
 
 ## 13. Todos
 
@@ -829,4 +851,4 @@ panel uses the same controller, and its difficulty scale depends on it.
 - [ ] **Color the road per skill** (low, mid, pro): the v2 critics predict each bot's crashes per segment
   (§11); the server still sends one difficulty per chunk.
 - [ ] **Easy road is too hard** (§11.1).
-- [ ] **Retune the classic bots' on-ground riding**, then correct their ride height and speed cap (§12.3).
+- [ ] **Retune the classic bots' on-ground riding**, then correct their ride height (§12.3).

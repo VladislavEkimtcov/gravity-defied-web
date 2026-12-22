@@ -25,13 +25,19 @@ export function assignSkills(n: number, rand: () => number = Math.random): numbe
 }
 
 /**
- * Mid-tier bots all use the robust `attack` profile; skill comes from the speed cap and rare
- * mistakes. Measured with the bot ladder: blending steady → flow → attack numerically stalls
+ * Mid-tier bots all use the robust `attack` profile; skill comes from the top speed (topSpeedFor) and
+ * rare mistakes. Measured with the bot ladder: blending steady → flow → attack numerically stalls
  * early on many tracks, and any reaction delay destabilises this bang-bang pitch controller,
- * making it weaker than the s = 0 demo AI. The cap in fact never acts (docs/neural-track-builder.md §12.3).
+ * making it weaker than the s = 0 demo AI. The controller's own check of
+ * speedCap never acts (docs/neural-track-builder.md §12.4); the judge panel's difficulty scale relies on that.
  */
 export function heuristicProfile(t: number): BotProfile {
   return { ...PROFILES.attack, speedCap: lerp(40, 75, t) }
+}
+
+/** Top speed (file units per second of game time) of a racing classic bot: what tells the mid-tier ones apart. Infinity = its own pace. */
+export function topSpeedFor(skill: number): number {
+  return skill < 0.2 || skill >= 0.65 ? Infinity : heuristicProfile((skill - 0.2) / 0.45).speedCap
 }
 
 export function plannerBudget(s: number): PlannerBudget {
