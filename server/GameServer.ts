@@ -345,9 +345,11 @@ export class HostedServer {
   private onMatchEvent(ev: MatchEvent): void {
     if (ev.type === 'results') {
       const w = ev.winner
-      this.log(`results map ${ev.mapSeq}: ${w === null ? 'no winner' : w.kind === 'time' ? `${w.name} (${w.timeCs} cs)` : `${w.name} (${Math.floor((w.progressF16 * 100) / 65536)}%)`}`)
+      this.log(`results map ${ev.mapSeq}: ${w === null ? 'no winner' : w.kind === 'time' ? `${w.name} (${w.timeCs} cs)` : `${w.name} (${this.match.placeText(w.progressF16)})`}`)
       if (ev.stuntWinner !== null) this.log(`stunt winner: ${ev.stuntWinner.name} (${ev.stuntWinner.points} pts)`)
-      this.broadcast({ t: 'results', mapSeq: ev.mapSeq, winner: ev.winner, rows: ev.rows, nextAt: ev.nextAt, stuntWinner: ev.stuntWinner })
+      this.broadcast({ t: 'results', mapSeq: ev.mapSeq, winner: ev.winner, rows: ev.rows, nextAt: ev.nextAt, stuntWinner: ev.stuntWinner, ...(ev.segments !== undefined ? { segments: ev.segments } : {}) })
+    } else if (ev.type === 'segments') {
+      this.broadcast({ t: 'segments', mapSeq: ev.mapSeq, best: ev.best })
     } else if (ev.type === 'stunt') {
       this.pushStunt(ev.stunt)
     } else if (ev.type === 'stunts') {
@@ -515,6 +517,7 @@ export class HostedServer {
       standings: this.match.standings(),
       ...(this.match.stuntRows().length > 0 ? { stunts: this.match.stuntRows() } : {}),
       ...(this.chatHistory.length > 0 ? { chat: this.chatHistory } : {}),
+      ...(this.match.career ? { segments: this.match.segments(), careerSeg: rec.careerSeg } : {}),
       serverNow: now,
     })
     const road = this.rainbowAi?.replay()
@@ -542,6 +545,9 @@ export class HostedServer {
       case 'finish':
         if (this.match.reportFinish(id, msg.runId, msg.timeCs, now)) this.bots?.observeFinish(id, msg.runId, msg.timeCs, msg.in)
         else this.bots?.observeCrash(id, msg.runId, msg.in)
+        return
+      case 'segment':
+        this.match.reportSegment(id, msg.runId, msg.seg, msg.timeCs, now)
         return
       case 'stunt':
         this.match.reportStunt(id, msg.runId, msg.s, now)

@@ -291,8 +291,9 @@ export class ObsTracker {
       out.fill(0, o + 4, o + 8)
       return
     }
-    const x0 = level.pointPositions[level.startFlagPoint][0] / 8192
-    const x1 = level.pointPositions[level.finishFlagPoint][0] / 8192
+    const gate = p.getGate()
+    const x0 = gate !== null ? gate.startX / 16384 : level.pointPositions[level.startFlagPoint][0] / 8192
+    const x1 = gate !== null ? gate.finishX / 16384 : level.pointPositions[level.finishFlagPoint][0] / 8192
     const lead = fx > rx ? fx : rx
     out[o + 4] = clamp((x1 - fx) / 128, 0, 1.5)
     out[o + 5] = clamp((lead - x0) / Math.max(1, x1 - x0), 0, 1)

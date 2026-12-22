@@ -32,6 +32,8 @@ export type MpRenderHooks = {
   drawScreenOverlays(): void
   isSpectating(): boolean
   getCameraPhysics(): GamePhysics | null
+  /** Progress bar value for a spectated rider. */
+  getBarProgressF16(rider: GamePhysics): number
 }
 
 type GameCanvasAssetCaches = {
@@ -324,12 +326,13 @@ export class GameCanvas {
   }
 
   drawLineF16(x: number, y: number, x2: number, y2: number): void {
-    this.graphics.drawLine(this.addDx((x << 2) >> 16), this.addDy((y << 2) >> 16), this.addDx((x2 << 2) >> 16), this.addDy((y2 << 2) >> 16))
+    this.graphics.drawLine(this.addDx(x >> 14), this.addDy(y >> 14), this.addDx(x2 >> 14), this.addDy(y2 >> 14))
   }
 
   renderBodyPart(x1F16: number, y1F16: number, x2F16: number, y2F16: number, bodyPartNo: number, tF16 = 32768): void {
-    const x = this.addDx((toInt((BigInt(x2F16) * BigInt(tF16)) >> 16n) + toInt((BigInt(x1F16) * BigInt(65536 - tF16)) >> 16n)) >> 16)
-    const y = this.addDy((toInt((BigInt(y2F16) * BigInt(tF16)) >> 16n) + toInt((BigInt(y1F16) * BigInt(65536 - tF16)) >> 16n)) >> 16)
+    // Not int32 math: these positions are past its range from x = 32768 on.
+    const x = this.addDx(Math.floor((Number((BigInt(x2F16) * BigInt(tF16)) >> 16n) + Number((BigInt(x1F16) * BigInt(65536 - tF16)) >> 16n)) / 65536))
+    const y = this.addDy(Math.floor((Number((BigInt(y2F16) * BigInt(tF16)) >> 16n) + Number((BigInt(y1F16) * BigInt(65536 - tF16)) >> 16n)) / 65536))
     const angleFP16 = MathF16.atan2F16(x2F16 - x1F16, y2F16 - y1F16)
     const spriteNo = this.calcSpriteNo(angleFP16, 0, 205887, 16, false)
 
@@ -760,7 +763,7 @@ export class GameCanvas {
       r.drawHud()
     }
     this.drawTimerMessage()
-    this.drawProgressBar(spectateCam !== null ? spectateCam.getRunProgressF16() : spectating ? 0 : this.gamePhysics.getProgressF16(), false)
+    this.drawProgressBar(spectateCam !== null ? r.getBarProgressF16(spectateCam) : spectating ? 0 : this.gamePhysics.getProgressF16(), false)
     if (!Micro.isInGameMenu) {
       r.drawScreenOverlays()
     }

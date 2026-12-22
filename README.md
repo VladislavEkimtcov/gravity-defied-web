@@ -142,14 +142,21 @@ LAN play needs the **desktop launcher** (`./run.sh` on macOS/Linux, `run.ps1` on
 - **Rainbow Road - Markov-style builder:** an endless random road pieced together from chunks of thousands of archived tracks, each picked to fit the road before it and test-ridden by bots. It runs on any computer's CPU ([how it works](docs/markov-track-builder.md)).
 - **Rainbow Road - AI builder:** road invented by a neural network. Needs an Apple Silicon Mac as the host.
 
-On the last two, the road's color shows how hard it is for the bots, from green (easy) to red (hard).
+On those last two, the road's color shows how hard it is for the bots, from green (easy) to red (hard).
+
+- **Career Runner:** the whole career as one road, from the host's starting track on, where every start and finish flag is a checkpoint.
+  - Each track is timed from its start flag to its finish flag, and so is each stretch between two tracks (shown as `Intro -> Shorty`). The clock restarts at every flag while you ride on, so carrying speed through pays off.
+  - `R` (or a crash) puts you right before the last checkpoint you reached, from a standstill. You can't go back any further; rolling back does the same.
+  - Each track has its own random color, blending into the next one between tracks. The ground between tracks is flattened where the original has walls that can't be ridden over.
+  - The results name the fastest rider of every segment, one top explorer (who got furthest) and one stunt king. The next round starts everyone on the furthest track the top explorer got to.
+  - Bots ride along, but don't study your runs in this mode.
 
 The server runs inside the host's launcher, not the browser tab, so the host can reload or close the tab and use **Rejoin server** to get back with host controls. It stops when the host chooses **Stop server**, when no human has been connected for 10 minutes, or when the launcher exits (Ctrl-C). Restarting the dev server (for example after editing `vite.config.ts`) also ends a hosted game.
 
 Headless server without a browser:
 
 ```bash
-npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--rainbow next|markov|ai] [--pack path/to/file.mrg]
+npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--rainbow next|markov|ai | --career] [--pack path/to/file.mrg]
 ```
 
 ### Bots learn from you

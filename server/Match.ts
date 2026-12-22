@@ -8,6 +8,7 @@ import {
   STUNT_COMBO_GAP_MS,
   STUNT_MIN,
   STUNT_OF_MINUTE_AUTHOR,
+  isCareerMode,
   nextTrack,
   stuntComboText,
   stuntPoints,
@@ -25,6 +26,7 @@ import {
   type StandingRow,
   type Standings,
 } from '../src/mp/protocol.ts'
+import { CAREER_MAX_SEGMENTS, careerPlace, careerTrackAt, isLinkSegment, type SegmentBest } from '../src/mp/career.ts'
 import type { ChatterEvent } from './bots/chat/types.ts'
 
 export type Phase = 'countdown' | 'racing' | 'results'
@@ -49,6 +51,8 @@ export type PlayerRecord = {
   spectating: boolean
   /** Stunt points this map. */
   stuntPoints: number
+  /** Career Runner: the segment this player is on, i.e. how many checkpoints they have passed. */
+  careerSeg: number
   /** The combo still open for chat updates: its event id, run, parts, points and when it last grew. */
   combo?: StuntCombo
   /** Ghost effect shown to clients (the stunt bot's rainbow). */
@@ -59,7 +63,9 @@ type StuntCombo = { id: string; runId: number; parts: StuntComboPart[]; points: 
 
 export type MatchEvent =
   | { type: 'map'; map: MapInfo }
-  | { type: 'results'; mapSeq: number; winner: Leader | null; rows: StandingRow[]; nextAt: number; stuntWinner: StuntWinner }
+  | { type: 'results'; mapSeq: number; winner: Leader | null; rows: StandingRow[]; nextAt: number; stuntWinner: StuntWinner; segments?: SegmentBest[] }
+  /** Career Runner: someone became the fastest on a segment. */
+  | { type: 'segments'; mapSeq: number; best: SegmentBest[] }
   | { type: 'stunt'; stunt: StuntEvent }
   /** A stunt changed the tallies: broadcast the new stunt rows. */
   | { type: 'stunts'; stunts: StuntRow[] }
@@ -82,12 +88,19 @@ export class Match {
   /** Best finish time seen per track (level+track) this server session. */
   private trackRecords = new Map<string, number>()
   private stuntSeq = 0
+  /** Career Runner (config.afterFinish): one road through the career, raced segment by segment. */
+  readonly career: boolean
+  /** Career Runner: the fastest rider of each segment on this map. */
+  private readonly segmentBests = new Map<number, SegmentBest>()
+  /** Career Runner: where the next map starts, settled when the results go out. */
+  private careerNext: { level: number; track: number } | null = null
   /** Hears what happened, for the bots' chat (ChatDirector). */
   onChatter: ((ev: ChatterEvent, now: number) => void) | null = null
 
   constructor(config: HostConfig, trackNames: string[][], now: number) {
     this.config = config
     this.trackNames = trackNames
+    this.career = isCareerMode(config.afterFinish)
     this.map = { mapSeq: 0, level: 0, track: 0, trackName: '', league: config.league, startsAt: 0, endsAt: 0, resultsUntil: 0 }
     this.startMap(config.level, config.track, now)
   }
@@ -124,8 +137,11 @@ export class Match {
       p.lastSnapAt = 0
       p.finishedRunId = -1
       p.stuntPoints = 0
+      p.careerSeg = 0
       p.combo = undefined
     }
+    this.segmentBests.clear()
+    this.careerNext = null
     // First whole minute left on the clock after the start (0:00, the end, if the race is shorter).
     this.nextMinuteMarkAt = endsAt - Math.floor((endsAt - startsAt - 1) / 60000) * 60000
     this.minuteBest = null
@@ -148,11 +164,12 @@ export class Match {
       this.resultsEmittedFor = this.map.mapSeq
       const s = this.standings()
       const stuntWinner = this.stuntWinner()
-      this.pendingEvents.push({ type: 'results', mapSeq: this.map.mapSeq, winner: s.leader, rows: s.rows, nextAt: this.map.resultsUntil, stuntWinner })
+      this.pendingEvents.push({ type: 'results', mapSeq: this.map.mapSeq, winner: s.leader, rows: s.rows, nextAt: this.map.resultsUntil, stuntWinner, ...(this.career ? { segments: this.segments() } : {}) })
+      if (this.career) this.careerNext = this.careerTrack(s.leader?.kind === 'distance' ? Math.floor(s.leader.progressF16 / 65536) >> 1 : 0)
       this.onChatter?.({ k: 'results', winnerId: s.leader?.id ?? null, stuntWinnerId: stuntWinner?.id ?? null, stuntPoints: stuntWinner?.points ?? 0 }, now)
     }
     if (now >= this.map.resultsUntil) {
-      const next = nextTrack(this.map.level, this.map.track, this.trackCounts())
+      const next = this.career ? (this.careerNext ?? this.map) : nextTrack(this.map.level, this.map.track, this.trackCounts())
       this.startMap(next.level, next.track, now)
     }
     const out = this.pendingEvents
@@ -190,6 +207,7 @@ export class Match {
       lastSnapRunId: -1,
       spectating: false,
       stuntPoints: 0,
+      careerSeg: 0,
     }
     this.players.set(id, rec)
     this.dirty = true
@@ -315,13 +333,13 @@ export class Match {
     const p = this.players.get(id)
     if (p === undefined || this.phase(now) !== 'racing' || !this.acceptRun(p, runId)) return
     this.updateProgress(p, progressF16, now)
-    this.onChatter?.({ k: 'crash', id, pct: Math.min(100, Math.floor((Math.max(0, progressF16) * 100) / 65536)) }, now)
+    this.onChatter?.({ k: 'crash', id, pct: Math.min(100, Math.floor(((this.career ? progressF16 % 65536 : Math.max(0, progressF16)) * 100) / 65536)) }, now)
   }
 
   /** Returns false when the finish is rejected (late, stale run, or before the start). */
   reportFinish(id: string, runId: number, timeCs: number, now: number): boolean {
     const p = this.players.get(id)
-    if (p === undefined || now < this.map.startsAt || now > this.map.endsAt + FINISH_GRACE_MS || !this.acceptRun(p, runId) || p.finishedRunId === runId) {
+    if (p === undefined || this.career || now < this.map.startsAt || now > this.map.endsAt + FINISH_GRACE_MS || !this.acceptRun(p, runId) || p.finishedRunId === runId) {
       return false
     }
     p.finishedRunId = runId
@@ -346,19 +364,71 @@ export class Match {
     return true
   }
 
-  /** Announces a new all-time track time record (time only; distance is visible on screen). */
-  private noteTrackRecord(p: PlayerRecord, timeCs: number, now: number): boolean {
-    const key = `${this.map.level}/${this.map.track}`
+  // --- Career Runner -----------------------------------------------------------
+
+  /** Track i of this map's road. */
+  private careerTrack(i: number): { level: number; track: number } {
+    return careerTrackAt(this.map.level, this.map.track, i, this.trackCounts())
+  }
+
+  private careerTrackName(i: number): string {
+    const t = this.careerTrack(i)
+    return this.trackNames[t.level][t.track]
+  }
+
+  /** How far a progress value is, in words: "63%", or "Intro 63%" in Career Runner. */
+  placeText(progressF16: number): string {
+    if (this.career) return careerPlace(progressF16, (i) => this.careerTrackName(i))
+    return `${Math.floor((progressF16 * 100) / 65536)}%`
+  }
+
+  /** The fastest rider of each segment ridden on this map, in road order. */
+  segments(): SegmentBest[] {
+    return [...this.segmentBests.values()].sort((a, b) => a.seg - b.seg)
+  }
+
+  /**
+   * Career Runner: a rider reached the flag that ends segment `seg`. Nobody goes back past a checkpoint, so
+   * each segment counts once per rider. Returns false when rejected.
+   */
+  reportSegment(id: string, runId: number, seg: number, timeCs: number, now: number): boolean {
+    const p = this.players.get(id)
+    if (p === undefined || !this.career || seg < p.careerSeg || seg >= CAREER_MAX_SEGMENTS) return false
+    if (now < this.map.startsAt || now > this.map.endsAt + FINISH_GRACE_MS || !this.acceptRun(p, runId)) return false
+    p.careerSeg = seg + 1
+    this.updateProgress(p, (seg + 1) * 65536, now)
+    const t = Math.max(0, Math.trunc(timeCs))
+    const best = this.segmentBests.get(seg)
+    const fastest = best === undefined || t < best.timeCs
+    if (fastest) {
+      this.segmentBests.set(seg, { seg, id: p.id, name: p.name, timeCs: t })
+      this.pendingEvents.push({ type: 'segments', mapSeq: this.map.mapSeq, best: this.segments() })
+    }
+    if (!isLinkSegment(seg)) {
+      const record = this.noteTrackRecord(p, t, now, seg >> 1)
+      this.onChatter?.({ k: 'finish', id, timeCs: t, personalBest: true, tookLeadFrom: null, record }, now)
+    }
+    return true
+  }
+
+  /**
+   * Announces a new all-time track time record (time only; distance is visible on screen). In Career Runner,
+   * for track `careerIndex` of the road, and only when it beats someone: first times come in all the time.
+   */
+  private noteTrackRecord(p: PlayerRecord, timeCs: number, now: number, careerIndex?: number): boolean {
+    const at = careerIndex === undefined ? this.map : this.careerTrack(careerIndex)
+    const key = `${at.level}/${at.track}`
     const prev = this.trackRecords.get(key)
     if (prev !== undefined && prev <= timeCs) return false
     this.trackRecords.set(key, timeCs)
+    if (careerIndex !== undefined && prev === undefined) return false
     this.onChatter?.({ k: 'record', id: p.id, timeCs, prevCs: prev ?? null }, now)
     this.pendingEvents.push({
       type: 'record',
       id: p.id,
       name: p.name,
       hue: p.hue,
-      text: `${p.name} set ${prev === undefined ? 'the first' : 'a new'} track record: ${stuntTimeText(timeCs)}!`,
+      text: `${p.name} set ${prev === undefined ? 'the first' : 'a new'} ${careerIndex === undefined ? 'track' : this.careerTrackName(careerIndex)} record: ${stuntTimeText(timeCs)}!`,
       at: now,
     })
     return true

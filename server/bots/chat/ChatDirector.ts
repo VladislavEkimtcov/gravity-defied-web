@@ -93,10 +93,6 @@ function ordinal(n: number): string {
   return n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `${n}th`
 }
 
-function pct(progressF16: number): number {
-  return Math.min(100, Math.floor((progressF16 * 100) / 65536))
-}
-
 export class ChatDirector {
   private readonly o: DirectorOptions
   private readonly rand: () => number
@@ -361,7 +357,7 @@ export class ChatDirector {
     let me: ChatContext['me'] = null
     const standings: [string, string][] = []
     rows.forEach((r, i) => {
-      const res = r.bestTimeCs !== null ? fmtTime(r.bestTimeCs) : r.bestProgressF16 > 0 ? `${pct(r.bestProgressF16)}%` : 'no run yet'
+      const res = r.bestTimeCs !== null ? fmtTime(r.bestTimeCs) : r.bestProgressF16 > 0 ? this.o.match.placeText(this.o.match.career ? r.bestProgressF16 : Math.min(65536, r.bestProgressF16)) : 'no run yet'
       if (r.id === kidId) {
         const best = r.bestTimeCs !== null ? `finished ${res}` : r.bestProgressF16 > 0 ? `best ${res}` : 'no run yet'
         me = { rank: i + 1, best, crashes: this.crashes.get(kidId) ?? 0 }

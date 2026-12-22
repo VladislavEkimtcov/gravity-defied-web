@@ -1,6 +1,7 @@
 // Headless run state machine mirroring app.ts outerStep / goalLoopStep (multi.md §6.7).
 import { GamePhysics } from '../src/GamePhysics.ts'
 import type { LevelLoader } from '../src/LevelLoader.ts'
+import { isBehindGate, type CareerGate } from '../src/mp/career.ts'
 import { PHYSICS_STEPS_PER_TICK, RUN_MS_PER_STEP, type GhostSnap } from '../src/mp/protocol.ts'
 
 export interface BotPolicy {
@@ -21,6 +22,7 @@ export type RiderEvent =
   | { type: 'runStart'; runId: number }
   | { type: 'crash'; runId: number; progressF16: number }
   | { type: 'finish'; runId: number; timeCs: number }
+  | { type: 'segment'; runId: number; seg: number; timeCs: number }
 
 export type RiderState = 'waiting' | 'riding' | 'crashPending' | 'goal'
 
@@ -37,8 +39,25 @@ export class RiderSim {
   /** Optional predicate called on finish; returning true keeps riding instead of entering the goal respawn loop. */
   continueOnFinish: (() => boolean) | null = null
 
+  /** Career Runner: the road's segments and the one this rider is on. */
+  private gates: CareerGate[] | null = null
+  seg = 0
+
   constructor(loader: LevelLoader) {
     this.physics = new GamePhysics(loader, 'sim')
+  }
+
+  /** Career Runner: puts the rider on the first segment of a road (null: back to one track). */
+  setCareer(gates: CareerGate[] | null): void {
+    this.gates = gates
+    this.seg = 0
+    this.physics.setGate(gates === null ? null : gates[0])
+  }
+
+  /** Career Runner: the rider rolled back past the last checkpoint. */
+  isBehindCheckpoint(): boolean {
+    const gate = this.physics.getGate()
+    return gate !== null && isBehindGate(gate, this.physics.getSimPart(0).xF16)
   }
 
   spawn(now: number, policy: BotPolicy, events: RiderEvent[]): void {
@@ -114,6 +133,13 @@ export class RiderSim {
         this.runMs = 0
       } else if (res === 1 || res === 2) {
         if (res === 2) this.runMs -= 10
+        if (this.gates !== null) {
+          events.push({ type: 'segment', runId: this.runId, seg: this.seg, timeCs: Math.trunc(this.runMs / 10) })
+          this.runMs = 0
+          this.timerRunning = true
+          if (this.seg + 1 < this.gates.length) this.physics.setGate(this.gates[++this.seg])
+          continue
+        }
         events.push({ type: 'finish', runId: this.runId, timeCs: Math.trunc(this.runMs / 10) })
         this.timerRunning = true
         if (this.continueOnFinish !== null && this.continueOnFinish()) {

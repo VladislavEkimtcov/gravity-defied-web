@@ -191,7 +191,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
     state.lastGoalLoopStepMs = 0
     state.forcedRestartMs = 0
     if (var1) {
-      const trackName = mpSession.isActive() ? mpSession.getTrackName() : levelLoader.getName(menuManager.getCurrentLevel(), menuManager.getCurrentTrack())
+      const trackName = mpSession.isActive() ? mpSession.getRunName() : levelLoader.getName(menuManager.getCurrentLevel(), menuManager.getCurrentTrack())
       gameCanvas.scheduleGameTimerTask(trackName, 3000)
     }
     gameCanvas.resetInputState()
@@ -303,6 +303,14 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       } else if (var5 === 1 || var5 === 2) {
         if (var5 === 2) {
           micro.gameTimeMs -= 10
+        }
+
+        if (mpSession.isActive() && mpSession.isCareer()) {
+          // A checkpoint: the clock restarts for the next stretch and the ride goes on.
+          mpSession.onCheckpoint(micro.gameTimeMs / 10)
+          micro.gameTimeMs = 0
+          micro.isTimerRunning = true
+          continue
         }
 
         mpSession.onLocalFinish(micro.gameTimeMs / 10)

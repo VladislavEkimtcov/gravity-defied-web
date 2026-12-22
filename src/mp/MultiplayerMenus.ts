@@ -28,6 +28,7 @@ const AFTER_FINISH_LABELS: Record<AfterFinishMode, string> = {
   vanilla: 'Vanilla',
   'rainbow-next': 'Rainbow Road - Next track',
   'rainbow-markov': 'Rainbow Road - Markov-style builder',
+  'career-runner': 'Career Runner',
   'rainbow-ai': 'Rainbow Road - AI builder',
 }
 const NO_LAUNCHER_TEXT = 'LAN play needs the desktop launcher (run.sh / run.ps1)'
@@ -510,23 +511,30 @@ export class MultiplayerMenus implements IMenuManager {
     }
 
     m.addMenuElement(new TextRender('', this.micro))
+    const career = this.session.isCareer()
     const { completers, speed } = splitStandings(this.session.getStandings().rows)
     const stuntRows = this.session.getStuntRows()
     const dx = GameCanvas.spriteSizeX[5] + 1
-    m.addMenuElement(new TextRender('Top completers:', this.micro))
+    m.addMenuElement(new TextRender(career ? 'Top explorers:' : 'Top completers:', this.micro))
     if (completers.length === 0) {
       m.addMenuElement(new TextRender('No rides yet', this.micro))
     } else {
       for (let i = 0; i < completers.length; i++) {
         const r = completers[i]
-        const row = new TextRender(`${i + 1}. ${r.name}  ${formatPercent(r.bestProgressF16)}`, this.micro)
+        const row = new TextRender(`${i + 1}. ${r.name}  ${career ? this.session.getPlaceText(r.bestProgressF16) : formatPercent(r.bestProgressF16)}`, this.micro)
         row.setDx(dx)
         if (i < 3) row.setDrawSprite(true, 5 + i)
         m.addMenuElement(row)
       }
     }
-    m.addMenuElement(new TextRender('Top speed:', this.micro))
-    if (speed.length === 0) {
+    m.addMenuElement(new TextRender(career ? 'Fastest riders:' : 'Top speed:', this.micro))
+    if (career) {
+      const bests = this.session.getSegmentBests()
+      if (bests.length === 0) m.addMenuElement(new TextRender('No checkpoints reached', this.micro))
+      for (const s of bests) {
+        m.addMenuElement(new TextRender(`${this.session.getSegmentName(s.seg)}: ${s.name}  ${formatRunTime(s.timeCs)}`, this.micro))
+      }
+    } else if (speed.length === 0) {
       m.addMenuElement(new TextRender('No finishes yet', this.micro))
     } else {
       for (let i = 0; i < speed.length; i++) {

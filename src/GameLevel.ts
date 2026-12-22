@@ -4,6 +4,7 @@ import { GamePhysics } from './GamePhysics.ts'
 import { LevelLoader } from './LevelLoader.ts'
 import { themeManager } from './ThemeManager.ts'
 import { FileStream } from './utils/FileStream.ts'
+import { careerProgressF16, careerProgressToLevelX, careerRgb, type CareerRoad } from './mp/career.ts'
 import { difficultyRgb, rainbowRgb } from './utils/rainbow.ts'
 
 /** Rainbow Road fly-in: length of road (level units, 40 file units) that flies in as one piece. */
@@ -36,6 +37,8 @@ export class GameLevel {
    * rainbowStartIndex. Such segments are drawn green to red instead of shimmering.
    */
   rainbowDifficulty: number[] = []
+  /** Career Runner: this level is the whole career as one road, with a flag at every checkpoint. */
+  career: CareerRoad | null = null
   pointPositions: number[][] = []
 
   constructor() {
@@ -52,6 +55,25 @@ export class GameLevel {
     this.rainbowRevealActive = false
     this.rainbowLeaderX = 0
     this.rainbowDifficulty = []
+    this.career = null
+  }
+
+  /** The road goes on past the finish flag (Rainbow Road, Career Runner), so progress does not stop at 100%. */
+  isOpenEnded(): boolean {
+    return this.rainbowStartIndex !== -1 || this.career !== null
+  }
+
+  /** Puts the flags that aren't placed yet on their points: the start on the second point past startPosX, the finish on the first past finishPosX. */
+  locateFlags(): void {
+    for (let i = 0; i < this.pointsCount; ++i) {
+      const x = this.pointPositions[i][0]
+      if (this.startFlagPoint === 0 && x > this.startPosX) {
+        this.startFlagPoint = i + 1
+      }
+      if (this.finishFlagPoint === 0 && x > this.finishPosX) {
+        this.finishFlagPoint = i
+      }
+    }
   }
 
   /**
@@ -94,6 +116,30 @@ export class GameLevel {
       max = Math.max(max, this.surfaceYAtLevelX(x + dx))
     }
     return max
+  }
+
+  /**
+   * Where a rider can be put down right before a flag (level units): the closest spot where the ground
+   * under the bike is fairly level, or the most level one in reach.
+   */
+  spawnBefore(flagPoint: number): [number, number] {
+    const unit = 8192
+    const flagX = this.pointPositions[flagPoint][0]
+    let bestX = flagX - 24 * unit
+    let bestTilt = Infinity
+    for (let back = 24; back <= 80; back += 4) {
+      const x = flagX - back * unit
+      const rear = this.surfaceYAtLevelX(x - 14 * unit)
+      const front = this.surfaceYAtLevelX(x + 14 * unit)
+      const bump = this.groundUnderWheels(x) - Math.max(rear, front)
+      const tilt = (Math.abs(front - rear) + 2 * bump) / (28 * unit)
+      if (tilt < bestTilt - 0.02) {
+        bestTilt = tilt
+        bestX = x
+      }
+      if (tilt <= 0.3) break
+    }
+    return [bestX, this.groundUnderWheels(bestX) + GameLevel.FIX_START_CLEARANCE]
   }
 
   /**
@@ -152,30 +198,33 @@ export class GameLevel {
   }
 
   getStartPosX(): number {
-    return (this.startPosX << 3) >> 16
+    return this.startPosX >> 13
   }
 
   getStartPosY(): number {
-    return (this.startPosY << 3) >> 16
+    return this.startPosY >> 13
   }
 
   getFinishPosX(): number {
-    return (this.finishPosX << 3) >> 16
+    return this.finishPosX >> 13
   }
 
   getFinishPosY(): number {
-    return (this.finishPosY << 3) >> 16
+    return this.finishPosY >> 13
   }
 
   getPointX(pointNo: number): number {
-    return (this.pointPositions[pointNo][0] << 3) >> 16
+    return this.pointPositions[pointNo][0] >> 13
   }
 
   getPointY(pointNo: number): number {
-    return (this.pointPositions[pointNo][1] << 3) >> 16
+    return this.pointPositions[pointNo][1] >> 13
   }
 
   getProgressF16(var1: number): number {
+    if (this.career !== null) {
+      return careerProgressF16(this.career, var1)
+    }
     const var2 = var1 - this.pointPositions[this.startFlagPoint][0]
     const var3 = this.pointPositions[this.finishFlagPoint][0] - this.pointPositions[this.startFlagPoint][0]
 
@@ -190,6 +239,9 @@ export class GameLevel {
 
   /** Level x (F16, level units) of a progress value between the start and finish flags. */
   progressToLevelX(progressF16: number): number {
+    if (this.career !== null) {
+      return careerProgressToLevelX(this.career, progressF16)
+    }
     const x0 = this.pointPositions[this.startFlagPoint][0]
     const x1 = this.pointPositions[this.finishFlagPoint][0]
     return x0 + multiplyF16(progressF16, x1 - x0)
@@ -226,8 +278,8 @@ export class GameLevel {
   }
 
   setMinMaxX(minX: number, maxX: number): void {
-    this.minX = (minX << 16) >> 3
-    this.maxX = (maxX << 16) >> 3
+    this.minX = minX << 13
+    this.maxX = maxX << 13
   }
 
   setShadowProjectionRange(var1: number, var2: number): void {
@@ -277,31 +329,31 @@ export class GameLevel {
         const var11 = multiplyF16(this.shadowEndXF16, var8) + var9
 
         if (var2 === var3) {
-          gameCanvas.drawLine((this.shadowStartXF16 << 3) >> 16, ((var10 + 65536) << 3) >> 16, (this.shadowEndXF16 << 3) >> 16, ((var11 + 65536) << 3) >> 16)
+          gameCanvas.drawLine(this.shadowStartXF16 >> 13, (var10 + 65536) >> 13, this.shadowEndXF16 >> 13, (var11 + 65536) >> 13)
           return
         }
 
         gameCanvas.drawLine(
-          (this.shadowStartXF16 << 3) >> 16,
-          ((var10 + 65536) << 3) >> 16,
-          (this.pointPositions[var2 + 1][0] << 3) >> 16,
-          ((this.pointPositions[var2 + 1][1] + 65536) << 3) >> 16,
+          this.shadowStartXF16 >> 13,
+          (var10 + 65536) >> 13,
+          this.pointPositions[var2 + 1][0] >> 13,
+          (this.pointPositions[var2 + 1][1] + 65536) >> 13,
         )
 
         for (let i = var2 + 1; i < var3; ++i) {
           gameCanvas.drawLine(
-            (this.pointPositions[i][0] << 3) >> 16,
-            ((this.pointPositions[i][1] + 65536) << 3) >> 16,
-            (this.pointPositions[i + 1][0] << 3) >> 16,
-            ((this.pointPositions[i + 1][1] + 65536) << 3) >> 16,
+            this.pointPositions[i][0] >> 13,
+            (this.pointPositions[i][1] + 65536) >> 13,
+            this.pointPositions[i + 1][0] >> 13,
+            (this.pointPositions[i + 1][1] + 65536) >> 13,
           )
         }
 
         gameCanvas.drawLine(
-          (this.pointPositions[var3][0] << 3) >> 16,
-          ((this.pointPositions[var3][1] + 65536) << 3) >> 16,
-          (this.shadowEndXF16 << 3) >> 16,
-          ((var11 + 65536) << 3) >> 16,
+          this.pointPositions[var3][0] >> 13,
+          (this.pointPositions[var3][1] + 65536) >> 13,
+          this.shadowEndXF16 >> 13,
+          (var11 + 65536) >> 13,
         )
       }
     }
@@ -321,6 +373,12 @@ export class GameLevel {
     } else {
       gameCanvas.setColor(0, 255, 0)
     }
+  }
+
+  /** Career Runner: each track in its own color, blending into the next one between tracks. */
+  private setCareerSegmentColor(gameCanvas: GameCanvas, career: CareerRoad, pointNo: number, far: boolean): void {
+    const [r, g, b] = careerRgb(career.hues[pointNo], themeManager.isDark(), far)
+    gameCanvas.setColor(r, g, b)
   }
 
   private setRainbowSegmentColor(gameCanvas: GameCanvas, segmentIndex: number, nowMs: number): void {
@@ -353,6 +411,14 @@ export class GameLevel {
     // finely divided road (a server-built one) flies in in pieces instead of a comb of spikes.
     const dir = (Math.floor(segStartX / RAINBOW_WARP_PIECE) & 1) === 0 ? 1 : -1
     return Math.round(dir * fly * (185 << 13))
+  }
+
+  /** Whether this kind of flag stands on a point. */
+  private hasFlag(kind: 'start' | 'finish', pointNo: number): boolean {
+    if (this.career !== null) {
+      return this.career.flagAt.get(pointNo) === kind
+    }
+    return pointNo === (kind === 'start' ? this.startFlagPoint : this.finishFlagPoint)
   }
 
   renderLevel3D(gameCanvas: GameCanvas, xF16: number, yF16: number): void {
@@ -395,23 +461,25 @@ export class GameLevel {
         }
         warpY = off
         this.setRainbowSegmentColor(gameCanvas, segIdx, nowMs)
+      } else if (this.career !== null) {
+        this.setCareerSegmentColor(gameCanvas, this.career, lineNo, true)
       } else {
         this.setLevel3DColor(gameCanvas)
       }
       lastVisibleLine = lineNo + 1
 
       gameCanvas.drawLine(
-        ((this.pointPositions[lineNo][0] + var4) << 3) >> 16,
-        ((this.pointPositions[lineNo][1] + warpY + var5) << 3) >> 16,
-        ((this.pointPositions[lineNo + 1][0] + var9) << 3) >> 16,
-        ((this.pointPositions[lineNo + 1][1] + warpY + var10) << 3) >> 16,
+        (this.pointPositions[lineNo][0] + var4) >> 13,
+        (this.pointPositions[lineNo][1] + warpY + var5) >> 13,
+        (this.pointPositions[lineNo + 1][0] + var9) >> 13,
+        (this.pointPositions[lineNo + 1][1] + warpY + var10) >> 13,
       )
 
       gameCanvas.drawLine(
-        (this.pointPositions[lineNo][0] << 3) >> 16,
-        ((this.pointPositions[lineNo][1] + warpY) << 3) >> 16,
-        ((this.pointPositions[lineNo][0] + var4) << 3) >> 16,
-        ((this.pointPositions[lineNo][1] + warpY + var5) << 3) >> 16,
+        this.pointPositions[lineNo][0] >> 13,
+        (this.pointPositions[lineNo][1] + warpY) >> 13,
+        (this.pointPositions[lineNo][0] + var4) >> 13,
+        (this.pointPositions[lineNo][1] + warpY + var5) >> 13,
       )
 
       if (lineNo > 1) {
@@ -424,18 +492,18 @@ export class GameLevel {
         }
       }
 
-      if (this.startFlagPoint === lineNo) {
+      if (this.hasFlag('start', lineNo)) {
         gameCanvas.renderStartFlag(
-          ((this.pointPositions[this.startFlagPoint][0] + var4) << 3) >> 16,
-          ((this.pointPositions[this.startFlagPoint][1] + var5) << 3) >> 16,
+          (this.pointPositions[lineNo][0] + var4) >> 13,
+          (this.pointPositions[lineNo][1] + var5) >> 13,
         )
         this.setLevel3DColor(gameCanvas)
       }
 
-      if (this.finishFlagPoint === lineNo) {
+      if (this.hasFlag('finish', lineNo)) {
         gameCanvas.renderFinishFlag(
-          ((this.pointPositions[this.finishFlagPoint][0] + var4) << 3) >> 16,
-          ((this.pointPositions[this.finishFlagPoint][1] + var5) << 3) >> 16,
+          (this.pointPositions[lineNo][0] + var4) >> 13,
+          (this.pointPositions[lineNo][1] + var5) >> 13,
         )
         this.setLevel3DColor(gameCanvas)
       }
@@ -449,10 +517,10 @@ export class GameLevel {
 
     if (this.rainbowStartIndex === -1 || lastVisibleLine < this.rainbowStartIndex) {
       gameCanvas.drawLine(
-        (this.pointPositions[this.pointsCount - 1][0] << 3) >> 16,
-        (this.pointPositions[this.pointsCount - 1][1] << 3) >> 16,
-        ((this.pointPositions[this.pointsCount - 1][0] + var9) << 3) >> 16,
-        ((this.pointPositions[this.pointsCount - 1][1] + var10) << 3) >> 16,
+        this.pointPositions[this.pointsCount - 1][0] >> 13,
+        this.pointPositions[this.pointsCount - 1][1] >> 13,
+        (this.pointPositions[this.pointsCount - 1][0] + var9) >> 13,
+        (this.pointPositions[this.pointsCount - 1][1] + var10) >> 13,
       )
     }
 
@@ -485,29 +553,31 @@ export class GameLevel {
         }
         warpY = off
         this.setRainbowSegmentColor(gameCanvas, segIdx, nowMs)
+      } else if (this.career !== null) {
+        this.setCareerSegmentColor(gameCanvas, this.career, pointNo, false)
       } else {
         this.setTrackNearestColor(gameCanvas)
       }
 
       gameCanvas.drawLine(
-        (this.pointPositions[pointNo][0] << 3) >> 16,
-        ((this.pointPositions[pointNo][1] + warpY) << 3) >> 16,
-        (this.pointPositions[pointNo + 1][0] << 3) >> 16,
-        ((this.pointPositions[pointNo + 1][1] + warpY) << 3) >> 16,
+        this.pointPositions[pointNo][0] >> 13,
+        (this.pointPositions[pointNo][1] + warpY) >> 13,
+        this.pointPositions[pointNo + 1][0] >> 13,
+        (this.pointPositions[pointNo + 1][1] + warpY) >> 13,
       )
 
-      if (this.startFlagPoint === pointNo) {
+      if (this.hasFlag('start', pointNo)) {
         gameCanvas.renderStartFlag(
-          (this.pointPositions[this.startFlagPoint][0] << 3) >> 16,
-          (this.pointPositions[this.startFlagPoint][1] << 3) >> 16,
+          this.pointPositions[pointNo][0] >> 13,
+          this.pointPositions[pointNo][1] >> 13,
         )
         this.setTrackNearestColor(gameCanvas)
       }
 
-      if (this.finishFlagPoint === pointNo) {
+      if (this.hasFlag('finish', pointNo)) {
         gameCanvas.renderFinishFlag(
-          (this.pointPositions[this.finishFlagPoint][0] << 3) >> 16,
-          (this.pointPositions[this.finishFlagPoint][1] << 3) >> 16,
+          this.pointPositions[pointNo][0] >> 13,
+          this.pointPositions[pointNo][1] >> 13,
         )
         this.setTrackNearestColor(gameCanvas)
       }

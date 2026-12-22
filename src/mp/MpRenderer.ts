@@ -2,7 +2,7 @@
 import { FlagAnimation } from '../FlagAnimation.ts'
 import { GameCanvas, type MpRenderHooks, type Rect } from '../GameCanvas.ts'
 import { GamePhysics } from '../GamePhysics.ts'
-import type { LevelLoader } from '../LevelLoader.ts'
+import { LevelLoader } from '../LevelLoader.ts'
 import { themeManager } from '../ThemeManager.ts'
 import { Font } from '../lcdui/Font.ts'
 import { FontStorage } from '../lcdui/FontStorage.ts'
@@ -62,6 +62,12 @@ export class MpRenderer implements MpRenderHooks {
     return this.spectatePuppet
   }
 
+  /** The spectated rider's progress bar: along the track, or along their segment in Career Runner. */
+  getBarProgressF16(rider: GamePhysics): number {
+    const progress = rider.getRunProgressF16()
+    return this.session.isCareer() ? progress % 65536 : progress
+  }
+
   private tint(hue: number): string {
     return themeManager.isDark() ? `hsl(${hue} 85% 62%)` : `hsl(${hue} 85% 45%)`
   }
@@ -104,8 +110,8 @@ export class MpRenderer implements MpRenderHooks {
     let maxY = -Infinity
     for (let i = 0; i < 6; i++) {
       const part = this.puppet.bikeParts[i].motoComponents[5]
-      const x = c.addDx((part.xF16 << 2) >> 16)
-      const y = c.addDy((part.yF16 << 2) >> 16)
+      const x = c.addDx(part.xF16 >> 14)
+      const y = c.addDy(part.yF16 >> 14)
       minX = Math.min(minX, x)
       maxX = Math.max(maxX, x)
       minY = Math.min(minY, y)
@@ -119,6 +125,7 @@ export class MpRenderer implements MpRenderHooks {
   }
 
   drawWorldOverlays(): void {
+    this.drawSegmentLabels()
     const leader = this.session.getStandings().leader
     if (leader === null) return
     if (leader.kind === 'time') this.drawFinishLabel(leader.name, leader.timeCs)
@@ -134,14 +141,34 @@ export class MpRenderer implements MpRenderHooks {
     g.drawString(`${name} (${formatRunTime(timeCs)})`, anchor.x, anchor.topY - 6 - 4, Graphics.HCENTER | Graphics.BOTTOM)
   }
 
+  /** Career Runner: above each flag, the fastest rider of the segment that ends there. */
+  private drawSegmentLabels(): void {
+    const career = this.session.getCareer()
+    const level = this.levelLoader.gameLevel
+    if (career === null || level === null) return
+    const c = this.gameCanvas
+    const g = c.getGraphics()
+    // In 3D a second flag stands on the far edge of the road, higher up on screen.
+    const flagTop = LevelLoader.isEnabledPerspective ? 74 : 42
+    for (const best of this.session.getSegmentBests()) {
+      const point = level.pointPositions[career.flagPoints[best.seg + 1]]
+      if (point === undefined) continue
+      const sx = c.addDx(point[0] >> 13)
+      if (sx < -100 || sx > c.getWidth() + 100) continue
+      g.setFont(FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_SMALL))
+      this.fg(g)
+      g.drawString(`${best.name} (${formatRunTime(best.timeCs)})`, sx, c.addDy(point[1] >> 13) - flagTop, Graphics.HCENTER | Graphics.BOTTOM)
+    }
+  }
+
   private drawFurthestFlag(name: string, progressF16: number): void {
     const level = this.levelLoader.gameLevel
     if (level === null || level.pointsCount < 2) return
     const c = this.gameCanvas
     const lx = level.progressToLevelX(progressF16)
     const ly = level.surfaceYAtLevelX(lx)
-    const sx = c.addDx((lx << 3) >> 16)
-    const sy = c.addDy((ly << 3) >> 16)
+    const sx = c.addDx(lx >> 13)
+    const sy = c.addDy(ly >> 13)
     if (sx < -100 || sx > c.getWidth() + 10 || sy < -40 || sy > c.getHeight() + 10) return
     const g = c.getGraphics()
     this.fg(g)
@@ -167,6 +194,7 @@ export class MpRenderer implements MpRenderHooks {
       const prefix = run.slice(0, run.indexOf('.') + 1)
       c.drawHudIcon('stopwatch', c.width - 25 - font.stringWidth(prefix) - 4 - 11, iconY)
     }
+    if (this.session.isCareer()) this.drawSegmentHud(B - font.getHeight() - 2)
 
     // Bottom left: time left on the map, then the hourglass.
     const left = this.session.getTimeLeftMs()
@@ -182,10 +210,33 @@ export class MpRenderer implements MpRenderHooks {
     c.drawHudIcon('hourglass', 6 + font.stringWidth(text) + 4, iconY)
   }
 
+  /** Career Runner, above the run timer: what is being timed, and for a moment the time just set. */
+  private drawSegmentHud(bottom: number): void {
+    const g = this.gameCanvas.getGraphics()
+    const small = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_SMALL)
+    const right = this.gameCanvas.width - 6
+    g.setFont(small)
+    this.fg(g)
+    if (this.session.isSpectating()) {
+      const cam = this.getCameraPhysics()
+      if (cam !== null) g.drawString(this.session.getSegmentName(Math.floor(cam.getRunProgressF16() / 65536)), right, bottom, Graphics.RIGHT | Graphics.BOTTOM)
+      return
+    }
+    g.drawString(this.session.getRunName(), right, bottom, Graphics.RIGHT | Graphics.BOTTOM)
+    const split = this.session.getLastSplit()
+    if (split !== null) {
+      g.drawString(`${this.session.getSegmentName(split.seg)}: ${formatRunTime(split.timeCs)}`, right, bottom - small.getHeight() - 2, Graphics.RIGHT | Graphics.BOTTOM)
+    }
+  }
+
   drawScreenOverlays(): void {
     const state = this.session.getState()
     if (state === 'countdown') this.drawCountdown()
-    else if (state === 'results') this.drawResults()
+    else if (state === 'results') {
+      this.dimScreen()
+      if (this.session.isCareer()) this.drawCareerResults()
+      else this.drawResults()
+    }
     if (this.session.isReconnecting()) {
       const g = this.gameCanvas.getGraphics()
       g.setFont(FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_MEDIUM))
@@ -205,18 +256,89 @@ export class MpRenderer implements MpRenderHooks {
     g.drawString(String(secs), this.gameCanvas.width >> 1, this.gameCanvas.height2 >> 1, Graphics.HCENTER | Graphics.VCENTER)
   }
 
-  private drawResults(): void {
+  private dimScreen(): void {
     const c = this.gameCanvas
-    const g = c.getGraphics()
-    const res = this.session.getResults()
-    const map = this.session.getMap()
-    const ctx = g.getContext()
+    const ctx = c.getGraphics().getContext()
     const [br, bg, bb] = c.getBackgroundRgb()
     ctx.save()
     ctx.globalAlpha = 0.75
     ctx.fillStyle = `rgb(${br} ${bg} ${bb})`
     ctx.fillRect(0, 0, c.width, c.height2)
     ctx.restore()
+  }
+
+  /**
+   * Career Runner results: the one top explorer (who got furthest) and stunt king, then the fastest rider of
+   * every segment, in as many columns as fit; what doesn't fit on one page takes turns until the next map.
+   */
+  private drawCareerResults(): void {
+    const c = this.gameCanvas
+    const g = c.getGraphics()
+    const res = this.session.getResults()
+    const map = this.session.getMap()
+    const career = this.session.getCareer()
+    if (res === null || map === null || career === null) return
+    const large = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_LARGE)
+    const medium = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_MEDIUM)
+    const smallBold = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_SMALL)
+    const small = FontStorage.getFont(Font.STYLE_PLAIN, Font.SIZE_SMALL)
+    const cx = c.width >> 1
+    const explorer = res.winner !== null && res.winner.kind === 'distance' ? res.winner : null
+    const head: Array<[string, Font]> = [
+      ["Time's up!", large],
+      [explorer === null ? 'No explorers yet' : `Top explorer: ${explorer.name}`, medium],
+    ]
+    if (explorer !== null) head.push([this.session.getPlaceText(explorer.progressF16), small])
+    if (res.stuntWinner !== null) head.push([`Stunt king: ${res.stuntWinner.name} (${res.stuntWinner.points} pts)`, small])
+
+    const rows = res.segments.map((s) => [this.session.getSegmentName(s.seg), `${s.name}  ${formatRunTime(s.timeCs)}`] as const)
+    const rowH = small.getHeight() + 3
+    const nameW = rows.reduce((m, r) => Math.max(m, small.stringWidth(r[0])), 0)
+    const colW = Math.min(c.width - 12, nameW + 12 + rows.reduce((m, r) => Math.max(m, small.stringWidth(r[1])), 0))
+    const colGap = 24
+    const headH = head.reduce((h, [, font]) => h + font.getHeight() + 3, 0) + 6 + smallBold.getHeight() + 4
+    const footH = 6 + small.getHeight()
+    const maxRows = Math.max(1, Math.floor((c.height2 - 8 - headH - footH) / rowH))
+    const maxCols = Math.max(1, Math.floor((c.width - 12 + colGap) / (colW + colGap)))
+    const pages = Math.max(1, Math.ceil(rows.length / (maxRows * maxCols)))
+    const shownFor = Math.max(1, res.nextAt - map.endsAt)
+    const left = Math.max(0, res.nextAt - this.session.serverNow())
+    const page = Math.min(pages - 1, Math.max(0, Math.floor(((shownFor - left) * pages) / shownFor)))
+    const shown = rows.slice(page * maxRows * maxCols, (page + 1) * maxRows * maxCols)
+    const cols = Math.min(maxCols, Math.max(1, Math.ceil(shown.length / maxRows)))
+    const perCol = Math.max(1, Math.ceil(shown.length / cols))
+
+    let y = Math.max(4, (c.height2 - headH - perCol * rowH - footH) >> 1)
+    this.fg(g)
+    for (const [text, font] of head) {
+      g.setFont(font)
+      g.drawString(text, cx, y, Graphics.HCENTER | Graphics.TOP)
+      y += font.getHeight() + 3
+    }
+    y += 6
+    g.setFont(smallBold)
+    g.drawString(`Fastest riders${pages > 1 ? ` (${page + 1}/${pages})` : ''}`, cx, y, Graphics.HCENTER | Graphics.TOP)
+    y += smallBold.getHeight() + 4
+    g.setFont(small)
+    if (rows.length === 0) g.drawString('No checkpoints reached', cx, y, Graphics.HCENTER | Graphics.TOP)
+    const x0 = cx - ((cols * colW + (cols - 1) * colGap) >> 1)
+    shown.forEach(([segment, rider], i) => {
+      const x = x0 + Math.floor(i / perCol) * (colW + colGap)
+      const rowY = y + (i % perCol) * rowH
+      g.drawString(segment, x, rowY, Graphics.LEFT | Graphics.TOP)
+      g.drawString(rider, x + colW, rowY, Graphics.RIGHT | Graphics.TOP)
+    })
+    y += perCol * rowH + 6
+    // Everyone starts the next map on the furthest track anyone got to.
+    const next = career.tracks[explorer === null ? 0 : Math.floor(explorer.progressF16 / 65536) >> 1]
+    g.drawString(`Next: from ${next?.name ?? '---'} in ${Math.ceil(left / 1000)}`, cx, y, Graphics.HCENTER | Graphics.TOP)
+  }
+
+  private drawResults(): void {
+    const c = this.gameCanvas
+    const g = c.getGraphics()
+    const res = this.session.getResults()
+    const map = this.session.getMap()
 
     const large = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_LARGE)
     const medium = FontStorage.getFont(Font.STYLE_BOLD, Font.SIZE_MEDIUM)

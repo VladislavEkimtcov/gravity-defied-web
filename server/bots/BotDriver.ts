@@ -1,7 +1,7 @@
 // Runs the server's bots headlessly and feeds them into the match (multi.md §10.1).
 import type { GamePhysics } from '../../src/GamePhysics.ts'
 import { LevelLoader } from '../../src/LevelLoader.ts'
-import { isRainbowMode, type GhostFx, type GhostSnap, type HostConfig, type MapInfo } from '../../src/mp/protocol.ts'
+import { isCareerMode, isRainbowMode, type GhostFx, type GhostSnap, type HostConfig, type MapInfo } from '../../src/mp/protocol.ts'
 import { StuntTracker } from '../../src/mp/StuntTracker.ts'
 import type { Match, PlayerRecord } from '../Match.ts'
 import { hueForSkill } from '../names.ts'
@@ -170,6 +170,8 @@ export class BotDriver {
   private readonly rainbow: boolean
   /** Rainbow Road - Next track: this driver appends the pack's next tracks itself (the AI and Markov-style builders' road comes from the server). */
   private readonly rainbowNext: boolean
+  /** Career Runner: bots ride the one long road from checkpoint to checkpoint, on their own (no teacher). */
+  private readonly career: boolean
   private ane: AneInferenceClient | null = null
   private batcher: NeuralBatcher | null = null
   /** Talking bots (config.botTalk): player id -> the kid it plays. */
@@ -180,6 +182,7 @@ export class BotDriver {
     this.match = match
     this.rainbowNext = config.afterFinish === 'rainbow-next'
     this.rainbow = isRainbowMode(config.afterFinish)
+    this.career = isCareerMode(config.afterFinish)
     const neural = config.botMode === 'neural'
     if (neural && skills.length > 0) {
       this.ane = new AneInferenceClient()
@@ -278,18 +281,22 @@ export class BotDriver {
   // --- watching the humans (call only for accepted human messages while racing) ---
 
   observeRunStart(id: string, name: string, runId: number, persp?: 0 | 1): void {
+    if (this.career) return // a run here starts at any checkpoint: nothing to compare or replay
     this.board.runStart(id, name, runId, persp)
   }
 
   observeState(id: string, name: string, runId: number, runCs: number, s: GhostSnap, inputs?: string): void {
+    if (this.career) return
     this.board.state(id, name, runId, runCs, s, inputs)
   }
 
   observeCrash(id: string, runId: number, inputs?: string): void {
+    if (this.career) return
     this.board.crash(id, runId, inputs)
   }
 
   observeFinish(id: string, runId: number, timeCs: number, inputs?: string): void {
+    if (this.career) return
     this.board.finish(id, runId, timeCs, inputs)
   }
 
@@ -301,12 +308,14 @@ export class BotDriver {
   }
 
   onMap(map: MapInfo): void {
-    this.loader.loadLevel(map.level, map.track)
+    const road = this.career ? this.loader.loadCareerRoad(map.level, map.track) : null
+    if (road === null) this.loader.loadLevel(map.level, map.track)
     if (this.rainbowNext) {
       this.loader.appendNextTrack()
     }
     this.league = map.league
     for (const b of this.bots) {
+      b.sim.setCareer(road?.gates ?? null)
       b.sim.physics.setMotoLeague(map.league)
       b.sim.state = 'waiting'
       b.policy.reset()
@@ -407,11 +416,11 @@ export class BotDriver {
       else if (ev.type === 'finish') {
         b.judgedRunId = ev.runId
         b.mimic.onFinish(ev.timeCs)
-      } else b.runMaxX = -Infinity
+      } else if (ev.type === 'runStart') b.runMaxX = -Infinity
       events.push(ev)
     }
     if (b.sim.state === 'riding') b.runMaxX = Math.max(b.runMaxX, readPose(b.sim.physics).fx)
-    if (b.sim.state === 'riding' && now - b.lastImproveAt > STUCK_RESPAWN_MS) {
+    if (b.sim.state === 'riding' && (now - b.lastImproveAt > STUCK_RESPAWN_MS || b.sim.isBehindCheckpoint())) {
       this.judgeFail(b, b.sim.runId)
       b.runMaxX = -Infinity
       b.sim.spawn(now, b.policy, events)
@@ -433,6 +442,8 @@ export class BotDriver {
         this.match.reportRunStart(b.rec.id, ev.runId)
       } else if (ev.type === 'crash') {
         this.match.reportCrash(b.rec.id, ev.runId, ev.progressF16, now)
+      } else if (ev.type === 'segment') {
+        this.match.reportSegment(b.rec.id, ev.runId, ev.seg, ev.timeCs, now)
       } else {
         this.match.reportFinish(b.rec.id, ev.runId, ev.timeCs, now)
       }

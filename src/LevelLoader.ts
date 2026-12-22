@@ -5,6 +5,18 @@ import { GameLevel } from './GameLevel.ts'
 import { GamePhysics } from './GamePhysics.ts'
 import { themeManager } from './ThemeManager.ts'
 import { TimerOrMotoPartOrMenuElem } from './TimerOrMotoPartOrMenuElem.ts'
+import {
+  CAREER_LINK_MAX_DOWN,
+  CAREER_LINK_MAX_UP,
+  CAREER_MAX_FILE_X,
+  CAREER_MAX_TRACKS,
+  blendHue,
+  careerHues,
+  careerTrackAt,
+  type CareerGate,
+  type CareerRoad,
+  type CareerTrack,
+} from './mp/career.ts'
 import { FileStream } from './utils/FileStream.ts'
 
 export class LevelLoader {
@@ -311,6 +323,120 @@ export class LevelLoader {
     return true
   }
 
+  /** A track of the pack with usable flags (faulty ones moved as the pause menu's "Fix track" does), for the career road. */
+  private readCareerTrack(level: number, track: number): GameLevel {
+    const t = new GameLevel()
+    const savedPos = this.levelFileStream.getPos()
+    this.levelFileStream.setPos(this.levelOffsetInFile[level][track])
+    t.load(this.levelFileStream)
+    this.levelFileStream.setPos(savedPos)
+    if (t.pointsCount === 2) {
+      // Both flags need a point of their own, past the first.
+      const [a, b] = t.pointPositions
+      const end = [b[0], b[1]]
+      t.pointsCount = 1
+      t.addPoint((a[0] + end[0]) >> 1, (a[1] + end[1]) >> 1)
+      t.addPoint(end[0], end[1])
+    }
+    t.locateFlags()
+    const issue = t.flagIssue()
+    if (issue !== null && issue !== 'start-in-ground') {
+      const fixed = t.repairedFlagPositions()
+      if (fixed !== null) {
+        t.startPosX = fixed.startPosX
+        t.startPosY = fixed.startPosY
+        t.finishPosX = fixed.finishPosX
+        t.startFlagPoint = 0
+        t.finishFlagPoint = 0
+        t.locateFlags()
+      } else {
+        t.startPosX = t.pointPositions[0][0]
+        t.startPosY = t.groundUnderWheels(t.startPosX) + GameLevel.FIX_START_CLEARANCE
+        t.startFlagPoint = 1
+        t.finishFlagPoint = t.pointsCount - 1
+      }
+    }
+    if (t.flagIssue() === 'start-in-ground') {
+      t.startPosY = t.groundUnderWheels(t.startPosX) + GameLevel.FIX_START_CLEARANCE
+    }
+    return t
+  }
+
+  /**
+   * Career Runner: loads the career as one road, starting at a track and going on in career order (wrapping
+   * from Pro back to Easy) for longer than anyone can ride in a round. Tracks are unchanged between their
+   * flags; the ground between two tracks is flattened where it is too steep to ride over. Everyone
+   * builds the same road from the same pack; the seed only picks the colors.
+   */
+  loadCareerRoad(level: number, track: number, seed = 0): CareerRoad {
+    this.loadLevel(level, track)
+    const counts = this.levelNames.map((n) => n.length)
+    const road = new GameLevel()
+    const tracks: CareerTrack[] = []
+    const flagPoints: number[] = []
+    const spawns: Array<[number, number]> = []
+    let x = 0
+    let y = 0
+    while (tracks.length < CAREER_MAX_TRACKS) {
+      const at = careerTrackAt(this.currentLeagueIndex, this.currentTrackIndex, tracks.length, counts)
+      const t = this.readCareerTrack(at.level, at.track)
+      const pts = t.pointPositions
+      const first = tracks.length === 0
+      if (first) {
+        x = pts[0][0]
+        y = pts[0][1]
+        road.addPoint(x, y)
+      } else if (x + pts[t.pointsCount - 1][0] - pts[0][0] > CAREER_MAX_FILE_X << 13) {
+        break
+      }
+      const base = road.pointsCount - 1
+      const offsetX = x - pts[0][0]
+      for (let i = 1; i < t.pointsCount; ++i) {
+        const dx = pts[i][0] - pts[i - 1][0]
+        let dy = pts[i][1] - pts[i - 1][1]
+        if ((i <= t.startFlagPoint && !first) || i > t.finishFlagPoint) {
+          dy = Math.max(-Math.floor(dx * CAREER_LINK_MAX_DOWN), Math.min(Math.floor(dx * CAREER_LINK_MAX_UP), dy))
+        }
+        x += dx
+        y += dy
+        road.addPoint(x, y)
+      }
+      const startX = t.startPosX + offsetX
+      const clearance = t.startPosY - t.groundUnderWheels(t.startPosX)
+      spawns.push([startX, road.groundUnderWheels(startX) + clearance])
+      flagPoints.push(base + t.startFlagPoint, base + t.finishFlagPoint)
+      spawns.push(road.spawnBefore(flagPoints[flagPoints.length - 1]))
+      tracks.push({ ...at, name: this.levelNames[at.level][at.track] })
+    }
+
+    const flagX = flagPoints.map((i) => road.pointPositions[i][0])
+    const gates: CareerGate[] = []
+    for (let k = 0; k + 1 < flagX.length; ++k) {
+      gates.push({ startX: flagX[k] << 1, finishX: flagX[k + 1] << 1, spawnX: spawns[k][0] << 1, spawnY: spawns[k][1] << 1 })
+    }
+    const trackHues = careerHues(tracks.length, seed)
+    const hues: number[] = []
+    for (let i = 0, flag = -1; i < road.pointsCount; ++i) {
+      while (flag + 1 < flagPoints.length && i >= flagPoints[flag + 1]) ++flag
+      const from = Math.max(0, flag) >> 1
+      if ((flag & 1) === 0 || flag === -1 || from + 1 >= tracks.length) {
+        hues.push(trackHues[from])
+      } else {
+        const mid = i + 1 < road.pointsCount ? (road.pointPositions[i][0] + road.pointPositions[i + 1][0]) / 2 : road.pointPositions[i][0]
+        hues.push(blendHue(trackHues[from], trackHues[from + 1], (mid - flagX[flag]) / (flagX[flag + 1] - flagX[flag])))
+      }
+    }
+
+    road.startPosX = spawns[0][0]
+    road.startPosY = spawns[0][1]
+    road.startFlagPoint = flagPoints[0]
+    road.finishFlagPoint = flagPoints[1]
+    road.finishPosX = flagX[1] - 1
+    road.career = { tracks, flagPoints, flagX, gates, flagAt: new Map(flagPoints.map((p, k) => [p, (k & 1) === 0 ? 'start' : 'finish'])), hues }
+    this.prepareLevelGeometry(road)
+    return road.career
+  }
+
   /** True if the loaded track has a flag fault (see GameLevel.flagIssue) that fixCurrentTrack can repair. */
   canFixCurrentTrack(): boolean {
     return this.gameLevel !== null && this.gameLevel.flagIssue() !== null && this.gameLevel.repairedFlagPositions() !== null
@@ -404,15 +530,9 @@ export class LevelLoader {
       const var8 = GamePhysics.getSmthLikeMaxAbs(var6, var4)
       this.edgeNormalsF16[var3][0] = divideF16(var6, var8)
       this.edgeNormalsF16[var3][1] = divideF16(var4, var8)
-
-      if (gameLevel.startFlagPoint === 0 && gameLevel.pointPositions[var3][0] > gameLevel.startPosX) {
-        gameLevel.startFlagPoint = var3 + 1
-      }
-
-      if (gameLevel.finishFlagPoint === 0 && gameLevel.pointPositions[var3][0] > gameLevel.finishPosX) {
-        gameLevel.finishFlagPoint = var3
-      }
     }
+
+    gameLevel.locateFlags()
 
     cursor.reset()
   }
