@@ -300,7 +300,8 @@ still have the last word: nothing they can't pass is served.
 > [!WARNING]
 > **On hold: don't start the two nights.** Every command below was run and its expected output is
 > real, but the go/no-go failed on 2026-12-21: trained on 20k labels, the model hardly follows the
-> difficulty it is asked for (§10.1). The bar has moved too: v2 now has to beat v1 *with* the critic.
+> difficulty it is asked for (§10.1). The bar has moved too: v2 now has to beat v1 *with* the critic. A later
+> served-mode check looked better (end of §10.1), so this is worth a fresh decision.
 
 **Why:** v1 learned only to imitate tracks, so it can't tell passable road from impassable road,
 and serving it takes many candidates and bridges (§8.1). v2 learns from the bots: each 32-segment
@@ -514,7 +515,19 @@ in the browser (bots reached 376% on judged road; colors green → yellow → or
      scales up the difference) does help: 0.09 at strength 4 (90%: 0.05 to 0.13, n = 150), 0.12 at 8
      (n = 60). It makes easy requests flatter (43% nearly flat at 8). The server doesn't use it.
    - *More passes over the same labels* (`--labeled-share 0.8`, 12 more minutes) didn't help: 0.05.
-   - Not tried: training on all 172k labels. The critic (§8.2) uses the same labels to better effect.
+   - *Served mode with the critic*, the same 150 chunks. The 30-minute model needs fewer bridges than
+     v1, most clearly with guidance, though it is no closer to the target:
+
+     | With the critic | Bridges | Change vs v1 (90%) | Off target | Nearly flat |
+     | :--- | ---: | ---: | ---: | ---: |
+     | v1 | 24/150 | | 0.14 | 29% |
+     | go/no-go model | 18/150 | -1% to -7% of chunks | 0.14 | 31% |
+     | go/no-go model, guidance 4 | **14/150** | -3% to -10% of chunks | 0.15 | 24% |
+
+     It doesn't meet step 5 (off target not lower; val loss 6.78, over 6.65), so it isn't shipped. But a
+     full v2 looks more promising than the first two checks suggested. To ship one with guidance, the
+     server must pass `guidance` in `RainbowAi.buildChunk`, and step 5's eval needs `--guidance 4`.
+   - Not tried: training on all 172k labels.
 
 ### 10.2 Known weaknesses and things I'm not happy with
 
