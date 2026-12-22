@@ -132,34 +132,46 @@ LAN play needs the **desktop launcher** (`./run.sh` on macOS/Linux, `run.ps1` on
 
 ### Hosting and joining
 
-1. **Host:** `Multiplayer > Host game`. Set the server name, your name, time limit, bots (0–7), and the starting level, track and league, then **Start server**. Your active level pack (Original, 100% Pro or a custom `.mrg`) is sent to everyone who joins.
+1. **Host:** `Multiplayer > Host game`. Set the server name, your name, time limit, bots (0–7), goal and road, and the starting level, track and league, then **Start server**. Your active level pack (Original, 100% Pro or a custom `.mrg`) is sent to everyone who joins.
 2. **Join:** `Multiplayer > Join game` lists the games found on the network. Pick one to join; you can join mid-track.
 
-**After finish** decides what lies past the flag:
+A game is two choices: the **goal** (who wins) and the **road** (what you ride).
 
-- **Vanilla:** nothing; the finish ends the run.
-- **Rainbow Road - Next track:** the pack's next tracks, one after another.
-- **Rainbow Road - Markov-style builder:** an endless random road pieced together from chunks of thousands of archived tracks, each picked to fit the road before it and test-ridden by bots. It runs on any computer's CPU ([how it works](docs/markov-track-builder.md)).
-- **Rainbow Road - AI builder:** road invented by a neural network. Needs an Apple Silicon Mac as the host.
+| Goal | Who wins | Roads |
+| :--- | :--- | :--- |
+| **Time attack** | The fastest finish; if nobody finishes, whoever got furthest. | All |
+| **Furthest** | Whoever gets furthest along the road before time runs out. | Next tracks |
+| **Battle Royale** | The last one standing: each new track the lead reaches knocks out the rider furthest behind. | Next tracks |
 
-On those last two, the road's color shows how hard it is for the bots, from green (easy) to red (hard).
+**Roads:**
 
-- **Battle Royale:** the whole career as one road, from the host's starting track on, where every start and finish flag is a checkpoint.
-  - Each time the lead reaches a new track, the rider furthest behind is knocked out. They ride on in the afterlife, where they see the riders still in, but nobody sees them: only they see their own faint bike.
-  - The only way back is to pass the leader. When one rider is left standing, they win and the round ends. If the time runs out first, the furthest of those left wins.
-  - Joining once the knockouts have begun starts you in the afterlife. Spectating, or being gone for more than 5 seconds, puts you there too.
-  - Each track is timed from its start flag to its finish flag, and so is each stretch between two tracks (shown as `Intro -> Shorty`). The clock restarts at every flag while you ride on, so carrying speed through pays off.
-  - `R` (or a crash) puts you right before the last checkpoint you reached, from a standstill. You can't go back any further; rolling back does the same.
-  - Each track has its own random color, blending into the next one between tracks. The ground between tracks is flattened where the original has walls that can't be ridden over.
-  - The results name the fastest rider of every segment, the winner and one stunt king. The next round starts everyone on the furthest track the winner got to.
-  - Bots ride along, but don't study your runs in this mode.
+- **This track only:** the finish ends the run.
+- **Next tracks:** the pack's tracks from the starting one on, joined into one road.
+- **Markov-style builder:** past the track, an endless random road pieced together from chunks of thousands of archived tracks, each picked to fit the road before it and test-ridden by bots. It runs on any computer's CPU ([how it works](docs/markov-track-builder.md)).
+- **AI builder:** past the track, road invented by a neural network. Needs an Apple Silicon Mac as the host.
+
+In **Time attack**, the road past the finish flag flies in, in rainbow colors, once somebody has finished. Road made by a builder shows how hard it is for the bots instead, from green (easy) to red (hard).
+
+In **Furthest** and **Battle Royale**, every start and finish flag along the road is a checkpoint:
+
+- Each track is timed from its start flag to its finish flag, and so is each stretch between two tracks (shown as `Intro -> Shorty`). The clock restarts at every flag while you ride on, so carrying speed through pays off.
+- `R` (or a crash) puts you right before the last checkpoint you reached, from a standstill. You can't go back any further; rolling back does the same.
+- Each track has its own random color, blending into the next one between tracks. The ground between tracks is flattened where the original has walls that can't be ridden over.
+- The results name the fastest rider of every segment, the winner and one stunt king. The next round starts everyone on the furthest track the winner got to.
+- Bots ride along, but don't study your runs.
+
+**Battle Royale** adds the knockouts:
+
+- Whoever is knocked out rides on in the afterlife, where they see the riders still in, but nobody sees them: only they see their own faint bike.
+- The only way back is to pass the leader. When one rider is left standing, they win and the round ends. If the time runs out first, the furthest of those left wins.
+- Joining once the knockouts have begun starts you in the afterlife. Spectating, or being gone for more than 5 seconds, puts you there too.
 
 The server runs inside the host's launcher, not the browser tab, so the host can reload or close the tab and use **Rejoin server** to get back with host controls. It stops when the host chooses **Stop server**, when no human has been connected for 10 minutes, or when the launcher exits (Ctrl-C). Restarting the dev server (for example after editing `vite.config.ts`) also ends a hosted game.
 
 Headless server without a browser:
 
 ```bash
-npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--rainbow next|markov|ai | --battle-royale] [--pack path/to/file.mrg]
+npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--goal time-attack|furthest|battle-royale] [--road track|next-tracks|markov|ai] [--pack path/to/file.mrg]
 ```
 
 ### Bots learn from you

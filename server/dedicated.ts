@@ -1,8 +1,9 @@
-// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--talk ru|en|off] [--swear] [--rainbow next|markov|ai | --battle-royale] [--pack file.mrg]
+// Headless LAN server: npm run server -- --name "LAN Party" --level 0 --track 0 --league 1 --time 120 --bots 3 [--neural] [--talk ru|en|off] [--swear] [--goal time-attack|furthest|battle-royale] [--road track|next-tracks|markov|ai] [--pack file.mrg]
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
+import { GOALS, ROADS_FOR, isGoal, modeOf } from '../src/mp/modes.ts'
 import { clampHostConfig } from '../src/mp/protocol.ts'
 import { HostedServer, loaderFromPack } from './GameServer.ts'
 import { probeAne } from './bots/AneClient.ts'
@@ -22,10 +23,9 @@ const { values } = parseArgs({
     neural: { type: 'boolean', default: false },
     talk: { type: 'string', default: 'ru' },
     swear: { type: 'boolean', default: false },
-    rainbow: { type: 'string' },
-    'battle-royale': { type: 'boolean', default: false },
-    /** The mode's old name. */
-    career: { type: 'boolean', default: false },
+    goal: { type: 'string', default: 'time-attack' },
+    /** Default: the goal's own (modes.ts). */
+    road: { type: 'string' },
     pack: { type: 'string' },
   },
 })
@@ -48,25 +48,24 @@ if (values.neural) {
   }
 }
 
-if (values.rainbow !== undefined && !['next', 'markov', 'ai'].includes(values.rainbow)) {
-  console.error(`[gdmp] --rainbow takes next, markov or ai (got ${values.rainbow})`)
+if (!isGoal(values.goal)) {
+  console.error(`[gdmp] --goal takes ${GOALS.join(', ')} (got ${values.goal})`)
   process.exit(1)
 }
-const battleRoyale = values['battle-royale'] || values.career
-if (battleRoyale && values.rainbow !== undefined) {
-  console.error('[gdmp] choose one of --battle-royale and --rainbow')
+const mode = modeOf(values)
+if (values.road !== undefined && values.road !== mode.road) {
+  console.error(`[gdmp] --road with --goal ${mode.goal} takes ${ROADS_FOR[mode.goal].join(', ')} (got ${values.road})`)
   process.exit(1)
 }
-if (values.rainbow === 'ai') {
+if (mode.road === 'ai') {
   const probe = probeTrackBuilder()
   if (!probe.available) {
-    console.error(`[gdmp] --rainbow ai requires the track builder: ${probe.reason ?? 'unavailable'}`)
+    console.error(`[gdmp] --road ai requires the track builder: ${probe.reason ?? 'unavailable'}`)
     process.exit(1)
   }
 }
-
-if (values.rainbow === 'markov' && !markovBankAvailable()) {
-  console.error(`[gdmp] --rainbow markov needs the chunk bank ${path.relative(repoRoot, MARKOV_BANK_PATH)} (node scripts/build_markov_chunks.ts)`)
+if (mode.road === 'markov' && !markovBankAvailable()) {
+  console.error(`[gdmp] --road markov needs the chunk bank ${path.relative(repoRoot, MARKOV_BANK_PATH)} (node scripts/build_markov_chunks.ts)`)
   process.exit(1)
 }
 
@@ -81,7 +80,7 @@ const config = clampHostConfig(
     ...(values.neural ? { botMode: 'neural' } : {}),
     botTalk: values.talk,
     botSwear: values.swear,
-    ...(values.rainbow !== undefined ? { afterFinish: `rainbow-${values.rainbow}` } : battleRoyale ? { afterFinish: 'career-runner' } : {}),
+    ...mode,
   },
   trackCounts,
 )

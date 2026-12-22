@@ -1,5 +1,6 @@
 // Small cookie helpers for multiplayer preferences (multi.md §7.1).
-import { MAX_BOTS, PLAYER_NAME_MAX, SERVER_NAME_MAX, DEFAULT_TIME_LIMIT_INDEX, TIME_LIMIT_OPTIONS_S, isAfterFinishMode, sanitizeName, type AfterFinishMode, type BotMode, type BotTalk } from './protocol.ts'
+import { isGoal, isRoadKind, modeFromAfterFinish, type Goal, type RoadKind } from './modes.ts'
+import { MAX_BOTS, PLAYER_NAME_MAX, SERVER_NAME_MAX, DEFAULT_TIME_LIMIT_INDEX, TIME_LIMIT_OPTIONS_S, sanitizeName, type BotMode, type BotTalk } from './protocol.ts'
 
 export const COOKIE_NAME = 'gd_mp_name'
 export const COOKIE_SERVER = 'gd_mp_server'
@@ -55,17 +56,20 @@ export type HostPrefs = {
   track: number
   league: number
   botMode?: BotMode
-  afterFinish?: AfterFinishMode
+  goal: Goal
+  /** The road last picked; the goal may not be able to use it (modeOf). */
+  road: RoadKind
   botTalk?: BotTalk
   botSwear?: boolean
 }
 
 export function getHostPrefs(): HostPrefs {
-  const def: HostPrefs = { timeIdx: DEFAULT_TIME_LIMIT_INDEX, bots: 0, level: 0, track: 0, league: 0, botMode: 'classic', afterFinish: 'vanilla', botTalk: 'ru', botSwear: false }
+  const def: HostPrefs = { timeIdx: DEFAULT_TIME_LIMIT_INDEX, bots: 0, level: 0, track: 0, league: 0, botMode: 'classic', goal: 'time-attack', road: 'track', botTalk: 'ru', botSwear: false }
   const raw = getCookie(COOKIE_HOST)
   if (raw === null) return def
   try {
-    const o = JSON.parse(raw) as Partial<HostPrefs>
+    const o = JSON.parse(raw) as Partial<HostPrefs> & { afterFinish?: unknown }
+    const old = modeFromAfterFinish(o.afterFinish)
     const int = (v: unknown, lo: number, hi: number, d: number) => (typeof v === 'number' && Number.isInteger(v) && v >= lo && v <= hi ? v : d)
     return {
       timeIdx: int(o.timeIdx, 0, TIME_LIMIT_OPTIONS_S.length - 1, def.timeIdx),
@@ -74,7 +78,8 @@ export function getHostPrefs(): HostPrefs {
       track: int(o.track, 0, 10000, 0),
       league: int(o.league, 0, 3, 0),
       botMode: o.botMode === 'neural' ? 'neural' : 'classic',
-      afterFinish: isAfterFinishMode(o.afterFinish) ? o.afterFinish : 'vanilla',
+      goal: isGoal(o.goal) ? o.goal : (old?.goal ?? def.goal),
+      road: isRoadKind(o.road) ? o.road : (old?.road ?? def.road),
       botTalk: o.botTalk === 'off' || o.botTalk === 'en' ? o.botTalk : 'ru',
       botSwear: o.botSwear === true,
     }

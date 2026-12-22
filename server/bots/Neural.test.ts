@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { WebSocket } from 'ws'
 import { GamePhysics } from '../../src/GamePhysics.ts'
 import { LevelLoader } from '../../src/LevelLoader.ts'
-import { clampHostConfig, parseA2B, parseBeacon, parseS2C, TICK_MS } from '../../src/mp/protocol.ts'
+import { PROTOCOL_VERSION, clampHostConfig, parseA2B, parseBeacon, parseS2C, TICK_MS } from '../../src/mp/protocol.ts'
 import { FileStream } from '../../src/utils/FileStream.ts'
 import { HostedServer } from '../GameServer.ts'
 import { Match } from '../Match.ts'
@@ -75,7 +75,7 @@ test('protocol handles optional neural botMode and agent ane capability', () => 
 
   const b = {
     proto: 'gdmp',
-    v: 1,
+    v: PROTOCOL_VERSION,
     serverId: 'ab',
     name: 'ANE',
     port: 47900,
@@ -91,13 +91,13 @@ test('protocol handles optional neural botMode and agent ane capability', () => 
   assert.equal(parseBeacon(b)?.botMode, 'neural')
   assert.equal(parseBeacon({ ...b, botMode: 'gpu' }), null)
 
-  assert.equal(parseA2B(JSON.stringify({ t: 'agent', v: 1, hosting: null, ane: true }))?.t, 'agent')
-  assert.equal(parseA2B(JSON.stringify({ t: 'agent', v: 1, hosting: null, ane: 'yes' })), null)
+  assert.equal(parseA2B(JSON.stringify({ t: 'agent', v: PROTOCOL_VERSION, hosting: null, ane: true }))?.t, 'agent')
+  assert.equal(parseA2B(JSON.stringify({ t: 'agent', v: PROTOCOL_VERSION, hosting: null, ane: 'yes' })), null)
 
   const s2c = parseS2C(
     JSON.stringify({
       t: 'welcome',
-      v: 1,
+      v: PROTOCOL_VERSION,
       playerId: 'p1',
       isHost: true,
       server: { serverId: 's1', name: 'M', timeLimitS: 120, maxHumans: 8, bots: 2, botMode: 'neural' },
@@ -341,7 +341,7 @@ test('BotDriver and HostedServer run neural bots on ANE end to end', { skip: !an
     const msgs: unknown[] = []
     await new Promise<void>((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('timeout waiting for neural bot ghosts')), 8000)
-      ws.on('open', () => ws.send(JSON.stringify({ t: 'hello', v: 1, name: 'Host', clientId: 'ane1', hostToken: server.hostToken })))
+      ws.on('open', () => ws.send(JSON.stringify({ t: 'hello', v: PROTOCOL_VERSION, name: 'Host', clientId: 'ane1', hostToken: server.hostToken })))
       ws.on('message', (d) => {
         const parsed = parseS2C(d.toString())
         if (parsed) msgs.push(parsed)

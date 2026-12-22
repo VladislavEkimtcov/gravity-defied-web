@@ -1,9 +1,11 @@
 // LAN multiplayer protocol shared by the browser and the Node launcher (multi.md §5).
 // Everything here is pure (no DOM, no Node APIs) so both sides can import it.
 import { CAREER_MAX_SEGMENTS, type SegmentBest } from './career.ts'
+import { isModeValid, modeFields, type Mode } from './modes.ts'
 import { isRainbowDelta, RAINBOW_AI_MAX_FILE_X, type RainbowDelta } from './rainbowAi.ts'
 
-export const PROTOCOL_VERSION = 1
+/** 2: goal and road replaced afterFinish. */
+export const PROTOCOL_VERSION = 2
 export const DISCOVERY_PORT = 47999
 export const GAME_PORT_RANGE = [47900, 47909] as const
 export const AGENT_WS_PATH = '/gdmp/agent'
@@ -102,40 +104,9 @@ export function splitStandings(rows: readonly StandingRow[]): SplitStandings {
   return { completers, speed }
 }
 export type BotMode = 'classic' | 'neural'
-/**
- * What happens past the finish: nothing, or Rainbow Road made of the pack's next tracks (every client
- * appends them itself), of chunks of archived tracks, or by the AI builder's model (both sent by the server).
- * 'career-runner' is a mode of its own, shown as Battle Royale: the whole career as one road, every flag a
- * checkpoint, and a knockout at every new track (career.ts). It keeps its old id so saved settings still work.
- */
-export const AFTER_FINISH_MODES = ['vanilla', 'rainbow-next', 'rainbow-markov', 'career-runner', 'rainbow-ai'] as const
-export type AfterFinishMode = (typeof AFTER_FINISH_MODES)[number]
-
-export function isAfterFinishMode(x: unknown): x is AfterFinishMode {
-  return (AFTER_FINISH_MODES as readonly unknown[]).includes(x)
-}
-
-/** Rainbow Road, whoever builds it. */
-export function isRainbowMode(mode: AfterFinishMode | undefined): boolean {
-  return mode !== undefined && mode.startsWith('rainbow-')
-}
-
-export function isCareerMode(mode: AfterFinishMode | undefined): boolean {
-  return mode === 'career-runner'
-}
-
-/** Rainbow Road that the server builds and sends out in rainbowChunk messages. */
-export function isServerRoadMode(mode: AfterFinishMode | undefined): boolean {
-  return mode === 'rainbow-markov' || mode === 'rainbow-ai'
-}
-
-/** The afterFinish field as it goes in configs and messages: left out for vanilla (or anything unknown). */
-export function afterFinishField(mode: unknown): { afterFinish?: AfterFinishMode } {
-  return isAfterFinishMode(mode) && mode !== 'vanilla' ? { afterFinish: mode } : {}
-}
 /** Whether the bots chat, and in which language. */
 export type BotTalk = 'off' | 'ru' | 'en'
-export type ServerInfo = { serverId: string; name: string; timeLimitS: number; maxHumans: number; bots: number; botMode?: BotMode; afterFinish?: AfterFinishMode }
+export type ServerInfo = { serverId: string; name: string; timeLimitS: number; maxHumans: number; bots: number; botMode?: BotMode } & Partial<Mode>
 export type HostConfig = {
   serverName: string
   timeLimitS: number
@@ -144,7 +115,9 @@ export type HostConfig = {
   track: number
   league: number
   botMode?: BotMode
-  afterFinish?: AfterFinishMode
+  /** Who wins (absent = time attack), and what is ridden (absent = one track). */
+  goal?: Mode['goal']
+  road?: Mode['road']
   /** Bots chat in this language (absent = off). */
   botTalk?: BotTalk
   /** Chatting bots may swear. */
@@ -152,14 +125,15 @@ export type HostConfig = {
 }
 export type Beacon = {
   proto: 'gdmp'
-  v: 1
+  v: typeof PROTOCOL_VERSION
   serverId: string
   name: string
   port: number
   humans: number
   bots: number
   botMode?: BotMode
-  afterFinish?: AfterFinishMode
+  goal?: Mode['goal']
+  road?: Mode['road']
   maxHumans: number
   trackName: string
   level: number
@@ -457,7 +431,7 @@ export function clampHostConfig(raw: unknown, trackCounts: readonly number[], fa
     track,
     league: isInt(o.league, 0, 3) ? (o.league as number) : 0,
     ...(o.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-    ...afterFinishField(o.afterFinish),
+    ...modeFields(o),
     ...(o.botTalk === 'ru' || o.botTalk === 'en' ? { botTalk: o.botTalk } : {}),
     ...(o.botSwear === true ? { botSwear: true } : {}),
   }
@@ -686,7 +660,7 @@ function parseStandings(x: unknown): Standings | null {
 function parseServerInfo(x: unknown): ServerInfo | null {
   if (!isObj(x) || !isId(x.serverId) || !isStr(x.name, 64) || !isInt(x.timeLimitS, 1, 3600) || !isInt(x.maxHumans, 1, 64) || !isInt(x.bots, 0, MAX_BOTS)) return null
   if (x.botMode !== undefined && x.botMode !== 'classic' && x.botMode !== 'neural') return null
-  if (x.afterFinish !== undefined && !isAfterFinishMode(x.afterFinish)) return null
+  if (!isModeValid(x)) return null
   return {
     serverId: x.serverId,
     name: sanitizeName(x.name, SERVER_NAME_MAX, 'LAN game'),
@@ -694,7 +668,7 @@ function parseServerInfo(x: unknown): ServerInfo | null {
     maxHumans: x.maxHumans,
     bots: x.bots,
     ...(x.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-    ...afterFinishField(x.afterFinish),
+    ...modeFields(x),
   }
 }
 
@@ -887,20 +861,20 @@ export function parseBeacon(x: unknown): Beacon | null {
     !isInt(x.league, 0, 3) ||
     !isInt(x.timeLimitS, 1, 3600) ||
     (x.botMode !== undefined && x.botMode !== 'classic' && x.botMode !== 'neural') ||
-    (x.afterFinish !== undefined && !isAfterFinishMode(x.afterFinish))
+    !isModeValid(x)
   ) {
     return null
   }
   return {
     proto: 'gdmp',
-    v: 1,
+    v: PROTOCOL_VERSION,
     serverId: x.serverId,
     name: sanitizeName(x.name, SERVER_NAME_MAX, 'LAN game'),
     port: x.port,
     humans: x.humans,
     bots: x.bots,
     ...(x.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-    ...afterFinishField(x.afterFinish),
+    ...modeFields(x),
     maxHumans: x.maxHumans,
     trackName: sanitizeName(x.trackName, 40, '---'),
     level: x.level,

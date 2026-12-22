@@ -8,7 +8,6 @@ import {
   STUNT_COMBO_GAP_MS,
   STUNT_MIN,
   STUNT_OF_MINUTE_AUTHOR,
-  isCareerMode,
   nextTrack,
   stuntComboText,
   stuntPoints,
@@ -27,6 +26,7 @@ import {
   type Standings,
 } from '../src/mp/protocol.ts'
 import { CAREER_MAX_SEGMENTS, careerPlace, careerTrackAt, isLinkSegment, type SegmentBest } from '../src/mp/career.ts'
+import { modeOf, ridesCheckpoints, type Mode } from '../src/mp/modes.ts'
 import type { ChatterEvent } from './bots/chat/types.ts'
 
 /** Battle Royale: how long a rider whose connection dropped still counts as standing (a page reload fits). */
@@ -95,7 +95,8 @@ export class Match {
   /** Best finish time seen per track (level+track) this server session. */
   private trackRecords = new Map<string, number>()
   private stuntSeq = 0
-  /** Career Runner (config.afterFinish): one road through the career, raced segment by segment. */
+  readonly mode: Mode
+  /** Raced from checkpoint to checkpoint along one road through the career. */
   readonly career: boolean
   /** Career Runner: the fastest rider of each segment on this map. */
   private readonly segmentBests = new Map<number, SegmentBest>()
@@ -111,7 +112,8 @@ export class Match {
   constructor(config: HostConfig, trackNames: string[][], now: number) {
     this.config = config
     this.trackNames = trackNames
-    this.career = isCareerMode(config.afterFinish)
+    this.mode = modeOf(config)
+    this.career = ridesCheckpoints(this.mode)
     this.map = { mapSeq: 0, level: 0, track: 0, trackName: '', league: config.league, startsAt: 0, endsAt: 0, resultsUntil: 0 }
     this.startMap(config.level, config.track, now)
   }
@@ -172,7 +174,7 @@ export class Match {
 
   /** Advances the clock; returns the events to broadcast (in order). */
   update(now: number): MatchEvent[] {
-    if (this.career && this.phase(now) === 'racing') this.updateBattle(now)
+    if (this.mode.goal === 'battle-royale' && this.phase(now) === 'racing') this.updateBattle(now)
     this.announceStuntOfMinute(now)
     // Wait out the finish grace so a finish accepted just after endsAt is in the broadcast standings.
     if (now >= this.map.endsAt + FINISH_GRACE_MS && this.resultsEmittedFor !== this.map.mapSeq) {

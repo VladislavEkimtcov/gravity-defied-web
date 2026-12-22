@@ -40,9 +40,7 @@ test('rainbowChunk frames are validated', () => {
 })
 
 test('host config keeps the AI builder', () => {
-  assert.equal(clampHostConfig({ afterFinish: 'rainbow-ai' }, [5, 5, 5]).afterFinish, 'rainbow-ai')
-  assert.equal(clampHostConfig({ afterFinish: 'rainbow-next' }, [5, 5, 5]).afterFinish, 'rainbow-next')
-  assert.equal(clampHostConfig({ afterFinish: 'rainbow-xyz' }, [5, 5, 5]).afterFinish, undefined)
+  assert.equal(clampHostConfig({ road: 'ai' }, [5, 5, 5]).road, 'ai')
 })
 
 test('AI segments append in file units with their difficulty, and seed the next chunk', () => {
@@ -257,7 +255,7 @@ async function connect(port: number): Promise<Client> {
 test('the Markov-style builder grows the road from the shipped bank, with no model', { timeout: 30000 }, async () => {
   const log: string[] = []
   const server = await HostedServer.start(
-    { serverName: 'Markov', timeLimitS: 60, bots: 0, level: 0, track: 0, league: 1, afterFinish: 'rainbow-markov' },
+    { serverName: 'Markov', timeLimitS: 60, bots: 0, level: 0, track: 0, league: 1, road: 'markov' },
     pack,
     { log: (l) => log.push(l), roadJudge: fakeJudge(() => ({ passable: true, difficulty: 0.25 })) },
   )
@@ -266,7 +264,7 @@ test('the Markov-style builder grows the road from the shipped bank, with no mod
     a.ws.send(j({ t: 'hello', v: PROTOCOL_VERSION, name: 'Alice', clientId: 'tabA' }))
     const w = await a.next('welcome')
     assert.ok(w.t === 'welcome')
-    assert.equal(w.server.afterFinish, 'rainbow-markov')
+    assert.equal(w.server.road, 'markov')
     const m = await a.next('rainbowChunk')
     assert.ok(m.t === 'rainbowChunk')
     assert.equal(m.from, 0)
@@ -281,7 +279,7 @@ test('the Markov-style builder grows the road from the shipped bank, with no mod
 test('server grows the AI road ahead of the leader and replays it to late joiners', { timeout: 30000 }, async () => {
   const requests: TrackGenRequest[] = []
   const server = await HostedServer.start(
-    { serverName: 'Rainbow AI', timeLimitS: 60, bots: 0, level: 0, track: 0, league: 1, afterFinish: 'rainbow-ai' },
+    { serverName: 'Rainbow AI', timeLimitS: 60, bots: 0, level: 0, track: 0, league: 1, road: 'ai' },
     pack,
     { log: () => {}, trackBuilder: async () => fakeBuilder(requests), roadJudge: fakeJudge(() => ({ passable: true, difficulty: 0.25 })) },
   )
@@ -290,7 +288,7 @@ test('server grows the AI road ahead of the leader and replays it to late joiner
     a.ws.send(j({ t: 'hello', v: PROTOCOL_VERSION, name: 'Alice', clientId: 'tabA' }))
     const w = await a.next('welcome')
     assert.ok(w.t === 'welcome')
-    assert.equal(w.server.afterFinish, 'rainbow-ai')
+    assert.equal(w.server.road, 'ai')
 
     const ref = loaderFromPack(pack)
     ref.loadLevel(w.map.level, w.map.track)

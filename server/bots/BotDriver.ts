@@ -1,7 +1,8 @@
 // Runs the server's bots headlessly and feeds them into the match (multi.md §10.1).
 import type { GamePhysics } from '../../src/GamePhysics.ts'
 import { LevelLoader } from '../../src/LevelLoader.ts'
-import { isCareerMode, isRainbowMode, type GhostFx, type GhostSnap, type HostConfig, type MapInfo } from '../../src/mp/protocol.ts'
+import { goesPastFinish, modeOf, ridesCheckpoints } from '../../src/mp/modes.ts'
+import { type GhostFx, type GhostSnap, type HostConfig, type MapInfo } from '../../src/mp/protocol.ts'
 import { StuntTracker } from '../../src/mp/StuntTracker.ts'
 import type { Match, PlayerRecord } from '../Match.ts'
 import { hueForSkill } from '../names.ts'
@@ -192,9 +193,10 @@ export class BotDriver {
   constructor(loader: LevelLoader, match: Match, config: HostConfig, skills = assignSkills(config.bots)) {
     this.loader = loader
     this.match = match
-    this.rainbowNext = config.afterFinish === 'rainbow-next'
-    this.rainbow = isRainbowMode(config.afterFinish)
-    this.career = isCareerMode(config.afterFinish)
+    const mode = modeOf(config)
+    this.rainbow = goesPastFinish(mode)
+    this.rainbowNext = this.rainbow && mode.road === 'next-tracks'
+    this.career = ridesCheckpoints(mode)
     const neural = config.botMode === 'neural'
     if (neural && skills.length > 0) {
       this.ane = new AneInferenceClient()

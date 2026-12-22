@@ -12,6 +12,7 @@ import { MpRenderer } from './MpRenderer.ts'
 import { StuntTracker } from './StuntTracker.ts'
 import type { RainbowDelta } from './rainbowAi.ts'
 import { careerPlace, careerSegmentName, isBehindGate, type CareerRoad, type SegmentBest } from './career.ts'
+import { goesPastFinish, isBuiltRoad, modeOf, ridesCheckpoints, type Mode } from './modes.ts'
 import {
   CHAT_HISTORY_LIMIT,
   COUNTDOWN_MS,
@@ -21,9 +22,6 @@ import {
   base64ToBytes,
   bytesToBase64,
   sanitizeChatText,
-  isCareerMode,
-  isRainbowMode,
-  isServerRoadMode,
   type ChatMessage,
   type GhostSnap,
   type HostConfig,
@@ -776,9 +774,14 @@ export class MpSession {
     return this.career === null ? this.getTrackName() : this.getSegmentName(this.careerSeg)
   }
 
+  /** The server's goal and road. */
+  getMode(): Mode {
+    return modeOf(this.server ?? {})
+  }
+
   /** Career Runner after the finish: one road through the whole career, every flag a checkpoint. */
   isCareer(): boolean {
-    return isCareerMode(this.server?.afterFinish)
+    return ridesCheckpoints(this.getMode())
   }
 
   getCareer(): CareerRoad | null {
@@ -820,12 +823,12 @@ export class MpSession {
 
   /** Rainbow Road after the finish: riders keep going on road appended past the flag. */
   isRainbow(): boolean {
-    return isRainbowMode(this.server?.afterFinish)
+    return goesPastFinish(this.getMode())
   }
 
   /** Rainbow Road - Next track: every client appends the pack's next tracks itself. */
   isRainbowNext(): boolean {
-    return this.server?.afterFinish === 'rainbow-next'
+    return this.isRainbow() && this.getMode().road === 'next-tracks'
   }
 
   /**
@@ -833,7 +836,7 @@ export class MpSession {
    * a replay (after joining or reconnecting) starts at 0, so the part already applied is skipped.
    */
   private applyRainbowChunk(mapSeq: number, from: number, deltas: RainbowDelta[], difficulty: number[]): void {
-    if (!isServerRoadMode(this.server?.afterFinish) || this.map === null || mapSeq !== this.map.mapSeq) return
+    if (!isBuiltRoad(this.getMode().road) || this.map === null || mapSeq !== this.map.mapSeq) return
     const skip = this.serverRoadSegments - from
     if (skip < 0 || skip >= deltas.length) return
     const fresh = deltas.slice(skip)

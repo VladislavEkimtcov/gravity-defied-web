@@ -6,7 +6,7 @@ import { BATTLE_DROP_MS, Match, type MatchEvent } from './Match.ts'
 import { RiderSim, type RiderEvent } from './RiderSim.ts'
 import { policyFor } from './bots/skill.ts'
 import { mulberry32, openLoader, readPack } from './testUtil.ts'
-import { MAX_PROGRESS_F16, PROTOCOL_VERSION, clampHostConfig, isRainbowMode, parseC2S, parseS2C, type GhostSnap, type HostConfig, type S2C } from '../src/mp/protocol.ts'
+import { MAX_PROGRESS_F16, PROTOCOL_VERSION, parseC2S, parseS2C, type GhostSnap, type HostConfig, type S2C } from '../src/mp/protocol.ts'
 import {
   CAREER_LINK_MAX_UP,
   blendHue,
@@ -21,7 +21,7 @@ import {
 
 const NAMES = [['E1', 'E2', 'E3'], ['M1', 'M2'], ['P1']]
 const SNAP: GhostSnap = { p: new Array(12).fill(0), w: [0, 0], r: 32768, c: 0 }
-const cfg = (over: Partial<HostConfig> = {}): HostConfig => ({ serverName: 'Test', timeLimitS: 60, bots: 0, level: 0, track: 0, league: 1, afterFinish: 'career-runner', ...over })
+const cfg = (over: Partial<HostConfig> = {}): HostConfig => ({ serverName: 'Test', timeLimitS: 60, bots: 0, level: 0, track: 0, league: 1, goal: 'battle-royale', road: 'next-tracks', ...over })
 const at = (seg: number, fraction = 0) => Math.floor((seg + fraction) * 65536)
 
 test('career order wraps, and segments are named after their tracks', () => {
@@ -212,6 +212,21 @@ test('battle: time running out leaves the furthest one standing as the winner', 
   assert.ok(res?.type === 'results' && res.winner?.name === 'A' && res.rows.filter((r) => !r.out).length === 2)
 })
 
+test('furthest: no knockouts, and the furthest wins when time runs out', () => {
+  const { m, ride, step, out, now } = battle(3, { goal: 'furthest' })
+  ride(1, 0, 0.5)
+  ride(2, 3, 0.4)
+  ride(0, 6)
+  assert.equal(out(), '')
+  assert.equal(m.addHuman({ clientId: 'late', name: 'Late', hue: 9 }).out, false)
+  assert.equal(m.phase(now()), 'racing')
+  const res = step(m.getMap().endsAt).find((e) => e.type === 'results')
+  assert.ok(res?.type === 'results' && res.winner?.name === 'A' && res.rows.every((r) => !r.out))
+  assert.deepEqual(res.rows.map((r) => r.name), ['A', 'C', 'B', 'Late'])
+  step(10000)
+  assert.equal(m.getMap().trackName, 'M1', 'on from where the winner was')
+})
+
 test('battle: alone there is none; latecomers, leavers and spectators end up in the afterlife', () => {
   const solo = battle(1)
   solo.ride(0, 6)
@@ -242,8 +257,6 @@ test('battle: alone there is none; latecomers, leavers and spectators end up in 
 
 test('protocol: career messages survive the wire', () => {
   const j = JSON.stringify
-  assert.equal(clampHostConfig({ afterFinish: 'career-runner' }, [1, 1, 1]).afterFinish, 'career-runner')
-  assert.equal(isRainbowMode('career-runner'), false)
   assert.deepEqual(parseC2S(j({ t: 'segment', runId: 3, seg: 7, timeCs: 1234 })), { t: 'segment', runId: 3, seg: 7, timeCs: 1234 })
   assert.equal(parseC2S(j({ t: 'segment', runId: 3, seg: -1, timeCs: 1234 })), null)
   assert.equal(parseC2S(j({ t: 'segment', runId: 3, seg: 1e6, timeCs: 1234 })), null)
@@ -362,7 +375,7 @@ test('career server: segments reach everyone, and a returning rider resumes', { 
   try {
     const a = await join('Ann')
     const w = await a.until('welcome')
-    assert.equal(w.server.afterFinish, 'career-runner')
+    assert.equal(w.server.goal, 'battle-royale')
     assert.equal(w.careerSeg, 0)
     const b = await join('Bob')
     await b.until('welcome')

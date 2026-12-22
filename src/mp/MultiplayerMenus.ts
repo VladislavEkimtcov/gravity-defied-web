@@ -15,8 +15,9 @@ import type { AgentClient } from './AgentClient.ts'
 import { getHostPrefs, getPlayerName, getServerName, setHostPrefs, setPlayerName, setServerName } from './Cookies.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { MpSession } from './MpSession.ts'
-import { AFTER_FINISH_MODES, DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, splitStandings, type AfterFinishMode, type BotTalk, type DiscoveredServer, type HostConfig } from './protocol.ts'
+import { DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, splitStandings, type BotTalk, type DiscoveredServer, type HostConfig } from './protocol.ts'
 import { DividerRow } from './DividerRow.ts'
+import { GOALS, ROADS_FOR, modeFields, modeOf, roadOrFallback, type Goal, type RoadKind } from './modes.ts'
 import { SpinnerRow } from './SpinnerRow.ts'
 import { TextEntryMenu } from './TextEntryMenu.ts'
 import { TextFieldItem } from './TextFieldItem.ts'
@@ -24,12 +25,12 @@ import { TextFieldItem } from './TextFieldItem.ts'
 const NO_GAMES_AFTER_MS = 3000
 /** 'Bots talk' menu options, in order. */
 const BOT_TALK_OPTIONS: readonly BotTalk[] = ['off', 'en', 'ru']
-const AFTER_FINISH_LABELS: Record<AfterFinishMode, string> = {
-  vanilla: 'Vanilla',
-  'rainbow-next': 'Rainbow Road - Next track',
-  'rainbow-markov': 'Rainbow Road - Markov-style builder',
-  'career-runner': 'Battle Royale',
-  'rainbow-ai': 'Rainbow Road - AI builder',
+const GOAL_LABELS: Record<Goal, string> = { 'time-attack': 'Time attack', furthest: 'Furthest', 'battle-royale': 'Battle Royale' }
+const ROAD_LABELS: Record<RoadKind, string> = {
+  track: 'This track only',
+  'next-tracks': 'Next tracks',
+  markov: 'Markov-style builder',
+  ai: 'AI builder',
 }
 const NO_LAUNCHER_TEXT = 'LAN play needs the desktop launcher (run.sh / run.ps1)'
 
@@ -72,7 +73,10 @@ export class MultiplayerMenus implements IMenuManager {
   private timeSetting: SettingsStringRender | null = null
   private botsSetting: SettingsStringRender | null = null
   private botAiSetting: SettingsStringRender | null = null
-  private afterFinishSetting: SettingsStringRender | null = null
+  private goalSetting: SettingsStringRender | null = null
+  private roadSetting: SettingsStringRender | null = null
+  /** The road last picked, kept while a goal is selected that can't use it. */
+  private pickedRoad: RoadKind = 'track'
   private botTalkSetting: SettingsStringRender | null = null
   private botSwearSetting: SettingsStringRender | null = null
   private startItem: SettingsStringRender | null = null
@@ -342,17 +346,10 @@ export class MultiplayerMenus implements IMenuManager {
     this.botsSetting = new SettingsStringRender('Bots', prefs.bots, this, Array.from({ length: MAX_BOTS + 1 }, (_, i) => String(i)), false, micro, host, false)
     this.botAiSetting = new SettingsStringRender('Bot AI', prefs.botMode === 'neural' ? 1 : 0, this, ['Classic', 'Neural (ANE)'], false, micro, host, false)
     this.botAiSetting.setAvailableOptions(this.agent.aneAvailable ? 1 : 0)
-    this.afterFinishSetting = new SettingsStringRender(
-      'After finish',
-      Math.max(0, AFTER_FINISH_MODES.indexOf(prefs.afterFinish ?? 'vanilla')),
-      this,
-      AFTER_FINISH_MODES.map((m) => AFTER_FINISH_LABELS[m]),
-      false,
-      micro,
-      host,
-      false,
-    )
-    this.afterFinishSetting.setAvailableOptions(this.lastAfterFinishOption())
+    this.goalSetting = new SettingsStringRender('Goal', GOALS.indexOf(prefs.goal), this, GOALS.map((g) => GOAL_LABELS[g]), false, micro, host, false)
+    this.pickedRoad = prefs.road
+    this.roadSetting = new SettingsStringRender('Road', 0, this, [], false, micro, host, false)
+    this.showRoads()
     this.botTalkSetting = new SettingsStringRender('Bots talk', BOT_TALK_OPTIONS.indexOf(prefs.botTalk ?? 'ru'), this, ['Off', 'English', 'Russian'], false, micro, host, false)
     this.botSwearSetting = new SettingsStringRender('Bot swearing', prefs.botSwear === true ? 1 : 0, this, ['Off', 'On'], false, micro, host, false)
     this.startItem = new SettingsStringRender('Start server>', 0, this, [], false, micro, host, true)
@@ -394,14 +391,15 @@ export class MultiplayerMenus implements IMenuManager {
     const prev = host.getSelectedIndex()
     host.clearVector()
     this.botAiSetting?.setAvailableOptions(this.agent.aneAvailable ? 1 : 0)
-    this.afterFinishSetting?.setAvailableOptions(this.lastAfterFinishOption())
+    this.roadSetting?.setAvailableOptions(this.lastRoadOption())
     const items: Array<IGameMenuElement | null> = [
       this.hostServerField,
       this.hostNameField,
       this.timeSetting,
       this.botsSetting,
       this.botAiSetting,
-      this.afterFinishSetting,
+      this.goalSetting,
+      this.roadSetting,
       this.botTalkSetting,
       this.botSwearSetting,
     ]
@@ -425,6 +423,8 @@ export class MultiplayerMenus implements IMenuManager {
       this.trackSetting.setOptionsList(names)
       this.trackSetting.setCurrentOptionPos(0)
     }
+    if (s === this.goalSetting) this.showRoads()
+    if (s === this.roadSetting) this.pickedRoad = this.roads()[s.getCurrentOptionPos()] ?? this.pickedRoad
     this.saveHostPrefs()
   }
 
@@ -436,21 +436,34 @@ export class MultiplayerMenus implements IMenuManager {
       track: this.trackSetting?.getCurrentOptionPos() ?? 0,
       league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
       botMode: this.agent.aneAvailable && this.botAiSetting?.getCurrentOptionPos() === 1 ? 'neural' : 'classic',
-      afterFinish: this.afterFinishMode(),
+      goal: this.goal(),
+      road: this.pickedRoad,
       botTalk: this.botTalk(),
       botSwear: this.botSwearSetting?.getCurrentOptionPos() === 1,
     })
   }
 
-  /** The After finish setting; the AI builder falls back to the next track when this Mac can't run it. */
-  private afterFinishMode(): AfterFinishMode {
-    const mode = AFTER_FINISH_MODES[this.afterFinishSetting?.getCurrentOptionPos() ?? 0] ?? 'vanilla'
-    return mode === 'rainbow-ai' && !this.agent.trackAiAvailable ? 'rainbow-next' : mode
+  private goal(): Goal {
+    return GOALS[this.goalSetting?.getCurrentOptionPos() ?? 0] ?? 'time-attack'
+  }
+
+  /** The roads the selected goal can be played on. */
+  private roads(): readonly RoadKind[] {
+    return ROADS_FOR[this.goal()]
+  }
+
+  /** Lists the selected goal's roads, with the picked one selected if it is among them. */
+  private showRoads(): void {
+    const roads = this.roads()
+    this.roadSetting?.setOptionsList(roads.map((r) => ROAD_LABELS[r]))
+    this.roadSetting?.setAvailableOptions(this.lastRoadOption())
+    this.roadSetting?.setCurrentOptionPos(roads.indexOf(modeOf({ goal: this.goal(), road: this.pickedRoad }).road))
   }
 
   /** The AI builder, last in the list, needs the track builder model on this Mac's Neural Engine. */
-  private lastAfterFinishOption(): number {
-    return AFTER_FINISH_MODES.length - (this.agent.trackAiAvailable ? 1 : 2)
+  private lastRoadOption(): number {
+    const roads = this.roads()
+    return roads.length - (roads.includes('ai') && !this.agent.trackAiAvailable ? 2 : 1)
   }
 
   private botTalk(): BotTalk {
@@ -466,7 +479,7 @@ export class MultiplayerMenus implements IMenuManager {
       track: this.trackSetting?.getCurrentOptionPos() ?? 0,
       league: this.leagueSetting?.getCurrentOptionPos() ?? 0,
       ...(this.agent.aneAvailable && this.botAiSetting?.getCurrentOptionPos() === 1 ? { botMode: 'neural' as const } : {}),
-      ...(this.afterFinishMode() !== 'vanilla' ? { afterFinish: this.afterFinishMode() } : {}),
+      ...modeFields({ goal: this.goal(), road: roadOrFallback(this.pickedRoad, (r) => r !== 'ai' || this.agent.trackAiAvailable) }),
       ...(this.botTalk() !== 'off' ? { botTalk: this.botTalk() } : {}),
       ...(this.botSwearSetting?.getCurrentOptionPos() === 1 ? { botSwear: true } : {}),
     }

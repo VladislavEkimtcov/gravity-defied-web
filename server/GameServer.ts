@@ -14,9 +14,7 @@ import {
   PROTOCOL_VERSION,
   SNAPSHOT_INTERVAL_MS,
   TICK_MS,
-  afterFinishField,
   bytesToBase64,
-  isServerRoadMode,
   parseC2S,
   type Beacon as BeaconPayload,
   type C2S,
@@ -30,6 +28,7 @@ import {
   type ServerInfo,
   type StuntEvent,
 } from '../src/mp/protocol.ts'
+import { isBuiltRoad, modeFields, modeOf } from '../src/mp/modes.ts'
 import { Beacon } from './beacon.ts'
 import { Match, type MatchEvent } from './Match.ts'
 import { assignHue, uniqueName } from './names.ts'
@@ -126,7 +125,7 @@ export class HostedServer {
   private readonly loader: LevelLoader
   private readonly match: Match
   private readonly bots: BotDriver | null
-  /** Rainbow Road built here (config.afterFinish 'rainbow-ai' or 'rainbow-markov'), or null. */
+  /** Rainbow Road built here (config.road 'ai' or 'markov'), or null. */
   private readonly rainbowAi: RainbowAi | null = null
   private readonly judgePool: RoadJudgePool | null = null
   /** The talking bots' chat (config.botTalk), or null. */
@@ -165,8 +164,9 @@ export class HostedServer {
     this.match.takeEvents()
     this.bots = config.bots > 0 ? new BotDriver(this.loader, this.match, config) : null
     this.bots?.onMap(this.match.getMap())
-    if (isServerRoadMode(config.afterFinish)) {
-      const markov = config.afterFinish === 'rainbow-markov'
+    const { road } = modeOf(config)
+    if (isBuiltRoad(road)) {
+      const markov = road === 'markov'
       let judge = opts.roadJudge
       if (judge === undefined) {
         const pool = new RoadJudgePool(2)
@@ -284,14 +284,14 @@ export class HostedServer {
     const m = this.match.getMap()
     return {
       proto: 'gdmp',
-      v: 1,
+      v: PROTOCOL_VERSION,
       serverId: this.serverId,
       name: this.name,
       port: this.port,
       humans: this.humans(),
       bots: this.config.bots,
       ...(this.config.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-      ...afterFinishField(this.config.afterFinish),
+      ...modeFields(this.config),
       maxHumans: MAX_HUMANS,
       trackName: m.trackName,
       level: m.level,
@@ -308,7 +308,7 @@ export class HostedServer {
       maxHumans: MAX_HUMANS,
       bots: this.config.bots,
       ...(this.config.botMode === 'neural' ? { botMode: 'neural' as const } : {}),
-      ...afterFinishField(this.config.afterFinish),
+      ...modeFields(this.config),
     }
   }
 
