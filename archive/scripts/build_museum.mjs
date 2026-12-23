@@ -496,6 +496,15 @@ const norm = s =>
     .trim()} `
 const STOP = new Set(['fignya', 'lovegd', 'yahoo', 'molodetz', 'pleasantry', 'comments', 'и', 'в', 'на', 'gravity', 'defied', 'gd', 'гравити', 'грави', 'дефайд', 'mod', 'мод', 'levels', 'level', 'tracks', 'track', 'трассы', 'треки', 'уровни', 'by', 'от', 'v', 'ver', 'version', 'new', 'the', 'and', 'jar', 'mrg', 'edition', 'final', 'beta', 'pack', 'java', 'game', 'tr', 'pro', 'game', 'full'])
 const GENERIC = new Set(['новый год', 'new year', 'зима', 'лето', 'весна', 'осень', 'халява', 'приколы', 'крутые', 'мега', 'мегапак', 'megapack', 'mega pack', 'collection', 'сборник', 'remix', 'original', 'extreme', 'hard', 'easy', 'mega', 'super', 'new year', 'winter', 'summer', 'classic', 'moto', 'trial', 'мото', 'триал', 'level editor', 'editor', 'test', 'demo', 'fun', 'best', 'new levels', 'levels', 'gravity defied', 'reprise', 'remastered', 'russia', 'russian', 'nokia', 'motorola', 'sony', 'samsung', 'siemens'])
+// Everyday words that are also a pack's whole name: a post that uses one is nearly always about something else.
+for (const w of [
+  'medium', 'second', 'master', 'racing', 'strike', 'spaces', 'download', 'football', 'friends', 'challenge', 'english', 'golden', 'bronze', 'planet', 'general',
+  'driver', 'difficult', 'exclusive', 'prosto', 'orange', 'travel', 'championship', 'monster', 'extrime', 'graviti', 'gravitydefied2', 'indoor', 'galaxy',
+  'нормальные', 'прикольный', 'недели', 'левелс', 'сборка', 'легкие', 'дефиед', 'отличные', 'чуваки', 'средне', 'машине', 'посложней', 'новогодняя', 'похожее',
+  'января', 'натуре', 'андроид', 'моя первая', 'мой первый', 'мои первые', 'первая работа', 'моя грава', 'старая добрая', 'мото триал', 'real time', 'mobile games',
+  'русский язык', 'так себе', '100 треков', '90 треков', 'year 2009', 'very hard', 'very easy', 'my best', 'hard way', 'название уровня', 'нормальная игра',
+  'для новичков', 'для профессионалов', 'без цензуры', 'sony ericsson', 'gravitydefied part', 'fullscreen mode',
+]) GENERIC.add(w)
 function phraseOf(title, authors) {
   let t = norm(title.replace(/\bby\s+\S+.*$/i, ''))
   for (const a of authors) t = t.replace(norm(a), ' ')
