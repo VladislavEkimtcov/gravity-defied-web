@@ -39,7 +39,7 @@ SHEET = {(48, 24): 'bluearm', (60, 30): 'bluebody', (72, 36): 'blueleg', (120, 1
 # Looked at and left out of the repo and the museum, which are public: nudes, and photos that show or name private
 # people (some of them children). The first 8 digits of the SHA-256. The JARs still hold them.
 WITHHELD = {
-    **dict.fromkeys(['0a72822c', '5c16749c', '2162bb03', '224d49c2', 'fb9194b7', '6f8d3579'], 'nude'),
+    **dict.fromkeys(['0a72822c', '5c16749c', '2162bb03', '224d49c2', 'fb9194b7', '6f8d3579', '1501fbe5'], 'nude'),
     **dict.fromkeys(['59dca8d3', 'f1ab2b01', 'f1d64299', '7ef71025', 'b790735f', 'bc10815b', '4cc63e9a', '497c3e6a'], 'private person'),
 }
 CONTACT = [
