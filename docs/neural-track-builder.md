@@ -899,3 +899,48 @@ Six bots racing for 60 seconds on 60 tracks, best time against the race winner's
   (§11); the server still sends one difficulty per chunk.
 - [ ] **Easy road is too hard** (§11.1).
 - [ ] **Retune the classic bots' on-ground riding**, then correct their ride height (§12.3).
+
+### 13.1 Beyond the Track Builder: True Physics, and Every Track Ever
+
+Noted 2026-12-22, not started. Do them in this order: a finish only proves a track beatable if the physics
+is the real one.
+
+- [ ] **Physics fidelity bench.** Ride the same inputs through the original game's own code and through ours,
+  and compare every step. Today `npm run golden` compares our engine only with its own earlier output, so it
+  catches changes, not mistakes the port was born with.
+  - **Reference:** the original JAR's physics classes, called directly from a small Java harness with the phone
+    APIs stubbed out. Candidate: `377__377_GDTR.jar` (dinedi.ru). It has the stock `levels.mrg`, and every class
+    except `m` is byte-identical to the ones in a separate Russian translation (`429__429_GravityDefied_o.jar`)
+    and dated 2005-01-31. Confirm that `m` is only menus. JARs stay out of the repo (`archive/INVENTORY.md`);
+    the bench takes a path. `55325_GDTR_source.rar` (decompiled Java) helps map the obfuscated names.
+  - **Inputs:** the golden scripts, plus runs that get far: the human runs (`scripts/human_runs.mjs`) and the
+    planner's demos (`scripts/planner_demos.mjs`). Random input mostly crashes early.
+  - **Compare:** position, angle and velocity of every bike part, and the return code, at every step; all 4
+    leagues, 3D perspective on and off (it shifts collision). Report the first step that differs.
+  - **Known difference:** where the original would loop forever on a bike stuck in the ground, ours counts a
+    crash (`GamePhysics.ts`, the zero sub-step case).
+  - **If it finds a mismatch,** report it before fixing anything: a physics change also touches the C++ copy,
+    the golden files, the trained bots and saved runs.
+- [ ] **The mega-run: can every track ever made be beaten?** Every track being beatable was always a big selling
+  point of the game. Send tough-as-nails, superhuman neural bots at every track in the archive, and the less
+  experienced ones too, and write down who gets to the flag.
+  - **Tracks:** all 1,557 playable packs, about 110,700 tracks, roughly 61,000 after removing duplicates. List
+    them from the packs, not from `corpus.bin`, which drops short tracks and splits others at big jumps. Where a
+    pack has a repaired copy, the original and the repaired track are separate results.
+  - **Riders:** Rookie, Club, Pro, Apex and the classic planner. The weaker tiers show how hard a track is and
+    give par times; the strongest decide whether it can be done.
+  - **The superhuman bot doesn't exist yet.** Apex finishes 214 of 240 campaign cells (a cell is one track in one
+    league), while human runs cover 119 of the original game's 120. It has trained on only the 60 campaign tracks
+    and some procedural ones. Train it on archive tracks, with some held out. Imitating the planner or human
+    records made it worse (`docs/neural-bots-handoff.md` §3.4-3.5).
+  - **Funnel:** one attempt per cell for everyone, then retries for what is left, then a long offline search per
+    track (planner, restarts from the furthest point reached). That search needn't run in real time.
+  - **Proof:** save the inputs of every finish. A track counts as beaten when they replay to the flag in our
+    engine, and as beaten for real when they also do in the original's (the bench above).
+  - **Wording:** a track no bot finished is "not beaten yet". "Impossible" needs a reason in the track itself,
+    such as a finish flag past the end of the road.
+  - **Cost:** `npm run bots:eval` does 960 rides in about 2 minutes, so one attempt by 4 tiers in 4 leagues on
+    61,000 tracks is about 34 hours, before the planner, retries, search and training. Time a pilot of 1,000
+    tracks first. Make it resumable, like `scripts/label_track_difficulty.ts`.
+  - **Then:** put the results in the Cartridge Museum: beaten or not, by whom, par times, the winning run to
+    watch, and a hall of tracks nobody has beaten yet.
