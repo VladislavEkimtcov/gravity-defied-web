@@ -88,10 +88,10 @@ const WORDS: Record<Filter, string> = {
 const fold = (s: string) => s.toLowerCase().replace(/ё/g, 'е')
 export const termsOf = (query: string): string[] => fold(query).split(/\s+/).filter(Boolean)
 
-/** `names`: the exhibit's entry in names.json, once that is loaded. */
+/** `names`: the exhibit's entry in names.json (track names, mod metadata/readme, contemporary posts), once loaded. */
 function haystack(e: Exhibit, names: string): string {
   const words = (Object.keys(WORDS) as Filter[]).filter((f) => has(e, f)).map((f) => WORDS[f])
-  return fold([e.title, ...e.aka, ...e.authors, ...e.compilers, ...e.collections, ...e.sites, String(e.year ?? ''), e.featured, ...e.leagues.flat(), ...words, names].join('\n'))
+  return fold([e.title, ...e.aka, ...e.authors, ...e.compilers, ...e.collections, ...e.sites, String(e.year ?? ''), e.featured, e.note?.text ?? '', ...e.leagues.flat(), ...words, names].join('\n'))
 }
 
 export interface Query {

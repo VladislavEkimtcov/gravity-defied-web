@@ -12,7 +12,7 @@
 //   public/museum/reviews.json    contemporary posts per exhibit, loaded when an exhibit opens
 //   public/museum/assets.json     per exhibit, the mods that carried it: images, bikes, sounds, readme, code
 //   public/museum/fixes.json      per exhibit, the tracks its restored copy mends
-//   public/museum/names.json      every track name and mod file name, for search
+//   public/museum/names.json      track names, mod metadata/readme and contemporary posts, for search
 //   archive/levels/motofan/posts.json   who posted each motofan attachment, and when
 //   archive/museum/dossiers.jsonl one line per exhibit with everything a curator needs to write a
 //                                 note (not committed: rebuild it with this script)
@@ -789,8 +789,9 @@ fs.writeFileSync(
 fs.writeFileSync(path.join(REPO, 'public/museum/reviews.json'), JSON.stringify(reviews))
 fs.writeFileSync(path.join(REPO, 'public/museum/assets.json'), JSON.stringify(assets))
 fs.writeFileSync(path.join(REPO, 'public/museum/fixes.json'), JSON.stringify(fixes))
-const modWords = e => (assets[e.id] ?? []).flatMap(m => [m.midlet, m.vendor, m.about, ...m.found.map(f => f.jar), ...m.sounds.map(x => x.name)]).filter(Boolean)
-fs.writeFileSync(path.join(REPO, 'public/museum/names.json'), JSON.stringify(Object.fromEntries(exhibits.map(e => [e.id, [...(e.redressed ? [] : e.allNames), ...new Set(modWords(e))].join('\n')]))))
+const modWords = e => (assets[e.id] ?? []).flatMap(m => [m.midlet, m.vendor, m.about, m.readme, ...m.found.map(f => f.jar), ...m.sounds.map(x => x.name)]).filter(Boolean)
+const reviewWords = e => (reviews[e.id] ?? []).map(r => r.text).filter(Boolean)
+fs.writeFileSync(path.join(REPO, 'public/museum/names.json'), JSON.stringify(Object.fromEntries(exhibits.map(e => [e.id, [...(e.redressed ? [] : e.allNames), ...new Set([...modWords(e), ...reviewWords(e)])].join('\n')]))))
 
 fs.mkdirSync(A('museum'), { recursive: true })
 const dossiers = exhibits.map(({ _p, ...e }) => JSON.stringify({ ...e, reviews: reviews[e.id] ?? [], mods: assets[e.id] ?? [], repairs: fixes[e.id] ?? [] }))

@@ -86,16 +86,23 @@ test('download counts are those of the pack\'s own file, not of another attachme
   assert.deepEqual(['53311', '53312', '53313', '53314', '53315'].map((id) => posts[id].downloads), [1698, 1188, 1083, 1448, 1003])
 })
 
-test('search finds packs by their bikes, sounds, tracks and JARs; filters narrow it', () => {
+test('search finds packs by their bikes, sounds, tracks, descriptions and JARs; filters narrow it', () => {
   const search = (q: string, more: Partial<Query> = {}) => find(catalog.exhibits, { ...all, terms: termsOf(q), ...more }, names)
   const bikes = search('custom bike')
-  assert.ok(bikes.length > 300 && bikes.filter((e) => has(e, 'machine')).length > bikes.length * 0.95)
+  assert.ok(bikes.length > 300 && bikes.every((e) => has(e, 'bike')) && bikes.filter((e) => has(e, 'machine')).length > bikes.length * 0.9)
   const tuned = find(catalog.exhibits, { ...all, filters: new Set(['music', 'splash']) }, names)
   assert.ok(tuned.length > 5 && tuned.every((e) => e.assets?.play?.menu && has(e, 'splash')))
   assert.equal(search('coca cola')[0].title.toLowerCase().includes('cola'), true)
   assert.ok(find(catalog.exhibits, { ...all, site: 'gdtr.net', year: '2007', size: 'xl' }, null).every((e) => e.year === 2007 && e.sites.includes('gdtr.net')))
   const someTrack = catalog.exhibits.find((e) => e.id === 'original')!.leagues[0][0]
   assert.ok(search(someTrack).some((e) => e.id === 'original'))
+  // Curator's notes (available even before names.json loads), plus catalogue descriptions and mod readmes in names.json.
+  assert.equal(find(catalog.exhibits, { ...all, terms: termsOf('sexual imagery') }, null).length, 5)
+  assert.equal(find(catalog.exhibits, { ...all, terms: termsOf('nsdap') }, null).length, 3)
+  assert.equal(find(catalog.exhibits, { ...all, terms: termsOf('Самая крупная модификация') }, null).length, 0)
+  assert.ok(search('Самая крупная модификация').some((e) => e.id === '261b789256f8'))
+  assert.equal(find(catalog.exhibits, { ...all, terms: termsOf('Если вам погравилась эта игра') }, null).length, 0)
+  assert.ok(search('Если вам погравилась эта игра').some((e) => e.id === '3d75f58265f7'))
 })
 
 test('track names are read in the encoding their pack was written in', () => {

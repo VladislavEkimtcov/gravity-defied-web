@@ -161,7 +161,7 @@ export class CartridgeMuseum {
     } catch {
       this.seen = new Set()
     }
-    this.search = h('input', { type: 'search', class: 'museum-search', placeholder: 'Search titles, authors, tracks, “custom bike”, “music”…', 'aria-label': 'Search the museum' })
+    this.search = h('input', { type: 'search', class: 'museum-search', placeholder: 'Search titles, authors, notes, tracks, “custom bike”…', 'aria-label': 'Search the museum' })
     this.sort = h('select', { class: 'museum-sort', 'aria-label': 'Sort' }, ...SORTS.map(([k, label]) => h('option', { value: k, text: label })))
     const close = h('button', { type: 'button', class: 'museum-close', 'aria-label': 'Leave the museum', text: '×' })
     this.hallNav = h('nav', { class: 'museum-halls', 'aria-label': 'Halls' })

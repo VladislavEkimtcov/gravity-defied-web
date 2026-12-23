@@ -162,7 +162,7 @@ export const loadCatalog = (): Promise<Catalog> => load<Catalog>('catalog.json')
 export const loadReviews = (): Promise<Record<string, Review[]>> => load('reviews.json')
 export const loadAssets = (): Promise<Record<string, ModAssets[]>> => load('assets.json')
 export const loadFixes = (): Promise<Record<string, Fix[]>> => load('fixes.json')
-/** Every track name of every exhibit, newline-separated: for search. */
+/** Every track name, mod metadata/readme and contemporary post of every exhibit, newline-separated: for search. */
 export const loadNames = (): Promise<Record<string, string>> => load('names.json')
 
 /** The pack bytes of an exhibit; `restored` picks its restored copy when it has one. */
