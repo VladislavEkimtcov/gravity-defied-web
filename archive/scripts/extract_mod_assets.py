@@ -39,9 +39,11 @@ SHEET = {(48, 24): 'bluearm', (60, 30): 'bluebody', (72, 36): 'blueleg', (120, 1
 # Looked at and left out of the repo and the museum, which are public: nudes, and photos that show or name private
 # people (some of them children). The first 8 digits of the SHA-256. The JARs still hold them.
 WITHHELD = {
-    **dict.fromkeys(['0a72822c', '5c16749c', '2162bb03', '224d49c2', 'fb9194b7', '6f8d3579', '1501fbe5'], 'nude'),
+    **dict.fromkeys(['0a72822c', '5c16749c', '2162bb03', '224d49c2', 'fb9194b7', '6f8d3579'], 'nude'),
     **dict.fromkeys(['59dca8d3', 'f1ab2b01', 'f1d64299', '7ef71025', 'b790735f', 'bc10815b', '4cc63e9a', '497c3e6a'], 'private person'),
 }
+# Published only as a copy with black bars over it: archive/museum/barred/<the same 8 digits>.png, made by hand.
+BARRED = {'1501fbe5': 'nude'}
 CONTACT = [
     (re.compile(r'[\w.!+-]+\s?@\s?[\w-]+(?:\.[\w-]+)+(?:\s?-ra)?'), '[email]'),
     (re.compile(r'(?i)[\w.!+-]{2,}\s?@\s?(?:gmail|hotmail|freemail|citromail|yandex|rambler|yahoo|vipmail)(?![\w.])(?:\s?-ra\b)?'), '[email]'),
@@ -247,8 +249,12 @@ def main():
                 if info is None:
                     skipped.append(f"{j['origin']}!{n}: not a readable image")
                 why = WITHHELD.get(h[:8])
-                rel = None if why else store(b, info[0] if info else 'bin')
-                g['images'].append({'name': n, **({'withheld': why} if why else {}), 'kind': 'skin' if part else kind_of(n), **({'part': f'{part}.png'} if part else {}), 'w': info and info[1], 'h': info and info[2], 'file': rel, 'jars': count[h], **({'stock': True} if h in stock else {})})
+                bars = BARRED.get(h[:8])
+                if bars:
+                    with open(os.path.join(ARCHIVE, 'museum', 'barred', f'{h[:8]}.png'), 'rb') as f:
+                        b = f.read()
+                rel = None if why else store(b, 'png' if bars else info[0] if info else 'bin')
+                g['images'].append({'name': n, **({'withheld': why} if why else {}), **({'barred': bars} if bars else {}), 'kind': 'skin' if part else kind_of(n), **({'part': f'{part}.png'} if part else {}), 'w': info and info[1], 'h': info and info[2], 'file': rel, 'jars': count[h], **({'stock': True} if h in stock else {})})
             elif b[:4] == b'MThd':
                 role = SOUND_ROLE.get(os.path.splitext(os.path.basename(low))[0])
                 g['sounds'].append({'name': n, 'role': role, 'file': store(b, 'mid'), 'jars': count[h]})

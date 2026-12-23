@@ -650,7 +650,7 @@ for (const e of exhibits) {
     }
     blocks.set(same, {
       midlet: mod.midlet, vendor: mod.vendor, version: mod.version, about: mod.about, readme: mod.readme ?? null, found: [at], classes: mod.code,
-      images: images.map(i => ({ name: path.posix.basename(i.name), kind: i.kind, w: i.w, h: i.h, src: i.file ? src(i.file) : null, jars: i.jars, ...(i.withheld ? { withheld: i.withheld } : {}) })),
+      images: images.map(i => ({ name: path.posix.basename(i.name), kind: i.kind, w: i.w, h: i.h, src: i.file ? src(i.file) : null, jars: i.jars, ...(i.withheld ? { withheld: i.withheld } : {}), ...(i.barred ? { barred: i.barred } : {}) })),
       sounds: g.sounds.map(x => ({ name: path.posix.basename(x.name), role: x.role, src: src(x.file), jars: x.jars })),
       bikes: g.bikes.map(b => ({ variant: b.variant, jars: bikeJars.get(bikeKey(b)), parts: Object.fromEntries(Object.entries(b.parts).map(([k, v]) => [k, src(v)])) })),
     })
@@ -717,20 +717,27 @@ for (const e of exhibits) {
   e.fame = Math.round(((e.assets ? 1 : 0) + e.sites.length * 3 + Math.min(e.copies, 12) + e.reviews * 2 + (e.editions > 1 ? 2 : 0) + (e.cover ? 1 : 0)) * 10) / 10
 }
 const reflections = fs.existsSync(A('museum/reflections.json')) ? readJson(A('museum/reflections.json')) : {}
-// Notes on packs with NSDAP imagery are tagged "imagery": "nsdap" and say so in their own words. The tally is added here,
-// so it stays right as packs and tags come and go.
+// Two kinds of picture are owned up to and counted: the end of the note gives the tally, so it stays right as packs and tags
+// come and go. Notes on packs with NSDAP imagery are tagged "imagery": "nsdap" and describe it in their own words. Sexual
+// imagery is any picture marked as a nude in mods.json, whether it was left out or shown under black bars.
 for (const [id, r] of Object.entries(reflections)) {
   if (r.imagery !== undefined && r.imagery !== 'nsdap') throw new Error(`unknown imagery on ${id}: ${r.imagery}`)
 }
-const nsdap = exhibits.filter(e => reflections[e.id]?.imagery === 'nsdap')
+const isNude = i => i.withheld === 'nude' || i.barred === 'nude'
 const COUNTS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
-const tally = nsdap.length === 1
-  ? `It is the only pack in the museum, out of ${exhibits.length.toLocaleString('en-US')}, that carries NSDAP imagery.`
-  : `It is one of only ${COUNTS[nsdap.length] ?? nsdap.length} packs in the museum, out of ${exhibits.length.toLocaleString('en-US')}, that carry NSDAP imagery.`
+const tallies = [
+  { name: 'NSDAP imagery', packs: exhibits.filter(e => reflections[e.id]?.imagery === 'nsdap') },
+  { name: 'sexual imagery', packs: exhibits.filter(e => assets[e.id]?.some(m => m.images.some(isNude))) },
+]
+const outOf = exhibits.length.toLocaleString('en-US')
+const admit = ({ name, packs: { length: n } }) => n === 1
+  ? `It is the only pack in the museum, out of ${outOf}, that carries ${name}.`
+  : `It is one of only ${COUNTS[n] ?? n} packs in the museum, out of ${outOf}, that carry ${name}.`
 for (const e of exhibits) {
   const r = reflections[e.id]
-  const text = r && typeof r.note === 'string' ? (nsdap.includes(e) ? `${r.note} ${tally}` : r.note) : null
-  e.note = text !== null ? { text, by: r.by ?? null, verdict: r.verdict ?? null } : null
+  e.note = r && typeof r.note === 'string'
+    ? { text: [r.note, ...tallies.filter(t => t.packs.includes(e)).map(admit)].join(' '), by: r.by ?? null, verdict: r.verdict ?? null }
+    : null
 }
 
 exhibits.sort((a, b) => (a._p.stock ? -1 : 0) - (b._p.stock ? -1 : 0) || b.fame - a.fame || (a.year ?? 9999) - (b.year ?? 9999) || a.title.localeCompare(b.title))
@@ -780,7 +787,7 @@ const withReviews = exhibits.filter(e => e.reviews > 0).length
 console.log(`${exhibits.length} exhibits (${families.size} distinct track sets), ${posts.length} forum posts read`)
 console.log(`${withReviews} with contemporary words, ${Object.keys(assets).length} with mod assets, ${exhibits.filter(e => e.cover).length} with box art, ${exhibits.filter(e => e.year).length} dated`)
 console.log(halls.map(h => `${h.id} ${h.count}`).join(', '))
-console.log(`NSDAP imagery: ${nsdap.length} of ${exhibits.length} (${nsdap.map(e => `${e.id} ${e.title}`).join(', ')})`)
+for (const { name, packs } of tallies) console.log(`${name}: ${packs.length} of ${exhibits.length} (${packs.map(e => `${e.id} ${e.title}`).join(', ')})`)
 const tagCount = {}
 for (const e of exhibits) for (const t of e.assets?.tags ?? []) tagCount[t] = (tagCount[t] ?? 0) + 1
 console.log(tagCount, haveForums ? '' : 'forum texts not found: kept the quotes already in the museum')

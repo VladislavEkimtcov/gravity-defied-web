@@ -669,7 +669,7 @@ export class CartridgeMuseum {
       const missing = (text: string) => h('span', { class: 'museum-asset-missing', text })
       const pic: HTMLElement = a.withheld ? missing(a.withheld === 'nude' ? 'left out: a nude' : 'left out: a photo of a private person') : canShow(a) ? img(a.src, `${KIND[a.kind] ?? a.kind}: ${a.name}`, 'museum-asset-img', () => pic.replaceWith(missing('could not be loaded'))) : missing('damaged file')
       const shared = a.jars > COMMON ? `builder stock, in ${a.jars} mods` : a.jars > 1 ? `in ${a.jars} mods` : 'only here'
-      return h('figure', { class: 'museum-asset' }, pic, h('figcaption', { text: `${KIND[a.kind] ?? a.kind} · ${a.name}${a.w ? ` · ${a.w}×${a.h}` : ''} · ${shared}` }))
+      return h('figure', { class: 'museum-asset' }, pic, h('figcaption', { text: `${KIND[a.kind] ?? a.kind} · ${a.name}${a.w ? ` · ${a.w}×${a.h}` : ''} · ${shared}${a.barred ? ' · black bars added by the museum' : ''}` }))
     }
     const block = (m: ModAssets) => {
       const art = m.images.filter((i) => i.kind !== 'skin')

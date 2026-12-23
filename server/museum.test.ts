@@ -59,14 +59,19 @@ test('no track is longer than the game can hold', () => {
   for (const e of catalog.exhibits) assert.ok(e.stats.longest < 2 ** 18, `${e.id}: ${e.stats.longest}`)
 })
 
-test('every pack tagged with NSDAP imagery says so, and gives the right tally', () => {
+test('notes own up to NSDAP and sexual imagery, with the right tally', () => {
   const written = JSON.parse(fs.readFileSync(path.join(repoRoot, 'archive/museum/reflections.json'), 'utf8')) as Record<string, { note: string; imagery?: string }>
-  const tagged = Object.keys(written).filter((id) => written[id].imagery === 'nsdap').sort()
-  const said = catalog.exhibits.filter((e) => e.note && /carr(y|ies) NSDAP imagery\.$/.test(e.note.text))
-  assert.deepEqual(said.map((e) => e.id).sort(), tagged)
+  const tagged = Object.keys(written).filter((id) => written[id].imagery === 'nsdap')
+  const nude = Object.keys(assets).filter((id) => assets[id].some((m) => m.images.some((i) => i.withheld === 'nude' || i.barred === 'nude')))
+  const counts = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
   for (const id of tagged) assert.match(written[id].note, /NSDAP/, id)
-  const count = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][tagged.length] ?? String(tagged.length)
-  if (tagged.length > 1) for (const e of said) assert.ok(e.note?.text.includes(`one of only ${count} packs in the museum, out of ${catalog.exhibits.length.toLocaleString('en-US')},`), e.id)
+  for (const [ids, name] of [[tagged, 'NSDAP imagery'], [nude, 'sexual imagery']] as const) {
+    assert.ok(ids.length > 1, name)
+    const line = `It is one of only ${counts[ids.length] ?? ids.length} packs in the museum, out of ${catalog.exhibits.length.toLocaleString('en-US')}, that carry ${name}.`
+    const said = catalog.exhibits.filter((e) => e.note?.text.includes(`that carry ${name}.`))
+    assert.deepEqual(said.map((e) => e.id).sort(), ids.filter((id) => id in written).sort(), name)
+    for (const e of said) assert.ok(e.note?.text.includes(line), e.id)
+  }
 })
 
 test('search finds packs by their bikes, sounds, tracks and JARs; filters narrow it', () => {

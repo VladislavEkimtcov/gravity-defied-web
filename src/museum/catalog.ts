@@ -123,7 +123,7 @@ export interface ModAssets {
   /** The files that hold this mod: often the same one on several sites. */
   found: { site: string; jar: string }[]
   /** `jars`: how many of the archive's JARs have the same file. `src` is null for a picture left out of the museum. */
-  images: { name: string; kind: string; w: number | null; h: number | null; src: string | null; jars: number; withheld?: string }[]
+  images: { name: string; kind: string; w: number | null; h: number | null; src: string | null; jars: number; withheld?: string; barred?: string }[]
   sounds: { name: string; role: 'menu' | 'crash' | 'wheelie' | 'finish' | 'intro' | null; src: string; jars: number }[]
   /** `variant` tells a mod's bikes apart when it has several (one per engine class, or a choice in a menu). */
   bikes: { variant: string; jars: number; parts: BikeParts }[]

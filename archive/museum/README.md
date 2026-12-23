@@ -50,6 +50,7 @@ copies the files the museum names into a build, so the museum also works on GitH
 - **Bikes** are eight sprite sheets. The museum draws them with the game's own renderer and physics
   (`src/museum/bikeStage.ts`); a part the mod left alone is the original's.
 - **Withheld pictures.** `WITHHELD` in `extract_mod_assets.py` names pictures that are not published: nudes, and
-  photos of private people. Look at new pictures before adding them.
+  photos of private people. `BARRED` names those shown only as a copy with black bars. Look at new pictures before
+  adding them.
 - **Featured** means the 48 exhibits with the highest *fame*: sites a pack appears on (×3), copies (up to 12),
   posts (×2), editions, box art and its own assets.
