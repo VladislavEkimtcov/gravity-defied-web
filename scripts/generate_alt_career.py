@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate `/Users/ekimtco2/gravity-defied-web/src/assets/alt-career.mrg`.
+"""Generate src/assets/alt-career.mrg.
 
 Produces a 3-tier x 10-track (30 tracks total) Gravity Defied career file
 inspired by the legendary `100%` track:

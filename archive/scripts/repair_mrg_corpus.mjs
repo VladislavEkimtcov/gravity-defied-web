@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url'
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'
 import { spawnTest } from '../../src/editor/engine.ts'
 import { ENGINE_SCALE, fixStart, groundUnderWheels } from '../../src/editor/mrg.ts'
+import { redact } from './redact.mjs'
 
 const ARCHIVE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_ROOT = path.join(ARCHIVE_ROOT, 'levels/repaired')
@@ -175,7 +176,7 @@ function repairWith(buf, { leagues, headerEnd }, note) {
   for (let l = 0; l < 3; l++) {
     for (let t = 0; t < leagues[l].length; t++) {
       const entry = leagues[l][t]
-      const where = { league: l + 1, track: t + 1, name: new TextDecoder('windows-1251').decode(entry.name) }
+      const where = { league: l + 1, track: t + 1, name: redact(new TextDecoder('windows-1251').decode(entry.name)) }
       const fix = msg => fixes.push({ ...where, fix: msg })
       // A directory can claim more entries than it holds, so an offset inside it is kept when a track
       // header (0x33, or 0x32 with its 20-byte prefix) starts there.

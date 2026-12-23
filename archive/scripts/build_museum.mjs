@@ -22,6 +22,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ENGINE_SCALE, engineFlags, parsePack } from '../../src/editor/mrg.ts'
+import { redact, redactNames } from './redact.mjs'
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const A = (...p) => path.join(REPO, 'archive', ...p)
@@ -98,11 +99,6 @@ for (const s of STOCK) {
 // Names, authors, dates and pages from each site's catalog.
 
 const decodeEntities = s => (s ?? '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#0?39;/g, "'")
-/** Hides the email addresses, phone and ICQ numbers people signed their work with (the packs themselves are left as they are). */
-const redact = t => t
-  .replace(/[\w.!+-]+\s?@\s?[\w-]+(?:\.[\w-]+)*\.(?:ru|ua|by|com|net|org|hu|cz|kz|pl|info|su|biz|fm|it|de|tv|RU|UA|BY|COM|NET|ORG|HU|CZ|KZ|PL|INFO|SU|BIZ|FM|IT|DE|TV)(?![a-z])/g, '[email]')
-  .replace(/(icq|асько?а?|skype)([^\d\n]{0,4})\d[\d-]{4,}/gi, '$1$2[number]')
-  .replace(/(?<![\d.])(?:\+\d{10,13}|[78]9\d{9}|[78][\s(-]+9\d{2}[\s)-]+\d{3}[\s-]?\d{2}[\s-]?\d{2})(?!\d)/g, '[phone]')
 const cleanTitle = t => redact(decodeEntities(t)).replace(/\.(jar|mrg|rar|zip)$/i, '').replace(/\s+/g, ' ').trim()
 const addName = (sha, n) => packs.has(sha) && packs.get(sha).names.push(n)
 const fileSha = new Map(report.filter(r => r.source !== 'repaired').map(r => [`${r.source}/${r.file}`, r.sha256]))
@@ -375,7 +371,7 @@ for (const p of packs.values()) {
   const facts = tracks.map(trackFacts).filter(Boolean)
   const counts = parsed.levels.map(l => l.length)
   const total = counts[0] + counts[1] + counts[2]
-  const leagueNames = parsed.levels.map(l => l.map(t => decodeName(t.name)))
+  const leagueNames = parsed.levels.map(l => redactNames(l.map(t => decodeName(t.name))))
   // The hardest-looking track (most climb per length) stands for the pack on its label.
   let featured = tracks[0]
   let best = -1

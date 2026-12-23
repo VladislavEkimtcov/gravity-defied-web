@@ -58,3 +58,13 @@ test('search finds packs by their bikes, sounds, tracks and JARs; filters narrow
   const someTrack = catalog.exhibits.find((e) => e.id === 'original')!.leagues[0][0]
   assert.ok(search(someTrack).some((e) => e.id === 'original'))
 })
+
+test('what the museum and the catalogs publish holds no contact details', () => {
+  const contact = /[\w.+-]{2,}@[\w-]+(?:\.[\w-]+)*\.(?:ru|ua|by|com|net|org|hu|cz|kz|pl|info)(?![a-z])|vk\.com\/id\d+|icq[^\d\w]{0,20}\d[\d-]{4,}|(?<![\w.-])(?:\+\d{10,13}|[78]9\d{9})(?!\w)/i
+  const files = [
+    ...['catalog', 'names', 'reviews', 'assets', 'fixes'].map((f) => `public/museum/${f}.json`),
+    ...['mrg_verification_report', 'repaired/repairs', 'dinedi_ru/catalog', 'gdmod_ru/catalog', 'gdtr_net/catalog', 'gd_club_at_ua/catalog', 'mod_jars/catalog'].map((f) => `archive/levels/${f}.json`),
+    'archive/museum/mods.json',
+  ]
+  for (const file of files) assert.equal(contact.exec(fs.readFileSync(path.join(repoRoot, file), 'utf8'))?.[0], undefined, file)
+})

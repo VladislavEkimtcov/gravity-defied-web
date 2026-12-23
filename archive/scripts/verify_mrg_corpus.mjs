@@ -9,6 +9,7 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { redactNames } from './redact.mjs'
 
 const ARCHIVE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -132,7 +133,7 @@ function validateMrgBuffer(buf) {
   return {
     counts: offsets.map(o => o.length),
     totalTracks: offsets.reduce((s, o) => s + o.length, 0),
-    sampleNames: names.map(arr => arr.slice(0, 5)),
+    sampleNames: names.map(arr => redactNames(arr).slice(0, 5)),
   }
 }
 
