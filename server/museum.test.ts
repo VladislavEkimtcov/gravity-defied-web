@@ -74,6 +74,14 @@ test('notes own up to NSDAP and sexual imagery, with the right tally', () => {
   }
 })
 
+test('download counts are those of the pack\'s own file, not of another attachment in the post', () => {
+  const posts = JSON.parse(fs.readFileSync(path.join(repoRoot, 'archive/levels/motofan/posts.json'), 'utf8')) as Record<string, { post: string; downloads: number | null }>
+  // This post also links a tutorial video, downloaded 805 times.
+  assert.equal(posts['193121'].downloads, 524)
+  // Five files in one post, each with its own count.
+  assert.deepEqual(['53311', '53312', '53313', '53314', '53315'].map((id) => posts[id].downloads), [1698, 1188, 1083, 1448, 1003])
+})
+
 test('search finds packs by their bikes, sounds, tracks and JARs; filters narrow it', () => {
   const search = (q: string, more: Partial<Query> = {}) => find(catalog.exhibits, { ...all, terms: termsOf(q), ...more }, names)
   const bikes = search('custom bike')

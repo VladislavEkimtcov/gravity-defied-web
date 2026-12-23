@@ -211,7 +211,7 @@ for (const forum of haveForums ? fs.readdirSync(F(), { withFileTypes: true }) : 
     for (const line of lines) {
       const m = POST_RE.exec(line)
       if (m) {
-        cur = { thread, n: Number(m[1]), author: m[2], dateText: m[3], date: parseDate(m[3]), id: m[4], body: [], attachments: [] }
+        cur = { thread, n: Number(m[1]), author: m[2], dateText: m[3], date: parseDate(m[3]), id: m[4], body: [], attachments: [], files: {} }
         thread.posts.push(cur)
         posts.push(cur)
         continue
@@ -221,16 +221,29 @@ for (const forum of haveForums ? fs.readdirSync(F(), { withFileTypes: true }) : 
         cur = null
         continue
       }
-      const att = /^- `(\d+)_[^`]*`/.exec(line)
+      const att = /^- `(\d+)_([^`]*)`/.exec(line)
       if (att) {
         cur.attachments.push(att[1])
+        cur.files[att[1]] = att[2]
         continue
       }
       cur.body.push(line)
     }
   }
 }
+/** How often each attached file was downloaded, as the forum counted it under the file's name. */
+const plainName = s => s.replace(/[^a-z0-9]+/gi, '').toLowerCase()
+function downloadCounts(p) {
+  const counted = [...p.body.join('\n').matchAll(/^\s*(\S.*?\.(?:rar|zip|jar))\s*\([^()\n]*байт\s*(?:,|\))\s*Кол-во скачиваний:\s*(\d+)/gim)]
+  const counts = {}
+  for (const [id, file] of Object.entries(p.files)) {
+    const own = counted.filter(m => plainName(m[1]) === plainName(file))
+    if (own.length === 1) counts[id] = Number(own[0][2])
+  }
+  return counts
+}
 for (const p of posts) {
+  p.downloads = downloadCounts(p)
   p.text = p.body
     .filter(l => !/^\*[^*].*\*$/.test(l.trim()) && !/^\*\*Attachments:\*\*/.test(l) && !/^<!--.*-->$/.test(l.trim()))
     .join('\n')
@@ -251,8 +264,7 @@ const motofanPosts = haveForums ? {} : readJson(A('levels/motofan/posts.json'))
 if (haveForums) {
   for (const [id, p] of postsByAttach) {
     if (p.thread.forum !== 'motofan') continue
-    const dl = /Кол-во скачиваний:\s*(\d+)/.exec(p.text)
-    motofanPosts[id] = { author: p.author, date: p.date, url: p.thread.url, post: p.id, downloads: dl ? Number(dl[1]) : null }
+    motofanPosts[id] = { author: p.author, date: p.date, url: p.thread.url, post: p.id, downloads: p.downloads[id] ?? null }
   }
   fs.writeFileSync(A('levels/motofan/posts.json'), JSON.stringify(motofanPosts, null, 1) + '\n')
 }
