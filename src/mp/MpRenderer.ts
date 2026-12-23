@@ -8,6 +8,7 @@ import { Font } from '../lcdui/Font.ts'
 import { FontStorage } from '../lcdui/FontStorage.ts'
 import { Graphics } from '../lcdui/Graphics.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
+import { GHOST_ALPHA, botAlpha, stepFade } from './ghostFade.ts'
 import { FLAG_DOWN_SEQUENCE } from './hudIconData.ts'
 import { segmentAt } from './road.ts'
 import { GHOST_INTERP_DELAY_MS, RESULTS_MS, eliminationOrder, splitStandings } from './protocol.ts'
@@ -46,6 +47,9 @@ export class MpRenderer implements MpRenderHooks {
   private readonly primary: GamePhysics
   private readonly puppet: GamePhysics
   private readonly spectatePuppet: GamePhysics
+  /** How far bots have given way to your bike: 0 while you aren't riding, 1 while you are. */
+  private botFade = 0
+  private botFadeAt = 0
 
   constructor(session: MpSession, gameCanvas: GameCanvas, levelLoader: LevelLoader, primary: GamePhysics) {
     this.session = session
@@ -92,7 +96,22 @@ export class MpRenderer implements MpRenderHooks {
     g.setColor(r, gg, b)
   }
 
+  /** Whether you are riding right now: racing, not crashed and not watching someone else. */
+  private isRiding(): boolean {
+    return this.session.getState() === 'racing' && !this.session.isSpectating() && !this.primary.isBikeCrashed()
+  }
+
+  /** Distance on screen between a bike and yours, in logical px. */
+  private distanceToLocalBike(bike: GamePhysics): number {
+    const a = bike.bikeParts[0].motoComponents[5]
+    const b = this.primary.bikeParts[0].motoComponents[5]
+    return Math.hypot(a.xF16 - b.xF16, a.yF16 - b.yF16) / (1 << 14)
+  }
+
   drawGhosts(): void {
+    const now = performance.now()
+    this.botFade = stepFade(this.botFade, this.isRiding(), now - this.botFadeAt)
+    this.botFadeAt = now
     const c = this.gameCanvas
     const self = this.session.getPlayerId()
     const holding = this.session.getHeldSpectateSnap() !== null
@@ -107,11 +126,12 @@ export class MpRenderer implements MpRenderHooks {
       this.puppet.applyRenderSnapshot(snap)
       const bbox = this.bikeBBox(this.puppet)
       if (bbox === null) continue
+      const alpha = entry.isBot ? botAlpha(this.distanceToLocalBike(this.puppet), this.botFade) : GHOST_ALPHA
       c.beginGhostLayer(bbox)
       try {
         this.puppet.renderBikeOnly(c)
       } finally {
-        c.endGhostLayer(this.tint(entry.fx === 'rainbow' ? rainbowHue(entry.id) : entry.hue), 0.5)
+        c.endGhostLayer(this.tint(entry.fx === 'rainbow' ? rainbowHue(entry.id) : entry.hue), alpha)
       }
     }
   }

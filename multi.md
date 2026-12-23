@@ -501,7 +501,7 @@ It mirrors `app.ts` `outerStep` and `goalLoopStep` (`app.ts:170-260`).
   1. `snap = ghosts.sample(id)`; skip it when null.
   2. `puppet.copyDisplaySettingsFrom(primary)`, `puppet.applyRenderSnapshot(snap)`.
   3. `bbox` = screen bounds of parts 0..5 ± 24 px; skip it when off-screen.
-  4. `beginGhostLayer(bbox)`, `puppet.renderBikeOnly(gameCanvas)`, `endGhostLayer(tint(hue), 0.5)`.
+  4. `beginGhostLayer(bbox)`, `puppet.renderBikeOnly(gameCanvas)`, `endGhostLayer(tint(hue), alpha)`. `alpha` is 0.5, but a bot fades to almost nothing near your bike while you are riding (`ghostFade.ts`).
   5. **No names.**
 - `tint(hue)` = `hsl(hue 85% 45%)` in light mode and `hsl(hue 85% 62%)` in dark mode.
 - `drawWorldOverlays()`: when `standings.leader?.kind === 'time'` call `drawFinishLabel`; when it is `'distance'` call `drawFurthestFlag`.

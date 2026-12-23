@@ -114,7 +114,7 @@ npm preview
 
 Group time attack on your local network: every track has a time limit (2:00 by default, 1–10 minutes when hosting). Riders retry as often as they like until time runs out. The fastest finish wins; if nobody finishes, the rider who got furthest wins. Results show for 10 seconds, then the next track starts in career order (next track, then the next level, wrapping from the last Pro track back to Easy).
 
-- Other riders appear as tinted, 50% transparent ghosts. There are no collisions.
+- Other riders appear as tinted, 50% transparent ghosts. There are no collisions. Bots all but disappear when they get close to the bike you are riding.
 - Bottom left shows the time left on the track, bottom right your run time.
 - The current leader is marked on the track: a small flag under the furthest point reached, or, once someone has finished, their name and time above the finish flag.
 - `Backspace` (or **Retry** in the pause menu) restarts your run. Pausing voids the run; the track clock keeps going.
