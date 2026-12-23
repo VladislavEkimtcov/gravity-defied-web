@@ -20,7 +20,7 @@
     "build:gh-pages": "cross-env GITHUB_PAGES=true vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy": "npm run build:gh-pages && npx gh-pages -d dist",
+    "deploy": "npm run build:gh-pages && npx gh-pages --dotfiles -d dist",
     "golden": "node scripts/physics_golden.mjs",
     "museum": "node archive/scripts/build_museum.mjs",
     "server": "node server/dedicated.ts",

@@ -914,3 +914,18 @@
   font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace;
   white-space: pre-wrap;
 }
+
+/* On a phone the exhibit is one column: the bar covers what scrolls under it. */
+@media (max-width: 760px) {
+  .museum-case-bar {
+    margin: 0 calc(-1 * clamp(14px, 3vw, 36px));
+    padding: 6px clamp(14px, 3vw, 36px);
+    background: light-dark(#efe6cf, #0e1014);
+  }
+  .museum-sec {
+    scroll-margin-top: 56px;
+  }
+  .phone {
+    margin-inline: auto;
+  }
+}
