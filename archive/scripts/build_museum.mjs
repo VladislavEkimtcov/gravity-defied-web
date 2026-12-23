@@ -99,7 +99,7 @@ for (const s of STOCK) {
 // ---------------------------------------------------------------------------------------------
 // Names, authors, dates and pages from each site's catalog.
 
-const decodeEntities = s => (s ?? '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#0?39;/g, "'")
+const decodeEntities = s => (s ?? '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d{1,6});/g, (_, n) => String.fromCodePoint(Number(n)))
 const cleanTitle = t => redact(decodeEntities(t)).replace(/\.(jar|mrg|rar|zip)$/i, '').replace(/\s+/g, ' ').trim()
 const addName = (sha, n) => packs.has(sha) && packs.get(sha).names.push(n)
 const fileSha = new Map(report.filter(r => r.source !== 'repaired').map(r => [`${r.source}/${r.file}`, r.sha256]))

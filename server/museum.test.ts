@@ -29,6 +29,10 @@ test('exhibits have distinct ids, and halls count what they hold', () => {
   for (const hall of catalog.halls) assert.equal(find(catalog.exhibits, { ...all, hall: hall.id }, null).length, hall.count, hall.id)
 })
 
+test('titles and authors are plain text, not HTML codes', () => {
+  for (const e of catalog.exhibits) for (const s of [e.title, ...e.authors]) assert.doesNotMatch(s, /&(#\d+|quot|amp|lt|gt);/, e.id)
+})
+
 test('repairs point at tracks of both copies', () => {
   let checked = 0
   for (const e of catalog.exhibits) {
