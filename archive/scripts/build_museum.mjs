@@ -22,6 +22,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ENGINE_SCALE, engineFlags, parsePack } from '../../src/editor/mrg.ts'
+import { nameDecoder } from '../../src/museum/trackNames.ts'
 import { redact, redactNames } from './redact.mjs'
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -280,14 +281,6 @@ for (const e of motofanManifest) {
 // ---------------------------------------------------------------------------------------------
 // Geometry: what the tracks look like, to describe and draw an exhibit without loading it.
 
-const decodeName = (() => {
-  const cp = new TextDecoder('windows-1251')
-  return s => {
-    const bytes = Uint8Array.from(s, c => c.charCodeAt(0) & 0xff)
-    return redact(bytes.some(b => b >= 0x80) ? cp.decode(bytes) : s)
-  }
-})()
-
 function trackFacts(t) {
   const { kept, startFlag, finishFlag } = engineFlags(t)
   const pts = kept.map(i => t.points[i])
@@ -371,6 +364,8 @@ for (const p of packs.values()) {
   const facts = tracks.map(trackFacts).filter(Boolean)
   const counts = parsed.levels.map(l => l.length)
   const total = counts[0] + counts[1] + counts[2]
+  const readName = nameDecoder(tracks.map(t => t.name))
+  const decodeName = s => redact(readName(s))
   const leagueNames = parsed.levels.map(l => redactNames(l.map(t => decodeName(t.name))))
   // The hardest-looking track (most climb per length) stands for the pack on its label.
   let featured = tracks[0]

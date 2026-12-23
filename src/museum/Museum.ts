@@ -20,6 +20,7 @@ import { button, h, img, type Child } from './dom.ts'
 import { FILTERS, SIZES, SORTS, find, termsOf, total, type Filter, type SortKey } from './facets.ts'
 import { COMMON, ExhibitPhone, canShow } from './phone.ts'
 import { museumState } from './state.ts'
+import { nameDecoder } from './trackNames.ts'
 import './museum.css'
 
 /** `ride`: inserting a cartridge plays it here. `host`: it becomes the pack of the server being set up. */
@@ -104,13 +105,6 @@ function trackArt(t: Track, w = 120, hgt = 28): SVGSVGElement {
   const line = sample.map(([x, y]) => `${(1 + (x - x0) * sx).toFixed(1)} ${(hgt / 2 - (y - midY) * sy).toFixed(1)}`).join(' L')
   svg.append(s('path', { d: `M${line}`, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }))
   return svg
-}
-
-/** Track names are Latin-1 in the file; many packs wrote them in Windows-1251. */
-const cp1251 = new TextDecoder('windows-1251')
-function trackName(name: string): string {
-  const bytes = Uint8Array.from(name, (c) => c.charCodeAt(0) & 0xff)
-  return bytes.some((b) => b >= 0x80) ? cp1251.decode(bytes) : name
 }
 
 /** What the repairs did, by the codes of fixes.json. */
@@ -599,6 +593,7 @@ export class CartridgeMuseum {
     // The file on show is the restored one when the original does not load, or when the visitor picked it.
     const mended = restored || e.original !== null
     const fixesOf = (level: number, track: number) => fixes.filter((f) => f[0] === level && f[1] >= 0 && f[mended ? 3 : 1] === track)
+    const trackName = nameDecoder(levels.flat().map((t) => t.name))
     const cols = h('div', { class: 'museum-leagues' })
     levels.forEach((tracks, level) => {
       const list = h('ol', { class: 'museum-tracklist' })

@@ -44,6 +44,7 @@ WITHHELD = {
 }
 CONTACT = [
     (re.compile(r'[\w.!+-]+\s?@\s?[\w-]+(?:\.[\w-]+)+(?:\s?-ra)?'), '[email]'),
+    (re.compile(r'(?i)[\w.!+-]{2,}\s?@\s?(?:gmail|hotmail|freemail|citromail|yandex|rambler|yahoo|vipmail)(?![\w.])(?:\s?-ra\b)?'), '[email]'),
     (re.compile(r'\b[ZRUEB]\d{12}\b'), '[wallet]'),
     (re.compile(r'(?i)(icq|асько?а?|msn|skype)(\s*[:#№-]?\s*)[\d-]{5,}'), r'\1\2[number]'),
     (re.compile(r'\+?\d[\d\s()-]{8,}\d'), '[phone]'),

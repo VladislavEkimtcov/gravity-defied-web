@@ -59,8 +59,14 @@ test('search finds packs by their bikes, sounds, tracks and JARs; filters narrow
   assert.ok(search(someTrack).some((e) => e.id === 'original'))
 })
 
+test('track names are read in the encoding their pack was written in', () => {
+  const exhibit = (id: string) => catalog.exhibits.find((e) => e.id === id)!
+  assert.equal(exhibit('0a251610e15a').featured, 'Végveszély')
+  assert.equal(exhibit('b049d9c74e2f').leagues[0][0], 'ФФ!')
+})
+
 test('what the museum and the catalogs publish holds no contact details', () => {
-  const contact = /[\w.+-]{2,}@[\w-]+(?:\.[\w-]+)*\.(?:ru|ua|by|com|net|org|hu|cz|kz|pl|info)(?![a-z])|vk\.com\/id\d+|icq[^\d\w]{0,20}\d[\d-]{4,}|(?<![\w.-])(?:\+\d{10,13}|[78]9\d{9})(?!\w)/i
+  const contact = /[\w.+-]{2,}@[\w-]+(?:\.[\w-]+)*\.(?:ru|ua|by|com|net|org|hu|cz|kz|pl|info)(?![a-z])|[\w.+-]{2,}@(?:gmail|hotmail|freemail|citromail)(?![\w.])|vk\.com\/id\d+|icq[^\d\w]{0,20}\d[\d-]{4,}|(?<![\w.-])(?:\+\d{10,13}|[78]9\d{9})(?!\w)/i
   const files = [
     ...['catalog', 'names', 'reviews', 'assets', 'fixes'].map((f) => `public/museum/${f}.json`),
     ...['mrg_verification_report', 'repaired/repairs', 'dinedi_ru/catalog', 'gdmod_ru/catalog', 'gdtr_net/catalog', 'gd_club_at_ua/catalog', 'mod_jars/catalog'].map((f) => `archive/levels/${f}.json`),
