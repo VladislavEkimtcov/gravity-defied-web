@@ -2,7 +2,7 @@
 
   python3 -I archive/scripts/inventory_mod_jars.py SCRATCH_DIR SKINS_OUT GDCLUB_DIR DINEDI_DIR [MORE_JAR_DIRS...]
 
-GDCLUB_DIR holds the gd-club downloads (kept outside the repo, in ~/Downloads); DINEDI_DIR and the rest hold the
+GDCLUB_DIR holds the gd-club downloads (kept outside the repo); DINEDI_DIR and the rest hold the
 dinedi.ru/gamestyle JARs that levels/dinedi_ru/mods.json was made from. Archives are only read, never run;
 .rar files are unpacked with bsdtar into SCRATCH_DIR.
 
