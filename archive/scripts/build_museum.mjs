@@ -44,6 +44,7 @@ const SOURCE_DIRS = {
 }
 const SITE = {
   codebrew: 'Codebrew Software',
+  port: 'This port',
   gdtr_net: 'gdtr.net',
   gdmod_ru: 'gdmod.ru',
   motofan: 'forum.motofan.ru',
@@ -84,8 +85,8 @@ for (const r of report) {
 
 // The two careers that ship with the game.
 const STOCK = [
-  { id: 'original', file: 'src/assets/levels.mrg', title: 'Gravity Defied', author: 'Codebrew Software', year: 2004 },
-  { id: 'alt100', file: 'src/assets/alt-career.mrg', title: '100% Pro Career', author: null, year: null },
+  { id: 'original', file: 'src/assets/levels.mrg', title: 'Gravity Defied', author: 'Codebrew Software', year: 2004, site: 'codebrew' },
+  { id: 'alt100', file: 'src/assets/alt-career.mrg', title: '100% Pro Career', author: null, year: 2026, site: 'port' },
 ]
 for (const s of STOCK) {
   const sha = sha256(fs.readFileSync(path.join(REPO, s.file)))
@@ -93,7 +94,7 @@ for (const s of STOCK) {
   p.stock = s
   p.valid = true
   p.copies.unshift(s.file)
-  p.sources.add('codebrew')
+  p.sources.add(s.site)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -361,7 +362,7 @@ const median = xs => {
   const s = [...xs].sort((a, b) => a - b)
   return s.length ? s[Math.floor(s.length / 2)] : 0
 }
-const SITE_RANK = ['codebrew', 'gdtr_net', 'dinedi_ru', 'gdmod_ru', 'gd_club_at_ua', 'motofan', 'gamestyle']
+const SITE_RANK = ['codebrew', 'port', 'gdtr_net', 'dinedi_ru', 'gdmod_ru', 'gd_club_at_ua', 'motofan', 'gamestyle']
 
 const exhibits = []
 for (const p of packs.values()) {
