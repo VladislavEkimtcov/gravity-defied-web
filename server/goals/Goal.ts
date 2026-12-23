@@ -13,8 +13,8 @@ import { TimeAttack } from './TimeAttack.ts'
 export interface Round {
   readonly plan: RoadPlan
   riders(): PlayerRecord[]
-  /** Sends a rider to the afterlife, or brings them back. */
-  setOut(p: PlayerRecord, out: boolean): void
+  /** Sends a rider to the afterlife at `now` (null: they never rode, so it is no elimination), or brings them back. */
+  setOut(p: PlayerRecord, out: boolean, now: number | null): void
   /** Says something about a rider in chat, under the name `author`. */
   announce(p: PlayerRecord, author: string, text: string, now: number): void
   /** Ends the round before its time. */
@@ -26,6 +26,8 @@ export interface GoalRules {
   start(): void
   /** Called every tick while racing. */
   update(round: Round, now: number): void
+  /** A rider completed a segment of the road, while racing. */
+  onSegment(round: Round, p: PlayerRecord, seg: number, timeCs: number, now: number): void
   /** Sort order of the standings; whoever comes first leads. */
   compare(a: StandingRow, b: StandingRow): number
   /** Where the next round starts, settled when this one's results go out. */

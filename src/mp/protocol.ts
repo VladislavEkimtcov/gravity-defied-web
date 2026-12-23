@@ -79,10 +79,20 @@ export type GhostFx = 'rainbow'
 export type RosterEntry = { id: string; name: string; hue: number; isBot: boolean; connected: boolean; fx?: GhostFx }
 /** All times are server ms. */
 export type MapInfo = { mapSeq: number; level: number; track: number; trackName: string; league: number; startsAt: number; endsAt: number; resultsUntil: number }
-export type StandingRow = { id: string; name: string; isBot: boolean; bestTimeCs: number | null; bestProgressF16: number; achievedAt: number; progressAt?: number; /** Battle Royale: knocked out, riding on unseen. */ out?: true }
+export type StandingRow = { id: string; name: string; isBot: boolean; bestTimeCs: number | null; bestProgressF16: number; achievedAt: number; progressAt?: number; /** Battle Royale: knocked out, riding on unseen. */ out?: true; /** When they were knocked out; none for those who joined too late to be. */ outAt?: number }
 export type Leader = { kind: 'time'; id: string; name: string; timeCs: number } | { kind: 'distance'; id: string; name: string; progressF16: number }
-export type Standings = { leader: Leader | null; rows: StandingRow[] }
+/** `leaderTimes`: once somebody is out, the leader's time on each segment they rode (Battle Royale: beating one is a way back in). */
+export type Standings = { leader: Leader | null; rows: StandingRow[]; leaderTimes?: SegmentTime[] }
+export type SegmentTime = { seg: number; timeCs: number }
 export type SplitStandings = { completers: StandingRow[]; speed: StandingRow[] }
+
+/** Battle Royale: who is out, in the order they were knocked out (the last time, for those who had come back). */
+export function eliminationOrder(rows: readonly StandingRow[]): string[] {
+  return rows
+    .filter((r) => r.out === true && r.outAt !== undefined)
+    .sort((a, b) => a.outAt! - b.outAt! || a.bestProgressF16 - b.bestProgressF16 || (a.name < b.name ? -1 : 1))
+    .map((r) => r.name)
+}
 
 /** Splits standings into completion order (progress desc, earliest reached) and speed order (fastest finish first). */
 export function splitStandings(rows: readonly StandingRow[]): SplitStandings {
@@ -619,6 +629,7 @@ function parseStandingRow(x: unknown): StandingRow | null {
   if (x.bestTimeCs !== null && !isInt(x.bestTimeCs, 0, TIME_CS_MAX)) return null
   if (x.progressAt !== undefined && !isNum(x.progressAt)) return null
   if (x.out !== undefined && x.out !== true) return null
+  if (x.outAt !== undefined && !isNum(x.outAt)) return null
   return {
     id: x.id,
     name: sanitizeName(x.name, PLAYER_NAME_MAX + 8, 'Rider'),
@@ -628,6 +639,7 @@ function parseStandingRow(x: unknown): StandingRow | null {
     achievedAt: x.achievedAt,
     ...(x.progressAt !== undefined ? { progressAt: x.progressAt } : {}),
     ...(x.out === true ? { out: true as const } : {}),
+    ...(x.outAt !== undefined ? { outAt: x.outAt } : {}),
   }
 }
 
@@ -640,12 +652,18 @@ function parseLeader(x: unknown): Leader | null | undefined {
   return undefined
 }
 
+function parseSegmentTime(x: unknown): SegmentTime | null {
+  if (!isObj(x) || !isInt(x.seg, 0, MAX_SEGMENTS - 1) || !isInt(x.timeCs, 0, TIME_CS_MAX)) return null
+  return { seg: x.seg, timeCs: x.timeCs }
+}
+
 function parseStandings(x: unknown): Standings | null {
   if (!isObj(x)) return null
   const leader = parseLeader(x.leader)
   const rows = parseList(x.rows, MAX_ROSTER, parseStandingRow)
-  if (leader === undefined || rows === null) return null
-  return { leader, rows }
+  const leaderTimes = x.leaderTimes === undefined ? undefined : parseList(x.leaderTimes, MAX_SEGMENTS, parseSegmentTime)
+  if (leader === undefined || rows === null || leaderTimes === null) return null
+  return { leader, rows, ...(leaderTimes !== undefined ? { leaderTimes } : {}) }
 }
 
 function parseServerInfo(x: unknown): ServerInfo | null {

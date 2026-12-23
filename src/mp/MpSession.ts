@@ -766,6 +766,12 @@ export class MpSession {
     return this.road === null ? this.getTrackName() : this.getSegmentName(this.seg)
   }
 
+  /** Battle Royale's afterlife: the leader's time on the local rider's segment, which brings them back when beaten. */
+  getTimeToBeat(): number | null {
+    if (!this.isOut()) return null
+    return this.standings.leaderTimes?.find((t) => t.seg === this.seg)?.timeCs ?? null
+  }
+
   /** The server's goal and road. */
   getMode(): Mode {
     return modeOf(this.server ?? {})

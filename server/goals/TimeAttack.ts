@@ -9,6 +9,8 @@ export class TimeAttack implements GoalRules {
 
   update(): void {}
 
+  onSegment(): void {}
+
   compare(a: StandingRow, b: StandingRow): number {
     return compareRows(a, b)
   }

@@ -11,7 +11,8 @@ export const BATTLE_AUTHOR = 'Battle Royale'
 
 /**
  * Furthest, with knockouts: when the lead reaches a new stage of the road, the last rider standing is out;
- * whoever passes the leader comes back from the afterlife; and when one rider is left, the round is over.
+ * whoever passes the leader, or beats the leader's time on a segment, comes back from the afterlife; and when
+ * one rider is left, the round is over.
  */
 export class BattleRoyale extends Furthest {
   /** The furthest stage a leader has reached; each new one knocks somebody out. */
@@ -30,7 +31,7 @@ export class BattleRoyale extends Furthest {
     const back = present.filter((p) => p.out).sort(compareProgress)[0]
     if (back !== undefined && standing.length > 0 && back.bestProgressF16 > standing[0].bestProgressF16) {
       round.announce(back, BATTLE_AUTHOR, `${back.name} passed ${standing[0].name} and is back from the afterlife!`, now)
-      round.setOut(back, false)
+      round.setOut(back, false, now)
       standing.unshift(back)
     }
     const stage = standing.length > 0 ? round.plan.stageOf(segmentAt(standing[0].bestProgressF16)) : 0
@@ -39,16 +40,25 @@ export class BattleRoyale extends Furthest {
       if (standing.length > 1) {
         const last = standing.pop()!
         this.on = true
-        round.setOut(last, true)
+        round.setOut(last, true, now)
         round.announce(last, BATTLE_AUTHOR, `${last.name} is out!${standing.length > 1 ? ` ${standing.length} left standing` : ''}`, now)
       }
     }
     if (!this.on) return
     // Leaving or watching is no way to sit out the knockouts.
-    for (const p of round.riders()) if (!p.out && !isPresent(p, now)) round.setOut(p, true)
+    for (const p of round.riders()) if (!p.out && !isPresent(p, now)) round.setOut(p, true, p.bestProgressF16 > 0 ? now : null)
     if (standing.length > 1) return
     if (standing.length === 1) round.announce(standing[0], BATTLE_AUTHOR, `${standing[0].name} is the last one standing!`, now)
     round.end(now)
+  }
+
+  override onSegment(round: Round, p: PlayerRecord, seg: number, timeCs: number, now: number): void {
+    if (!p.out) return
+    const leader = round.riders().filter((r) => !r.out && isPresent(r, now)).sort(compareProgress)[0]
+    const toBeat = leader?.segmentTimes.get(seg)
+    if (toBeat === undefined || timeCs >= toBeat) return
+    round.announce(p, BATTLE_AUTHOR, `${p.name} beat ${leader.name}'s time on ${round.plan.segmentName(seg)} and is back from the afterlife!`, now)
+    round.setOut(p, false, now)
   }
 
   /** Nobody in the afterlife leads or wins. */

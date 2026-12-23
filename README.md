@@ -163,8 +163,9 @@ In **Furthest** and **Battle Royale**, every start and finish flag along the roa
 **Battle Royale** adds the knockouts:
 
 - Whoever is knocked out rides on in the afterlife, where they see the riders still in, but nobody sees them: only they see their own faint bike.
-- The only way back is to pass the leader. When one rider is left standing, they win and the round ends. If the time runs out first, the furthest of those left wins.
+- There are two ways back: pass the leader, or beat the leader's own time on a track or on a stretch between two. The time to beat shows at the bottom right, next to what you are riding, and `R` lets you try again from the last checkpoint. When one rider is left standing, they win and the round ends. If the time runs out first, the furthest of those left wins.
 - Joining once the knockouts have begun starts you in the afterlife. Spectating, or being gone for more than 5 seconds, puts you there too.
+- The results also list the order in which riders were knocked out. Somebody who came back counts from their last knockout.
 
 The server runs inside the host's launcher, not the browser tab, so the host can reload or close the tab and use **Rejoin server** to get back with host controls. It stops when the host chooses **Stop server**, when no human has been connected for 10 minutes, or when the launcher exits (Ctrl-C). Restarting the dev server (for example after editing `vite.config.ts`) also ends a hosted game.
 

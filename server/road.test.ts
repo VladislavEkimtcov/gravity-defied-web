@@ -7,7 +7,7 @@ import { Match, type MatchEvent } from './Match.ts'
 import { RiderSim, type RiderEvent } from './RiderSim.ts'
 import { policyFor } from './bots/skill.ts'
 import { mulberry32, openLoader, readPack } from './testUtil.ts'
-import { MAX_PROGRESS_F16, PROTOCOL_VERSION, parseC2S, parseS2C, type GhostSnap, type HostConfig, type S2C } from '../src/mp/protocol.ts'
+import { MAX_PROGRESS_F16, PROTOCOL_VERSION, eliminationOrder, parseC2S, parseS2C, type GhostSnap, type HostConfig, type S2C } from '../src/mp/protocol.ts'
 import {
   LINK_MAX_UP,
   blendHue,
@@ -229,6 +229,55 @@ test('battle: passing the leader is the way out of the afterlife', () => {
   assert.equal(m.leader()?.name, 'C')
 })
 
+test("battle: beating the leader's time on a track or a transition is another way back", () => {
+  const { m, riders, ride, step, out, now } = battle(4)
+  const done = (i: number, seg: number, timeCs: number) => {
+    m.reportSegment(riders[i].id, 1, seg, timeCs, now())
+    return step().flatMap((e) => (e.type === 'record' && e.name === 'Battle Royale' ? [e.text] : []))
+  }
+  ride(1, 0, 0.5)
+  ride(2, 0, 0.4)
+  assert.equal(m.standings().leaderTimes, undefined, 'nobody is out')
+  done(0, 0, 1000)
+  done(0, 1, 500)
+  assert.equal(out(), 'D')
+  assert.deepEqual(m.standings().leaderTimes, [{ seg: 0, timeCs: 1000 }, { seg: 1, timeCs: 500 }])
+  done(1, 0, 900)
+  assert.deepEqual(done(3, 0, 1000), [], 'level with the leader is not faster')
+  assert.equal(out(), 'D')
+  assert.deepEqual(done(3, 1, 499), ["D beat A's time on E1 -> E2 and is back from the afterlife!"])
+  assert.equal(out(), '')
+  assert.equal(m.leader()?.name, 'A', 'back in, but not in the lead')
+  done(0, 2, 1000)
+  done(0, 3, 500)
+  assert.equal(out(), 'C')
+  // Slower than the fastest rider (B), faster than the leader (A): that will do.
+  assert.equal(done(2, 0, 950).length, 1)
+  assert.equal(out(), '')
+})
+
+test('battle: the elimination order counts from the last knockout, without late joiners and mere spectators', () => {
+  const { m, ride, out } = battle(5)
+  m.reportSpectate(m.addHuman({ clientId: 'eye', name: 'Eye', hue: 8 }).id, true)
+  ride(1, 0, 0.5)
+  ride(2, 0, 0.4)
+  ride(3, 0, 0.3)
+  ride(0, 2)
+  m.addHuman({ clientId: 'late', name: 'Late', hue: 9 })
+  assert.deepEqual(eliminationOrder(m.standings().rows), ['E'])
+  ride(0, 4)
+  assert.deepEqual(eliminationOrder(m.standings().rows), ['E', 'D'])
+  ride(4, 4, 0.5)
+  assert.equal(out(), 'D')
+  ride(0, 6)
+  assert.deepEqual(eliminationOrder(m.standings().rows), ['D', 'C'])
+  ride(4, 5)
+  ride(0, 8)
+  assert.deepEqual(eliminationOrder(m.standings().rows), ['D', 'C', 'B'])
+  ride(0, 10)
+  assert.deepEqual(eliminationOrder(m.standings().rows), ['D', 'C', 'B', 'E'])
+})
+
 test('battle: time running out leaves the furthest one standing as the winner', () => {
   const { m, ride, step, out } = battle(3)
   ride(1, 0, 0.5)
@@ -291,9 +340,13 @@ test('protocol: checkpoint messages survive the wire', () => {
   assert.equal(parseS2C(j({ t: 'segments', mapSeq: 2, best: [{ seg: 0, id: 'p1' }] })), null)
   const results = parseS2C(j({ t: 'results', mapSeq: 2, winner: { kind: 'distance', id: 'p1', name: 'A', progressF16: at(150) }, rows: [], nextAt: 1, stuntWinner: null, segments: best }))
   assert.ok(results?.t === 'results' && results.segments?.length === 1)
-  const row = { id: 'p1', name: 'A', isBot: false, bestTimeCs: null, bestProgressF16: 5, achievedAt: 1, out: true }
+  const row = { id: 'p1', name: 'A', isBot: false, bestTimeCs: null, bestProgressF16: 5, achievedAt: 1, out: true, outAt: 7 }
   const standings = parseS2C(j({ t: 'standings', standings: { leader: null, rows: [row] } }))
   assert.deepEqual(standings?.t === 'standings' && standings.standings.rows, [row])
+  const leaderTimes = [{ seg: 3, timeCs: 900 }]
+  const timed = parseS2C(j({ t: 'standings', standings: { leader: null, rows: [], leaderTimes } }))
+  assert.deepEqual(timed?.t === 'standings' && timed.standings.leaderTimes, leaderTimes)
+  assert.equal(parseS2C(j({ t: 'standings', standings: { leader: null, rows: [], leaderTimes: [{ seg: 3 }] } })), null)
   assert.ok(MAX_PROGRESS_F16 > at(300))
 })
 

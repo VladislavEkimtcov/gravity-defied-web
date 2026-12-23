@@ -54,8 +54,12 @@ export type PlayerRecord = {
   stuntPoints: number
   /** Checkpoints: the segment this player is on, i.e. how many checkpoints they have passed. */
   seg: number
-  /** Battle Royale: knocked out. Rides on unseen by the others until they pass the leader. */
+  /** Checkpoints: this player's time on each segment they completed this map. */
+  segmentTimes: Map<number, number>
+  /** Battle Royale: knocked out. Rides on unseen by the others until they earn their way back. */
   out: boolean
+  /** When they were knocked out; null for riders still in, and for those who joined too late. */
+  outAt: number | null
   /** The combo still open for chat updates: its event id, run, parts, points and when it last grew. */
   combo?: StuntCombo
   /** Ghost effect shown to clients (the stunt bot's rainbow). */
@@ -143,7 +147,9 @@ export class Match {
       p.finishedRunId = -1
       p.stuntPoints = 0
       p.seg = 0
+      p.segmentTimes.clear()
       p.out = false
+      p.outAt = null
       p.combo = undefined
     }
     this.segmentBests.clear()
@@ -217,7 +223,9 @@ export class Match {
       spectating: false,
       stuntPoints: 0,
       seg: 0,
+      segmentTimes: new Map(),
       out: this.goal.newcomersOut(),
+      outAt: null,
     }
     this.players.set(id, rec)
     this.dirty = true
@@ -381,8 +389,9 @@ export class Match {
     return {
       plan,
       riders: () => this.all(),
-      setOut: (p, out) => {
+      setOut: (p, out, now) => {
         p.out = out
+        p.outAt = out ? now : null
         this.dirty = true
       },
       announce: (p, author, text, now) => this.pendingEvents.push({ type: 'record', id: p.id, name: author, hue: p.hue, text, at: now }),
@@ -415,6 +424,8 @@ export class Match {
     p.seg = seg + 1
     this.updateProgress(p, (seg + 1) * 65536, now)
     const t = Math.max(0, Math.trunc(timeCs))
+    p.segmentTimes.set(seg, t)
+    if (this.phase(now) === 'racing') this.goal.onSegment(this.round, p, seg, t, now)
     const best = this.segmentBests.get(seg)
     const fastest = best === undefined || t < best.timeCs
     if (fastest) {
@@ -553,9 +564,12 @@ export class Match {
       achievedAt: p.bestTimeCs !== null ? p.bestTimeAt : p.bestProgressAt,
       progressAt: p.bestProgressAt,
       ...(p.out ? { out: true as const } : {}),
+      ...(p.outAt !== null ? { outAt: p.outAt } : {}),
     }))
     rows.sort((a, b) => this.goal.compare(a, b))
-    return { leader: leaderOf(rows), rows }
+    const leader = leaderOf(rows)
+    const times = leader !== null && rows.some((r) => r.out) ? this.players.get(leader.id)?.segmentTimes : undefined
+    return { leader, rows, ...(times !== undefined ? { leaderTimes: [...times].map(([seg, timeCs]) => ({ seg, timeCs })) } : {}) }
   }
 
   leader(): Leader | null {

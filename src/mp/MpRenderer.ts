@@ -10,7 +10,7 @@ import { Graphics } from '../lcdui/Graphics.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { FLAG_DOWN_SEQUENCE } from './hudIconData.ts'
 import { segmentAt } from './road.ts'
-import { GHOST_INTERP_DELAY_MS, RESULTS_MS, splitStandings } from './protocol.ts'
+import { GHOST_INTERP_DELAY_MS, RESULTS_MS, eliminationOrder, splitStandings } from './protocol.ts'
 import type { MpSession } from './MpSession.ts'
 
 const GHOST_MARGIN_PX = 24
@@ -23,6 +23,18 @@ function rainbowHue(id: string): number {
   for (let i = 0; i < id.length; i++) offset = (offset * 31 + id.charCodeAt(i)) % 360
   return Math.floor(offset + (performance.now() % RAINBOW_PERIOD_MS) * (360 / RAINBOW_PERIOD_MS)) % 360
 }
+
+/** Items side by side, in as many lines as it takes to keep each within `width`. */
+function wrapItems(items: readonly string[], font: Font, width: number): string[] {
+  const lines: string[] = []
+  for (const item of items) {
+    const longer = lines.length === 0 ? item : `${lines[lines.length - 1]}   ${item}`
+    if (lines.length > 0 && font.stringWidth(longer) <= width) lines[lines.length - 1] = longer
+    else lines.push(item)
+  }
+  return lines
+}
+
 const ICON_H = 13
 /** Opacity of your own bike in Battle Royale's afterlife. */
 const AFTERLIFE_ALPHA = 0.4
@@ -252,7 +264,8 @@ export class MpRenderer implements MpRenderHooks {
       if (cam !== null) g.drawString(this.session.getSegmentName(Math.floor(cam.getRunProgressF16() / 65536)), right, bottom, Graphics.RIGHT | Graphics.BOTTOM)
       return
     }
-    g.drawString(this.session.getRunName(), right, bottom, Graphics.RIGHT | Graphics.BOTTOM)
+    const toBeat = this.session.getTimeToBeat()
+    g.drawString(`${this.session.getRunName()}${toBeat === null ? '' : `: beat ${formatRunTime(toBeat)}`}`, right, bottom, Graphics.RIGHT | Graphics.BOTTOM)
     const split = this.session.getLastSplit()
     if (split !== null) {
       g.drawString(`${this.session.getSegmentName(split.seg)}: ${formatRunTime(split.timeCs)}`, right, bottom - lineH * (battle === null ? 1 : 2), Graphics.RIGHT | Graphics.BOTTOM)
@@ -298,8 +311,8 @@ export class MpRenderer implements MpRenderHooks {
   }
 
   /**
-   * Battle Royale results: the winner (last one standing, or furthest of those left) and stunt king, then the fastest rider of
-   * every segment, in as many columns as fit; what doesn't fit on one page takes turns until the next map.
+   * Battle Royale results: the winner (last one standing, or furthest of those left), stunt king and
+   * the order in which the others were knocked out, then the fastest rider of every segment, in as many columns as fit; what doesn't fit on one page takes turns until the next map.
    */
   private drawRoadResults(): void {
     const c = this.gameCanvas
@@ -321,13 +334,19 @@ export class MpRenderer implements MpRenderHooks {
     ]
     if (explorer !== null) head.push([this.session.getPlaceText(explorer.progressF16), small])
     if (res.stuntWinner !== null) head.push([`Stunt king: ${res.stuntWinner.name} (${res.stuntWinner.points} pts)`, small])
+    const eliminated = eliminationOrder(res.rows)
+    if (eliminated.length > 0) {
+      head.push(['Elimination order', smallBold])
+      for (const line of wrapItems(eliminated.map((name, i) => `${i + 1}. ${name}`), small, c.width - 12)) head.push([line, small])
+    }
 
     const rows = res.segments.map((s) => [this.session.getSegmentName(s.seg), `${s.name}  ${formatRunTime(s.timeCs)}`] as const)
     const rowH = small.getHeight() + 3
     const nameW = rows.reduce((m, r) => Math.max(m, small.stringWidth(r[0])), 0)
     const colW = Math.min(c.width - 12, nameW + 12 + rows.reduce((m, r) => Math.max(m, small.stringWidth(r[1])), 0))
     const colGap = 24
-    const headH = head.reduce((h, [, font]) => h + font.getHeight() + 3, 0) + 6 + smallBold.getHeight() + 4
+    const gapAbove = (font: Font): number => (font === smallBold ? 6 : 0) // the heading of the order
+    const headH = head.reduce((h, [, font]) => h + gapAbove(font) + font.getHeight() + 3, 0) + 6 + smallBold.getHeight() + 4
     const footH = 6 + small.getHeight()
     const maxRows = Math.max(1, Math.floor((c.height2 - 8 - headH - footH) / rowH))
     const maxCols = Math.max(1, Math.floor((c.width - 12 + colGap) / (colW + colGap)))
@@ -342,6 +361,7 @@ export class MpRenderer implements MpRenderHooks {
     let y = Math.max(4, (c.height2 - headH - perCol * rowH - footH) >> 1)
     this.fg(g)
     for (const [text, font] of head) {
+      y += gapAbove(font)
       g.setFont(font)
       g.drawString(text, cx, y, Graphics.HCENTER | Graphics.TOP)
       y += font.getHeight() + 3

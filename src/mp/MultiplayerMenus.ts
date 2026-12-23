@@ -15,7 +15,7 @@ import type { AgentClient } from './AgentClient.ts'
 import { getHostPrefs, getPlayerName, getServerName, setHostPrefs, setPlayerName, setServerName } from './Cookies.ts'
 import { formatClock, formatPercent, formatRunTime } from './format.ts'
 import { MpSession } from './MpSession.ts'
-import { DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, splitStandings, type BotTalk, type DiscoveredServer, type HostConfig } from './protocol.ts'
+import { DEFAULT_TIME_LIMIT_INDEX, LEAGUE_NAMES, LEVEL_NAMES, MAX_BOTS, PLAYER_NAME_MAX, REMOTE_HOST_ERROR, SERVER_NAME_MAX, TIME_LIMIT_OPTIONS_S, eliminationOrder, splitStandings, type BotTalk, type DiscoveredServer, type HostConfig } from './protocol.ts'
 import { DividerRow } from './DividerRow.ts'
 import { GOALS, ROADS_FOR, modeFields, modeOf, roadOrFallback, type Goal, type RoadKind } from './modes.ts'
 import { SpinnerRow } from './SpinnerRow.ts'
@@ -539,6 +539,11 @@ export class MultiplayerMenus implements IMenuManager {
         if (i < 3) row.setDrawSprite(true, 5 + i)
         m.addMenuElement(row)
       }
+    }
+    const eliminated = eliminationOrder(this.session.getStandings().rows)
+    if (eliminated.length > 0) {
+      m.addMenuElement(new TextRender('Elimination order:', this.micro))
+      eliminated.forEach((name, i) => m.addMenuElement(new TextRender(`${i + 1}. ${name}`, this.micro)))
     }
     m.addMenuElement(new TextRender(checkpoints ? 'Fastest riders:' : 'Top speed:', this.micro))
     if (checkpoints) {
