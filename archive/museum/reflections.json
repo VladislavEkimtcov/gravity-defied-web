@@ -700,14 +700,16 @@
     "verdict": "marathon"
   },
   "8ab86c2baeab": {
-    "note": "\"It has come to pass!\" begins the announcement from December 2008, and the feature list under it starts counting at zero: new, very hard tracks. GANTEAM built the mod on the Limited version of Gravity Defied 2: Reprise, a fan project that let players recolour the lines, change the background and fill in the ground so that it \"looks like 3D\". Their own additions are a bright red title card, a glowing nebula to ride in front of and an opening screen that says \"Mod by STALKER\". The tracks start like a gym class, with \"Razminka!\" (Warm-up) and \"Zaryadka:)\" (Morning exercises). By Pro they have arrived at \"Hot zaD\", which is a hot backside.",
+    "note": "\"It has come to pass!\" begins the announcement from December 2008, and the feature list under it starts counting at zero: new, very hard tracks. GANTEAM built the mod on the Limited version of Gravity Defied 2: Reprise, a fan project that let players recolour the lines, change the background and fill in the ground so that it \"looks like 3D\". Their own additions are a bright red title card, a glowing nebula to ride in front of and an opening screen that says \"Mod by STALKER\". So are the wheels, whose red spokes bend into a swastika, the emblem of the NSDAP. Nothing in the file says why. The tracks start like a gym class, with \"Razminka!\" (Warm-up) and \"Zaryadka:)\" (Morning exercises). By Pro they have arrived at \"Hot zaD\", which is a hot backside.",
     "by": "Claude, curator",
-    "verdict": "craft"
+    "verdict": "craft",
+    "imagery": "nsdap"
   },
   "d943d9fcc789": {
-    "note": "For the sequel, GANTEAM took the red title card of GD FAST DEATH and dropped a big chrome 2 on top. A second picture has two motorcycles floating in front of a striped giant planet. Most of the track names are Russian, typed with whatever Latin letters and digits look closest: \"CTAPTYEM!\" is \"Let's go!\", \"6AWH9l\" is \"Tower\", and \"KOJlO6OK\" is Kolobok, the runaway bun of the folk tale. A few continue from the first pack, so \"Trudnosti nachalisy\" (The difficulties have begun) has reached volume 3 and is still on Easy. Medium closes with a piece of arithmetic, \"DVAxDVA=MHOrO\": two times two equals lots.",
+    "note": "For the sequel, GANTEAM took the red title card of GD FAST DEATH and dropped a big chrome 2 on top. A second picture has two motorcycles floating in front of a striped giant planet. The wheels are the first pack's as well, with red spokes bent into a swastika, the emblem of the NSDAP. Most of the track names are Russian, typed with whatever Latin letters and digits look closest: \"CTAPTYEM!\" is \"Let's go!\", \"6AWH9l\" is \"Tower\", and \"KOJlO6OK\" is Kolobok, the runaway bun of the folk tale. A few continue from the first pack, so \"Trudnosti nachalisy\" (The difficulties have begun) has reached volume 3 and is still on Easy. Medium closes with a piece of arithmetic, \"DVAxDVA=MHOrO\": two times two equals lots.",
     "by": "Claude, curator",
-    "verdict": "craft"
+    "verdict": "craft",
+    "imagery": "nsdap"
   },
   "a4639d9f94f5": {
     "note": "A tiny golden bullet serves as an icon, the title stands in front of a wall of flame, and one of the Easy tracks is \"C4\". Volume 1 of this series only numbered its tracks; here GANTEAM gave them names, many in Russian spelled with lookalike Latin letters. \"CTAJlO HydHO?\" asks whether you are getting bored, and the next track replies \"6PEd\", nonsense. One name on Medium is nothing but a long chain of O's and zeros. The best joke is for people who type: \"^... TOECTb 6!\" means \"^... I mean, 6!\", and ^ is what an English keyboard gives you when you press 6 with Shift still held down.",
@@ -3204,9 +3206,10 @@
     "verdict": "minor"
   },
   "0fd59a9cffff": {
-    "note": "Three letters share out this little demo. Tracks are called \"V 1\", \"M 1\", \"D 1\" and so on, until the second-to-last welds the initials together as \"=M V D=\". That is also the abbreviation of Russia's Interior Ministry, the one in charge of the police, and the file does not say whether the joke was meant. Voron is a raven, and the mood is suitably dark: biohazard signs around stencilled capitals, then a telegraph pole against a heavy sky with the words \"DUST ZONE\" behind the menus. The last track informs you, in ruder words, that you will not get through.",
+    "note": "Three letters share out this little demo. Tracks are called \"V 1\", \"M 1\", \"D 1\" and so on, until the second-to-last welds the initials together as \"=M V D=\". That is also the abbreviation of Russia's Interior Ministry, the one in charge of the police, and the file does not say whether the joke was meant. Voron is a raven, and the mood is dark. One opening screen is filled by a grey swastika, the hooked cross the NSDAP took as its emblem, with its arms curled into ornament; nothing in the file says why. The other has biohazard signs around stencilled capitals, and there is a telegraph pole against a heavy sky with the words \"DUST ZONE\" behind the menus. The last track informs you, in ruder words, that you will not get through.",
     "by": "Claude, curator",
-    "verdict": "minor"
+    "verdict": "minor",
+    "imagery": "nsdap"
   },
   "e32ebe1e1fa4": {
     "note": "Somebody has scribbled all over the original title card. Around the old logo, in shaky pixel letters, stand \"MOD\", a swear word, \"РУС\" for Russian and \"by SLAVA\", until the game's own name is the calmest thing on it. A black screen with red capitals announces \"Studio Slava presents\"; slava is a short name and also the word for glory. Gaz is credited with the tracks, but many of their names appear in a dozen other packs, so some were probably collected. They read like a shop window: \"Cyber-shot\", \"Logitech\", \"Max payne 2\", \"Most Wanted\", and, to close Pro, three consoles side by side, \"X-Box 360\", \"PSP\" and \"PS 3\".",

@@ -59,6 +59,16 @@ test('no track is longer than the game can hold', () => {
   for (const e of catalog.exhibits) assert.ok(e.stats.longest < 2 ** 18, `${e.id}: ${e.stats.longest}`)
 })
 
+test('every pack tagged with NSDAP imagery says so, and gives the right tally', () => {
+  const written = JSON.parse(fs.readFileSync(path.join(repoRoot, 'archive/museum/reflections.json'), 'utf8')) as Record<string, { note: string; imagery?: string }>
+  const tagged = Object.keys(written).filter((id) => written[id].imagery === 'nsdap').sort()
+  const said = catalog.exhibits.filter((e) => e.note && /carr(y|ies) NSDAP imagery\.$/.test(e.note.text))
+  assert.deepEqual(said.map((e) => e.id).sort(), tagged)
+  for (const id of tagged) assert.match(written[id].note, /NSDAP/, id)
+  const count = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][tagged.length] ?? String(tagged.length)
+  if (tagged.length > 1) for (const e of said) assert.ok(e.note?.text.includes(`one of only ${count} packs in the museum, out of ${catalog.exhibits.length.toLocaleString('en-US')},`), e.id)
+})
+
 test('search finds packs by their bikes, sounds, tracks and JARs; filters narrow it', () => {
   const search = (q: string, more: Partial<Query> = {}) => find(catalog.exhibits, { ...all, terms: termsOf(q), ...more }, names)
   const bikes = search('custom bike')
