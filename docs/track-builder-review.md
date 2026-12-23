@@ -187,7 +187,7 @@ view on:
 - **Repro:** open `archive/levels/repaired/motofan/185921_______meds__levels.mrg` (4,156 tracks,
   846 KB) and make 30 "Move track" drags. The JS heap grew from 61 MB to 535 MB, about 16 MB per step.
   Building 200 snapshots in Node hit the 4 GB heap limit and aborted. One Undo took 55 ms. In
-  `archive/forums/seclub/32755.md` (post 118) a user reports the old editor crashing at once on the
+  `gravity-defied-forums/forums/seclub/32755.md` (post 118) a user reports the old editor crashing at once on the
   5,203-track Meds file, so big packs are a known pain point.
 - **Fix:** keep undo per track (snapshot only the track being changed, plus a list-level entry for
   add, delete and reorder), or record commands. Merge repeated nudges and typing into one step. Cap
@@ -539,7 +539,7 @@ Effort: S = under a day, M = a few days, L = a week or more.
 ### Priority 3
 
 18. **Touch and tablet (M).** Pinch zoom, two-finger pan, bigger hit targets, and a long-press menu.
-    The Android "Gravity Defied Editor" in `archive/forums/4pda/372958.md` sold itself on a
+    The Android "Gravity Defied Editor" in `gravity-defied-forums/forums/4pda/372958.md` sold itself on a
     multi-touch UI with testing inside the editor.
 19. **Colour schemes (S).** The original let users set background, line and node colours per mode.
 20. **Interface languages (M).** The original shipped English, Russian, Czech, French, German and
@@ -554,8 +554,8 @@ Effort: S = under a day, M = a few days, L = a week or more.
 - **Start and finish that explain themselves.** Draw the bike outline at the start with its
   clearance in units. Label the real flags "start flag (node 3)" and "finish flag (node 41)", and
   dim the raw finish line once it is placed. The forum threads show users fought with start and
-  finish placement more than anything else (`archive/forums/seclub/32755.md`,
-  `archive/forums/dinedi/dn320.md` posts 21-22 and 45).
+  finish placement more than anything else (`gravity-defied-forums/forums/seclub/32755.md`,
+  `gravity-defied-forums/forums/dinedi/dn320.md` posts 21-22 and 45).
 - **Trackpad-friendly navigation.** Two-finger scroll pans and pinch (or Ctrl+wheel) zooms. Today any
   scroll zooms. Add Shift+wheel for horizontal pan and a "zoom to selection".
 - **Live drag feedback.** Show the segment angle, length and node index next to the cursor while

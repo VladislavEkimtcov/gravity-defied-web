@@ -12,7 +12,7 @@ thumbnails for track packs. So far all of them come from gd-club.at.ua, where ea
 
 219 covers belong to a mod with track packs. 61 of them also cover packs that were already archived from
 other sources: those catalogs (`gdtr_net/catalog.json`, `gdmod_ru/catalog.json`, `dinedi_ru/catalog.json`,
-`forums/motofan/extracted_mrg_manifest.json`) have a `covers` field with paths to the images. The stock game
+`levels/motofan/manifest.json`) have a `covers` field with paths to the images. The stock game
 levels are left out: mods that only changed something else ship them unchanged, so their covers don't
 describe those tracks.
 

@@ -190,7 +190,7 @@ CATALOGS = [
     ('levels/gdtr_net/catalog.json', 2, lambda e: f"archive/levels/gdtr_net/mrg/{e['id']}.mrg"),
     ('levels/gdmod_ru/catalog.json', 2, lambda e: f"archive/levels/gdmod_ru/mrg/{e['id']}.mrg"),
     ('levels/dinedi_ru/catalog.json', 1, lambda e: f"archive/levels/dinedi_ru/{e['file']}"),
-    ('forums/motofan/extracted_mrg_manifest.json', 2, lambda e: f"archive/forums/motofan/extracted_mrg/{e.get('mrgFile')}"),
+    ('levels/motofan/manifest.json', 2, lambda e: f"archive/levels/motofan/mrg/{e.get('mrgFile')}"),
 ]
 
 

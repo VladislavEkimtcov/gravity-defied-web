@@ -38,6 +38,9 @@ export type MpRenderHooks = {
   getBarProgressF16(rider: GamePhysics): number
 }
 
+/** URLs of sprite sheets to use in place of the game's own. */
+export type SpriteArt = Partial<Record<'helmet' | 'sprites' | 'arm' | 'leg' | 'body' | 'engine' | 'fender', string>>
+
 type GameCanvasAssetCaches = {
   splashImage: Image
   logoImage: Image
@@ -125,7 +128,9 @@ export class GameCanvas {
   /** Screen anchor of the finish flag drawn this frame (multiplayer finish label), or null. */
   finishFlagScreen: { x: number; topY: number } | null = null
 
-  static async create(canvas: HTMLCanvasElement, micro: Micro): Promise<GameCanvas> {
+  /** `art` replaces sprite sheets by URL (a mod's bike, in the museum); one that does not load falls back to the game's own. */
+  static async create(canvas: HTMLCanvasElement, micro: Micro, art: SpriteArt = {}): Promise<GameCanvas> {
+    const load = (own: string, custom?: string): Promise<Image> => (custom === undefined ? Image.load(own) : Image.load(custom).catch(() => Image.load(own)))
     const [
       splashImage,
       logoImage,
@@ -137,15 +142,15 @@ export class GameCanvas {
       engineImage,
       fenderImage,
     ] = await Promise.all([
-      Image.load(SPLASH_URL),
-      Image.load(LOGO_URL),
-      Image.load(HELMET_URL),
-      Image.load(SPRITES_URL),
-      Image.load(BLUEARM_URL),
-      Image.load(BLUELEG_URL),
-      Image.load(BLUEBODY_URL),
-      Image.load(ENGINE_URL),
-      Image.load(FENDER_URL),
+      load(SPLASH_URL),
+      load(LOGO_URL),
+      load(HELMET_URL, art.helmet),
+      load(SPRITES_URL, art.sprites),
+      load(BLUEARM_URL, art.arm),
+      load(BLUELEG_URL, art.leg),
+      load(BLUEBODY_URL, art.body),
+      load(ENGINE_URL, art.engine),
+      load(FENDER_URL, art.fender),
     ])
 
     return new GameCanvas(canvas, micro, {

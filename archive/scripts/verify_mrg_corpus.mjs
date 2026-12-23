@@ -156,9 +156,10 @@ function scanDir(sourceName, dirPath) {
 const all = [
   ...scanDir('gdtr_net', path.join(ARCHIVE_ROOT, 'levels/gdtr_net/mrg')),
   ...scanDir('gdmod_ru', path.join(ARCHIVE_ROOT, 'levels/gdmod_ru/mrg')),
-  ...scanDir('motofan', path.join(ARCHIVE_ROOT, 'forums/motofan/extracted_mrg')),
+  ...scanDir('motofan', path.join(ARCHIVE_ROOT, 'levels/motofan/mrg')),
   ...scanDir('dinedi_ru', path.join(ARCHIVE_ROOT, 'levels/dinedi_ru/mrg')),
   ...scanDir('gd_club_at_ua', path.join(ARCHIVE_ROOT, 'levels/gd_club_at_ua/mrg')),
+  ...scanDir('mod_jars', path.join(ARCHIVE_ROOT, 'levels/mod_jars/mrg')),
 ]
 
 // Repaired copies made by repair_mrg_corpus.mjs, checked on their own so the per-source numbers above

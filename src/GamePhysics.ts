@@ -161,6 +161,12 @@ export class GamePhysics {
   }
 
   setMotoLeague(league: number): void {
+    GamePhysics.useMotoLeague(league)
+    this.resetSmth(true)
+  }
+
+  /** The engine class every rider on the page rides: shared, so a museum preview puts the game's back after each step. */
+  static useMotoLeague(league: number): void {
     GamePhysics.curentMotoLeague = league
     GamePhysics.tireGripF16 = 45875
     GamePhysics.tireDampingF16 = 13107
@@ -219,8 +225,6 @@ export class GamePhysics {
         GamePhysics.motoParam9 = 1310720
         GamePhysics.motoParam10 = 21626880
     }
-
-    this.resetSmth(true)
   }
 
   resetSmth(unused: boolean): void {

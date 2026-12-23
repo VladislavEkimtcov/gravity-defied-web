@@ -8,8 +8,8 @@
 
 The archive contains **two separate references to `*.lev`**, and **no written specification** for either:
 
-1. **Four sample `.lev` files from *Track Red GD*** (`archive/forums/motofan/attachments/117845_Track_Red_GD.rar`, files dated 2007-03-16). Byte-for-byte comparison shows they are **raw, headerless slices of the `.mrg` track delta stream** from the bundled original Codebrew `levels.mrg` — with no track name, start/finish coordinates, point count, or initial `(x0, y0)` point, and with three slicing discrepancies around `0xFF` bytes and 9-byte absolute escapes.
-2. **GD Track Editor's `Add *.lev` menu item** (`archive/forums/motofan/attachments/220935_1_gdtrackeditor.rar` and `193121_PeDaKTOP.rar`, July 2007). No sample `.lev` files from GD Track Editor are present in the archive, and its `help.chm` could not be extracted in this environment. **Do not assume** GD Track Editor's `.lev` layout is the same as *Track Red GD*'s raw slices.
+1. **Four sample `.lev` files from *Track Red GD*** (`archive/levels/motofan/attachments/117845_Track_Red_GD.rar`, files dated 2007-03-16). Byte-for-byte comparison shows they are **raw, headerless slices of the `.mrg` track delta stream** from the bundled original Codebrew `levels.mrg` — with no track name, start/finish coordinates, point count, or initial `(x0, y0)` point, and with three slicing discrepancies around `0xFF` bytes and 9-byte absolute escapes.
+2. **GD Track Editor's `Add *.lev` menu item** (`archive/levels/motofan/attachments/220935_1_gdtrackeditor.rar` and `193121_PeDaKTOP.rar`, July 2007). No sample `.lev` files from GD Track Editor are present in the archive, and its `help.chm` could not be extracted in this environment. **Do not assume** GD Track Editor's `.lev` layout is the same as *Track Red GD*'s raw slices.
 
 Until genuine GD Track Editor `.lev` samples (or its extracted `help.chm` pages) are examined, single-track import/export in the Track Builder should continue to use single-track `.mrg` files (`singleTrackPack` in [src/editor/mrg.ts](../src/editor/mrg.ts)).
 
@@ -17,16 +17,16 @@ Until genuine GD Track Editor `.lev` samples (or its extracted `help.chm` pages)
 
 ## Archive evidence checked
 
-All `.rar`/`.zip` archives under `archive/forums/motofan/attachments/` were listed, and all text files under `archive/` were searched for `.lev`, `*.lev`, `LevFile`, `GDTrackEditor`, `Track Red`, and related Russian/English terms.
+All `.rar`/`.zip` archives under `archive/levels/motofan/attachments/` were listed, and all text files under `archive/` were searched for `.lev`, `*.lev`, `LevFile`, `GDTrackEditor`, `Track Red`, and related Russian/English terms.
 
 | Source | Date | What it contains about `.lev` |
 |---|---|---|
-| `archive/forums/motofan/attachments/117845_Track_Red_GD.rar` (posted in [139850.md](../archive/forums/motofan/139850.md), post 120) | 2007-03-16 (posted 2007-04-04) | Contains `Track Red GD/levels.mrg` (original 5,123-byte pack), `Project1.exe` (not inspected), and **4 `.lev` files**: `Intro.lev`, `Shorty.lev`, `Slope.lev`, `Crackle.lev`. |
-| `archive/forums/motofan/attachments/158781_GDTrackEditor.rar` (v2.0) | 2007-04-17 | Contains `мануал.txt` and `levels.mrg.old`. **No mention of `.lev`.** |
-| `archive/forums/motofan/attachments/220935_1_gdtrackeditor.rar` | 2007-07-13 | `lang/english.lng` line 5: `Add *.lev` (`lang/russian.lng` line 5: `Добавить *.lev`). `opt.ini` has `[Options] LevFile=0`. **No `.lev` sample files.** `help.chm` is ITSS/LZX-compressed (not extracted; see below). |
-| `archive/forums/motofan/attachments/193121_PeDaKTOP.rar` | 2007-07 | Same build as `220935_1_gdtrackeditor.rar`: `help.chm` SHA-256 is identical (`8c7fccd9cacf867135f8f41ac4043757261dff42a7879085984e10a76053f811`), and `lang/english.lng` is identical. **No `.lev` sample files.** |
-| [archive/forums/dinedi/dn190.md](../archive/forums/dinedi/dn190.md), post 1 | 2008-08-15 | Feature list for GDTE v2.0–2.4 includes `8. поддержка файлов *.lev;` ("support for `*.lev` files"). **No format details.** |
-| Remaining archives in `archive/forums/motofan/attachments/` | — | **No other `.lev` files** exist in any archive attachment. |
+| `archive/levels/motofan/attachments/117845_Track_Red_GD.rar` (posted in `gravity-defied-forums/forums/motofan/139850.md`, post 120) | 2007-03-16 (posted 2007-04-04) | Contains `Track Red GD/levels.mrg` (original 5,123-byte pack), `Project1.exe` (not inspected), and **4 `.lev` files**: `Intro.lev`, `Shorty.lev`, `Slope.lev`, `Crackle.lev`. |
+| `archive/levels/motofan/attachments/158781_GDTrackEditor.rar` (v2.0) | 2007-04-17 | Contains `мануал.txt` and `levels.mrg.old`. **No mention of `.lev`.** |
+| `archive/levels/motofan/attachments/220935_1_gdtrackeditor.rar` | 2007-07-13 | `lang/english.lng` line 5: `Add *.lev` (`lang/russian.lng` line 5: `Добавить *.lev`). `opt.ini` has `[Options] LevFile=0`. **No `.lev` sample files.** `help.chm` is ITSS/LZX-compressed (not extracted; see below). |
+| `archive/levels/motofan/attachments/193121_PeDaKTOP.rar` | 2007-07 | Same build as `220935_1_gdtrackeditor.rar`: `help.chm` SHA-256 is identical (`8c7fccd9cacf867135f8f41ac4043757261dff42a7879085984e10a76053f811`), and `lang/english.lng` is identical. **No `.lev` sample files.** |
+| `gravity-defied-forums/forums/dinedi/dn190.md`, post 1 | 2008-08-15 | Feature list for GDTE v2.0–2.4 includes `8. поддержка файлов *.lev;` ("support for `*.lev` files"). **No format details.** |
+| Remaining archives in `archive/levels/motofan/attachments/` | — | **No other `.lev` files** exist in any archive attachment. |
 
 ### `help.chm` status
 
@@ -48,8 +48,8 @@ No CHM extractor (`extract_chmLib`, `7z`, `pychm`, etc.) is installed in this en
 Forum threads also mention newer, unrelated single-track formats that must not be confused with `.lev`:
 
 - **`.mrg`** — the canonical big-endian multi-track pack format (see [handbook_mrg.md](../archive/levels/gdtr_net/handbook/handbook_mrg.md) and [src/editor/mrg.ts](../src/editor/mrg.ts)).
-- **`.gdlvl` / `GDLEVEL`** — used by later Android/C# editors (`archive/forums/4pda/372958.md`, `archive/forums/dinedi/dn674.md`).
-- **`.json` / `.gdtrack.json`** — used by newer Android and desktop ports (`archive/forums/4pda/579989.md`).
+- **`.gdlvl` / `GDLEVEL`** — used by later Android/C# editors (`gravity-defied-forums/forums/4pda/372958.md`, `gravity-defied-forums/forums/dinedi/dn674.md`).
+- **`.json` / `.gdtrack.json`** — used by newer Android and desktop ports (`gravity-defied-forums/forums/4pda/579989.md`).
 
 ---
 

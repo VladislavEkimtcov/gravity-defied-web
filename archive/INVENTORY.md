@@ -1,18 +1,18 @@
 # Archive inventory
 
-As of 2026-12-20. This is a list of what the archive holds and where each part came from. The
-forum transcripts listed in [README.md](README.md) are only the first eight forums; the rest are listed here.
+As of 2026-12-22. What the archive holds and where each part came from.
 
 | Collection | Size | Path |
 |---|---|---|
-| Track packs (`.mrg`) | 1,557 unique playable packs, 110,710 tracks (560 of them repaired copies) | [levels/](levels/), [levels/repaired/](levels/repaired/) |
+| Track packs (`.mrg`) | 1,605 distinct playable packs, 114,667 tracks (757 packs have a repaired copy) | [levels/](levels/), [levels/repaired/](levels/repaired/) |
+| Mod assets | 3,440 distinct pictures and sounds from 847 mods: 658 mods with a bike of their own (551 different bikes), 48 with sound (32 different MIDI files), 104 readmes | [museum/files/](museum/files/), [museum/mods.json](museum/mods.json) |
 | Cover art | 221 mod covers from gd-club.at.ua, linked to the packs they cover | [levels/covers/](levels/covers/) |
-| Skins | 399 from gdmod.ru, 163 from dinedi.ru; 148 novel sets from gd-club listed (images not in the repo yet) | `levels/gdmod_ru/skins/`, `levels/dinedi_ru/skins/`, `levels/gd_club_at_ua/skins.json` |
+| Skins | 399 from gdmod.ru, 163 from dinedi.ru, as those sites offered them | `levels/gdmod_ru/skins/`, `levels/dinedi_ru/skins/` |
 | Mod inventory | 409 JAR builds from 265 dinedi.ru downloads, 441 from gd-club.at.ua | `levels/dinedi_ru/mods.json`, `levels/gd_club_at_ua/mods.json` |
-| Forum and chat posts | 11,748 posts in 595 files, 19 sources | [forums/](forums/) |
-| Level editors and source | 2 GD Track Editor builds (Windows), decompiled game source; more from gd-club listed but kept outside the repo | `forums/motofan/attachments/` |
-| Modding docs | gdtr.net handbook, 117 WikiGD articles | `levels/gdtr_net/handbook/`, `levels/gdmod_ru/wiki/` |
-| Translation aids | Russian→English phrase table and glossary, C99 `ru2en` | [translations/](translations/), [tools/](tools/) |
+| Level editors and source | 2 GD Track Editor builds (Windows), decompiled game source | `levels/motofan/attachments/` |
+| Android mod | *Arty MoD* APK and its JSON levels | `levels/xda/` |
+
+Forum threads, guides and translations moved to [gravity-defied-forums](https://github.com/VladislavEkimtcov/gravity-defied-forums).
 
 ## Track packs
 
@@ -24,11 +24,12 @@ game's own level-loader rules. The script also deduplicates the packs by SHA-256
 |---|---|---|---|---|---|
 | gdtr.net catalog | 996 | 963 | 956 | 57,191 | `levels/gdtr_net/` |
 | gdmod.ru catalog | 1,045 | 1,012 | 1,043 | 62,457 | `levels/gdmod_ru/` |
-| motofan forum attachments | 330 | 314 | 110 | 24,903 | `forums/motofan/extracted_mrg/` |
+| motofan forum attachments | 330 | 314 | 110 | 24,903 | `levels/motofan/mrg/` |
 | dinedi.ru catalog + gamestyle "1966" | 219 | 211 | 219 | 20,174 | `levels/dinedi_ru/` |
 | gd-club.at.ua catalog | 268 | 262 | 268 | 16,542 | `levels/gd_club_at_ua/` |
-| **All sources, deduplicated** | 2,858 | | 1,558 (1,506 valid) | 100,656 | |
-| **Playable, with repaired copies** | | | 1,557 | 110,710 | `levels/repaired/` |
+| Packs found only inside mod JARs | 48 | 40 | 48 | 3,508 | `levels/mod_jars/` |
+| **All sources, deduplicated** | 2,906 | | 1,606 (1,546 valid) | 104,164 | |
+| **Playable, with repaired copies** | | | 1,605 | 114,667 | `levels/repaired/` |
 
 - **gdtr.net and gdmod.ru overlap heavily.** 939 packs appear in both.
 - **dinedi_ru holds only packs that weren't already archived.** Its `catalog.json` lists the original
@@ -37,18 +38,21 @@ game's own level-loader rules. The script also deduplicates the packs by SHA-256
   repeats, and 30 more were new files made only of tracks already archived. The remaining 268 packs hold 9,107
   tracks found nowhere else (compared by track geometry, not just by file). See
   [levels/gd_club_at_ua/README.md](levels/gd_club_at_ua/README.md) and `scripts/catalog_gd_club.py`.
+- **mod_jars holds 48 packs that no catalog listed.** They were found by looking at the content of every file in
+  the 850 JARs, not its name. Some are tracks a mod replaced and left behind (`levels.mrg.old`), some are parts of
+  a "9 in 1" megapack, and four were hidden under another name so nobody would copy them (`7.dll`, `13.M4P`).
 - **Distinct tracks are fewer than the totals suggest.** Mods copy each other's tracks: before gd-club, the
   archive's 1,291 packs held about 56,000 distinct track geometries.
-- **560 packs have repaired copies.** The most common fault is a finish flag past the end of the track: the
-  rider rides off the end and falls forever, so the track can't be finished. That affects 1,325 tracks. Others have wrong point counts or empty
-  leagues, or their directories were damaged by an editor. The originals are kept as found. See
-  [levels/repaired/README.md](levels/repaired/README.md) and `scripts/repair_mrg_corpus.mjs`.
+- **757 packs have repaired copies.** The most common faults are a finish flag past the end of the track (1,351
+  tracks) and a start in or under the ground (1,175 tracks). Others have wrong point counts or empty leagues, or
+  their directories were damaged by an editor. The originals are kept as found. See
+  [levels/repaired/README.md](levels/repaired/README.md).
 - **The "5,203-track" Meds pack** (`106_meds.jar`, motofan attachments 185921 and 223564, dinedi.ru download
   106, all with identical levels) really has about 4,150 tracks. The rest of its directory is dummy entries.
 
 ## Level editors and game source
 
-The first four are forum attachments in `forums/motofan/attachments/`, kept as the original archives. The rest
+The first four are forum attachments in `levels/motofan/attachments/`, kept as the original archives. The rest
 are gd-club.at.ua downloads: they are not in the repo, but `levels/gd_club_at_ua/manifest.json` lists them with
 their SHA-256.
 
@@ -64,9 +68,8 @@ their SHA-256.
 | `328_328_gd_mod_construc.zip` | "Скрипт конструктора": the PHP source of a 2007–2008 online mod builder, with its library of skins and prebuilt class variants |
 | `329_329_MobileFonts.rar` | Bitmap Font Editor, for the phone fonts in mods |
 
-The [README](README.md) credits the desktop editor (v2.0–2.3) to `andruxin`, `BlackFan` and `X-ZeY`.
-Of `peter`'s on-phone editors, *Gravity Edit* was found on gd-club; *Gravity Remix* was not found. Forum threads about editors include `forums/4pda/372958.md` ("Gravity Defied Editor")
-and `forums/dinedi/dn320.md` ("Вопросы по созданию модов").
+The history in the [text repo](https://github.com/VladislavEkimtcov/gravity-defied-forums) credits the desktop editor (v2.0–2.3) to `andruxin`, `BlackFan` and `X-ZeY`.
+Of `peter`'s on-phone editors, *Gravity Edit* was found on gd-club; *Gravity Remix* was not found. 
 
 ## Skins and mods
 
@@ -86,9 +89,12 @@ and `forums/dinedi/dn320.md` ("Вопросы по созданию модов")
   *novel*: not in any dinedi.ru JAR or skin, or any gdmod.ru skin. 298 JARs have novel images, 172 novel
   code, 18 of them 5 classes or more (listed in [levels/gd_club_at_ua/README.md](levels/gd_club_at_ua/README.md)),
   and 12 novel music. `skins.json` lists 148 novel skin sets; 127 fit `src/assets/` sizes exactly.
-- **Original JARs are not committed,** and neither are the gd-club downloads (they were removed from the
-  history too). Only the tracks, cover art and inventories are, plus the dinedi.ru skins. The gd-club skin
-  images wait outside the repo until some are chosen for the game.
+- **`museum/mods.json`** is the full list made from the JARs themselves: for each mod its tracks, pictures,
+  sounds, bikes and readme, with how many JARs carry the same file. The files are in `museum/files/`, named by
+  their SHA-256, so each is stored once.
+- **Sounds** are all MIDI. In most mods with sound, `snd.mid` is the menu tune, `snd1.mid` a crash, `snd2.mid` a
+  wheelie finish and `snd3.mid` a normal finish, as their code shows. The game plays them at the same moments.
+- **Original JARs are not committed,** and neither are the gd-club downloads. They were removed from the history too.
 
 ## Cover art
 
@@ -96,40 +102,3 @@ and `forums/dinedi/dn320.md` ("Вопросы по созданию модов")
 splash art and promo cards. `covers.json` links each one to every archive copy of the packs in its mod,
 including packs first archived from gdtr.net, gdmod.ru, dinedi.ru and motofan (61 covers). Those catalogs
 have a `covers` field pointing at them.
-
-## Forums and chat
-
-One markdown file per thread. Each post is headed
-`## [n] author — date (post \`id\`)`. Quotes of earlier posts are removed. VK authors are
-pseudonymized (`vk-aNN`, `vkl-NNN`).
-
-| Source | Language | Files | Posts | Era | Path |
-|---|---|---|---|---|---|
-| seclub.org (Sony Ericsson club) | RU | 5 | 2,532 | to 2014 | `forums/seclub/` |
-| gd-club.at.ua forum | RU | 108 | 1,360 | 2008–2012 | `forums/gdclub/gdc*.md` |
-| gd-club.at.ua mod-page comments | RU | 248 | 1,014 | 2008–2012 | `forums/gdclub/gdcm*.md` |
-| gd-club.at.ua off-topic lounge (only lines about the game are used for training) | RU | 45 | 1,621 | 2008–2012 | `forums/gdclub_lounge/` |
-| dinedi.ru forum (modders) | RU | 104 | 1,938 | 2008–2012 | `forums/dinedi/` |
-| VK boards | RU | 48 | 1,485 | 2007–2025 | `forums/vk/` |
-| 4pda.to | RU | 10 | 990 | to 2015 | `forums/4pda/` |
-| esato.com | EN | 6 | 348 | to 2012 | `forums/esato/` |
-| motofan.ru | RU | 5 | 236 | to 2010 | `forums/motofan/` |
-| pikabu.ru | RU | 1 | 60 | 2021–2025 | `forums/pikabu/` |
-| annimon.com | RU | 2 | 48 | 2011–2018 | `forums/annimon/` |
-| sports.ru | RU | 1 | 31 | 2020 | `forums/sportsru/` |
-| reddit, stopgame, trashbox, dimonvideo, github, codeforces, tildes, xda | EN/RU | 11 | 85 | various | `forums/<source>/` |
-
-- **VK boards** come from three communities: the 2008 "Любители Gravity Defied" board (39 topics,
-  1,366 posts), gdmodsnet and gdport.
-- **Leads** still to check, and pages already checked and skipped, are in
-  [forums/leads.md](forums/leads.md).
-- **Linked videos** are indexed in [forums/video_links.md](forums/video_links.md).
-
-## Use in the chat model
-
-`ml/prep_corpus.py` turns the forum files into chat lines, and `ml/build_sft.py` builds the
-training set for the bot chat model. Current numbers:
-
-- 11,402 posts
-- 11,546 chat lines
-- 12,744 training samples and 781 validation samples, including synthetic Russian-teen data

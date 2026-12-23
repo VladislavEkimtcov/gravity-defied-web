@@ -9,6 +9,7 @@ import { TouchControls } from './TouchControls.ts'
 import { ChatOverlay } from './mp/ChatOverlay.ts'
 import { MpSession } from './mp/MpSession.ts'
 import { museumState } from './museum/state.ts'
+import { packSounds } from './audio/packSounds.ts'
 import LEVELS_MRG_URL from './assets/levels.mrg?url'
 
 type AppState = {
@@ -33,6 +34,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
     MenuManager.persistenceDisabled = true
     RecordStore.memoryOnly = true
     themeManager.persistenceDisabled = true
+    packSounds.persistenceDisabled = true
   }
   /** Rider positions (file units, x then y) along the current test ride, for the editor's ghost. */
   const editorTrace: number[] = []
@@ -233,6 +235,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
     state.isGoalLoopActive = true
     state.lastGoalLoopStepMs = nowMs
     gameCanvas.scheduleGameTimerTask(gamePhysics.isTrackFinished ? 'Finished' : 'Wheelie!', 1000)
+    packSounds.play(gamePhysics.isTrackFinished ? 'finish' : 'wheelie')
   }
 
   function updateSpriteMode(): void {
@@ -272,6 +275,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       if (var5 === 3 && micro.crashRestartDeadlineMs === 0) {
         postEditorTrace('crash')
         mpSession.onLocalCrash()
+        packSounds.play('crash')
         micro.crashRestartDeadlineMs = Date.now() + 3000
         gameCanvas.scheduleGameTimerTask('Crashed', 3000)
         gameCanvas.repaint()
@@ -286,6 +290,7 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
       if (var5 === 5) {
         postEditorTrace('crash')
         mpSession.onLocalCrash()
+        if (micro.crashRestartDeadlineMs === 0) packSounds.play('crash')
         gameCanvas.scheduleGameTimerTask('Crashed', 3000)
         gameCanvas.repaint()
         gameCanvas.serviceRepaints()
@@ -434,8 +439,21 @@ export async function startGravityDefiedApp(root: HTMLDivElement): Promise<void>
     window.parent.postMessage({ type: 'gd-editor-ready' }, window.location.origin)
   }
 
+  let riddenBytes: Uint8Array | null = null
+  function updateSounds(): void {
+    // A multiplayer server swaps its pack in and out behind the menus.
+    const bytes = levelLoader.getPackBytes()
+    if (bytes !== riddenBytes) {
+      riddenBytes = bytes
+      packSounds.setRiddenPack(LevelLoader.hashPack(bytes))
+    }
+    // The museum has its own jukebox.
+    packSounds.setMenuOpen(Micro.isInGameMenu && !museumState.open)
+  }
+
   function loop(now: number): void {
     mpSession.update(now)
+    updateSounds()
     if (menuManager.getZoom() !== gameCanvas.getZoom()) {
       resize()
     }

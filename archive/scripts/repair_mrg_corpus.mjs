@@ -23,8 +23,10 @@
 
 import crypto from 'node:crypto'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'
 import { spawnTest } from '../../src/editor/engine.ts'
 import { ENGINE_SCALE, fixStart, groundUnderWheels } from '../../src/editor/mrg.ts'
 
@@ -33,9 +35,10 @@ const OUT_ROOT = path.join(ARCHIVE_ROOT, 'levels/repaired')
 const SOURCES = {
   gdtr_net: 'levels/gdtr_net/mrg',
   gdmod_ru: 'levels/gdmod_ru/mrg',
-  motofan: 'forums/motofan/extracted_mrg',
+  motofan: 'levels/motofan/mrg',
   dinedi_ru: 'levels/dinedi_ru/mrg',
   gd_club_at_ua: 'levels/gd_club_at_ua/mrg',
+  mod_jars: 'levels/mod_jars/mrg',
 }
 
 /** Engine point units: file values are integers, the engine stores (v << 16) >> 3. Start/finish are stored already scaled. */
@@ -313,43 +316,68 @@ function serialize(leagues) {
 }
 
 const sha = b => crypto.createHash('sha256').update(b).digest('hex')
-const log = []
-const done = new Map()
-// Start from scratch, but keep the hand-written README.
-for (const name of Object.keys(SOURCES)) fs.rmSync(path.join(OUT_ROOT, name), { recursive: true, force: true })
 
-for (const [source, dir] of Object.entries(SOURCES)) {
-  for (const file of fs.readdirSync(path.join(ARCHIVE_ROOT, dir)).filter(f => f.toLowerCase().endsWith('.mrg')).sort()) {
-    const buf = fs.readFileSync(path.join(ARCHIVE_ROOT, dir, file))
-    const hash = sha(buf)
-    const original = `${dir}/${file}`
-    if (done.has(hash)) {
-      done.get(hash).duplicates.push(original)
-      continue
-    }
-    let entry
+/** Riding every start is slow, so the distinct packs are shared out between threads: [path] -> [{ fixes, bytes } | { error }]. */
+function repairAll(paths) {
+  const threads = Math.max(1, Math.min(6, os.availableParallelism() - 2))
+  // Largest first, dealt round, so no thread is left with all the megapacks.
+  const bySize = paths.map((p, i) => ({ i, p, size: fs.statSync(p).size })).sort((a, b) => b.size - a.size)
+  const results = new Array(paths.length)
+  return Promise.all(Array.from({ length: threads }, (_, n) => new Promise((resolve, reject) => {
+    const mine = bySize.filter((_, k) => k % threads === n)
+    const w = new Worker(fileURLToPath(import.meta.url), { workerData: mine.map(m => m.p) })
+    w.on('message', out => out.forEach((r, k) => (results[mine[k].i] = r)))
+    w.on('error', reject)
+    w.on('exit', code => (code === 0 ? resolve() : reject(new Error(`repair thread exited with ${code}`))))
+  }))).then(() => results)
+}
+
+if (!isMainThread) {
+  parentPort.postMessage(workerData.map(p => {
     try {
-      const { fixes, bytes } = repairPack(buf)
-      if (!bytes) continue
-      const rel = `levels/repaired/${source}/${file}`
+      return repairPack(fs.readFileSync(p))
+    } catch (err) {
+      return { error: err.message }
+    }
+  }))
+} else {
+  await main()
+}
+
+async function main() {
+  const log = []
+  const done = new Map()
+  for (const [source, dir] of Object.entries(SOURCES)) {
+    for (const file of fs.readdirSync(path.join(ARCHIVE_ROOT, dir)).filter(f => f.toLowerCase().endsWith('.mrg')).sort()) {
+      const original = `${dir}/${file}`
+      const hash = sha(fs.readFileSync(path.join(ARCHIVE_ROOT, original)))
+      if (done.has(hash)) done.get(hash).duplicates.push(original)
+      else done.set(hash, { original, sha256: hash, rel: `levels/repaired/${source}/${file}`, duplicates: [] })
+    }
+  }
+  const packs = [...done.values()]
+  const results = await repairAll(packs.map(p => path.join(ARCHIVE_ROOT, p.original)))
+  // Start from scratch, but keep the hand-written README.
+  for (const name of Object.keys(SOURCES)) fs.rmSync(path.join(OUT_ROOT, name), { recursive: true, force: true })
+  packs.forEach(({ original, sha256, rel, duplicates }, i) => {
+    const { fixes, bytes, error } = results[i]
+    if (error !== undefined) {
+      log.push({ original, sha256, repaired: null, duplicates, error })
+    } else if (bytes) {
       fs.mkdirSync(path.dirname(path.join(ARCHIVE_ROOT, rel)), { recursive: true })
       fs.writeFileSync(path.join(ARCHIVE_ROOT, rel), bytes)
-      entry = { original, sha256: hash, repaired: rel, repaired_sha256: sha(bytes), duplicates: [], fixes }
-    } catch (err) {
-      entry = { original, sha256: hash, repaired: null, duplicates: [], error: err.message }
+      log.push({ original, sha256, repaired: rel, repaired_sha256: sha(bytes), duplicates, fixes })
     }
-    done.set(hash, entry)
-    log.push(entry)
+  })
+
+  fs.mkdirSync(OUT_ROOT, { recursive: true })
+  fs.writeFileSync(path.join(OUT_ROOT, 'repairs.json'), JSON.stringify(log, null, 1) + '\n')
+
+  const kinds = {}
+  for (const e of log) for (const f of e.fixes ?? []) {
+    const k = f.fix.replace(/\(.*?\)|-?\d+/g, '').replace(/\s+/g, ' ').replace(/:.*?(moved|given)/, ': $1').trim()
+    kinds[k] = (kinds[k] || 0) + 1
   }
+  console.log({ packsRepaired: log.filter(e => e.repaired).length, packsUnrepairable: log.filter(e => !e.repaired).map(e => `${e.original}: ${e.error}`) })
+  console.log(kinds)
 }
-
-fs.mkdirSync(OUT_ROOT, { recursive: true })
-fs.writeFileSync(path.join(OUT_ROOT, 'repairs.json'), JSON.stringify(log, null, 1) + '\n')
-
-const kinds = {}
-for (const e of log) for (const f of e.fixes ?? []) {
-  const k = f.fix.replace(/\(.*?\)|-?\d+/g, '').replace(/\s+/g, ' ').replace(/:.*?(moved|given)/, ': $1').trim()
-  kinds[k] = (kinds[k] || 0) + 1
-}
-console.log({ packsRepaired: log.filter(e => e.repaired).length, packsUnrepairable: log.filter(e => !e.repaired).map(e => `${e.original}: ${e.error}`) })
-console.log(kinds)

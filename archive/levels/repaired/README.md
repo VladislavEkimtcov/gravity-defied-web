@@ -1,27 +1,30 @@
 # Repaired track packs
 
 Playable copies of archived `.mrg` packs that had broken tracks. The originals in `gdtr_net/`, `gdmod_ru/`,
-`dinedi_ru/`, `gd_club_at_ua/` and `forums/motofan/extracted_mrg/` are untouched. Each copy keeps its original file name under a folder
+`dinedi_ru/`, `gd_club_at_ua/`, `mod_jars/` and `motofan/mrg/` are untouched. Each copy keeps its original file name under a folder
 for its source, and `repairs.json` lists every change, track by track, with the original's SHA-256 and every
 duplicate of it in other sources.
 
+In the museum, a pack whose original does not load is marked **Restored copy**, and every mended track is marked in
+the track list (`public/museum/fixes.json`).
+
 Regenerate with `node archive/scripts/repair_mrg_corpus.mjs`, then `node archive/scripts/verify_mrg_corpus.mjs`.
 
-734 of the 1,558 distinct packs needed a repair. With these copies, 1,557 packs (110,717 tracks) load in the
-game. Before the repairs it was 1,506 packs (100,656 tracks). The one left out, `193121_PeDaKTOP___levels.new.mrg`, is
+757 of the 1,606 distinct packs needed a repair. With these copies, 1,605 packs (114,667 tracks) load in the
+game. Before the repairs it was 1,546 packs (104,164 tracks). The one left out, `193121_PeDaKTOP___levels.new.mrg`, is
 a 12-byte empty file the level editor wrote.
 
 ## What was wrong
 
 | Problem | Tracks | Packs | Repair |
 |---|---|---|---|
-| Finish flag past the end of the track | 1,331 | 508 | Finish moved to the last point |
+| Finish flag past the end of the track | 1,351 | 518 | Finish moved to the last point |
 | Finish flag at or behind the start | 13 | 5 | Finish moved to the last point |
 | Start past the end of the track | 18 | 9 | Start moved 30 units into the track, 16 units over the ground under the wheels |
-| Start in or under the ground: the rider crashes (568) or falls through the track (577) at once | 1,145 | 396 | Start lifted to 16 units over the highest ground under the wheels |
-| Point count in the track header is wrong (it wrapped: 257 points stored as 1) | 105 | 74 | Count recovered from the point data |
+| Start in or under the ground: the rider crashes (577) or falls through the track (598) at once | 1,175 | 404 | Start lifted to 16 units over the highest ground under the wheels |
+| Point count in the track header is wrong (it wrapped: 257 points stored as 1) | 111 | 80 | Count recovered from the point data |
 | A 40-byte track name followed by an extra 0 byte, which shifts the engine's reading of the directory | | 15 | Directory rewritten |
-| League with no tracks (the engine needs at least one) | | 9 | Gets the tracks of the nearest non-empty league (directory entries only) |
+| League with no tracks (the engine needs at least one) | | 16 | Gets the tracks of the nearest non-empty league (directory entries only) |
 | Meds pack: 1,047 unnamed dummy entries pointing into a block of zeros | 1,047 | 1 | Dropped |
 | Gravity Defied 1500 (gd-club #319): its second pack, `levels1.mrg`, lists 1,564 tracks and 721 of them can't be read | 721 | 1 | Dropped |
 | Offset into the directory (the editor wrote the directory over the first tracks' data) | 12 | 4 | Dropped |
@@ -32,7 +35,7 @@ a 12-byte empty file the level editor wrote.
 **The finish flag past the end is the common one.** The engine puts the finish line on the first track
 point past the finish flag. When no point is past it, the line goes to the first point, behind the rider, and
 never triggers. The rider rides off the end of the track and falls forever, so the track is a dead end. The
-original game's loader in the decompiled source (`forums/motofan/attachments/55325_GDTR_source.rar`) does the same,
+original game's loader in the decompiled source (`levels/motofan/attachments/55325_GDTR_source.rar`) does the same,
 so these tracks were dead ends on phones too. Most are editor tracks: the author shortened the track, but left the
 finish flag where it was.
 

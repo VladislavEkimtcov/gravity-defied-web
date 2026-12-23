@@ -1,0 +1,866 @@
+[
+ {
+  "file": "gd_club_118_bac8a7a1.mrg",
+  "sha256": "bac8a7a192d71a2aafc20415812d5f54d906401572f48940ff4075868643595d",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GD by l3x",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "118",
+    "jar": "118_118_20_grava_by_l3x.jar",
+    "key": "1d2e6dfba704"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_127_092298d4.mrg",
+  "sha256": "092298d49050d317d75ee4d447cd363074d83629e2e02bcef0fce96d6ab8eb5c",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GD-Euro 2008",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "127",
+    "jar": "127_127_GD-EURO2008.jar",
+    "key": "4b9769127f48"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_128_c87282a9.mrg",
+  "sha256": "c87282a9ecedf5764e0949a922b89f6de60ad59638041b6531faa612257d9935",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "GravityDefied FOOTBALL STARS",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "128",
+    "jar": "128_128_GD-FOOTBALL.jar",
+    "key": "d78a95971842"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_139_c632d2bc.mrg",
+  "sha256": "c632d2bc536fc5abb258a1cf65ddbda23083a45a09e4572e4378a3d3a73dafaa",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GD-Black&amp;White Original",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "139",
+    "jar": "139_139_45_GD-BlackWhit.jar",
+    "key": "5b984b1acfe6"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_13_68cb37eb.mrg",
+  "sha256": "68cb37eb3b9afed1b796a51738f68315e0bc85c63b2ce2bc57c50ee90ca57d7b",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "Gravity_Edit",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "13",
+    "jar": "13_13_gravity_edit.jar",
+    "key": "b2d719d9de5e"
+   },
+   {
+    "site": "gd_club",
+    "entry": "13",
+    "jar": "13_Gravity_Edit.jar",
+    "key": "9c3de0937a4b"
+   },
+   {
+    "site": "gd_club",
+    "entry": "13",
+    "jar": "13_Gravity_Edit.jar",
+    "key": "9c3de0937a4b"
+   },
+   {
+    "site": "gd_club",
+    "entry": "46",
+    "jar": "46_46_gdh23.jar",
+    "key": "28479fd982ef"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_141_ce7d20a9.mrg",
+  "sha256": "ce7d20a9ce3d9c6ae3c0eb4747efd6c1d129abd06d8af15a9f73f4a029666b18",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Defied WAR Version by Durin",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "141",
+    "jar": "141_141_War_Gravity_Def.jar",
+    "key": "b1085598a27d"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_153_733d3561.mrg",
+  "sha256": "733d3561afb755c89e185183337618bf1618bdf6d1d7a4406bffa72cb7d6904e",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GD TEST DRIVE MOD",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "153",
+    "jar": "153_153_GD_TEST_DRIVE_M.jar",
+    "key": "c6a3cb89fda2"
+   },
+   {
+    "site": "gd_club",
+    "entry": "353",
+    "jar": "353_353_1_GD_TEST_DRIVE.jar",
+    "key": "cc5002c2e28b"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_168_e848ff66.mrg",
+  "sha256": "e848ff66975767b04a16fb018c697b60d95eaecc9c2f7bb8a1b89b7b6132c61c",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity MTV summEr",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "168",
+    "jar": "168_168_137_mtv.jar",
+    "key": "1e015cfd9787"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_191_31a1ccb9.mrg",
+  "sha256": "31a1ccb9eedca9927c6bfc255cde797823c60d74b9b1e2f8cbba1a238dabd2fb",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Defied Batman MOD",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "191",
+    "jar": "191_191_0.1gravity-defi.jar",
+    "key": "3d2dbfe77ecd"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_196_71689c80.mrg",
+  "sha256": "71689c80c7108e78d2c798e968c31efe7e960487c5b1f277f2df95e54d21ba29",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Defied kra`s mod",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "196",
+    "jar": "196_196_GravityDefied_k.jar",
+    "key": "e070dd6e374a"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_199_e23a4ab8.mrg",
+  "sha256": "e23a4ab8c0b4a54febbb6fd9c9482d1030f6003adfaa6e2657d81196ad29de2a",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "Gravity Defied Bill Mod",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "199",
+    "jar": "199_199_GravityDefiedBi.jar",
+    "key": "964f183f41e8"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_211_da928e45.mrg",
+  "sha256": "da928e4577f7e1ecc96051b0fac10de8ddfbce25d2c80ec4e23d9178e39d8c2e",
+  "name": "Levels/levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Defied Yu-Key v7.0: The pro Jugglers",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "211",
+    "jar": "211_211_gd_7_the_pro_ju.jar",
+    "key": "7a6bee781a6d"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_211_419b54f5.mrg",
+  "sha256": "419b54f5e73fb2443f6efe087920ac37e157ec24ad84ee5053f65a1191f9b428",
+  "name": "Levels/levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "Gravity Defied Yu-Key v7.0: The pro Jugglers",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "211",
+    "jar": "211_211_gd_7_the_pro_ju.jar",
+    "key": "7a6bee781a6d"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_213_d6a1125e.mrg",
+  "sha256": "d6a1125eadf4fcab8cd55cc61b5b11b34e9319feb32a5eccd5e7c83000970dfe",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "Gravity(car) by Gennadei",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "213",
+    "jar": "213_213_1228506910_ot-g.jar",
+    "key": "a2555015599e"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_213_ce014dd1.mrg",
+  "sha256": "ce014dd102ecb4d7d9b803d133678a304980294799f750d1ae3f7f57dea1b8be",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "GDDE5-HS! 128x160",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "213",
+    "jar": "213__213_Megapack_GD_by_.rar!Megapack_GD_by_Dingo/gdde5hs128x160.jar",
+    "key": "8ecf9234f4ee"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_218_e2e55ef1.mrg",
+  "sha256": "e2e55ef1e26d0b4ce6783f852f84f69c63811f007b21a5d0a4376c6191a49af8",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GDBFZadomNapered1.0",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "218",
+    "jar": "218_218_37_GDBF30.jar",
+    "key": "8fce717bb6de"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_230_132a9a3d.mrg",
+  "sha256": "132a9a3d000b2bd067e49a76d639c125c988b0b7a154bb220fdd07acf0d5c107",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GravityDefied 925 Level",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "230",
+    "jar": "230_230_106_GravityDefi.jar",
+    "key": "45b545f5429b"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_237_444bd058.mrg",
+  "sha256": "444bd058ade38ae7090c810f17b6d733a27dc32d43a80a73dc8806864f0dd562",
+  "name": "Levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "Gravity Defited Mersinaries",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "237",
+    "jar": "237__237_GravityDefitedM.jar",
+    "key": "3fa27eeca616"
+   },
+   {
+    "site": "dinedi",
+    "entry": "238",
+    "jar": "238__238_GDT.jar",
+    "key": "3f7ff179c636"
+   },
+   {
+    "site": "dinedi",
+    "entry": "239",
+    "jar": "239__239_GravDefDirtBike.jar",
+    "key": "55b68d01d211"
+   },
+   {
+    "site": "dinedi",
+    "entry": "241",
+    "jar": "241__241_GDT2.jar",
+    "key": "5be0a438fed8"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_263_6b1aaa81.mrg",
+  "sha256": "6b1aaa8121acd07a21cb7c2c01ed97ba7d3776a63c3d8aade2c9eaf19eccc30e",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "GD God Mode",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "263",
+    "jar": "263_263_Gravity-DefiedS.jar",
+    "key": "96d0eec99dee"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_276_4c1ca595.mrg",
+  "sha256": "4c1ca5950a31fc533a1bf59a2cdbb560201f946fcf523b93c4e05218e1741a67",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GDTEX_Gravity_Defied___4X4_TRACK_OF_FROZT___[FROZT]_d237ce",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "276",
+    "jar": "276_276_D1E1EEF0EDE8EAG.rar!Сборник Gravity Defied/Gravity_Defied___4X4_TRACK_OF_FROZT___[FROZT].jar",
+    "key": "2585411e51c0"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2832_29832406.mrg",
+  "sha256": "29832406137c4144e9673dd64377a4f77bd0427a6f4de0c658dae8d26b831638",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "Gravity Barsik",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2832",
+    "jar": "2832__2832_gravity_by_Bars.jar",
+    "key": "9507169019db"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_283_5bb02456.mrg",
+  "sha256": "5bb02456ff58f68fc7292bdb0cf0952df87ec2adda2815345b000878612b1066",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Arhangel v.1.0.2",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "283",
+    "jar": "283_283_arhangelv.1.0.2.jar",
+    "key": "cb65771bb4c3"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2841_eca07255.mrg",
+  "sha256": "eca0725511dbb0875ba49bf0b0d9c9d2dc0b30425e97208c049507e624c7c145",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "Gravity Gd-:Mod Dusty v1.1",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2841",
+    "jar": "2841__2841_Gravity-mod_Dus.jar",
+    "key": "f4b66e7d7968"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2857_6c534d08.mrg",
+  "sha256": "6c534d080e96f0026e9ba08e81a1d9264786992d85e97a5e15d4b2a0ebd6eb2a",
+  "name": "7.dll",
+  "disguised": true,
+  "old": false,
+  "midlet": "Гравити ночь",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2857",
+    "jar": "2857__2857_GDnoch.jar",
+    "key": "6230be39b980"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2858_94cbe405.mrg",
+  "sha256": "94cbe40561e6dfe22c212bae7f62d0d173521fce8530e10a49718500ca8edb8f",
+  "name": "7.WTF",
+  "disguised": true,
+  "old": false,
+  "midlet": "Гравити закат",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2858",
+    "jar": "2858__2858_GDzakat.jar",
+    "key": "c1889ff88b26"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2882_bb8c2ff2.mrg",
+  "sha256": "bb8c2ff239834656cafb12e6e9add0c584291c990235c8f51d3a64e308c60fd8",
+  "name": "_1/levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Mega Pack 9 in 1",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2882",
+    "jar": "2882__2882_Gravity_Mega_Pa.jar",
+    "key": "c016608ce0c8"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2882_e104b714.mrg",
+  "sha256": "e104b714383d6d0036c8d7e177bc96686bb6de2df7ffd0bb639b6ac77c3af544",
+  "name": "_2/levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Mega Pack 9 in 1",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2882",
+    "jar": "2882__2882_Gravity_Mega_Pa.jar",
+    "key": "c016608ce0c8"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2882_d96d5f5a.mrg",
+  "sha256": "d96d5f5aeb3bfeeb595d2c9a4678649478e47c0b0ae182919a18a0aedf69c30d",
+  "name": "_3/levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Mega Pack 9 in 1",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2882",
+    "jar": "2882__2882_Gravity_Mega_Pa.jar",
+    "key": "c016608ce0c8"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2882_b758178b.mrg",
+  "sha256": "b758178b939004e3cc7fe275297a52c2c4cef268728eef4c9812eb6d1e0731bf",
+  "name": "_4/levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Mega Pack 9 in 1",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2882",
+    "jar": "2882__2882_Gravity_Mega_Pa.jar",
+    "key": "c016608ce0c8"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2882_fdcfda72.mrg",
+  "sha256": "fdcfda72713e7d24e28cd7c6ed3de62ea1837a12ad200a4fee3fe56aa8aa4e3f",
+  "name": "_5/levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Mega Pack 9 in 1",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2882",
+    "jar": "2882__2882_Gravity_Mega_Pa.jar",
+    "key": "c016608ce0c8"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2882_a927a5d2.mrg",
+  "sha256": "a927a5d286a367719de6e20289bcb4d06dfcaefc60ba9a732b3c14ddf9291bdb",
+  "name": "_6/levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Mega Pack 9 in 1",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2882",
+    "jar": "2882__2882_Gravity_Mega_Pa.jar",
+    "key": "c016608ce0c8"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2882_50faf1b4.mrg",
+  "sha256": "50faf1b4282d6ef5b0daf8e1d42c2170ae32f9e57cf5d60437c8cd5cd67ad9a3",
+  "name": "_7/levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Mega Pack 9 in 1",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2882",
+    "jar": "2882__2882_Gravity_Mega_Pa.jar",
+    "key": "c016608ce0c8"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2886_5e97d8b0.mrg",
+  "sha256": "5e97d8b0c12a6a8b6d592e8c56ca14372434d2602837e48dd8799a2c5933d75a",
+  "name": "YPOBHuby.EA",
+  "disguised": true,
+  "old": false,
+  "midlet": "Gravity Half-Life by EA-Qwerty99",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2886",
+    "jar": "2886__2886_Release.jar",
+    "key": "5a830cc6e368"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2887_00ec2f51.mrg",
+  "sha256": "00ec2f51e3a5836fdae6f5c334fbd709112a1be8383a5f8e5edc4ba7012c0786",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "Gravity Moei Shkolotyyy (predislovie)",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2887",
+    "jar": "2887__2887_GravityDefied.jar",
+    "key": "83a028996ba4"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_2890_807f4e72.mrg",
+  "sha256": "807f4e729f7b95054ae89fd03e375f1c73dfdcd8d034da90531df0660fadd3a1",
+  "name": "13.M4P",
+  "disguised": true,
+  "old": false,
+  "midlet": "Gravity Defied Ghost",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "2890",
+    "jar": "2890__2890_Gravity_Defied_.jar",
+    "key": "29e65f597420"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_307_a359e6ba.mrg",
+  "sha256": "a359e6ba9be4237e8d14a7604224eb4e3f4dc1d593686a2ac4686f026847b7be",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "GD Romi 2.0",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "307",
+    "jar": "307_307_gdromi2.jar",
+    "key": "6ede8fb2b575"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_325_94c73023.mrg",
+  "sha256": "94c730237dfdbf620aa46112f4c25cc32f9c4b5b1e9e0f6119a067a458d73a93",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GD MP v 3.2",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "325",
+    "jar": "325_325_GD_MP_v_3.2.jar",
+    "key": "94039bf4a56b"
+   },
+   {
+    "site": "gd_club",
+    "entry": "371",
+    "jar": "371_371_gd_mp.rar!gd_mp_v_3.2b.jar",
+    "key": "c9c2dc7a66c2"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_32_b049d9c7.mrg",
+  "sha256": "b049d9c74e2f65bc66442e9889916f6ebaefbebf7e2f369d0911c4f9b91283d4",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity Defied 2 - Reprise",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "32",
+    "jar": "32_32_GravityDefied2-.jar",
+    "key": "f64e5e417253"
+   },
+   {
+    "site": "gd_club",
+    "entry": "38",
+    "jar": "38_38_cheats_gravity.jar",
+    "key": "967ac08baeee"
+   },
+   {
+    "site": "gd_club",
+    "entry": "39",
+    "jar": "39_39_gd2.zip!GravityDefied2-limited.jar",
+    "key": "e09fb7b9c6b0"
+   },
+   {
+    "site": "gd_club",
+    "entry": "39",
+    "jar": "39_39_gd2.zip!GravityDefied2-Reprise.jar",
+    "key": "669d847ce743"
+   },
+   {
+    "site": "gd_club",
+    "entry": "46",
+    "jar": "46_46_gdh23.jar",
+    "key": "28479fd982ef"
+   },
+   {
+    "site": "dinedi",
+    "entry": "2854",
+    "jar": "2854__2854_GDTR2-Reprise.jar",
+    "key": "1d71cdd0f78c"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_347_12bb968b.mrg",
+  "sha256": "12bb968b4eb918c21b8e47ea5858ce1dd3d0b83e673e1196532fe340a1f1d117",
+  "name": "levels.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GD DkkNezz Special Edition for ImodW300",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "347",
+    "jar": "347_347_GDDkknezz.jar",
+    "key": "8b73742cca05"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_355_31b37cad.mrg",
+  "sha256": "31b37cad47c4c1f63d2cbd21b3e6a1bb3b07c0f637d2e9642824564c42b956c4",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "GD-TheOne",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "355",
+    "jar": "355_355_GD-TheOne.jar",
+    "key": "979b1035239a"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_362_e73ac7d2.mrg",
+  "sha256": "e73ac7d240dd900f4bf6af8943e2d961fdb02b08cfa74dda20190b27734ef105",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "GD Contra v.2.0",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "362",
+    "jar": "362_362_GravityDefiedCo.jar",
+    "key": "931fe2ba13ae"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_409_ec472cb6.mrg",
+  "sha256": "ec472cb6b3e875ac291cc155c1aa52f61c5fd02544e9fb2dee0620d86077f475",
+  "name": "res/GD2R by ROmzES.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GDTR 2: Reprise",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "409",
+    "jar": "409__409_GD2RbyRoMZeS2in.jar",
+    "key": "152180eedb11"
+   },
+   {
+    "site": "dinedi",
+    "entry": "409",
+    "jar": "409__409_GD2RbyRoMZeS2in.jar",
+    "key": "152180eedb11"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_409_9f3831c8.mrg",
+  "sha256": "9f3831c8d98b29114b511af0f4657eae28e4739fcdec01800b95735472346b62",
+  "name": "res/Friends.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GDTR 2: Reprise",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "409",
+    "jar": "409__409_GD2RbyRoMZeS2in.jar",
+    "key": "152180eedb11"
+   },
+   {
+    "site": "dinedi",
+    "entry": "409",
+    "jar": "409__409_GD2RbyRoMZeS2in.jar",
+    "key": "152180eedb11"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_425_9263687f.mrg",
+  "sha256": "9263687fc6e651f279ced33d6f7fd097cdbd54e6c68b161d8801beaaa471286a",
+  "name": "Semenov.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GD Medved na BMX",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "425",
+    "jar": "425__425_Gravity_Defied_.rar!Gravity_Defied_BMX_176х220.jar",
+    "key": "e27830e575f7"
+   },
+   {
+    "site": "dinedi",
+    "entry": "425",
+    "jar": "425__425_Gravity_Defied_.rar!Gravity_Defied_BMX_240х320.jar",
+    "key": "b3d0f7963758"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_431_e1bfd314.mrg",
+  "sha256": "e1bfd3146fa088845033ca6d2aff30720466f8cb32706fc6036abc02be4ae6c9",
+  "name": "Semenov.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "Gravity_defied_DiskotekA",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "431",
+    "jar": "431__431_Gravity_Defied_.jar",
+    "key": "9d2d456ebfbd"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_468_2e66764f.mrg",
+  "sha256": "2e66764fa81167f494cc6b783c2d7be0d61058f05d5966ebc22e56d9321ab48f",
+  "name": "Semenov.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GD Medved na BMX",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "468",
+    "jar": "468__468_Gravity_Defied_.jar",
+    "key": "a4899c6b8e71"
+   }
+  ]
+ },
+ {
+  "file": "dinedi_509_3108a5eb.mrg",
+  "sha256": "3108a5ebe4adc28046bd42056c631d4fb4a4d278df9fca12a70cb59ae88f0b97",
+  "name": "gdpe2.mrg",
+  "disguised": false,
+  "old": false,
+  "midlet": "GD PRO Extrime 2",
+  "jars": [
+   {
+    "site": "dinedi",
+    "entry": "509",
+    "jar": "509__509_226_GD_PRO_Extr.jar",
+    "key": "b6912800d28e"
+   }
+  ]
+ },
+ {
+  "file": "gd_club_66_0206ce8b.mrg",
+  "sha256": "0206ce8b2585e647ca2f5b7e457a72fce94565cee09177538bce21322fbff8ba",
+  "name": "levels.mrg.old",
+  "disguised": false,
+  "old": true,
+  "midlet": "GD Inistal",
+  "jars": [
+   {
+    "site": "gd_club",
+    "entry": "66",
+    "jar": "66_66_GD_INISTAL.zip!gd_inistal.jar",
+    "key": "4ba23fa0a618"
+   }
+  ]
+ }
+]

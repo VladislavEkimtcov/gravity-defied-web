@@ -21,11 +21,11 @@
     "sha256": "e8f4c984c575cd5e5bd1760ffd504bcc0aee48d68bf18b619d205feb9f89033e",
     "copies": [
      "archive/levels/gdtr_net/mrg/954.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__14_gravity_defied____3_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__Gravity_Defied__Crazy_Jump_207___levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__Gravity_Defied_crazy_jump_207__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__Gravity_defied_mega_pack___3_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___3_levels.mrg"
+     "archive/levels/motofan/mrg/187047_________part1__14_gravity_defied____3_levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__Gravity_Defied__Crazy_Jump_207___levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__Gravity_Defied_crazy_jump_207__levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__Gravity_defied_mega_pack___3_levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___3_levels.mrg"
     ]
    },
    {
@@ -33,23 +33,23 @@
     "copies": [
      "archive/levels/gdtr_net/mrg/18.mrg",
      "archive/levels/gdmod_ru/mrg/20.mrg",
-     "archive/forums/motofan/extracted_mrg/116396_Gravity_Defied_2X__GravityDefied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/116574_Gravity_Defied_2X__GravityDefied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/119258_Gravity1_2__GravityDefied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/120224_Gravity2__GravityDefied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/123069_Gravity2__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_X-zey_1191754446__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__14_gravity_defied____6_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__Gravity_defied_mega_pack___6_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__GDTEX_X-zey_1191754446__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__GravityDefied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_2X_Fullscreen__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_2X_v.2__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_2__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_3x__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_X-zey_1191754446__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___6_levels.mrg"
+     "archive/levels/motofan/mrg/116396_Gravity_Defied_2X__GravityDefied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/116574_Gravity_Defied_2X__GravityDefied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/119258_Gravity1_2__GravityDefied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/120224_Gravity2__GravityDefied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/123069_Gravity2__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_X-zey_1191754446__levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__14_gravity_defied____6_levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__Gravity_defied_mega_pack___6_levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__GDTEX_X-zey_1191754446__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__GravityDefied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_2X_Fullscreen__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_2X_v.2__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_2__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_3x__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_X-zey_1191754446__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___6_levels.mrg"
     ]
    }
   ]
@@ -71,8 +71,8 @@
     "copies": [
      "archive/levels/gdtr_net/mrg/25.mrg",
      "archive/levels/gdmod_ru/mrg/28.mrg",
-     "archive/forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Buffalo_007_1191754625__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Buffalo_007_1191754625__levels.mrg"
+     "archive/levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Buffalo_007_1191754625__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Buffalo_007_1191754625__levels.mrg"
     ]
    }
   ]
@@ -189,9 +189,9 @@
     "copies": [
      "archive/levels/gdtr_net/mrg/53.mrg",
      "archive/levels/gdmod_ru/mrg/56.mrg",
-     "archive/forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_D_S_1191756309__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__GDTEX_D_S_1191756309__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_D_S_1191756309__levels.mrg"
+     "archive/levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_D_S_1191756309__levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__GDTEX_D_S_1191756309__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_D_S_1191756309__levels.mrg"
     ]
    }
   ]
@@ -230,8 +230,8 @@
     "sha256": "261b789256f88ca61bf1308477272ee785132685f708e163ffe50148d6fe6c99",
     "copies": [
      "archive/levels/dinedi_ru/mrg/106.mrg",
-     "archive/forums/motofan/extracted_mrg/185921_______meds__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/223564_Gravity_Defied_5203_________106_meds__levels.mrg",
+     "archive/levels/motofan/mrg/185921_______meds__levels.mrg",
+     "archive/levels/motofan/mrg/223564_Gravity_Defied_5203_________106_meds__levels.mrg",
      "archive/levels/repaired/motofan/185921_______meds__levels.mrg"
     ]
    }
@@ -1314,8 +1314,8 @@
     "copies": [
      "archive/levels/gdtr_net/mrg/26.mrg",
      "archive/levels/gdmod_ru/mrg/29.mrg",
-     "archive/forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Alexandr_Budnik_1191754637__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Alexandr_Budnik_1191754637__levels.mrg"
+     "archive/levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Alexandr_Budnik_1191754637__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Alexandr_Budnik_1191754637__levels.mrg"
     ]
    }
   ]
@@ -1830,38 +1830,38 @@
      "archive/levels/gdtr_net/mrg/251.mrg",
      "archive/levels/gdtr_net/mrg/517.mrg",
      "archive/levels/gdmod_ru/mrg/1.mrg",
-     "archive/forums/motofan/extracted_mrg/117845_Track_Red_GD__Track_Red_GD_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/119258_Gravity1_2__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/147017_GravityDefied_all_res__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/15430_GravityDefied__GDTR__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Codebrew_1191754311__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__14_gravity_defied____5_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__17_gravity_defied____5_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__GDARus__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__GDTEX_Codebrew_1191754311__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__Gravity_defied_mega_pack___5_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Graviti_Neo_Edition__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__GravityDefied__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__GravityDefiedrusmas__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defeat__bikcha_edition___levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defiedrus__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_ot_bikcha__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Codebrew_1191754311__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___5_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/47102_GDTR_new__GDTR-new__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/47103_GDTR_rus__GDTR-rus__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/53238_Gravity_Defied__Gravity_Defied__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/53267_GravityDefied__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/53311_GravityDefied6__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/53312_GravityDefied1__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/53313_GravityDefied2__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/53314_GravityDefied3__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/53315_GravityDefied4__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/53619_GravityDefied3__Gravity_adapted__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/57155_GravityDefied_2300__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/57156_GravityDefied_3000__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/57526_GravityDefied__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/85774_GravityDefied_all_res__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/117845_Track_Red_GD__Track_Red_GD_levels.mrg",
+     "archive/levels/motofan/mrg/119258_Gravity1_2__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/147017_GravityDefied_all_res__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/15430_GravityDefied__GDTR__levels.mrg",
+     "archive/levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Codebrew_1191754311__levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__14_gravity_defied____5_levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__17_gravity_defied____5_levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__GDARus__levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__GDTEX_Codebrew_1191754311__levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__Gravity_defied_mega_pack___5_levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Graviti_Neo_Edition__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__GravityDefied__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__GravityDefiedrusmas__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defeat__bikcha_edition___levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defiedrus__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_ot_bikcha__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Codebrew_1191754311__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___5_levels.mrg",
+     "archive/levels/motofan/mrg/47102_GDTR_new__GDTR-new__levels.mrg",
+     "archive/levels/motofan/mrg/47103_GDTR_rus__GDTR-rus__levels.mrg",
+     "archive/levels/motofan/mrg/53238_Gravity_Defied__Gravity_Defied__levels.mrg",
+     "archive/levels/motofan/mrg/53267_GravityDefied__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/53311_GravityDefied6__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/53312_GravityDefied1__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/53313_GravityDefied2__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/53314_GravityDefied3__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/53315_GravityDefied4__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/53619_GravityDefied3__Gravity_adapted__levels.mrg",
+     "archive/levels/motofan/mrg/57155_GravityDefied_2300__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/57156_GravityDefied_3000__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/57526_GravityDefied__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/85774_GravityDefied_all_res__Gravity__levels.mrg",
      "src/assets/levels.mrg"
     ]
    }
@@ -1951,12 +1951,12 @@
     "copies": [
      "archive/levels/gdtr_net/mrg/93.mrg",
      "archive/levels/gdmod_ru/mrg/96.mrg",
-     "archive/forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_SL_eR_1191755989__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__14_gravity_defied____7_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__Gravity_defied_mega_pack___7_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_3__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_SL_eR_1191755989__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___7_levels.mrg"
+     "archive/levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_SL_eR_1191755989__levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__14_gravity_defied____7_levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__Gravity_defied_mega_pack___7_levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_3__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_SL_eR_1191755989__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___7_levels.mrg"
     ]
    }
   ]
@@ -3646,9 +3646,9 @@
     "copies": [
      "archive/levels/gdtr_net/mrg/35.mrg",
      "archive/levels/gdmod_ru/mrg/38.mrg",
-     "archive/forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Siera_1191755946__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__GDTEX_Siera_1191755946__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Siera_1191755946__levels.mrg"
+     "archive/levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Siera_1191755946__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__GDTEX_Siera_1191755946__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Siera_1191755946__levels.mrg"
     ]
    }
   ]
@@ -3690,12 +3690,12 @@
     "copies": [
      "archive/levels/gdtr_net/mrg/93.mrg",
      "archive/levels/gdmod_ru/mrg/96.mrg",
-     "archive/forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_SL_eR_1191755989__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__14_gravity_defied____7_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__Gravity_defied_mega_pack___7_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_3__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_SL_eR_1191755989__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___7_levels.mrg"
+     "archive/levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_SL_eR_1191755989__levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__14_gravity_defied____7_levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__Gravity_defied_mega_pack___7_levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_3__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_SL_eR_1191755989__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___7_levels.mrg"
     ]
    }
   ]
@@ -3717,23 +3717,23 @@
     "copies": [
      "archive/levels/gdtr_net/mrg/18.mrg",
      "archive/levels/gdmod_ru/mrg/20.mrg",
-     "archive/forums/motofan/extracted_mrg/116396_Gravity_Defied_2X__GravityDefied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/116574_Gravity_Defied_2X__GravityDefied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/119258_Gravity1_2__GravityDefied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/120224_Gravity2__GravityDefied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/123069_Gravity2__Gravity__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_X-zey_1191754446__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__14_gravity_defied____6_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187047_________part1__Gravity_defied_mega_pack___6_levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__GDTEX_X-zey_1191754446__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__GravityDefied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_2X_Fullscreen__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_2X__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_2X_v.2__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_2__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_3x__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_X-zey_1191754446__levels.mrg",
-     "archive/forums/motofan/extracted_mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___6_levels.mrg"
+     "archive/levels/motofan/mrg/116396_Gravity_Defied_2X__GravityDefied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/116574_Gravity_Defied_2X__GravityDefied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/119258_Gravity1_2__GravityDefied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/120224_Gravity2__GravityDefied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/123069_Gravity2__Gravity__levels.mrg",
+     "archive/levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_X-zey_1191754446__levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__14_gravity_defied____6_levels.mrg",
+     "archive/levels/motofan/mrg/187047_________part1__Gravity_defied_mega_pack___6_levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__GDTEX_X-zey_1191754446__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__GravityDefied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_2X_Fullscreen__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_2X__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_2X_v.2__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_2__levels.mrg",
+     "archive/levels/motofan/mrg/187450_________part2__Gravity_Defied_3x__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_X-zey_1191754446__levels.mrg",
+     "archive/levels/motofan/mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___6_levels.mrg"
     ]
    }
   ]

@@ -75,7 +75,7 @@ under other names, such as the `levels.mrg.old` backups editors left inside 17 J
 - `mods.json` and `skins.json` — the inventory of code and assets in the mod JARs (below).
 
 None of the downloads themselves are in the repo, not even the editors and tools: only the tracks, the cover
-art and assets chosen for the game will be. They are kept outside it under the same file names, and
+art and the mods' own pictures and sounds are. They are kept outside it under the same file names, and
 `manifest.json` lists every one with its SHA-256, so they can be checked and the scripts rerun.
 
 The packs with the most new tracks: *GD Anton (Sbornik)* (274), *Gravity Defied Белорусские Дороги* by PIKE
@@ -100,7 +100,7 @@ bytes.
 **Skins.** `skins.json` lists 148 novel bike and rider image sets from 142 mods, under the game's own file names
 (`sprites.png`, `helmet.png`, `bluebody.png`, `bluearm.png`, `blueleg.png`, `engine.png`, `fender.png`,
 `wheel.png`). 127 of them match the sizes of `src/assets/` exactly, so they can be swapped in file by file. The
-images themselves stay outside the repo until some are chosen.
+images are in `archive/museum/files/`; `archive/museum/mods.json` says which mod has which.
 
 **Code mods** with 5 or more novel classes: *Gravity Defied: Mega Pack* (#14) and *8 модов Gravity Defied TR в 1*
 (#17), which bundle several mods each (108 classes); *GDTR 2: Remix* (#46, 53); *GravityDefied2-Reprise (beta)*

@@ -62,9 +62,10 @@ function nearestVal(table, v) {
 const SOURCE_DIRS = {
   gdtr_net: path.join(ARCHIVE_ROOT, 'levels/gdtr_net/mrg'),
   gdmod_ru: path.join(ARCHIVE_ROOT, 'levels/gdmod_ru/mrg'),
-  motofan: path.join(ARCHIVE_ROOT, 'forums/motofan/extracted_mrg'),
+  motofan: path.join(ARCHIVE_ROOT, 'levels/motofan/mrg'),
   dinedi_ru: path.join(ARCHIVE_ROOT, 'levels/dinedi_ru/mrg'),
   gd_club_at_ua: path.join(ARCHIVE_ROOT, 'levels/gd_club_at_ua/mrg'),
+  mod_jars: path.join(ARCHIVE_ROOT, 'levels/mod_jars/mrg'),
 }
 
 function listPlayablePacks() {

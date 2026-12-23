@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn the fan-forum archive into chat-sized training lines for the forum-bot language model.
 
-Reads archive/forums/*/<topic>.md, strips forum furniture (signatures, link lists, quote
+Reads forums/*/<topic>.md from the gravity-defied-forums repo (next to this one, or GD_FORUMS), strips forum furniture (signatures, link lists, quote
 headers, URLs), replaces real usernames with invented handles, labels every post with a
 persona archetype (never a real person) and a language, and writes:
 
@@ -14,14 +14,16 @@ Run: ml/.venv/bin/python ml/prep_corpus.py
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FORUMS = ROOT / "archive" / "forums"
-PRETRANSLATED = ROOT / "archive" / "translations" / "forums_pretranslated.en.md"
+TEXTS = Path(os.environ.get("GD_FORUMS", ROOT.parent / "gravity-defied-forums"))
+FORUMS = TEXTS / "forums"
+PRETRANSLATED = TEXTS / "translations" / "forums_pretranslated.en.md"
 OUT = ROOT / "ml" / "data"
 
 POST_RE = re.compile(r"^#{2,4} \[(\d+)\] (.+?) — (.+?) \(post `([^`]+)`\)\s*$")

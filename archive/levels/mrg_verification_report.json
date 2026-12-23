@@ -1,13 +1,13 @@
 {
   "summary": {
-    "totalMrgFilesChecked": 2858,
-    "uniqueShaAll": 1558,
-    "uniqueShaValid": 1506,
-    "uniqueValidTotalTracks": 100656,
-    "playableUniquePacks": 1557,
-    "playableTotalTracks": 110717,
-    "repairedPacks": 734,
-    "repairedValid": 734,
+    "totalMrgFilesChecked": 2906,
+    "uniqueShaAll": 1606,
+    "uniqueShaValid": 1546,
+    "uniqueValidTotalTracks": 104164,
+    "playableUniquePacks": 1605,
+    "playableTotalTracks": 114667,
+    "repairedPacks": 757,
+    "repairedValid": 757,
     "repairedErrors": [],
     "sources": {
       "gdtr_net": {
@@ -228,6 +228,47 @@
           {
             "file": "60.mrg",
             "error": "EOF at 10104"
+          }
+        ]
+      },
+      "mod_jars": {
+        "total": 48,
+        "valid": 40,
+        "invalid": 8,
+        "uniqueSha": 48,
+        "totalTracks": 3508,
+        "sampleErrors": [
+          {
+            "file": "dinedi_237_444bd058.mrg",
+            "error": "league 1 invalid trackCount=0"
+          },
+          {
+            "file": "gd_club_128_c87282a9.mrg",
+            "error": "league 2 invalid trackCount=0"
+          },
+          {
+            "file": "gd_club_139_c632d2bc.mrg",
+            "error": "track (2,63) \"3.4\" pointsCount=0 < 2"
+          },
+          {
+            "file": "gd_club_213_d6a1125e.mrg",
+            "error": "league 2 invalid trackCount=0"
+          },
+          {
+            "file": "gd_club_263_6b1aaa81.mrg",
+            "error": "league 2 invalid trackCount=0"
+          },
+          {
+            "file": "gd_club_307_a359e6ba.mrg",
+            "error": "league 2 invalid trackCount=0"
+          },
+          {
+            "file": "gd_club_362_e73ac7d2.mrg",
+            "error": "league 3 invalid trackCount=0"
+          },
+          {
+            "file": "gd_club_66_0206ce8b.mrg",
+            "error": "league 3 invalid trackCount=0"
           }
         ]
       }
@@ -99602,6 +99643,1465 @@
       ]
     },
     {
+      "source": "mod_jars",
+      "file": "dinedi_213_ce014dd1.mrg",
+      "size": 105803,
+      "sha256": "ce014dd102ecb4d7d9b803d133678a304980294799f750d1ae3f7f57dea1b8be",
+      "valid": true,
+      "counts": [
+        177,
+        179,
+        162
+      ],
+      "totalTracks": 518,
+      "sampleNames": [
+        [
+          "South park",
+          "Stan",
+          "Kail",
+          "Erik Cartman",
+          "Keny"
+        ],
+        [
+          "X=0 ; Y=0",
+          "0x036",
+          "0x03D",
+          "0x044",
+          "0x045"
+        ],
+        [
+          "GENIUS",
+          "Pramaya",
+          "Sailent Hill ",
+          "0x051",
+          "0x059"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_237_444bd058.mrg",
+      "size": 1817,
+      "sha256": "444bd058ade38ae7090c810f17b6d733a27dc32d43a80a73dc8806864f0dd562",
+      "valid": false,
+      "error": "league 1 invalid trackCount=0"
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2832_29832406.mrg",
+      "size": 4908,
+      "sha256": "29832406137c4144e9673dd64377a4f77bd0427a6f4de0c658dae8d26b831638",
+      "valid": true,
+      "counts": [
+        6,
+        8,
+        6
+      ],
+      "totalTracks": 20,
+      "sampleNames": [
+        [
+          "nachalo",
+          "aa",
+          "maxpayne",
+          "93",
+          "Serious sam"
+        ],
+        [
+          "kakaha",
+          "TRUP",
+          "gora",
+          "Mega speed",
+          "Kordon"
+        ],
+        [
+          "9-XBoCTbIY",
+          "LEto",
+          "Cukuemi",
+          "Makaka",
+          "Raykiri"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2841_eca07255.mrg",
+      "size": 7746,
+      "sha256": "eca0725511dbb0875ba49bf0b0d9c9d2dc0b30425e97208c049507e624c7c145",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Space",
+          "Back",
+          "Dead",
+          "==--Conect--==",
+          "|Transcend|"
+        ],
+        [
+          "nachalo |medium|",
+          "nachalo",
+          "gorka1lvl",
+          "assassins parkur",
+          "dust2x2"
+        ],
+        [
+          "cod modern warfare",
+          "konec",
+          "final pro nub",
+          "x3{super treck}",
+          " =Marwar= "
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2857_6c534d08.mrg",
+      "size": 42074,
+      "sha256": "6c534d080e96f0026e9ba08e81a1d9264786992d85e97a5e15d4b2a0ebd6eb2a",
+      "valid": true,
+      "counts": [
+        50,
+        21,
+        40
+      ],
+      "totalTracks": 111,
+      "sampleNames": [
+        [
+          "Zastavka",
+          "Park",
+          "KubiK",
+          "Net problem",
+          "ProSto"
+        ],
+        [
+          "Povorot ne tuda",
+          "Bulyjnik",
+          "Spusk",
+          "Prygay",
+          "Moskva"
+        ],
+        [
+          "Desert race",
+          "Pinya",
+          "Aerodrom",
+          "Zaval",
+          "Pokoritel gor"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2858_94cbe405.mrg",
+      "size": 59737,
+      "sha256": "94cbe40561e6dfe22c212bae7f62d0d173521fce8530e10a49718500ca8edb8f",
+      "valid": true,
+      "counts": [
+        20,
+        14,
+        81
+      ],
+      "totalTracks": 115,
+      "sampleNames": [
+        [
+          "First track",
+          "Nachalo",
+          "Proidi-poluchi ban",
+          "2 Kuba",
+          "Ctrl + V"
+        ],
+        [
+          "ololo",
+          "Audio system",
+          "fi fi",
+          "Acrobatik",
+          "Lol"
+        ],
+        [
+          "Cam proxodi",
+          "VantuzZz",
+          "Stoyak",
+          "Luga",
+          "<=====>"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2882_50faf1b4.mrg",
+      "size": 6504,
+      "sha256": "50faf1b4282d6ef5b0daf8e1d42c2170ae32f9e57cf5d60437c8cd5cd67ad9a3",
+      "valid": true,
+      "counts": [
+        6,
+        8,
+        7
+      ],
+      "totalTracks": 21,
+      "sampleNames": [
+        [
+          "\"1d klass\"",
+          "\"2d klass\"",
+          "\"3d klass\"",
+          "\"4d klass\"",
+          "\"5d klass\""
+        ],
+        [
+          "\"MATEMATiKA OTcTou\"",
+          "-pycckiu 9I3bIk HoPM-",
+          ")))/\\uTepaTypA Fyyy!!(((",
+          "ypa!!! nepeMeHA!!",
+          "- - 6uo/\\oru9I - -"
+        ],
+        [
+          "\"-<-u3o-<-\"",
+          "\"uHocTPAHHbIu ENGLISH\"",
+          "----TEXHOLOGI9I----",
+          "\"My3ayka -,-",
+          "- -reorpaFu9I- -"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2882_a927a5d2.mrg",
+      "size": 5932,
+      "sha256": "a927a5d286a367719de6e20289bcb4d06dfcaefc60ba9a732b3c14ddf9291bdb",
+      "valid": true,
+      "counts": [
+        6,
+        4,
+        3
+      ],
+      "totalTracks": 13,
+      "sampleNames": [
+        [
+          "-=k0TovaSia=-",
+          "..:::TakoV Zak0N:::.",
+          "##Сaps Lock##",
+          "v.2.4",
+          "add track"
+        ],
+        [
+          "$****************$",
+          "kak grava? =)",
+          "24/07/13g",
+          "20:01"
+        ],
+        [
+          "+ +",
+          "perelet 0 o",
+          "As-Gravity"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2882_b758178b.mrg",
+      "size": 14870,
+      "sha256": "b758178b939004e3cc7fe275297a52c2c4cef268728eef4c9812eb6d1e0731bf",
+      "valid": true,
+      "counts": [
+        89,
+        10,
+        8
+      ],
+      "totalTracks": 107,
+      "sampleNames": [
+        [
+          "7333",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2882_bb8c2ff2.mrg",
+      "size": 2436,
+      "sha256": "bb8c2ff239834656cafb12e6e9add0c584291c990235c8f51d3a64e308c60fd8",
+      "valid": true,
+      "counts": [
+        4,
+        4,
+        4
+      ],
+      "totalTracks": 12,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        [
+          "9",
+          "10",
+          "11",
+          "12 THE END!"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2882_d96d5f5a.mrg",
+      "size": 9944,
+      "sha256": "d96d5f5aeb3bfeeb595d2c9a4678649478e47c0b0ae182919a18a0aedf69c30d",
+      "valid": true,
+      "counts": [
+        15,
+        15,
+        15
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "HACHALO",
+          "extreem",
+          "jump",
+          "fly",
+          "2013"
+        ],
+        [
+          "yopt",
+          "dragon",
+          "TV",
+          "svet",
+          " fly2"
+        ],
+        [
+          "HELLO",
+          "bunker3",
+          "bunker3",
+          "extreem3",
+          " truki"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2882_e104b714.mrg",
+      "size": 2795,
+      "sha256": "e104b714383d6d0036c8d7e177bc96686bb6de2df7ffd0bb639b6ac77c3af544",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        5
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2882_fdcfda72.mrg",
+      "size": 4579,
+      "sha256": "fdcfda72713e7d24e28cd7c6ed3de62ea1837a12ad200a4fee3fe56aa8aa4e3f",
+      "valid": true,
+      "counts": [
+        3,
+        3,
+        4
+      ],
+      "totalTracks": 10,
+      "sampleNames": [
+        [
+          "One Hard Map",
+          "Hard MAP2",
+          "YOU LOSE!"
+        ],
+        [
+          "He/\\erko!",
+          "HARDKOR GRAVITY",
+          "XEP TE CBO/\\o4b!!!"
+        ],
+        [
+          "you gandon =D",
+          "CM-CMEHu Mo3ru",
+          "x+y=xy",
+          "konecc"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2886_5e97d8b0.mrg",
+      "size": 10750,
+      "sha256": "5e97d8b0c12a6a8b6d592e8c56ca14372434d2602837e48dd8799a2c5933d75a",
+      "valid": true,
+      "counts": [
+        15,
+        10,
+        13
+      ],
+      "totalTracks": 38,
+      "sampleNames": [
+        [
+          "Half - Life",
+          "BLACK MESA INBOUND",
+          "ANOMALOUS MATERIALS",
+          "UNFORESEEN CONSEQUENCES",
+          "OFFICE COMPLEX"
+        ],
+        [
+          "SURFACE TENSION",
+          "FORGET ABOUT FREEMAN!",
+          "LAMBDA CORE",
+          "XEN",
+          "GONAPCH'S LAIR"
+        ],
+        [
+          "NIHILANT (BOSS)",
+          "END GAME",
+          "1",
+          "2",
+          "3"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2887_00ec2f51.mrg",
+      "size": 1476,
+      "sha256": "00ec2f51e3a5836fdae6f5c334fbd709112a1be8383a5f8e5edc4ba7012c0786",
+      "valid": true,
+      "counts": [
+        2,
+        1,
+        1
+      ],
+      "totalTracks": 4,
+      "sampleNames": [
+        [
+          "metro 2033",
+          "Digimortal"
+        ],
+        [
+          "test 1"
+        ],
+        [
+          "test 2"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_2890_807f4e72.mrg",
+      "size": 22649,
+      "sha256": "807f4e729f7b95054ae89fd03e375f1c73dfdcd8d034da90531df0660fadd3a1",
+      "valid": true,
+      "counts": [
+        16,
+        16,
+        41
+      ],
+      "totalTracks": 73,
+      "sampleNames": [
+        [
+          "konecc-na4a/\\o cmepTu",
+          "TbI CTA/\\ npu3pakom",
+          "y tebya bessmertie",
+          "OgHako, urpau!",
+          "This bad track"
+        ],
+        [
+          "rge-To B ropaX",
+          "rge-To B ropax 2",
+          "rge-To B ropaX 3",
+          "rge-To B ropaX 4",
+          "rge-To B ropaX 5"
+        ],
+        [
+          "6o/\\oTo",
+          "/\\ec, 6o/\\oTo u ropbI",
+          "Dangerous Downhill",
+          "Downhill HARD!",
+          "3a6poweHHbIu 3aBog"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_409_9f3831c8.mrg",
+      "size": 4799,
+      "sha256": "9f3831c8d98b29114b511af0f4657eae28e4739fcdec01800b95735472346b62",
+      "valid": true,
+      "counts": [
+        10,
+        7,
+        1
+      ],
+      "totalTracks": 18,
+      "sampleNames": [
+        [
+          "Winston",
+          "KENT",
+          "Wings",
+          "LD",
+          "PallMall"
+        ],
+        [
+          "RoMZeS",
+          "DEE",
+          "KENT",
+          "NAKS",
+          "ICE"
+        ],
+        [
+          "!!!!!THE END!!!!!"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_409_ec472cb6.mrg",
+      "size": 6996,
+      "sha256": "ec472cb6b3e875ac291cc155c1aa52f61c5fd02544e9fb2dee0620d86077f475",
+      "valid": true,
+      "counts": [
+        9,
+        9,
+        9
+      ],
+      "totalTracks": 27,
+      "sampleNames": [
+        [
+          "-1-",
+          "-2-",
+          "-3-",
+          "-4-",
+          "-5-"
+        ],
+        [
+          "-10-",
+          "-11-",
+          "-12-",
+          "-13-",
+          "-14-"
+        ],
+        [
+          "-20-",
+          "-21-",
+          "-22-",
+          "-23-",
+          "-24-"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_425_9263687f.mrg",
+      "size": 6038,
+      "sha256": "9263687fc6e651f279ced33d6f7fd097cdbd54e6c68b161d8801beaaa471286a",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        5
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ],
+        [
+          "31",
+          "32",
+          "33",
+          "34",
+          "35"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_431_e1bfd314.mrg",
+      "size": 8326,
+      "sha256": "e1bfd3146fa088845033ca6d2aff30720466f8cb32706fc6036abc02be4ae6c9",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        7
+      ],
+      "totalTracks": 27,
+      "sampleNames": [
+        [
+          "1x1",
+          "1x2",
+          "1x3",
+          "1x4",
+          "1x5"
+        ],
+        [
+          "2x1",
+          "2x2",
+          "2x3",
+          "2x4",
+          "2x5"
+        ],
+        [
+          "3x1",
+          "3x2",
+          "3x3",
+          "3x4",
+          "3x5"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_468_2e66764f.mrg",
+      "size": 6034,
+      "sha256": "2e66764fa81167f494cc6b783c2d7be0d61058f05d5966ebc22e56d9321ab48f",
+      "valid": true,
+      "counts": [
+        5,
+        5,
+        5
+      ],
+      "totalTracks": 15,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ],
+        [
+          "31",
+          "32",
+          "33",
+          "34",
+          "35"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "dinedi_509_3108a5eb.mrg",
+      "size": 13105,
+      "sha256": "3108a5ebe4adc28046bd42056c631d4fb4a4d278df9fca12a70cb59ae88f0b97",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "< New Game >",
+          "< Razgon >",
+          "< Padenie >",
+          "< Bridge >",
+          "< Pereezd >"
+        ],
+        [
+          "< Low Gravity >",
+          "< Soul >",
+          "< Biker >",
+          "< CooL! >",
+          "< Get >"
+        ],
+        [
+          "< Vzriv >",
+          "< PaRDoN >",
+          "< Dvijenie >",
+          "< PROMoD >",
+          "< Machine >"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_118_bac8a7a1.mrg",
+      "size": 64958,
+      "sha256": "bac8a7a192d71a2aafc20415812d5f54d906401572f48940ff4075868643595d",
+      "valid": true,
+      "counts": [
+        98,
+        100,
+        110
+      ],
+      "totalTracks": 308,
+      "sampleNames": [
+        [
+          "I",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "101",
+          "102",
+          "103",
+          "104",
+          "105"
+        ],
+        [
+          "201",
+          "202",
+          "203",
+          "204",
+          "205"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_127_092298d4.mrg",
+      "size": 6022,
+      "sha256": "092298d49050d317d75ee4d447cd363074d83629e2e02bcef0fce96d6ab8eb5c",
+      "valid": true,
+      "counts": [
+        28,
+        8,
+        1
+      ],
+      "totalTracks": 37,
+      "sampleNames": [
+        [
+          "Group A",
+          "Switzerland-Chech.R. (0:1)",
+          "Portugal-Turkey (2:0)",
+          "Chech.R.-Portugal (1:3)",
+          "Switzerland-Turkey (2:1)"
+        ],
+        [
+          "Quarterfinal",
+          "Portugal-Germany (1:3)",
+          "Croatia-Turkey (1:1 ; 3:1-pen.)",
+          "Russia-Holland (3:1)",
+          "Spain-Italy (0:0 ; 4:2 - pen.)"
+        ],
+        [
+          "GERMANY-SPAIN (0:1)"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_128_c87282a9.mrg",
+      "size": 2000,
+      "sha256": "c87282a9ecedf5764e0949a922b89f6de60ad59638041b6531faa612257d9935",
+      "valid": false,
+      "error": "league 2 invalid trackCount=0"
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_139_c632d2bc.mrg",
+      "size": 39950,
+      "sha256": "c632d2bc536fc5abb258a1cf65ddbda23083a45a09e4572e4378a3d3a73dafaa",
+      "valid": false,
+      "error": "track (2,63) \"3.4\" pointsCount=0 < 2"
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_13_68cb37eb.mrg",
+      "size": 180,
+      "sha256": "68cb37eb3b9afed1b796a51738f68315e0bc85c63b2ce2bc57c50ee90ca57d7b",
+      "valid": true,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "totalTracks": 3,
+      "sampleNames": [
+        [
+          "a1"
+        ],
+        [
+          " a1"
+        ],
+        [
+          "  a1"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_141_ce7d20a9.mrg",
+      "size": 5046,
+      "sha256": "ce7d20a9ce3d9c6ae3c0eb4747efd6c1d129abd06d8af15a9f73f4a029666b18",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Welcome",
+          "Boot Camp",
+          "Disembarkment",
+          "Jump the Nail Pit",
+          "Climb at the Tarawa Atoll"
+        ],
+        [
+          "Airdrop above Gare City",
+          "Charge in Gare",
+          "Capture the Government",
+          "Battle for Gare City",
+          "Way Back Home Again"
+        ],
+        [
+          "Finding Food",
+          "Finding water",
+          "Finding AMMO",
+          "Preparations for assault",
+          "Break to Mace Village"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_153_733d3561.mrg",
+      "size": 5020,
+      "sha256": "733d3561afb755c89e185183337618bf1618bdf6d1d7a4406bffa72cb7d6904e",
+      "valid": true,
+      "counts": [
+        4,
+        8,
+        10
+      ],
+      "totalTracks": 22,
+      "sampleNames": [
+        [
+          "Nachalo",
+          "Ispitanie na gluposty",
+          "Trudnosti nachalisy",
+          "Konec"
+        ],
+        [
+          "Ubeytesy srazu",
+          "Pillar NEW MOD",
+          "Sovsem malenykiy",
+          "Pobolyshe",
+          "Proshe prostogo"
+        ],
+        [
+          "Umri...seychas!",
+          "Sokrovisha maya",
+          "Dantes Peak NEW MOD",
+          "Ad",
+          "Liberty NEW MOD"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_168_e848ff66.mrg",
+      "size": 7484,
+      "sha256": "e848ff66975767b04a16fb018c697b60d95eaecc9c2f7bb8a1b89b7b6132c61c",
+      "valid": true,
+      "counts": [
+        33,
+        33,
+        3
+      ],
+      "totalTracks": 69,
+      "sampleNames": [
+        [
+          "Track 1",
+          "Track 2",
+          "Track 3",
+          "Track 4",
+          "Track 5"
+        ],
+        [
+          "Track 1",
+          "Track 2",
+          "Track 3",
+          "Track 4",
+          "Track 5"
+        ],
+        [
+          "Track 1",
+          "Track 2",
+          "Track 3(FiNiSH)"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_191_31a1ccb9.mrg",
+      "size": 14418,
+      "sha256": "31a1ccb9eedca9927c6bfc255cde797823c60d74b9b1e2f8cbba1a238dabd2fb",
+      "valid": true,
+      "counts": [
+        22,
+        14,
+        11
+      ],
+      "totalTracks": 47,
+      "sampleNames": [
+        [
+          "Clean Race",
+          "SAMP!!!",
+          "Made in KuTau",
+          "Everest",
+          "KaK HexopoLLIo"
+        ],
+        [
+          "TynocTb",
+          "Pervoprohodetc",
+          "DJI9I TaTKuHa CaHu",
+          "9I u3 TomcKa!!!",
+          "Spec.Track gJI9I se."
+        ],
+        [
+          "Ha4aJIo nyTu(((",
+          "rOJIogHbIu 6oM}I{ ))",
+          "Octaloc` 8 trekov(((",
+          "nuDopaC y6e}I{AJI!!!",
+          "rapa}I{bI"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_196_71689c80.mrg",
+      "size": 18987,
+      "sha256": "71689c80c7108e78d2c798e968c31efe7e960487c5b1f277f2df95e54d21ba29",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        60
+      ],
+      "totalTracks": 80,
+      "sampleNames": [
+        [
+          "Start",
+          "Strong",
+          "Skins",
+          "Cracked",
+          "Torses"
+        ],
+        [
+          "Piramz",
+          "Dropingpol",
+          "Torturel",
+          "FallHalls",
+          "Moderty"
+        ],
+        [
+          "LongTracker",
+          "Tolsi",
+          "Downhilltwo",
+          "Abort",
+          "Underhornes"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_199_e23a4ab8.mrg",
+      "size": 2341,
+      "sha256": "e23a4ab8c0b4a54febbb6fd9c9482d1030f6003adfaa6e2657d81196ad29de2a",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_211_419b54f5.mrg",
+      "size": 9739,
+      "sha256": "419b54f5e73fb2443f6efe087920ac37e157ec24ad84ee5053f65a1191f9b428",
+      "valid": true,
+      "counts": [
+        14,
+        9,
+        20
+      ],
+      "totalTracks": 43,
+      "sampleNames": [
+        [
+          "Bases of Tricks",
+          "I shall BeKilled!",
+          "I doNotWant!",
+          "Mum Mia",
+          "Anything! OK!"
+        ],
+        [
+          "I shall NotReach!",
+          "As it isStupid!",
+          "Madhouse!",
+          "Loonies!",
+          "NO!"
+        ],
+        [
+          "Sea",
+          "Halt",
+          "Fantan",
+          "Dront",
+          "Kuller"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_211_da928e45.mrg",
+      "size": 9521,
+      "sha256": "da928e4577f7e1ecc96051b0fac10de8ddfbce25d2c80ec4e23d9178e39d8c2e",
+      "valid": true,
+      "counts": [
+        14,
+        8,
+        20
+      ],
+      "totalTracks": 42,
+      "sampleNames": [
+        [
+          "Bases of Tricks",
+          "I shall BeKilled!",
+          "I doNotWant!",
+          "Mum Mia",
+          "Anything! OK!"
+        ],
+        [
+          "I shall NotReach!",
+          "As it isStupid!",
+          "Loonies!",
+          "NO!",
+          "Breakage!"
+        ],
+        [
+          "Sea",
+          "Halt",
+          "Fantan",
+          "Dront",
+          "Kuller"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_213_d6a1125e.mrg",
+      "size": 141,
+      "sha256": "d6a1125eadf4fcab8cd55cc61b5b11b34e9319feb32a5eccd5e7c83000970dfe",
+      "valid": false,
+      "error": "league 2 invalid trackCount=0"
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_218_e2e55ef1.mrg",
+      "size": 7206,
+      "sha256": "e2e55ef1e26d0b4ce6783f852f84f69c63811f007b21a5d0a4376c6191a49af8",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Zadom Napered",
+          "Poexali",
+          "Speedi",
+          "Belarussian Drift",
+          "GDMods.ru"
+        ],
+        [
+          "Pitichki",
+          "CSKA",
+          "RUBIN",
+          "LOKOMOTIV",
+          "ZENIT"
+        ],
+        [
+          "Teatro",
+          "Stareck",
+          "Kedr",
+          "Sabir",
+          "Stepler"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_230_132a9a3d.mrg",
+      "size": 188626,
+      "sha256": "132a9a3d000b2bd067e49a76d639c125c988b0b7a154bb220fdd07acf0d5c107",
+      "valid": true,
+      "counts": [
+        280,
+        251,
+        394
+      ],
+      "totalTracks": 925,
+      "sampleNames": [
+        [
+          "Intro",
+          "Shorty",
+          "Slope",
+          "Crackle",
+          "Knolls"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_263_6b1aaa81.mrg",
+      "size": 78,
+      "sha256": "6b1aaa8121acd07a21cb7c2c01ed97ba7d3776a63c3d8aade2c9eaf19eccc30e",
+      "valid": false,
+      "error": "league 2 invalid trackCount=0"
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_276_4c1ca595.mrg",
+      "size": 6736,
+      "sha256": "4c1ca5950a31fc533a1bf59a2cdbb560201f946fcf523b93c4e05218e1741a67",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Bart Simpson",
+          "Homer Simpson",
+          "Marsh Simpson",
+          "Lisa Simpson",
+          "Meggi Simpson"
+        ],
+        [
+          "DOEXAL",
+          "tomato",
+          "MSR.BERNS",
+          "EPSON",
+          "KRYSHKA"
+        ],
+        [
+          "BYTULK@",
+          "BLOKNOTTT",
+          "MY 100$",
+          "24#",
+          "KAPYSNYK"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_283_5bb02456.mrg",
+      "size": 62372,
+      "sha256": "5bb02456ff58f68fc7292bdb0cf0952df87ec2adda2815345b000878612b1066",
+      "valid": true,
+      "counts": [
+        200,
+        120,
+        80
+      ],
+      "totalTracks": 400,
+      "sampleNames": [
+        [
+          "Intro",
+          "Shorty",
+          "Slope",
+          "Crackle",
+          "Knolls"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_307_a359e6ba.mrg",
+      "size": 456,
+      "sha256": "a359e6ba9be4237e8d14a7604224eb4e3f4dc1d593686a2ac4686f026847b7be",
+      "valid": false,
+      "error": "league 2 invalid trackCount=0"
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_325_94c73023.mrg",
+      "size": 5124,
+      "sha256": "94c730237dfdbf620aa46112f4c25cc32f9c4b5b1e9e0f6119a067a458d73a93",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Интро",
+          "Shorty",
+          "Slope",
+          "Crackle",
+          "Knolls"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_32_b049d9c7.mrg",
+      "size": 5123,
+      "sha256": "b049d9c74e2f65bc66442e9889916f6ebaefbebf7e2f369d0911c4f9b91283d4",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "ФФ!",
+          "Shorty",
+          "Slope",
+          "Crackle",
+          "Knolls"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_347_12bb968b.mrg",
+      "size": 6982,
+      "sha256": "12bb968b4eb918c21b8e47ea5858ce1dd3d0b83e673e1196532fe340a1f1d117",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        23
+      ],
+      "totalTracks": 43,
+      "sampleNames": [
+        [
+          "W300",
+          "IMOD!!!!",
+          "DAKIN Test",
+          "Fake",
+          "PWR!!"
+        ],
+        [
+          "Dead",
+          "Funny",
+          "Star!!",
+          "Lift",
+          "Orkoxxx"
+        ],
+        [
+          "NFS Dak!",
+          "Elite?????",
+          "BuenaGood",
+          "Crack",
+          "Creacion"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_355_31b37cad.mrg",
+      "size": 14285,
+      "sha256": "31b37cad47c4c1f63d2cbd21b3e6a1bb3b07c0f637d2e9642824564c42b956c4",
+      "valid": true,
+      "counts": [
+        15,
+        15,
+        15
+      ],
+      "totalTracks": 45,
+      "sampleNames": [
+        [
+          "One",
+          "Fast",
+          "Hard Rock",
+          "GD",
+          "7Box"
+        ],
+        [
+          "Second Level",
+          "Star Treck",
+          "Kichi",
+          "Quartz",
+          "ShotGD"
+        ],
+        [
+          "QS",
+          "Hills",
+          "F.u.c.k. o.f.f.",
+          "SysRq",
+          "My favourite"
+        ]
+      ]
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_362_e73ac7d2.mrg",
+      "size": 4672,
+      "sha256": "e73ac7d240dd900f4bf6af8943e2d961fdb02b08cfa74dda20190b27734ef105",
+      "valid": false,
+      "error": "league 3 invalid trackCount=0"
+    },
+    {
+      "source": "mod_jars",
+      "file": "gd_club_66_0206ce8b.mrg",
+      "size": 1246,
+      "sha256": "0206ce8b2585e647ca2f5b7e457a72fce94565cee09177538bce21322fbff8ba",
+      "valid": false,
+      "error": "league 3 invalid trackCount=0"
+    },
+    {
       "source": "repaired",
       "file": "dinedi_ru/101.mrg",
       "size": 63209,
@@ -125204,6 +126704,794 @@
           "GEpard",
           "the goat",
           "Koshka-Pushka"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/dinedi_213_ce014dd1.mrg",
+      "size": 105259,
+      "sha256": "2b7e82aebc4f287b0a0ab022e7ee297d62d1603f6c963587f613416d4fd68b03",
+      "valid": true,
+      "counts": [
+        177,
+        179,
+        162
+      ],
+      "totalTracks": 518,
+      "sampleNames": [
+        [
+          "South park",
+          "Stan",
+          "Kail",
+          "Erik Cartman",
+          "Keny"
+        ],
+        [
+          "X=0 ; Y=0",
+          "0x036",
+          "0x03D",
+          "0x044",
+          "0x045"
+        ],
+        [
+          "GENIUS",
+          "Pramaya",
+          "Sailent Hill ",
+          "0x051",
+          "0x059"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/dinedi_237_444bd058.mrg",
+      "size": 2348,
+      "sha256": "67201db869d4847fb81e2cea340e284e2112ee5dba47aa06680563fab36c2f77",
+      "valid": true,
+      "counts": [
+        19,
+        19,
+        19
+      ],
+      "totalTracks": 57,
+      "sampleNames": [
+        [
+          "F.E.A.R.",
+          "NFS Most Wanted",
+          "CRYSIS",
+          "Assassins Creed",
+          "Vonizma"
+        ],
+        [
+          "F.E.A.R.",
+          "NFS Most Wanted",
+          "CRYSIS",
+          "Assassins Creed",
+          "Vonizma"
+        ],
+        [
+          "F.E.A.R.",
+          "NFS Most Wanted",
+          "CRYSIS",
+          "Assassins Creed",
+          "Vonizma"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/dinedi_2832_29832406.mrg",
+      "size": 4888,
+      "sha256": "f1d6921aee96005418677947168d78f13be45d8013f0994064d0a8fbcd835de7",
+      "valid": true,
+      "counts": [
+        6,
+        8,
+        6
+      ],
+      "totalTracks": 20,
+      "sampleNames": [
+        [
+          "nachalo",
+          "aa",
+          "maxpayne",
+          "93",
+          "Serious sam"
+        ],
+        [
+          "kakaha",
+          "TRUP",
+          "gora",
+          "Mega speed",
+          "Kordon"
+        ],
+        [
+          "9-XBoCTbIY",
+          "LEto",
+          "Cukuemi",
+          "Makaka",
+          "Raykiri"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/dinedi_2841_eca07255.mrg",
+      "size": 7716,
+      "sha256": "88395dc0c826d94f8ec2b000fd6e33e53de41efa668d5d6eb465e5a1a13964d5",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Space",
+          "Back",
+          "Dead",
+          "==--Conect--==",
+          "|Transcend|"
+        ],
+        [
+          "nachalo |medium|",
+          "nachalo",
+          "gorka1lvl",
+          "assassins parkur",
+          "dust2x2"
+        ],
+        [
+          "cod modern warfare",
+          "konec",
+          "final pro nub",
+          "x3{super treck}",
+          " =Marwar= "
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/dinedi_2882_b758178b.mrg",
+      "size": 14763,
+      "sha256": "de4f6afb00c365c45620d3cab8dc0981117d4e21ef094719e3ad70b942eb94b6",
+      "valid": true,
+      "counts": [
+        89,
+        10,
+        8
+      ],
+      "totalTracks": 107,
+      "sampleNames": [
+        [
+          "7333",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/dinedi_409_ec472cb6.mrg",
+      "size": 6969,
+      "sha256": "5ed9623f84075a957a659dea38690db9f601823aee7f7d82771e3c8a3f8424e0",
+      "valid": true,
+      "counts": [
+        9,
+        9,
+        9
+      ],
+      "totalTracks": 27,
+      "sampleNames": [
+        [
+          "-1-",
+          "-2-",
+          "-3-",
+          "-4-",
+          "-5-"
+        ],
+        [
+          "-10-",
+          "-11-",
+          "-12-",
+          "-13-",
+          "-14-"
+        ],
+        [
+          "-20-",
+          "-21-",
+          "-22-",
+          "-23-",
+          "-24-"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/dinedi_431_e1bfd314.mrg",
+      "size": 8299,
+      "sha256": "765423490214d09274e040534aac91b4f0fe5c0b4f8bbd72f470fba156754e56",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        7
+      ],
+      "totalTracks": 27,
+      "sampleNames": [
+        [
+          "1x1",
+          "1x2",
+          "1x3",
+          "1x4",
+          "1x5"
+        ],
+        [
+          "2x1",
+          "2x2",
+          "2x3",
+          "2x4",
+          "2x5"
+        ],
+        [
+          "3x1",
+          "3x2",
+          "3x3",
+          "3x4",
+          "3x5"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_118_bac8a7a1.mrg",
+      "size": 64186,
+      "sha256": "8f743d399831ff29677edbf4e85ef7c5298b7807945a0f489fcdcd9293c49c71",
+      "valid": true,
+      "counts": [
+        98,
+        100,
+        110
+      ],
+      "totalTracks": 308,
+      "sampleNames": [
+        [
+          "I",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "101",
+          "102",
+          "103",
+          "104",
+          "105"
+        ],
+        [
+          "201",
+          "202",
+          "203",
+          "204",
+          "205"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_128_c87282a9.mrg",
+      "size": 2265,
+      "sha256": "4bda90dbf1226629ca8e1565ba09c7442246c94dd5c737d476ce6466ca5c14e3",
+      "valid": true,
+      "counts": [
+        11,
+        11,
+        11
+      ],
+      "totalTracks": 33,
+      "sampleNames": [
+        [
+          "Riquelme",
+          "Adriano",
+          "Rooney",
+          "Lampard",
+          "Riise"
+        ],
+        [
+          "Riquelme",
+          "Adriano",
+          "Rooney",
+          "Lampard",
+          "Riise"
+        ],
+        [
+          "Riquelme",
+          "Adriano",
+          "Rooney",
+          "Lampard",
+          "Riise"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_139_c632d2bc.mrg",
+      "size": 39283,
+      "sha256": "27510692e76fa588d3d0daba3b319e50c7ffe61d09bd1da3469a52ccbc2f8d79",
+      "valid": true,
+      "counts": [
+        100,
+        100,
+        100
+      ],
+      "totalTracks": 300,
+      "sampleNames": [
+        [
+          "www.gravity-defied.ucoz.ru",
+          "Rest",
+          "Sounder",
+          "Fraid",
+          "Fabric"
+        ],
+        [
+          "On river",
+          "InGZK",
+          "Special",
+          "Technology",
+          "Shocker"
+        ],
+        [
+          "Sloboda",
+          "Bim-bom",
+          "Sport",
+          "Football",
+          "Flackman"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_153_733d3561.mrg",
+      "size": 5000,
+      "sha256": "82e432818bb7123767f08b7e8c129cbb64b65a6fac630dc655027055e966b03a",
+      "valid": true,
+      "counts": [
+        4,
+        8,
+        10
+      ],
+      "totalTracks": 22,
+      "sampleNames": [
+        [
+          "Nachalo",
+          "Ispitanie na gluposty",
+          "Trudnosti nachalisy",
+          "Konec"
+        ],
+        [
+          "Ubeytesy srazu",
+          "Pillar NEW MOD",
+          "Sovsem malenykiy",
+          "Pobolyshe",
+          "Proshe prostogo"
+        ],
+        [
+          "Umri...seychas!",
+          "Sokrovisha maya",
+          "Dantes Peak NEW MOD",
+          "Ad",
+          "Liberty NEW MOD"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_191_31a1ccb9.mrg",
+      "size": 14363,
+      "sha256": "0673e982087dc1f42a2f63df69149670fbb47569bc0f042bcbe19eb13f8b8be4",
+      "valid": true,
+      "counts": [
+        22,
+        14,
+        11
+      ],
+      "totalTracks": 47,
+      "sampleNames": [
+        [
+          "Clean Race",
+          "SAMP!!!",
+          "Made in KuTau",
+          "Everest",
+          "KaK HexopoLLIo"
+        ],
+        [
+          "TynocTb",
+          "Pervoprohodetc",
+          "DJI9I TaTKuHa CaHu",
+          "9I u3 TomcKa!!!",
+          "Spec.Track gJI9I se."
+        ],
+        [
+          "Ha4aJIo nyTu(((",
+          "rOJIogHbIu 6oM}I{ ))",
+          "Octaloc` 8 trekov(((",
+          "nuDopaC y6e}I{AJI!!!",
+          "rapa}I{bI"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_211_419b54f5.mrg",
+      "size": 9695,
+      "sha256": "6bab64b7ad8d60dd6e112a0ffbc9c017aed1e24ce7fa94a93ebb8988f19cbab1",
+      "valid": true,
+      "counts": [
+        14,
+        9,
+        20
+      ],
+      "totalTracks": 43,
+      "sampleNames": [
+        [
+          "Bases of Tricks",
+          "I shall BeKilled!",
+          "I doNotWant!",
+          "Mum Mia",
+          "Anything! OK!"
+        ],
+        [
+          "I shall NotReach!",
+          "As it isStupid!",
+          "Madhouse!",
+          "Loonies!",
+          "NO!"
+        ],
+        [
+          "Sea",
+          "Halt",
+          "Fantan",
+          "Dront",
+          "Kuller"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_211_da928e45.mrg",
+      "size": 9478,
+      "sha256": "540e2761dc4da40cb205422ac11f8669b2d8721ff9f869c0bb0dc9c28c213e60",
+      "valid": true,
+      "counts": [
+        14,
+        8,
+        20
+      ],
+      "totalTracks": 42,
+      "sampleNames": [
+        [
+          "Bases of Tricks",
+          "I shall BeKilled!",
+          "I doNotWant!",
+          "Mum Mia",
+          "Anything! OK!"
+        ],
+        [
+          "I shall NotReach!",
+          "As it isStupid!",
+          "Loonies!",
+          "NO!",
+          "Breakage!"
+        ],
+        [
+          "Sea",
+          "Halt",
+          "Fantan",
+          "Dront",
+          "Kuller"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_213_d6a1125e.mrg",
+      "size": 162,
+      "sha256": "122da5a187a8bba4c83ff7ddc636714ca24d334a9ffe118fe0163169e56c51cd",
+      "valid": true,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "totalTracks": 3,
+      "sampleNames": [
+        [
+          "начало"
+        ],
+        [
+          "начало"
+        ],
+        [
+          "начало"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_230_132a9a3d.mrg",
+      "size": 187247,
+      "sha256": "42f1436e847011e008b742dc2cd6beafec295ffcf7e10997b50a95c115123115",
+      "valid": true,
+      "counts": [
+        280,
+        251,
+        394
+      ],
+      "totalTracks": 925,
+      "sampleNames": [
+        [
+          "Intro",
+          "Shorty",
+          "Slope",
+          "Crackle",
+          "Knolls"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_263_6b1aaa81.mrg",
+      "size": 89,
+      "sha256": "8a2b6fdde74df4404d65a9e1296fb0a075e3a9b079f92d3f50c160d13aa9aae7",
+      "valid": true,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "totalTracks": 3,
+      "sampleNames": [
+        [
+          "4"
+        ],
+        [
+          "4"
+        ],
+        [
+          "4"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_276_4c1ca595.mrg",
+      "size": 6707,
+      "sha256": "f1376c8e789bb1145f96c6d280362d44c5dd4e5fc4cffb97fc9f5ab2b361a44e",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        10
+      ],
+      "totalTracks": 30,
+      "sampleNames": [
+        [
+          "Bart Simpson",
+          "Homer Simpson",
+          "Marsh Simpson",
+          "Lisa Simpson",
+          "Meggi Simpson"
+        ],
+        [
+          "DOEXAL",
+          "tomato",
+          "MSR.BERNS",
+          "EPSON",
+          "KRYSHKA"
+        ],
+        [
+          "BYTULK@",
+          "BLOKNOTTT",
+          "MY 100$",
+          "24#",
+          "KAPYSNYK"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_283_5bb02456.mrg",
+      "size": 62004,
+      "sha256": "43963ae5c69edaec363cfd6263b4c739720062ce6312cf7f057090e10aec1de9",
+      "valid": true,
+      "counts": [
+        200,
+        120,
+        80
+      ],
+      "totalTracks": 400,
+      "sampleNames": [
+        [
+          "Intro",
+          "Shorty",
+          "Slope",
+          "Crackle",
+          "Knolls"
+        ],
+        [
+          "Indoor",
+          "Spikeholes",
+          "Downhill",
+          "Hillclimb",
+          "Modesty"
+        ],
+        [
+          "Floorboards",
+          "Tip top",
+          "Dantes Peak",
+          "Abrupt",
+          "Undertaker"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_307_a359e6ba.mrg",
+      "size": 498,
+      "sha256": "c059ecdd0ed7b595718d180e5e65cc1a6750875bd1296c7dd00bfd1779220673",
+      "valid": true,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "totalTracks": 6,
+      "sampleNames": [
+        [
+          "Never",
+          "Thomson"
+        ],
+        [
+          "Never",
+          "Thomson"
+        ],
+        [
+          "Never",
+          "Thomson"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_347_12bb968b.mrg",
+      "size": 6992,
+      "sha256": "99d9a4a81f16b0de818c6a6bbbbcd4bba8e45a1745b2cec28ad7c70250939cbb",
+      "valid": true,
+      "counts": [
+        10,
+        10,
+        23
+      ],
+      "totalTracks": 43,
+      "sampleNames": [
+        [
+          "W300",
+          "IMOD!!!!",
+          "DAKIN Test",
+          "Fake",
+          "PWR!!"
+        ],
+        [
+          "Dead",
+          "Funny",
+          "Star!!",
+          "Lift",
+          "Orkoxxx"
+        ],
+        [
+          "NFS Dak!",
+          "Elite?????",
+          "BuenaGood",
+          "Crack",
+          "Creacion"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_362_e73ac7d2.mrg",
+      "size": 4757,
+      "sha256": "d2ed1f6ddd26c6a1a1896aae651cbc2e647447915bc7e1ce747b9278d91a206e",
+      "valid": true,
+      "counts": [
+        14,
+        6,
+        6
+      ],
+      "totalTracks": 26,
+      "sampleNames": [
+        [
+          "Gravity Defied Contra 2.0",
+          "By Galcsik Gyхzх",
+          "Copyright 2009",
+          "Nincs reklamбciу",
+          "Menj fel a hegyre!"
+        ],
+        [
+          "Good morning MEDIUM!",
+          "1 kerйken prуbбldd!",
+          "EZT IS...",
+          "Tra Pista",
+          "Teo Dуra"
+        ],
+        [
+          "Good morning MEDIUM!",
+          "1 kerйken prуbбldd!",
+          "EZT IS...",
+          "Tra Pista",
+          "Teo Dуra"
+        ]
+      ]
+    },
+    {
+      "source": "repaired",
+      "file": "mod_jars/gd_club_66_0206ce8b.mrg",
+      "size": 1256,
+      "sha256": "ed3aebe42a77fd19d8a827864bc1972fbd0da5cf0efa615928fc68fde20dc2aa",
+      "valid": true,
+      "counts": [
+        10,
+        2,
+        2
+      ],
+      "totalTracks": 14,
+      "sampleNames": [
+        [
+          "Gravity",
+          "blizzard",
+          "*102 Rus*",
+          "*Spawm*",
+          "*NudnO*"
+        ],
+        [
+          "Tral",
+          "Urug hay"
+        ],
+        [
+          "Tral",
+          "Urug hay"
         ]
       ]
     },

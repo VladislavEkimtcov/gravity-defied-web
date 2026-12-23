@@ -1,19 +1,24 @@
 // The Cartridge Museum: every track pack in the archive as a cartridge on a shelf, in halls, with an
-// exhibit case per pack (box art, tracks, measurements, unique assets, contemporary posts, a curator's
-// note) and a button that inserts it into the game.
+// exhibit case per pack (box art, a phone running the mod, tracks, measurements, the mod's own art and
+// sounds, contemporary posts, a curator's note) and a button that inserts it into the game.
 import { engineFlags, parsePack, type Track } from '../editor/mrg.ts'
 import {
   fetchExhibitPack,
-  fileUrl,
   loadAssets,
   loadCatalog,
+  loadFixes,
   loadNames,
   loadReviews,
   type Catalog,
   type Exhibit,
+  type Fix,
   type ModAssets,
   type Review,
 } from './catalog.ts'
+import { drawParkedBike } from './bikeStage.ts'
+import { button, h, img, type Child } from './dom.ts'
+import { FILTERS, SIZES, SORTS, find, termsOf, total, type Filter, type SortKey } from './facets.ts'
+import { COMMON, ExhibitPhone, canShow } from './phone.ts'
 import { museumState } from './state.ts'
 import './museum.css'
 
@@ -27,18 +32,6 @@ export interface MuseumHost {
   activeId(): string | null
 }
 
-type Child = Node | string | null | undefined | false
-function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string | number | boolean | null | undefined> = {}, ...children: Child[]): HTMLElementTagNameMap[K] {
-  const el = document.createElement(tag)
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v === null || v === undefined || v === false) continue
-    if (k === 'class') el.className = String(v)
-    else if (k === 'text') el.textContent = String(v)
-    else el.setAttribute(k, v === true ? '' : String(v))
-  }
-  for (const c of children) if (c !== null && c !== undefined && c !== false) el.append(c)
-  return el
-}
 const SVG = 'http://www.w3.org/2000/svg'
 function s<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number> = {}): SVGElementTagNameMap[K] {
   const el = document.createElementNS(SVG, tag)
@@ -50,7 +43,10 @@ const HALL_INTRO: Record<string, string> = {
   all: 'Every distinct track pack in the archive, one cartridge each. Packs that hold the very same tracks under another file are shown as editions of one another.',
   featured: 'The packs the scene kept passing around: mirrored on the most sites, bundled into the most megapacks, and talked about the most on the forums.',
   codebrew: 'Where it started: the 2004 career by Codebrew Software, and the 100% Pro career that ships with this port.',
-  assets: 'Mods that brought more than tracks: their own splash screens, logos, bike and rider skins, or ringtone-grade music.',
+  garage: 'Mods that repainted the bike, the rider or both, one sprite sheet at a time. Every bike here is drawn from the mod’s own files by the game’s renderer; open one to see it ride.',
+  splashes: 'The first thing a rider saw: splash screens and logos, drawn to fit a 176-pixel screen.',
+  jukebox: 'Mods that brought music or sounds, all of it MIDI. Insert one and its tune plays in the game’s menus, as it did on the phone.',
+  recovered: 'Packs no download site listed: they were only inside a mod’s JAR, some under a false name, some left behind when the mod replaced them.',
   code: 'Packs that came in JARs with rewritten game code: new menus, physics tweaks, translations or whole new modes.',
   motofan: 'Attachments from the forum.motofan.ru megathread, where Motorola owners traded .rar files from 2005 on.',
   gdtr: 'The gdtr.net track library, the English-speaking hub, catalogued with dates and difficulty.',
@@ -63,29 +59,10 @@ const HALL_INTRO: Record<string, string> = {
   talked: 'Packs people wrote about at the time: three or more posts or catalogue notes.',
 }
 
-type SortKey = 'fame' | 'oldest' | 'newest' | 'most' | 'fewest' | 'steep' | 'talked' | 'title'
-const SORTS: [SortKey, string][] = [
-  ['fame', 'Most recognised'],
-  ['oldest', 'Oldest first'],
-  ['newest', 'Newest first'],
-  ['most', 'Most tracks'],
-  ['fewest', 'Fewest tracks'],
-  ['steep', 'Steepest'],
-  ['talked', 'Most talked about'],
-  ['title', 'Title A–Z'],
-]
-type Filter = 'cover' | 'reviews' | 'assets' | 'restored'
-const FILTERS: [Filter, string][] = [
-  ['cover', 'Box art'],
-  ['reviews', 'Contemporary posts'],
-  ['assets', 'Unique assets'],
-  ['restored', 'Restored'],
-]
 const LEAGUES = ['Easy', 'Medium', 'Pro']
 const PAGE = 96
 const SEEN_KEY = 'gd_museum_seen'
 
-const total = (e: Exhibit) => e.counts[0] + e.counts[1] + e.counts[2]
 const hue = (e: Exhibit) => parseInt(e.sha.slice(0, 6), 16) % 360
 const nf = new Intl.NumberFormat('en')
 
@@ -136,11 +113,18 @@ function trackName(name: string): string {
   return bytes.some((b) => b >= 0x80) ? cp1251.decode(bytes) : name
 }
 
-function img(src: string, alt: string, cls: string, onFail: () => void): HTMLImageElement {
-  const el = h('img', { src: fileUrl(src), alt, class: cls, loading: 'lazy', decoding: 'async' })
-  el.addEventListener('error', onFail, { once: true })
-  return el
+/** What the repairs did, by the codes of fixes.json. */
+const FIX_TEXT: Record<Fix[2], string> = {
+  finish: 'finish flag moved back onto the track',
+  start: 'start moved back onto the track',
+  swapped: 'start and finish put the right way round',
+  points: 'number of points corrected',
+  dropped: 'could not be saved',
+  league: 'this league was empty, so it was given another league’s tracks',
+  directory: 'list of tracks rebuilt',
 }
+
+const plural = (n: number, one: string, many = `${one}s`) => `${nf.format(n)} ${n === 1 ? one : many}`
 
 export class CartridgeMuseum {
   private readonly root: HTMLDivElement
@@ -151,6 +135,13 @@ export class CartridgeMuseum {
   private readonly sort: HTMLSelectElement
   private readonly countEl: HTMLElement
   private readonly filterBar: HTMLElement
+  private readonly site: HTMLSelectElement
+  private readonly year: HTMLSelectElement
+  private readonly size: HTMLSelectElement
+  private readonly clear: HTMLButtonElement
+  private readonly bikeObserver: IntersectionObserver
+  private readonly bikesToDraw = new Map<Element, () => void>()
+  private phone: ExhibitPhone | null = null
   private readonly caseEl: HTMLDivElement
   private readonly sentinel: HTMLDivElement
   private readonly observer: IntersectionObserver
@@ -176,13 +167,17 @@ export class CartridgeMuseum {
     } catch {
       this.seen = new Set()
     }
-    this.search = h('input', { type: 'search', class: 'museum-search', placeholder: 'Search titles, authors, track names, years…', 'aria-label': 'Search the museum' })
+    this.search = h('input', { type: 'search', class: 'museum-search', placeholder: 'Search titles, authors, tracks, “custom bike”, “music”…', 'aria-label': 'Search the museum' })
     this.sort = h('select', { class: 'museum-sort', 'aria-label': 'Sort' }, ...SORTS.map(([k, label]) => h('option', { value: k, text: label })))
     const close = h('button', { type: 'button', class: 'museum-close', 'aria-label': 'Leave the museum', text: '×' })
     this.hallNav = h('nav', { class: 'museum-halls', 'aria-label': 'Halls' })
     this.intro = h('p', { class: 'museum-intro' })
     this.countEl = h('span', { class: 'museum-count' })
     this.filterBar = h('div', { class: 'museum-filters' })
+    this.site = h('select', { class: 'museum-sort', 'aria-label': 'Source' }, h('option', { value: '', text: 'Any source' }))
+    this.year = h('select', { class: 'museum-sort', 'aria-label': 'Year' }, h('option', { value: '', text: 'Any year' }))
+    this.size = h('select', { class: 'museum-sort', 'aria-label': 'Size' }, ...SIZES.map(([value, text]) => h('option', { value, text })))
+    this.clear = button('museum-chip is-clear', 'Clear filters', () => this.clearFilters())
     this.shelf = h('div', { class: 'museum-shelf', role: 'list' })
     this.sentinel = h('div', { class: 'museum-sentinel' })
     this.modeLine = h('p', { class: 'museum-mode', hidden: true, text: 'Picking a cartridge for your server: every rider who joins gets its tracks.' })
@@ -197,22 +192,26 @@ export class CartridgeMuseum {
         h('div', { class: 'museum-tools' }, this.search, this.sort, close),
       ),
       this.hallNav,
-      h('section', { class: 'museum-hallhead' }, this.intro, h('div', { class: 'museum-filterrow' }, this.filterBar, this.countEl)),
+      h('section', { class: 'museum-hallhead' }, this.intro, this.filterBar, h('div', { class: 'museum-filterrow' }, h('div', { class: 'museum-selects' }, this.site, this.year, this.size, this.clear), this.countEl)),
       h('div', { class: 'museum-scroll' }, this.shelf, this.sentinel),
       this.caseEl,
     )
     parent.append(this.root)
 
-    for (const [f, label] of FILTERS) {
-      const b = h('button', { type: 'button', class: 'museum-chip', 'aria-pressed': 'false', text: label })
-      b.addEventListener('click', () => {
-        if (this.filters.has(f)) this.filters.delete(f)
-        else this.filters.add(f)
-        b.setAttribute('aria-pressed', String(this.filters.has(f)))
-        this.refresh()
-      })
-      this.filterBar.append(b)
+    for (const { name, filters } of FILTERS) {
+      const group = h('div', { class: 'museum-filtergroup', role: 'group', 'aria-label': name }, h('span', { class: 'museum-filtername', text: name }))
+      for (const [f, label] of filters) {
+        const b = button('museum-chip', label, () => {
+          if (this.filters.has(f)) this.filters.delete(f)
+          else this.filters.add(f)
+          b.setAttribute('aria-pressed', String(this.filters.has(f)))
+          this.refresh()
+        }, { 'aria-pressed': 'false' })
+        group.append(b)
+      }
+      this.filterBar.append(group)
     }
+    for (const select of [this.site, this.year, this.size]) select.addEventListener('change', () => this.refresh())
     close.addEventListener('click', () => this.close())
     let timer: ReturnType<typeof setTimeout> | undefined
     this.search.addEventListener('input', () => {
@@ -229,6 +228,24 @@ export class CartridgeMuseum {
       if (entries.some((x) => x.isIntersecting)) this.renderMore()
     }, { root: this.root.querySelector('.museum-scroll'), rootMargin: '600px' })
     this.observer.observe(this.sentinel)
+    // Bikes are put together from eight pictures each: only for the cartridges in sight.
+    this.bikeObserver = new IntersectionObserver((entries) => {
+      for (const x of entries) {
+        if (!x.isIntersecting) continue
+        this.bikesToDraw.get(x.target)?.()
+        this.bikesToDraw.delete(x.target)
+        this.bikeObserver.unobserve(x.target)
+      }
+    }, { root: this.root.querySelector('.museum-scroll'), rootMargin: '200px' })
+  }
+
+  private clearFilters(): void {
+    this.filters.clear()
+    this.filterBar.querySelectorAll('.museum-chip').forEach((b) => b.setAttribute('aria-pressed', 'false'))
+    this.site.value = ''
+    this.year.value = ''
+    this.size.value = ''
+    this.refresh()
   }
 
   static isOpen(): boolean {
@@ -286,7 +303,7 @@ export class CartridgeMuseum {
   private buildHalls(): void {
     const cat = this.catalog!
     const halls = [{ id: 'all', name: 'All exhibits', count: cat.exhibits.length }, ...cat.halls]
-    const order = ['featured', 'codebrew', 'all', 'assets', 'code', 'talked', 'covers', 'giants', 'restored', 'motofan', 'gdtr', 'dinedi', 'gdclub', 'gdmod']
+    const order = ['featured', 'codebrew', 'all', 'garage', 'splashes', 'jukebox', 'covers', 'talked', 'code', 'recovered', 'restored', 'giants', 'motofan', 'gdtr', 'dinedi', 'gdclub', 'gdmod']
     halls.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
     for (const hall of halls) {
       const b = h('button', { type: 'button', class: 'museum-hall', 'data-hall': hall.id }, h('span', { text: hall.name }), h('small', { text: nf.format(hall.count) }))
@@ -296,15 +313,15 @@ export class CartridgeMuseum {
       })
       this.hallNav.append(b)
     }
-  }
-
-  private matches(e: Exhibit, terms: string[]): boolean {
-    if (terms.length === 0) return true
-    const hay = [e.title, ...e.aka, ...e.authors, ...e.compilers, ...e.collections, ...e.sites, String(e.year ?? ''), e.featured, ...e.leagues.flat(), this.names?.[e.id] ?? '']
-      .join('\n')
-      .toLowerCase()
-      .replace(/ё/g, 'е')
-    return terms.every((t) => hay.includes(t))
+    const sites = new Map<string, number>()
+    const years = new Map<string, number>()
+    for (const e of cat.exhibits) {
+      for (const x of e.sites) sites.set(x, (sites.get(x) ?? 0) + 1)
+      const y = String(e.year ?? 'undated')
+      years.set(y, (years.get(y) ?? 0) + 1)
+    }
+    this.site.append(...[...sites].sort((a, b) => b[1] - a[1]).map(([x, n]) => h('option', { value: x, text: `${x} (${nf.format(n)})` })))
+    this.year.append(...[...years].sort(([a], [b]) => a.localeCompare(b)).map(([y, n]) => h('option', { value: y, text: `${y === 'undated' ? 'Undated' : y} (${nf.format(n)})` })))
   }
 
   private refresh(): void {
@@ -313,30 +330,12 @@ export class CartridgeMuseum {
     this.hallNav.querySelectorAll<HTMLElement>('.museum-hall').forEach((b) => b.setAttribute('aria-current', String(b.dataset.hall === this.hall)))
     const hallName = this.hall === 'all' ? 'All exhibits' : (cat.halls.find((x) => x.id === this.hall)?.name ?? '')
     this.intro.replaceChildren(h('strong', { text: hallName }), ' ', HALL_INTRO[this.hall] ?? '')
-    const terms = this.search.value.toLowerCase().replace(/ё/g, 'е').split(/\s+/).filter(Boolean)
+    const terms = termsOf(this.search.value)
     const searching = terms.length > 0
-    const f = this.filters
-    this.results = cat.exhibits.filter(
-      (e) =>
-        (searching || this.hall === 'all' || e.halls.includes(this.hall)) &&
-        (!f.has('cover') || e.cover !== null || e.collectionCovers.length > 0) &&
-        (!f.has('reviews') || e.reviews > 0) &&
-        (!f.has('assets') || (e.assets !== undefined && e.assets.images + e.assets.sounds > 0)) &&
-        (!f.has('restored') || e.restored !== null || e.original !== null) &&
-        this.matches(e, terms),
-    )
-    const yr = (e: Exhibit, dflt: number) => (e.date ?? (e.year !== null ? String(e.year) : null)) ?? String(dflt)
-    const cmp: Record<SortKey, (a: Exhibit, b: Exhibit) => number> = {
-      fame: (a, b) => b.fame - a.fame,
-      oldest: (a, b) => yr(a, 9999).localeCompare(yr(b, 9999)),
-      newest: (a, b) => yr(b, 0).localeCompare(yr(a, 0)),
-      most: (a, b) => total(b) - total(a),
-      fewest: (a, b) => total(a) - total(b),
-      steep: (a, b) => b.stats.steep - a.stats.steep || b.stats.spikes - a.stats.spikes,
-      talked: (a, b) => b.reviews - a.reviews || b.fame - a.fame,
-      title: (a, b) => a.title.localeCompare(b.title, 'ru'),
-    }
-    this.results.sort((a, b) => cmp[this.sortKey](a, b) || b.fame - a.fame || a.title.localeCompare(b.title))
+    this.results = find(cat.exhibits, { hall: this.hall, terms, filters: this.filters, site: this.site.value, year: this.year.value, size: this.size.value, sort: this.sortKey }, this.names)
+    this.clear.hidden = this.filters.size === 0 && this.site.value === '' && this.year.value === '' && this.size.value === ''
+    this.bikesToDraw.clear()
+    this.bikeObserver.disconnect()
     this.countEl.textContent = searching ? `${nf.format(this.results.length)} found in all halls` : `${nf.format(this.results.length)} cartridges`
     this.shelf.replaceChildren()
     this.shown = 0
@@ -357,20 +356,31 @@ export class CartridgeMuseum {
     const badges = h('span', { class: 'cart-badges' })
     if (e.halls.includes('featured')) badges.append(h('span', { class: 'cart-badge is-star', title: 'Featured: widely recognised', text: '★' }))
     if (e.reviews > 0) badges.append(h('span', { class: 'cart-badge', title: `${e.reviews} contemporary posts`, text: `“${e.reviews}”` }))
-    if (e.assets && e.assets.images > 0) badges.append(h('span', { class: 'cart-badge', title: `${e.assets.images} unique images`, text: '▣' }))
+    if (e.assets && e.assets.bikes > 0) badges.append(h('span', { class: 'cart-badge', title: plural(e.assets.bikes, 'custom bike'), text: e.assets.bikes > 1 ? `${e.assets.bikes} bikes` : 'bike' }))
+    if (e.assets && e.assets.images > 0) badges.append(h('span', { class: 'cart-badge', title: plural(e.assets.images, 'picture of its own', 'pictures of its own'), text: '▣' }))
     if (e.assets && e.assets.sounds > 0) badges.append(h('span', { class: 'cart-badge', title: 'Its own music or sounds', text: '♪' }))
     if (e.assets && e.assets.classes >= 3) badges.append(h('span', { class: 'cart-badge', title: `${e.assets.classes} rewritten code files`, text: '⚙' }))
-    if (e.restored !== null || e.original !== null) badges.append(h('span', { class: 'cart-badge', title: 'Restored copy available', text: '↺' }))
-    const art = e.cover ?? e.assets?.label ?? null
-    if (art !== null) {
-      label.append(
-        img(art, '', 'cart-cover', () => {
-          if (e.cover !== null && e.assets?.label && art === e.cover) label.replaceChildren(img(e.assets.label, '', 'cart-cover', fallback), badges)
-          else fallback()
-        }),
-        badges,
-      )
-    } else fallback()
+    if (e.restored !== null) badges.append(h('span', { class: 'cart-badge', title: `A restored copy is here too: ${this.restoration(e)}`, text: '↺' }))
+    const bike = e.assets?.bike ?? null
+    const showBike = () => {
+      if (bike === null) return fallback()
+      const canvas = h('canvas', { class: 'cart-bike', width: big ? 480 : 320, height: big ? 420 : 264, role: 'img', 'aria-label': 'The mod’s bike and rider' })
+      const paper = h('span', { class: 'cart-paper' }, canvas)
+      label.replaceChildren(paper, badges)
+      const draw = () => void drawParkedBike(canvas, bike, big ? 6 : 4).catch(fallback)
+      if (big) return draw()
+      this.bikesToDraw.set(canvas, draw)
+      this.bikeObserver.observe(canvas)
+    }
+    // Each hall puts its own subject on the label: bikes in the garage, screens in the splash gallery.
+    const pictures = (this.hall === 'splashes' ? [e.assets?.label, e.cover] : [e.cover, e.assets?.label]).filter((x): x is string => typeof x === 'string')
+    const showPicture = () => {
+      const next = pictures.shift()
+      if (next === undefined) showBike()
+      else label.replaceChildren(img(next, '', 'cart-cover', showPicture), badges)
+    }
+    if (this.hall === 'garage' && !big) showBike()
+    else showPicture()
     const active = this.host.activeId()?.split(':')[0] === e.id
     const shell = h(
       'span',
@@ -380,6 +390,7 @@ export class CartridgeMuseum {
       h('span', { class: 'cart-title', text: e.title }),
       h('span', { class: 'cart-meta', text: `${e.year ?? '—'} · ${e.counts.join('/')}` }),
       active ? h('span', { class: 'cart-stamp', text: 'In the slot' }) : this.seen.has(e.id) && !big ? h('span', { class: 'cart-stamp is-seen', text: 'Visited' }) : null,
+      e.original !== null ? h('span', { class: 'cart-restored', title: `The original file does not load: this is a restored copy, ${this.restoration(e)}`, text: 'Restored copy' }) : null,
     )
     if (big) return h('div', { class: 'cart is-big', style: `--hue:${hue(e)}` }, shell)
     const b = h('button', { type: 'button', class: 'cart', role: 'listitem', style: `--hue:${hue(e)}`, 'aria-label': `${e.title}, ${e.year ?? 'undated'}, ${total(e)} tracks` }, shell)
@@ -387,16 +398,25 @@ export class CartridgeMuseum {
     return b
   }
 
+  /** What the restored copy of a pack mends, in words. */
+  private restoration(e: Exhibit): string {
+    const parts = [e.mended ? `${plural(e.mended, 'track')} mended` : null, e.dropped ? `${plural(e.dropped, 'track')} beyond repair left out` : null].filter(Boolean)
+    return parts.join(', ') || plural(e.fixes, 'repair')
+  }
+
   // ---------------------------------------------------------------------------------------------
   // The exhibit case.
 
   private closeCase(): void {
+    this.phone?.close()
+    this.phone = null
     this.caseEl.hidden = true
     this.caseEl.replaceChildren()
     this.current = null
   }
 
   private async openCase(e: Exhibit): Promise<void> {
+    this.phone?.close()
     this.current = e
     this.seen.add(e.id)
     try {
@@ -427,19 +447,23 @@ export class CartridgeMuseum {
           const box = h('fieldset', { class: 'museum-variant' }, h('legend', { text: 'Which copy' }))
           for (const [val, label] of [
             ['0', 'As released'],
-            ['1', `Restored (${e.fixes} fix${e.fixes === 1 ? '' : 'es'})`],
+            ['1', `Restored (${this.restoration(e)})`],
           ]) {
             const input = h('input', { type: 'radio', name: `variant-${e.id}`, value: val, checked: val === '0' })
-            input.addEventListener('change', () => (useRestored = input.value === '1'))
+            input.addEventListener('change', () => {
+              useRestored = input.value === '1'
+              void this.fillTracks(e, tracksSec, useRestored, ride)
+            })
             box.append(h('label', {}, input, ` ${label}`))
           }
-          box.append(h('p', { class: 'museum-fine', text: 'As released, some tracks finish past their end or start behind it: a dead end the game can fix from the pause menu. The restored copy moves those flags.' }))
+          box.append(h('p', { class: 'museum-fine', text: 'As released, some tracks finish past their end or start behind it: a dead end the game can fix from the pause menu. The restored copy moves those flags; the track list marks each one it mends.' }))
           return box
         })()
       : e.original !== null
-        ? h('p', { class: 'museum-fine', text: 'The original file does not load in the game; this is the restored copy.' })
+        ? h('p', { class: 'museum-restored', text: `Restored copy: the original file does not load in the game. ${this.restoration(e)}.` })
         : null
 
+    const ride = (level: number, track: number) => void insert({ level, track })
     const active = this.host.activeId()?.split(':')[0] === e.id
     const i = this.results.indexOf(e)
     const prev = h('button', { type: 'button', class: 'museum-nav', 'aria-label': 'Previous exhibit', text: '‹', disabled: i <= 0 })
@@ -457,10 +481,18 @@ export class CartridgeMuseum {
     fact('Carried by', e.collections.length ? `${e.collections.join('; ')}${e.compilers.length ? ` (compiled by ${e.compilers.join(', ')})` : ''}` : e.compilers.length ? e.compilers.join(', ') : null)
     fact('Found on', e.sites.join(', '))
     fact('Copies', `${e.copies} in the archive${e.editions > 1 ? ` · ${e.editions} editions of the same tracks` : ''}`)
+    if (e.redressed) fact('A new look for', 'Codebrew’s own tracks: this mod changed the art or the sounds and kept the 2004 career')
+    if (e.restored !== null || e.original !== null) fact('Restoration', this.restoration(e))
+    if (e.disguise) fact('Hidden as', `${e.disguise}, so that nobody would find the tracks in the JAR`)
+    if (e.assets && e.assets.bikes > 0) fact('Bikes', `${plural(e.assets.bikes, 'custom bike')}${e.assets.bikeCount !== undefined && e.assets.bikeCount > 1 ? `; ${e.assets.bikeCount} mods rode the one shown` : ''}`)
     if (e.downloads) fact('Downloads', `${nf.format(e.downloads)} on forum.motofan.ru`)
 
     const tracksSec = h('section', { class: 'museum-sec' }, h('h3', { text: 'The tracks' }), h('p', { class: 'museum-loading', text: 'Reading the cartridge…' }))
     const voices = h('section', { class: 'museum-sec' }, h('h3', { text: 'Contemporary voices' }), h('p', { class: 'museum-loading', text: '…' }))
+    const pack = fetchExhibitPack(e, false)
+    pack.catch(() => undefined)
+    const phone = new ExhibitPhone(pack)
+    this.phone = phone
     const assetSec = h('section', { class: 'museum-sec', hidden: !e.assets })
     const sources = e.pages.length
       ? h('section', { class: 'museum-sec' }, h('h3', { text: 'Sources' }), h('ul', { class: 'museum-links' }, ...e.pages.map((p) => h('li', {}, h('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer', text: p.site }), ` — ${p.url}`))))
@@ -521,6 +553,7 @@ export class CartridgeMuseum {
             h('h2', { text: e.title }),
             e.aka.length ? h('p', { class: 'museum-aka', text: `Also known as ${e.aka.join(' · ')}` }) : null,
             facts,
+            phone.el,
             note,
             tracksSec,
             stats,
@@ -535,33 +568,60 @@ export class CartridgeMuseum {
     this.caseEl.scrollTop = 0
     insertBtn.focus({ preventScroll: true })
 
-    void this.fillTracks(e, tracksSec, (level, track) => void insert({ level, track }))
+    void this.fillTracks(e, tracksSec, false, ride)
     void loadReviews().then((r) => this.current === e && this.fillVoices(voices, r[e.id] ?? []), () => voices.replaceChildren())
-    if (e.assets) void loadAssets().then((a) => this.current === e && this.fillAssets(assetSec, a[e.id] ?? []), () => (assetSec.hidden = true))
+    if (!e.assets) phone.show([], null)
+    else {
+      void loadAssets().then((a) => {
+        if (this.current !== e) return
+        phone.show(a[e.id] ?? [], e.assets!.label)
+        this.fillAssets(assetSec, a[e.id] ?? [])
+      }, () => {
+        phone.show([], null)
+        assetSec.hidden = true
+      })
+    }
   }
 
-  private async fillTracks(e: Exhibit, sec: HTMLElement, ride: (level: number, track: number) => void): Promise<void> {
+  private async fillTracks(e: Exhibit, sec: HTMLElement, restored: boolean, ride: (level: number, track: number) => void): Promise<void> {
+    sec.dataset.restored = String(restored)
     let levels: Track[][]
+    let fixes: Fix[] = []
     try {
-      const bytes = await fetchExhibitPack(e, false)
+      const [bytes, allFixes] = await Promise.all([fetchExhibitPack(e, restored), e.restored !== null || e.original !== null ? loadFixes().catch(() => null) : null])
+      fixes = allFixes?.[e.id] ?? []
       levels = parsePack(new Uint8Array(bytes)).pack.levels
     } catch (error) {
       sec.replaceChildren(h('h3', { text: 'The tracks' }), h('p', { class: 'museum-fine', text: `Could not read the cartridge: ${error instanceof Error ? error.message : String(error)}` }))
       return
     }
-    if (this.current !== e) return
+    if (this.current !== e || sec.dataset.restored === String(!restored)) return
+    // The file on show is the restored one when the original does not load, or when the visitor picked it.
+    const mended = restored || e.original !== null
+    const fixesOf = (level: number, track: number) => fixes.filter((f) => f[0] === level && f[1] >= 0 && f[mended ? 3 : 1] === track)
     const cols = h('div', { class: 'museum-leagues' })
     levels.forEach((tracks, level) => {
       const list = h('ol', { class: 'museum-tracklist' })
       const add = (from: number, to: number) => {
         for (let i = from; i < Math.min(to, tracks.length); ++i) {
           const b = h('button', { type: 'button', class: 'museum-track', title: this.mode === 'host' ? 'Put on the server, starting with this track' : 'Insert and ride this track' }, trackArt(tracks[i]), h('span', { text: trackName(tracks[i].name) || `Track ${i + 1}` }))
+          const done = fixesOf(level, i)
+          if (done.length > 0) {
+            const what = done.map((f) => FIX_TEXT[f[2]]).join('; ')
+            const lost = done.some((f) => f[2] === 'dropped')
+            b.title = `${mended ? 'Restored' : lost ? 'Broken, and not in the restored copy' : 'Mended in the restored copy'}: ${what}. ${b.title}`
+            b.append(h('span', { class: `track-fix${mended ? ' is-mended' : ''}`, text: mended ? 'restored' : lost ? 'lost' : 'broken' }))
+          }
           b.addEventListener('click', () => ride(level, i))
           list.append(h('li', {}, b))
         }
       }
       add(0, 40)
       const col = h('div', { class: 'museum-league' }, h('h4', { text: `${LEAGUES[level]} · ${tracks.length}` }), list)
+      const lost = mended ? fixes.filter((f) => f[0] === level && f[2] === 'dropped').length : 0
+      const whole = fixes.filter((f) => f[0] === level && f[1] < 0).map((f) => FIX_TEXT[f[2]])
+      if (lost > 0) whole.push(`${plural(lost, 'track')} in the original file could not be saved`)
+      if (whole.length > 0) list.before(h('p', { class: 'museum-fine', text: `Restoration: ${whole.join('; ')}.` }))
       if (tracks.length > 40) {
         const more = h('button', { type: 'button', class: 'museum-chip', text: `Show all ${tracks.length}` })
         more.addEventListener('click', () => {
@@ -572,7 +632,8 @@ export class CartridgeMuseum {
       }
       cols.append(col)
     })
-    sec.replaceChildren(h('h3', { text: 'The tracks' }), h('p', { class: 'museum-fine', text: this.mode === 'host' ? 'Pick a track to put the cartridge on your server and start the match there.' : 'Pick a track to insert the cartridge and ride it.' }), cols)
+    const marks = fixes.length === 0 ? null : h('p', { class: 'museum-fine', text: mended ? 'Tracks marked “restored” were mended for the museum; hold the pointer over one to see what was done.' : 'Tracks marked “broken” are as they were released. The restored copy mends them.' })
+    sec.replaceChildren(h('h3', { text: 'The tracks' }), h('p', { class: 'museum-fine', text: this.mode === 'host' ? 'Pick a track to put the cartridge on your server and start the match there.' : 'Pick a track to insert the cartridge and ride it.' }), marks ?? '', cols)
   }
 
   private fillVoices(sec: HTMLElement, reviews: Review[]): void {
@@ -608,32 +669,36 @@ export class CartridgeMuseum {
       sec.hidden = true
       return
     }
-    const KIND: Record<string, string> = { splash: 'Splash screen', logo: 'Logo', icon: 'Icon', background: 'Background', menu: 'Menu art', skin: 'Bike / rider skin', raster: 'Ground texture', font: 'Font', other: 'Image' }
-    let missing = 0
-    const note = h('p', { class: 'museum-fine', hidden: true })
-    const blocks = mods.map((m) => {
-      const grid = h('div', { class: 'museum-assets' })
-      for (const a of m.images) {
-        const fig = h('figure', { class: 'museum-asset' })
-        const pic = img(a.src, `${KIND[a.kind] ?? a.kind}: ${a.name}`, 'museum-asset-img', () => {
-          pic.replaceWith(h('span', { class: 'museum-asset-missing', text: 'kept with the JAR' }))
-          ++missing
-          note.hidden = false
-          note.textContent = `${missing} image${missing === 1 ? ' is' : 's are'} kept with the downloaded JARs, outside the repo, until chosen for the game.`
-        })
-        fig.append(pic, h('figcaption', { text: `${KIND[a.kind] ?? a.kind} · ${a.name}${a.w ? ` · ${a.w}×${a.h}` : ''}` }))
-        grid.append(fig)
-      }
+    const KIND: Record<string, string> = { splash: 'Splash screen', logo: 'Logo', icon: 'Icon', background: 'Backdrop', menu: 'Menu art', skin: 'Sprite sheet', raster: 'Menu pattern', font: 'Font', other: 'Picture' }
+    const figure = (a: ModAssets['images'][number]) => {
+      const missing = (text: string) => h('span', { class: 'museum-asset-missing', text })
+      const pic: HTMLElement = a.withheld ? missing(a.withheld === 'nude' ? 'left out: a nude' : 'left out: a photo of a private person') : canShow(a) ? img(a.src, `${KIND[a.kind] ?? a.kind}: ${a.name}`, 'museum-asset-img', () => pic.replaceWith(missing('could not be loaded'))) : missing('damaged file')
+      const shared = a.jars > COMMON ? `builder stock, in ${a.jars} mods` : a.jars > 1 ? `in ${a.jars} mods` : 'only here'
+      return h('figure', { class: 'museum-asset' }, pic, h('figcaption', { text: `${KIND[a.kind] ?? a.kind} · ${a.name}${a.w ? ` · ${a.w}×${a.h}` : ''} · ${shared}` }))
+    }
+    const block = (m: ModAssets) => {
+      const art = m.images.filter((i) => i.kind !== 'skin')
+      const sheets = m.images.filter((i) => i.kind === 'skin')
       return h(
         'div',
         { class: 'museum-mod' },
-        h('h4', { text: `${m.midlet ?? m.jar} — ${m.site}` }),
-        m.images.length ? grid : null,
-        m.sounds.length ? h('p', {}, h('b', { text: 'Sounds: ' }), m.sounds.join(', ')) : null,
-        m.classes ? h('p', {}, h('b', { text: 'Code: ' }), `${m.classes} class file${m.classes === 1 ? '' : 's'} found in no more than one other JAR`) : null,
+        h('h4', { text: [m.midlet ?? m.found[0].jar, m.version && `v${m.version}`, m.vendor && `by ${m.vendor}`].filter(Boolean).join(' ') }),
+        h('p', { class: 'museum-fine', text: m.found.map((f) => `${f.jar} (${f.site})`).join(' · ') }),
+        m.about ? h('p', { text: m.about }) : null,
+        art.length > 0 ? h('div', { class: 'museum-assets' }, ...art.map(figure)) : null,
+        sheets.length > 0 ? h('details', { class: 'museum-more' }, h('summary', { text: `Bike and rider sprite sheets (${sheets.length})` }), h('div', { class: 'museum-assets' }, ...sheets.map(figure))) : null,
+        m.readme ? h('details', { class: 'museum-more' }, h('summary', { text: 'Readme' }), h('pre', { class: 'museum-readme', text: m.readme })) : null,
+        m.classes > 0 ? h('p', { class: 'museum-fine', text: `${plural(m.classes, 'code file')} of its own, found in no more than one other JAR` }) : null,
       )
-    })
+    }
+    const FIRST = 3
+    const rest = mods.slice(FIRST)
     sec.hidden = false
-    sec.replaceChildren(h('h3', { text: 'Unique assets' }), h('p', { class: 'museum-fine', text: 'What the mods carrying this pack made themselves: files found in at most two of the 850 archived JARs.' }), note, ...blocks)
+    sec.replaceChildren(
+      h('h3', { text: 'Inside the JAR' }),
+      h('p', { class: 'museum-fine', text: `What ${mods.length === 1 ? 'the mod that carried this pack' : `the ${mods.length} mods that carried this pack`} changed from the original game.` }),
+      ...mods.slice(0, FIRST).map(block),
+      rest.length > 0 ? h('details', { class: 'museum-more' }, h('summary', { text: `${plural(rest.length, 'more mod')} with these tracks` }), ...rest.map(block)) : '',
+    )
   }
 }

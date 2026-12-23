@@ -1,15 +1,22 @@
 // Builds the Cartridge Museum: one exhibit per distinct track pack in the archive, with its names,
-// authors, dates, cover art, geometry facts and the forum posts written about it at the time.
+// authors, dates, art, bikes, sounds, geometry facts and the forum posts written about it at the time.
 //
-//   node archive/scripts/build_museum.mjs
+//   npm run museum        (node archive/scripts/build_museum.mjs)
 //
-// Reads only the archive (catalogs, verification report, repairs, covers, forum transcripts) and
-// writes:
-//   public/museum/catalog.json   exhibits and halls, loaded by the museum in the game
-//   public/museum/reviews.json   contemporary posts per exhibit, loaded when an exhibit opens
+// Reads the archive (catalogs, verification report, repairs, covers, mods.json from extract_mod_assets.py) and
+// the forum transcripts of the gravity-defied-forums repo, next to this one or in GD_FORUMS. Without that repo
+// the quotes and dates already in the museum are kept.
+//
+// Writes:
+//   public/museum/catalog.json    exhibits and halls, loaded by the museum in the game
+//   public/museum/reviews.json    contemporary posts per exhibit, loaded when an exhibit opens
+//   public/museum/assets.json     per exhibit, the mods that carried it: images, bikes, sounds, readme, code
+//   public/museum/fixes.json      per exhibit, the tracks its restored copy mends
+//   public/museum/names.json      every track name and mod file name, for search
+//   archive/levels/motofan/posts.json   who posted each motofan attachment, and when
 //   archive/museum/dossiers.jsonl one line per exhibit with everything a curator needs to write a
-//                                 reflection (not committed: rebuild it with this script)
-// Curator notes come from archive/museum/reflections.json and are merged into the catalog.
+//                                 note (not committed: rebuild it with this script)
+// Curator's notes come from archive/museum/reflections.json and are merged into the catalog.
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -19,14 +26,18 @@ import { ENGINE_SCALE, engineFlags, parsePack } from '../../src/editor/mrg.ts'
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const A = (...p) => path.join(REPO, 'archive', ...p)
 const readJson = p => JSON.parse(fs.readFileSync(p, 'utf8'))
+const FORUMS = process.env.GD_FORUMS ?? path.resolve(REPO, '../gravity-defied-forums')
+const haveForums = fs.existsSync(path.join(FORUMS, 'forums'))
+const F = (...p) => path.join(FORUMS, 'forums', ...p)
 const sha256 = buf => crypto.createHash('sha256').update(buf).digest('hex')
 
 const SOURCE_DIRS = {
   gdtr_net: 'archive/levels/gdtr_net/mrg',
   gdmod_ru: 'archive/levels/gdmod_ru/mrg',
-  motofan: 'archive/forums/motofan/extracted_mrg',
+  motofan: 'archive/levels/motofan/mrg',
   dinedi_ru: 'archive/levels/dinedi_ru/mrg',
   gd_club_at_ua: 'archive/levels/gd_club_at_ua/mrg',
+  mod_jars: 'archive/levels/mod_jars/mrg',
   repaired: 'archive/levels/repaired',
 }
 const SITE = {
@@ -36,7 +47,10 @@ const SITE = {
   motofan: 'forum.motofan.ru',
   dinedi_ru: 'dinedi.ru',
   gd_club_at_ua: 'gd-club.at.ua',
+  gamestyle: 'gamestyle',
 }
+/** The download folders of extract_mod_assets.py, by site. */
+const JAR_SITE = { gd_club: 'gd_club_at_ua', dinedi: 'dinedi_ru', gamestyle: 'gamestyle' }
 
 // ---------------------------------------------------------------------------------------------
 // Packs: every distinct original file, with a playable path (the original, or its repaired copy).
@@ -51,16 +65,18 @@ const packs = new Map()
 function packFor(sha) {
   let p = packs.get(sha)
   if (!p) {
-    p = { sha, copies: [], valid: false, names: [], dates: [], covers: new Set(), blurbs: [], releasePosts: [], sources: new Set() }
+    p = { sha, copies: [], valid: false, names: [], dates: [], covers: new Set(), blurbs: [], releasePosts: [], releaseDates: [], sources: new Set() }
     packs.set(sha, p)
   }
   return p
 }
+const jarPacks = new Map(readJson(A('levels/mod_jars/catalog.json')).map(e => [e.sha256, e]))
 for (const r of report) {
   if (r.source === 'repaired') continue
   const p = packFor(r.sha256)
   p.copies.push(`${SOURCE_DIRS[r.source]}/${r.file}`)
-  p.sources.add(r.source)
+  if (r.source === 'mod_jars') for (const j of jarPacks.get(r.sha256).jars) p.sources.add(JAR_SITE[j.site])
+  else p.sources.add(r.source)
   p.valid ||= r.valid
 }
 
@@ -82,7 +98,12 @@ for (const s of STOCK) {
 // Names, authors, dates and pages from each site's catalog.
 
 const decodeEntities = s => (s ?? '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#0?39;/g, "'")
-const cleanTitle = t => decodeEntities(t).replace(/\.(jar|mrg|rar|zip)$/i, '').replace(/\s+/g, ' ').trim()
+/** Hides the email addresses, phone and ICQ numbers people signed their work with (the packs themselves are left as they are). */
+const redact = t => t
+  .replace(/[\w.!+-]+\s?@\s?[\w-]+(?:\.[\w-]+)*\.(?:ru|ua|by|com|net|org|hu|cz|kz|pl|info|su|biz|fm|it|de|tv|RU|UA|BY|COM|NET|ORG|HU|CZ|KZ|PL|INFO|SU|BIZ|FM|IT|DE|TV)(?![a-z])/g, '[email]')
+  .replace(/(icq|асько?а?|skype)([^\d\n]{0,4})\d[\d-]{4,}/gi, '$1$2[number]')
+  .replace(/(?<![\d.])(?:\+\d{10,13}|[78]9\d{9}|[78][\s(-]+9\d{2}[\s)-]+\d{3}[\s-]?\d{2}[\s-]?\d{2})(?!\d)/g, '[phone]')
+const cleanTitle = t => redact(decodeEntities(t)).replace(/\.(jar|mrg|rar|zip)$/i, '').replace(/\s+/g, ' ').trim()
 const addName = (sha, n) => packs.has(sha) && packs.get(sha).names.push(n)
 const fileSha = new Map(report.filter(r => r.source !== 'repaired').map(r => [`${r.source}/${r.file}`, r.sha256]))
 
@@ -138,6 +159,29 @@ for (const e of gdcPacks) {
     ? { site: 'gd_club_at_ua', title: jarTitle(e.found_in.replace(/!levels\.mrg.*$/i, '').replace(/^files\/\d+_/, '')), author: null, date: null, page, collection: e.title, compiler: mod?.author ?? null }
     : { site: 'gd_club_at_ua', title: e.title, author: mod?.author ?? null, date: null, page })
 }
+// Packs that were only inside a mod's JAR (extract_mod_assets.py): named after the mod and its download page.
+const mods = readJson(A('museum/mods.json'))
+const modByKey = new Map(mods.map(m => [m.key, m]))
+const dinediPage = new Map(readJson(A('levels/dinedi_ru/mods.json')).map(e => [String(e.id), e]))
+for (const e of jarPacks.values()) {
+  for (const j of e.jars) {
+    const mod = modByKey.get(j.key)
+    const listed = j.site === 'gd_club' ? gdcMods.get(Number(j.entry)) : dinediPage.get(String(j.entry))
+    const several = mod.groups.flatMap(g => g.packs).filter(p => !p.old).length > 1
+    const folder = path.posix.dirname(e.name)
+    const midlet = cleanTitle(mod.midlet || listed?.title || jarTitle(j.jar))
+    const title = e.old
+      ? `${midlet}: the tracks it replaced`
+      : several && /^_\d+$/.test(folder) ? `${midlet} · cartridge ${Number(folder.slice(1)) + 1}`
+        : several && !/levels/i.test(e.name) ? cleanTitle(path.posix.basename(e.name))
+          : cleanTitle(listed?.title && !j.jar.includes('!') ? listed.title : midlet)
+    addName(e.sha256, {
+      site: JAR_SITE[j.site], title, author: several ? null : listed?.author ?? null, date: parseDate(listed?.date),
+      page: listed?.page ?? null, ...(several ? { collection: cleanTitle(listed?.title ?? midlet), compiler: listed?.author } : {}),
+    })
+    packs.get(e.sha256).disguise ??= e.disguised ? e.name : null
+  }
+}
 for (const c of readJson(A('levels/covers/covers.json'))) {
   // A cover drawn for a collection of several packs is shown as that collection's box art, not as the pack's label.
   const own = (c.packs ?? []).length === 1
@@ -157,16 +201,16 @@ const posts = []
 const UCOZ = new Set(['gdclub', 'gdclub_lounge', 'dinedi'])
 const SMILEYS = /(?<![\p{L}\d])(comments|good|lovegd|yes|cool|lol|pardon|help|unknown|super|mad|fignya|yahoo|scare|negative|nea|bomb|pleasantry|sorry|molodetz|lala|biggrin|surprised|wink|sad|angry|happy|tongue|wacko|dry|cry|crazy|shock|hands|smile|laugh|ok|no|blink|huh|ph34r|rolleyes|sleep|unsure|wub|dance|clap|kiss|beer|bye|hello|boredom|wall|whistle|tease|offtopic|spiteful|sneaky|shout|stop|victory|ups|eek|lost|lame|bad|aggressive|acute)(?![\p{L}\d])/giu
 const POST_RE = /^## \[(\d+)\] (.+?) — (.+?) \(post `([^`]+)`\)\s*$/
-for (const forum of fs.readdirSync(A('forums'), { withFileTypes: true })) {
+for (const forum of haveForums ? fs.readdirSync(F(), { withFileTypes: true }) : []) {
   if (!forum.isDirectory()) continue
-  for (const f of fs.readdirSync(A('forums', forum.name))) {
+  for (const f of fs.readdirSync(F(forum.name))) {
     if (!f.endsWith('.md') || FORUM_SKIP.has(f)) continue
-    const lines = fs.readFileSync(A('forums', forum.name, f), 'utf8').split('\n')
+    const lines = fs.readFileSync(F(forum.name, f), 'utf8').split('\n')
     const title = (lines[0] ?? '').replace(/^#\s*/, '').trim()
     const threadTitle = title.replace(/\s+—\s+[^—]+$/, '')
     const url = /\*\*Source URL:\*\*\s*(\S+)/.exec(lines.slice(0, 12).join('\n'))?.[1] ?? null
     let cur = null
-    const thread = { forum: forum.name, title: threadTitle, url, file: `archive/forums/${forum.name}/${f}`, posts: [] }
+    const thread = { forum: forum.name, title: threadTitle, url, file: `forums/${forum.name}/${f}`, posts: [] }
     for (const line of lines) {
       const m = POST_RE.exec(line)
       if (m) {
@@ -205,23 +249,35 @@ for (const p of posts) {
 const postsByAttach = new Map()
 for (const p of posts) for (const a of p.attachments) postsByAttach.set(a, p)
 
+// Who posted each motofan attachment, kept with the files so the museum can be rebuilt without the forum texts.
+const motofanPosts = haveForums ? {} : readJson(A('levels/motofan/posts.json'))
+if (haveForums) {
+  for (const [id, p] of postsByAttach) {
+    if (p.thread.forum !== 'motofan') continue
+    const dl = /Кол-во скачиваний:\s*(\d+)/.exec(p.text)
+    motofanPosts[id] = { author: p.author, date: p.date, url: p.thread.url, post: p.id, downloads: dl ? Number(dl[1]) : null }
+  }
+  fs.writeFileSync(A('levels/motofan/posts.json'), JSON.stringify(motofanPosts, null, 1) + '\n')
+}
+
 // Motofan attachments: the pack's midlet name and the post it was released in.
-const motofanManifest = readJson(A('forums/motofan/extracted_mrg_manifest.json'))
+const motofanManifest = readJson(A('levels/motofan/manifest.json'))
 const motofanPerArchive = countBy(motofanManifest, e => e.archive)
 for (const e of motofanManifest) {
   const sha = e.sha256
   if (!packs.has(sha)) continue
   const attachId = /^(\d+)_/.exec(e.archive)?.[1]
-  const post = attachId ? postsByAttach.get(attachId) : null
+  const post = attachId ? motofanPosts[attachId] ?? null : null
   const collection = motofanPerArchive.get(e.archive).size > 2
   const title = e.midletName || e.jarName?.replace(/\.jar$/i, '')
   addName(sha, collection
-    ? { site: 'motofan', title, author: null, date: post?.date ?? null, page: post?.thread.url ?? null, collection: e.archive.replace(/^\d+_/, ''), compiler: post?.author ?? null }
-    : { site: 'motofan', title, author: post?.author ?? null, date: post?.date ?? null, page: post?.thread.url ?? null })
-  if (post && !collection) packs.get(sha).releasePosts.push(post)
-  if (post) {
-    const dl = /Кол-во скачиваний:\s*(\d+)/.exec(post.text)
-    if (dl && !collection) packs.get(sha).downloads = Math.max(packs.get(sha).downloads ?? 0, Number(dl[1]))
+    ? { site: 'motofan', title, author: null, date: post?.date ?? null, page: post?.url ?? null, collection: e.archive.replace(/^\d+_/, ''), compiler: post?.author ?? null }
+    : { site: 'motofan', title, author: post?.author ?? null, date: post?.date ?? null, page: post?.url ?? null })
+  if (post && !collection) {
+    const pk = packs.get(sha)
+    pk.releaseDates.push(post.date)
+    if (postsByAttach.has(attachId)) pk.releasePosts.push(postsByAttach.get(attachId))
+    if (post.downloads !== null) pk.downloads = Math.max(pk.downloads ?? 0, post.downloads)
   }
 }
 
@@ -232,7 +288,7 @@ const decodeName = (() => {
   const cp = new TextDecoder('windows-1251')
   return s => {
     const bytes = Uint8Array.from(s, c => c.charCodeAt(0) & 0xff)
-    return bytes.some(b => b >= 0x80) ? cp.decode(bytes) : s
+    return redact(bytes.some(b => b >= 0x80) ? cp.decode(bytes) : s)
   }
 })()
 
@@ -301,7 +357,7 @@ const median = xs => {
   const s = [...xs].sort((a, b) => a - b)
   return s.length ? s[Math.floor(s.length / 2)] : 0
 }
-const SITE_RANK = ['codebrew', 'gdtr_net', 'dinedi_ru', 'gdmod_ru', 'gd_club_at_ua', 'motofan']
+const SITE_RANK = ['codebrew', 'gdtr_net', 'dinedi_ru', 'gdmod_ru', 'gd_club_at_ua', 'motofan', 'gamestyle']
 
 const exhibits = []
 for (const p of packs.values()) {
@@ -333,14 +389,14 @@ for (const p of packs.values()) {
     }
   }
   const names = [...p.names].sort((a, b) => SITE_RANK.indexOf(a.site) - SITE_RANK.indexOf(b.site))
-  const GENERIC_TITLE = /^(levels?|gravity ?defied|gd|gravitydefied|grav[ia]ty|new|tracks?|untitled|mod|\d+)$/i
+  const GENERIC_TITLE = /^(levels?(\.mrg)?(\.old)?|gravity ?defied|gd|gravitydefied|grav[ia]ty|new|tracks?|untitled|mod|\d+)$/i
   const allTitles = [...new Set([p.stock?.title, ...names.map(n => cleanTitle(n.title))].filter(Boolean))]
   const titles = p.stock ? [p.stock.title] : [...allTitles.filter(t => !GENERIC_TITLE.test(t)), ...allTitles.filter(t => GENERIC_TITLE.test(t))]
   const okName = a => a && !/^(admin|unknown|неизвестен|-|\?)$/i.test(a)
   const authors = p.stock ? [p.stock.author].filter(Boolean) : [...new Set(names.map(n => decodeEntities(n.author?.trim())).filter(okName))]
   const compilers = p.stock ? [] : [...new Set(names.map(n => decodeEntities(n.compiler?.trim())).filter(okName))].filter(a => !authors.includes(a))
   const collections = p.stock ? [] : [...new Set(names.map(n => n.collection && cleanTitle(n.collection)).filter(Boolean))]
-  const dates = [...names.map(n => n.date), ...p.releasePosts.map(r => r.date)].filter(Boolean).sort()
+  const dates = [...names.map(n => n.date), ...p.releaseDates].filter(Boolean).sort()
   const year = p.stock?.year ?? (dates[0] ? Number(dates[0].slice(0, 4)) : null)
   const first = names.find(n => n.date === dates[0])
   const sites = [...new Set([...p.sources, ...names.map(n => n.site)])].sort((a, b) => SITE_RANK.indexOf(a) - SITE_RANK.indexOf(b))
@@ -388,11 +444,52 @@ for (const p of packs.values()) {
   })
 }
 
+// ---------------------------------------------------------------------------------------------
+// Mods, by the pack they carry.
+
+/** Art found in more JARs than this came with a mod builder's template, so it says nothing about a pack. */
+const COMMON = 12
+const isOwn = i => !i.stock && i.jars <= COMMON
+const modsBySha = new Map()
+for (const mod of mods) for (const g of mod.groups) for (const p of g.packs) {
+  if (!modsBySha.has(p.sha256)) modsBySha.set(p.sha256, [])
+  modsBySha.get(p.sha256).push({ mod, g, old: p.old })
+}
+const listing = mod => (mod.site === 'gd_club' ? gdcMods.get(Number(mod.entry)) : dinediPage.get(String(mod.entry)))
+
+// Mods that kept Codebrew's tracks and changed how the game looks or sounds: an exhibit for each distinct look.
+const original = exhibits.find(e => e.id === 'original')
+const looks = new Map()
+for (const { mod, g, old } of modsBySha.get(original.sha) ?? []) {
+  if (old || g.packs.filter(p => !p.old).length > 1 || !g.images.some(isOwn)) continue
+  const look = [...g.images.filter(i => !i.stock && i.file).map(i => i.file), ...g.sounds.map(x => x.file)].sort().join()
+  if (!looks.has(look)) looks.set(look, [])
+  looks.get(look).push({ mod, g, old: false })
+}
+for (const found of looks.values()) {
+  const pages = found.map(({ mod }) => ({ mod, page: listing(mod) }))
+  const single = pages.filter(x => x.page && !x.mod.jar.includes('!'))
+  const generic = t => /^gravity[ _]?defied$/i.test(t.trim())
+  const named = [...single.map(x => cleanTitle(x.page.title)), ...found.map(({ mod }) => cleanTitle(mod.midlet)), ...found.map(({ mod }) => cleanTitle(jarTitle(mod.jar)))]
+  const titles = [...new Set(named.filter(Boolean))].sort((a, b) => generic(a) - generic(b))
+  const dates = single.map(x => parseDate(x.page.date)).filter(Boolean).sort()
+  const sites = [...new Set(found.map(({ mod }) => SITE[JAR_SITE[mod.site]]))]
+  exhibits.push({
+    ...original,
+    id: `mod-${found[0].mod.key}`, title: titles[0], aka: titles.slice(1, 6), redressed: true,
+    authors: [...new Set(single.map(x => x.page.author).filter(Boolean))].slice(0, 4), compilers: [],
+    collections: [...new Set(pages.filter(x => x.page && x.mod.jar.includes('!')).map(x => cleanTitle(x.page.title)))],
+    downloads: null, year: dates[0] ? Number(dates[0].slice(0, 4)) : null, date: dates[0] ?? null, firstSeen: sites[0], sites,
+    pages: [...new Map(pages.filter(x => x.page?.page).map(x => [x.page.page, { site: SITE[JAR_SITE[x.mod.site]], url: x.page.page }])).values()].slice(0, 6),
+    cover: null, covers: [], collectionCovers: [], copies: found.length, _p: { releasePosts: [], blurbs: [], mods: found },
+  })
+}
+
 // Editions: packs that hold the very same set of tracks under another file.
 const families = new Map()
-for (const e of exhibits) families.set(e.family, [...(families.get(e.family) ?? []), e])
+for (const e of exhibits) if (!e.redressed) families.set(e.family, [...(families.get(e.family) ?? []), e])
 for (const e of exhibits) {
-  const fam = families.get(e.family)
+  const fam = e.redressed ? [e] : families.get(e.family)
   e.editions = fam.length
   e.family = fam.length > 1 ? e.family.slice(0, 10) : null
 }
@@ -425,7 +522,7 @@ for (const p of posts) if (!normThread.has(p.thread)) normThread.set(p.thread, n
 // phrase -> exhibits (by family, so editions share their reviews)
 const phraseMap = new Map()
 for (const e of exhibits) {
-  if (e._p.stock) continue
+  if (e._p.stock || e.redressed && e.title === 'GravityDefied') continue
   for (const t of [e.title, ...e.aka]) {
     const ph = phraseOf(t, e.authors)
     if (!ph) continue
@@ -443,7 +540,8 @@ for (const [ph, ex] of phraseMap) {
   phraseHits.set(ph, { ex, hits })
 }
 
-function clip(text, max = 420) {
+function clip(raw, max = 420) {
+  const text = redact(raw)
   if (text.length <= max) return text
   const cut = text.slice(0, max)
   const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '))
@@ -466,6 +564,7 @@ const toReview = (p, kind, via) => ({
   text: clip(p.text),
 })
 
+const kept = !haveForums && fs.existsSync(path.join(REPO, 'public/museum/reviews.json')) ? readJson(path.join(REPO, 'public/museum/reviews.json')) : {}
 const reviews = {}
 for (const e of exhibits) {
   const cands = new Map()
@@ -496,8 +595,9 @@ for (const e of exhibits) {
     ...e._p.blurbs.map(b => ({ kind: 'catalog', via: null, forum: SITE[b.site], thread: 'catalog entry', url: b.url, author: b.author, date: b.date, when: b.date, text: clip(b.text) })),
     ...picked.map(c => toReview(c.post, c.kind, c.via)),
   ]
-  if (list.length) reviews[e.id] = list
-  e.reviews = list.length
+  const said = haveForums ? list : kept[e.id] ?? list
+  if (said.length) reviews[e.id] = said
+  e.reviews = said.length
 }
 // Editions share what was said about any of them.
 for (const fam of families.values()) {
@@ -512,36 +612,99 @@ for (const fam of families.values()) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Unique assets: what the mods that carry each pack drew, played and coded themselves
-// (archive/museum/assets.json, from extract_mod_assets.py). Images committed to the repo are served
-// from there; the rest live with the JARs outside the repo and are shown only when present locally.
+// Assets: what the mods that carry each pack drew, played and coded themselves (mods.json). The files are in
+// archive/museum/files, named by content.
 
-const assetIndex = fs.existsSync(A('museum/assets.json')) ? readJson(A('museum/assets.json')) : {}
+const bikeKey = b => Object.entries(b.parts).map(([k, v]) => `${k}:${v}`).sort().join()
+const bikeJars = new Map()
+for (const mod of mods) for (const k of new Set(mod.groups.flatMap(g => g.bikes.map(bikeKey)))) bikeJars.set(k, (bikeJars.get(k) ?? 0) + 1)
+const fileJars = new Map(mods.flatMap(m => m.groups).flatMap(g => [...g.images, ...g.sounds]).filter(i => i.file).map(i => [i.file, i]))
+const src = file => `archive/museum/files/${file}`
+/** The sounds the game plays with a pack: those of the first mod that has a menu tune, else of the first with any. */
+function playlist(blocks) {
+  const m = blocks.find(b => b.sounds.some(x => x.role === 'menu')) ?? blocks.find(b => b.sounds.length > 0)
+  if (!m) return undefined
+  const by = role => m.sounds.find(x => x.role === role)?.src
+  return { menu: by('menu') ?? by('intro'), crash: by('crash'), wheelie: by('wheelie'), finish: by('finish') }
+}
 const assets = {}
-const KIND_ORDER = ['splash', 'logo', 'icon', 'background', 'menu', 'skin', 'raster', 'font', 'other']
+const KIND_ORDER = ['splash', 'logo', 'icon', 'background', 'menu', 'raster', 'other', 'font', 'skin']
+const RIDER = ['arm', 'body', 'leg', 'helmet']
+const MACHINE = ['engine', 'fender']
 for (const e of exhibits) {
-  const mods = assetIndex[e.sha]
-  if (!mods || e._p.stock) continue
-  const seen = new Set()
-  const out = []
-  for (const m of mods) {
-    const images = m.images
-      .filter(i => !seen.has(i.sha256) && seen.add(i.sha256))
-      .sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind))
-      .map(i => ({ name: i.name, kind: i.kind, w: i.w, h: i.h, src: i.repo ?? `mod_assets/${m.key}/${i.name}` }))
-    if (!images.length && !m.sounds.length && !m.classes) continue
-    out.push({ site: SITE[{ gd_club: 'gd_club_at_ua', dinedi: 'dinedi_ru', gamestyle: 'gamestyle' }[m.site]] ?? m.site, midlet: m.midlet, jar: m.jar.split('!').pop(), images, sounds: m.sounds, classes: m.classes })
+  const found = e._p.mods ?? (e._p.stock ? [] : modsBySha.get(e.sha) ?? [])
+  const blocks = new Map()
+  for (const { mod, g } of found) {
+    const images = [...new Map(g.images.filter(i => !i.stock).map(i => [i.file ?? i.name, i])).values()]
+      .sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.name.localeCompare(b.name))
+    if (!images.length && !g.sounds.length && !mod.code) continue
+    // The same mod is often on two sites: one block, listing both files.
+    const same = JSON.stringify([images.map(i => i.file), g.sounds.map(x => x.file), g.bikes, mod.midlet])
+    const at = { site: SITE[JAR_SITE[mod.site]], jar: mod.jar.split('!').pop() }
+    if (blocks.has(same)) {
+      blocks.get(same).found.push(at)
+      continue
+    }
+    blocks.set(same, {
+      midlet: mod.midlet, vendor: mod.vendor, version: mod.version, about: mod.about, readme: mod.readme ?? null, found: [at], classes: mod.code,
+      images: images.map(i => ({ name: path.posix.basename(i.name), kind: i.kind, w: i.w, h: i.h, src: i.file ? src(i.file) : null, jars: i.jars, ...(i.withheld ? { withheld: i.withheld } : {}) })),
+      sounds: g.sounds.map(x => ({ name: path.posix.basename(x.name), role: x.role, src: src(x.file), jars: x.jars })),
+      bikes: g.bikes.map(b => ({ variant: b.variant, jars: bikeJars.get(bikeKey(b)), parts: Object.fromEntries(Object.entries(b.parts).map(([k, v]) => [k, src(v)])) })),
+    })
   }
-  if (!out.length) continue
+  if (!blocks.size) continue
+  const out = [...blocks.values()]
   assets[e.id] = out
-  const all = out.flatMap(m => m.images)
+  const all = [...new Map(out.flatMap(m => m.images).map(i => [i.src ?? i.name, i])).values()]
+  const own = all.filter(i => i.jars <= COMMON)
+  const sounds = [...new Map(out.flatMap(m => m.sounds).map(x => [x.src, x])).values()]
+  // A bike is the pack's own when at least one of its parts is.
+  const partIsOwn = f => isOwn(fileJars.get(f.slice('archive/museum/files/'.length)))
+  const bikes = [...new Map(out.flatMap(m => m.bikes).map(b => [bikeKey(b), b])).values()]
+  const ownBikes = bikes.filter(b => Object.values(b.parts).some(partIsOwn))
   // Label art only from a JAR that is clearly this pack's own: the only one carrying it, or one whose
   // name shares a word with the exhibit's titles. Repacks put their own splash on other people's tracks.
   const words = new Set([e.title, ...e.aka].flatMap(t => norm(t).trim().split(' ')).filter(w => w.length >= 3 && !STOP.has(w)))
-  const own = out.filter(m => out.length === 1 || norm(`${m.midlet ?? ''} ${m.jar}`).trim().split(' ').some(w => words.has(w)))
-  const ownImages = own.flatMap(m => m.images)
-  const label = ownImages.find(i => i.kind === 'splash') ?? ownImages.find(i => i.kind === 'logo')
-  e.assets = { images: all.length, skins: all.filter(i => i.kind === 'skin').length, sounds: out.reduce((n, m) => n + m.sounds.length, 0), classes: Math.max(...out.map(m => m.classes)), label: label?.src ?? null }
+  const mine = out.filter(m => out.length === 1 || norm(`${m.midlet ?? ''} ${m.found.map(f => f.jar).join(' ')}`).trim().split(' ').some(w => words.has(w)))
+  const art = mine.flatMap(m => m.images).filter(i => i.jars <= COMMON && i.src !== null && i.w >= 40 && !i.src.endsWith('.bin'))
+  const label = art.find(i => i.kind === 'splash') ?? art.find(i => i.kind === 'logo')
+  const bike = mine.flatMap(m => m.bikes).find(b => ownBikes.some(o => bikeKey(o) === bikeKey(b))) ?? ownBikes[0] ?? null
+  const has = kind => own.some(i => i.kind === kind && i.src !== null)
+  const custom = parts => ownBikes.some(b => parts.some(p => b.parts[p] && partIsOwn(b.parts[p])))
+  const tags = [
+    ownBikes.length > 0 && 'bike', custom(MACHINE) && 'machine', custom(RIDER) && 'rider', custom(['sprites', 'wheels']) && 'wheels', ownBikes.length > 1 && 'garage',
+    has('splash') && 'splash', has('logo') && 'logo', (has('raster') || has('background') || has('menu')) && 'backdrop', has('icon') && 'icon', has('font') && 'font',
+    sounds.some(x => x.role === 'menu' || x.role === 'intro') && 'music', sounds.some(x => ['crash', 'finish', 'wheelie'].includes(x.role)) && 'effects',
+    out.some(m => m.classes >= 3) && 'code', out.some(m => m.readme) && 'readme',
+  ].filter(Boolean)
+  e.assets = { images: own.length, bikes: ownBikes.length, sounds: sounds.length, classes: Math.max(...out.map(m => m.classes)), label: label?.src ?? null, bike: bike?.parts ?? null, bikeCount: bike?.jars ?? undefined, play: playlist(out), tags }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Fixes: which tracks the restored copy mends. [level, track, kind, track in the restored copy or -1], from 0.
+
+const FIX_KINDS = [
+  [/^dropped/, 'dropped'], [/^finish/, 'finish'], [/^start and finish swapped/, 'swapped'], [/^start/, 'start'], [/^point count/, 'points'],
+  [/^league was empty/, 'league'], [/^directory/, 'directory'],
+]
+const repairBySha = new Map(repairs.map(r => [r.sha256, r]))
+const fixes = {}
+for (const e of exhibits) {
+  const log = e.redressed ? null : repairBySha.get(e.sha)
+  if (!log || !(e.restored || e.original)) continue
+  const dropped = [[], [], []]
+  for (const f of log.fixes) if (/^dropped/.test(f.fix)) dropped[f.league - 1].push(f.track)
+  // A track that was mended and still had to go is only gone.
+  const gone = f => !/^dropped/.test(f.fix) && f.track !== undefined && dropped[f.league - 1].includes(f.track)
+  fixes[e.id] = log.fixes.filter(f => !gone(f)).map(f => {
+    const kind = FIX_KINDS.find(([rx]) => rx.test(f.fix))?.[1]
+    if (!kind) throw new Error(`unknown repair: ${f.fix}`)
+    if (f.track === undefined) return [(f.league ?? 1) - 1, -1, kind, -1]
+    return [f.league - 1, f.track - 1, kind, kind === 'dropped' ? -1 : f.track - 1 - dropped[f.league - 1].filter(t => t < f.track).length]
+  })
+  const each = fixes[e.id].filter(f => f[1] >= 0)
+  e.mended = new Set(each.filter(f => f[2] !== 'dropped').map(f => `${f[0]}/${f[1]}`)).size
+  e.dropped = each.filter(f => f[2] === 'dropped').length
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -562,7 +725,10 @@ const famous = new Set(exhibits.filter(e => !e._p.stock).slice(0, 48).map(e => e
 const HALLS = [
   { id: 'codebrew', name: 'The Codebrew Cartridge', test: e => !!e._p.stock },
   { id: 'featured', name: 'Featured · widely recognised', test: e => famous.has(e.id) },
-  { id: 'assets', name: 'Art & Sound · unique assets', test: e => !!e.assets && (e.assets.images > 0 || e.assets.sounds > 0) },
+  { id: 'garage', name: 'The Garage · custom bikes', test: e => !!e.assets?.tags.includes('bike') },
+  { id: 'splashes', name: 'Title Screens · splash art', test: e => !!e.assets && (e.assets.tags.includes('splash') || e.assets.tags.includes('logo')) },
+  { id: 'jukebox', name: 'The Jukebox · music & sounds', test: e => !!e.assets && e.assets.sounds > 0 },
+  { id: 'recovered', name: 'Recovered from the JARs', test: e => !!e._p.sha && jarPacks.has(e.sha) },
   { id: 'code', name: 'Code Mods · new game code', test: e => !!e.assets && e.assets.classes >= 3 },
   { id: 'motofan', name: 'Motofan Era · 2005–2009', test: e => e.sites.includes(SITE.motofan) },
   { id: 'gdtr', name: 'gdtr.net Library', test: e => e.sites.includes(SITE.gdtr_net) },
@@ -580,7 +746,7 @@ const halls = HALLS.map(h => ({ id: h.id, name: h.name, count: exhibits.filter(e
 // ---------------------------------------------------------------------------------------------
 // Output.
 
-const forCatalog = exhibits.map(({ _p, allNames, ...e }) => e)
+const forCatalog = exhibits.map(({ _p, allNames, ...e }) => ({ ...e, disguise: _p.disguise ?? undefined }))
 fs.mkdirSync(path.join(REPO, 'public/museum'), { recursive: true })
 fs.writeFileSync(
   path.join(REPO, 'public/museum/catalog.json'),
@@ -588,13 +754,18 @@ fs.writeFileSync(
 )
 fs.writeFileSync(path.join(REPO, 'public/museum/reviews.json'), JSON.stringify(reviews))
 fs.writeFileSync(path.join(REPO, 'public/museum/assets.json'), JSON.stringify(assets))
-fs.writeFileSync(path.join(REPO, 'public/museum/names.json'), JSON.stringify(Object.fromEntries(exhibits.map(e => [e.id, e.allNames.join('\n')]))))
+fs.writeFileSync(path.join(REPO, 'public/museum/fixes.json'), JSON.stringify(fixes))
+const modWords = e => (assets[e.id] ?? []).flatMap(m => [m.midlet, m.vendor, m.about, ...m.found.map(f => f.jar), ...m.sounds.map(x => x.name)]).filter(Boolean)
+fs.writeFileSync(path.join(REPO, 'public/museum/names.json'), JSON.stringify(Object.fromEntries(exhibits.map(e => [e.id, [...(e.redressed ? [] : e.allNames), ...new Set(modWords(e))].join('\n')]))))
 
 fs.mkdirSync(A('museum'), { recursive: true })
-const dossiers = exhibits.map(({ _p, ...e }) => JSON.stringify({ ...e, reviews: reviews[e.id] ?? [], assets: assets[e.id] ?? [] }))
+const dossiers = exhibits.map(({ _p, ...e }) => JSON.stringify({ ...e, reviews: reviews[e.id] ?? [], mods: assets[e.id] ?? [], repairs: fixes[e.id] ?? [] }))
 fs.writeFileSync(A('museum/dossiers.jsonl'), dossiers.join('\n') + '\n')
 
 const withReviews = exhibits.filter(e => e.reviews > 0).length
 console.log(`${exhibits.length} exhibits (${families.size} distinct track sets), ${posts.length} forum posts read`)
-console.log(`${withReviews} with contemporary words, ${Object.keys(assets).length} with unique assets, ${exhibits.filter(e => e.cover).length} with box art, ${exhibits.filter(e => e.year).length} dated`)
+console.log(`${withReviews} with contemporary words, ${Object.keys(assets).length} with mod assets, ${exhibits.filter(e => e.cover).length} with box art, ${exhibits.filter(e => e.year).length} dated`)
 console.log(halls.map(h => `${h.id} ${h.count}`).join(', '))
+const tagCount = {}
+for (const e of exhibits) for (const t of e.assets?.tags ?? []) tagCount[t] = (tagCount[t] ?? 0) + 1
+console.log(tagCount, haveForums ? '' : 'forum texts not found: kept the quotes already in the museum')

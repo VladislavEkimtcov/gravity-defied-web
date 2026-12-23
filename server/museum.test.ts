@@ -1,0 +1,60 @@
+// The Cartridge Museum's data (public/museum), the files it names, and its search.
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { test } from 'node:test'
+import { find, has, termsOf, type Query } from '../src/museum/facets.ts'
+import type { Catalog, Fix, ModAssets } from '../src/museum/catalog.ts'
+import { parsePack } from '../src/editor/mrg.ts'
+import { museumFiles } from './museumPlugin.ts'
+import { repoRoot } from './testUtil.ts'
+
+const read = <T>(name: string): T => JSON.parse(fs.readFileSync(path.join(repoRoot, 'public/museum', name), 'utf8')) as T
+const catalog = read<Catalog>('catalog.json')
+const assets = read<Record<string, ModAssets[]>>('assets.json')
+const fixes = read<Record<string, Fix[]>>('fixes.json')
+const names = read<Record<string, string>>('names.json')
+const all: Query = { hall: 'all', terms: [], filters: new Set(), site: '', year: '', size: '', sort: 'fame' }
+
+test('every file the museum names is in the archive', () => {
+  const files = museumFiles(repoRoot)
+  assert.ok(files.length > 3000)
+  assert.deepEqual(files.filter((f) => !fs.existsSync(path.join(repoRoot, f))), [])
+})
+
+test('exhibits have distinct ids, and halls count what they hold', () => {
+  assert.equal(new Set(catalog.exhibits.map((e) => e.id)).size, catalog.exhibits.length)
+  for (const hall of catalog.halls) assert.equal(find(catalog.exhibits, { ...all, hall: hall.id }, null).length, hall.count, hall.id)
+})
+
+test('repairs point at tracks of both copies', () => {
+  let checked = 0
+  for (const e of catalog.exhibits) {
+    const list = fixes[e.id]
+    if (list === undefined) continue
+    const restored = parsePack(new Uint8Array(fs.readFileSync(path.join(repoRoot, e.original !== null ? e.file : e.restored!)))).pack.levels
+    for (const [league, track, kind, now] of list) {
+      if (track < 0) continue
+      assert.equal(now < 0, kind === 'dropped', e.id)
+      if (now >= 0) assert.ok(now < restored[league].length, `${e.id}: ${league}/${now}`)
+      ++checked
+    }
+  }
+  assert.ok(checked > 1000)
+})
+
+test('nothing withheld is served', () => {
+  for (const mods of Object.values(assets)) for (const m of mods) for (const i of m.images) if (i.withheld) assert.equal(i.src, null)
+})
+
+test('search finds packs by their bikes, sounds, tracks and JARs; filters narrow it', () => {
+  const search = (q: string, more: Partial<Query> = {}) => find(catalog.exhibits, { ...all, terms: termsOf(q), ...more }, names)
+  const bikes = search('custom bike')
+  assert.ok(bikes.length > 300 && bikes.filter((e) => has(e, 'machine')).length > bikes.length * 0.95)
+  const tuned = find(catalog.exhibits, { ...all, filters: new Set(['music', 'splash']) }, names)
+  assert.ok(tuned.length > 5 && tuned.every((e) => e.assets?.play?.menu && has(e, 'splash')))
+  assert.equal(search('coca cola')[0].title.toLowerCase().includes('cola'), true)
+  assert.ok(find(catalog.exhibits, { ...all, site: 'gdtr.net', year: '2007', size: 'xl' }, null).every((e) => e.year === 2007 && e.sites.includes('gdtr.net')))
+  const someTrack = catalog.exhibits.find((e) => e.id === 'original')!.leagues[0][0]
+  assert.ok(search(someTrack).some((e) => e.id === 'original'))
+})

@@ -8,6 +8,7 @@ export class ThemeManager {
   static readonly LABELS: string[] = ['Auto', 'On', 'Off']
 
   private mode: ThemeMode
+  private lightForced = false
   private readonly mediaQuery: MediaQueryList | null
   private readonly listeners = new Set<() => void>()
 
@@ -69,7 +70,21 @@ export class ThemeManager {
     }
   }
 
+  /** Runs a drawing in the light theme, whatever the player's: the museum shows mods on the white screen they were drawn for. */
+  inLight(draw: () => void): void {
+    const was = this.lightForced
+    this.lightForced = true
+    try {
+      draw()
+    } finally {
+      this.lightForced = was
+    }
+  }
+
   isDark(): boolean {
+    if (this.lightForced) {
+      return false
+    }
     if (this.mode === 'dark') {
       return true
     }

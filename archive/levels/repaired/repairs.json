@@ -222,7 +222,7 @@
   "repaired_sha256": "649b0be4e00cb543e10d115c6a28a552c27641212e2c36e88f5f482bd3180ba1",
   "duplicates": [
    "levels/gdmod_ru/mrg/111.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__7_GravityBronze__levels.mrg"
+   "levels/motofan/mrg/187047_________part1__7_GravityBronze__levels.mrg"
   ],
   "fixes": [
    {
@@ -1684,9 +1684,9 @@
   "duplicates": [
    "levels/gdtr_net/mrg/365.mrg",
    "levels/gdmod_ru/mrg/21.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Urbanus90_1191754478__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_Urbanus90_1191754478__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Urbanus90_1191754478__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Urbanus90_1191754478__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_Urbanus90_1191754478__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Urbanus90_1191754478__levels.mrg"
   ],
   "fixes": [
    {
@@ -2662,8 +2662,8 @@
   "repaired_sha256": "11f179c3c533e965502919ff9203cd2e2c4af5cbbea2f1b76e0b759c8726a60e",
   "duplicates": [
    "levels/gdmod_ru/mrg/29.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Alexandr_Budnik_1191754637__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Alexandr_Budnik_1191754637__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Alexandr_Budnik_1191754637__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Alexandr_Budnik_1191754637__levels.mrg"
   ],
   "fixes": [
    {
@@ -2715,9 +2715,9 @@
   "repaired_sha256": "9a7940de90dc0e700e0970b01e79350da4b6ab2d41d70c83d7de9413a3c65e2f",
   "duplicates": [
    "levels/gdmod_ru/mrg/30.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Evil-Racer_1191754653__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__GDTEX_Evil-Racer_1191754653__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Evil-Racer_1191754653__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Evil-Racer_1191754653__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__GDTEX_Evil-Racer_1191754653__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Evil-Racer_1191754653__levels.mrg"
   ],
   "fixes": [
    {
@@ -2816,9 +2816,9 @@
   "repaired_sha256": "f2497ba3b975c473f70376f5ae94d1e2e6e6199c1d24ceb4f6344578dd7a2472",
   "duplicates": [
    "levels/gdmod_ru/mrg/31.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_snake23_1191754670__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_snake23_1191754670__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_snake23_1191754670__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_snake23_1191754670__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_snake23_1191754670__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_snake23_1191754670__levels.mrg"
   ],
   "fixes": [
    {
@@ -3191,9 +3191,9 @@
   "repaired_sha256": "d24315fcf616a65cf5872972b447942f797f760dfdeaaa379b488de92b7b16b3",
   "duplicates": [
    "levels/gdmod_ru/mrg/33.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_d1gger17_1191754710__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__GDTEX_d1gger17_1191754710__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_d1gger17_1191754710__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_d1gger17_1191754710__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__GDTEX_d1gger17_1191754710__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_d1gger17_1191754710__levels.mrg"
   ],
   "fixes": [
    {
@@ -3506,9 +3506,9 @@
   "repaired_sha256": "058b4c4935b2f088e0616455561f2a32d6ae87e29576318f9adbbd4392a5d626",
   "duplicates": [
    "levels/gdmod_ru/mrg/34.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_d1gger17_1191754726__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__GDTEX_d1gger17_1191754726__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_d1gger17_1191754726__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_d1gger17_1191754726__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__GDTEX_d1gger17_1191754726__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_d1gger17_1191754726__levels.mrg"
   ],
   "fixes": [
    {
@@ -4279,8 +4279,8 @@
   "repaired_sha256": "594d6a073fb5169d0a32889c2a6d7321b21ef8199f91b79f3534204f8388167d",
   "duplicates": [
    "levels/gdmod_ru/mrg/37.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_romarak_1191755932__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_romarak_1191755932__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_romarak_1191755932__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_romarak_1191755932__levels.mrg"
   ],
   "fixes": [
    {
@@ -4850,9 +4850,9 @@
   "repaired_sha256": "fe1c5d4f6dcf59fef4f83e7fad91887a451ab3f7b4a51d0a93140c3ab0d3be91",
   "duplicates": [
    "levels/gdmod_ru/mrg/41.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Winner_1191756004__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_Winner_1191756004__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Winner_1191756004__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Winner_1191756004__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_Winner_1191756004__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Winner_1191756004__levels.mrg"
   ],
   "fixes": [
    {
@@ -5451,9 +5451,9 @@
   "repaired_sha256": "e7fcbee2a533b364738022003e5b75534c817e7d254ededbb34d9fd3c5ff7465",
   "duplicates": [
    "levels/gdmod_ru/mrg/45.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Artemius_1191756067__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__GDTEX_Artemius_1191756067__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Artemius_1191756067__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Artemius_1191756067__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__GDTEX_Artemius_1191756067__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Artemius_1191756067__levels.mrg"
   ],
   "fixes": [
    {
@@ -6088,9 +6088,9 @@
   "repaired_sha256": "3c7ae23c65964000d9d66a1ba379b90893cc89a30c46a10e40299c02666315e5",
   "duplicates": [
    "levels/gdmod_ru/mrg/48.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_KOT_1191756166__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_KOT_1191756166__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_KOT_1191756166__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_KOT_1191756166__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_KOT_1191756166__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_KOT_1191756166__levels.mrg"
   ],
   "fixes": [
    {
@@ -6309,9 +6309,9 @@
   "repaired_sha256": "233208b7b9cacb6683c1a1fdd94946dd291f8e8f5511fd76b5b0b57659683858",
   "duplicates": [
    "levels/gdmod_ru/mrg/49.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_EvilTH_1191756185__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__GDTEX_EvilTH_1191756185__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_EvilTH_1191756185__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_EvilTH_1191756185__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__GDTEX_EvilTH_1191756185__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_EvilTH_1191756185__levels.mrg"
   ],
   "fixes": [
    {
@@ -6790,9 +6790,9 @@
   "repaired_sha256": "ce9fdd7b1a41dd9238cc83a3ca4d0958310bf6fadebf4793c014cfd1a894cebe",
   "duplicates": [
    "levels/gdmod_ru/mrg/51.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_NewKrendel_1191756234__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_NewKrendel_1191756234__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_NewKrendel_1191756234__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_NewKrendel_1191756234__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_NewKrendel_1191756234__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_NewKrendel_1191756234__levels.mrg"
   ],
   "fixes": [
    {
@@ -7791,9 +7791,9 @@
   "repaired_sha256": "826ff47ced04a2d54db32e454eaf81770f808ac47e839489ff72605c486639d7",
   "duplicates": [
    "levels/gdmod_ru/mrg/58.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_NIGGA_COMPANY_1191756367__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_NIGGA_COMPANY_1191756367__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_NIGGA_COMPANY_1191756367__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_NIGGA_COMPANY_1191756367__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_NIGGA_COMPANY_1191756367__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_NIGGA_COMPANY_1191756367__levels.mrg"
   ],
   "fixes": [
    {
@@ -8110,8 +8110,8 @@
   "repaired_sha256": "ca3b5d9c00f42951bbf987ba28c40c3b71c06cda800308ba6251adcba9d4fb09",
   "duplicates": [
    "levels/gdmod_ru/mrg/60.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_NewKrendel_1191756404__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_NewKrendel_1191756404__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_NewKrendel_1191756404__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_NewKrendel_1191756404__levels.mrg"
   ],
   "fixes": [
    {
@@ -8570,9 +8570,9 @@
   "repaired_sha256": "bb59af5c63c5386d8be567bbbff6c7f4ee0ae574d51a59e7469c39694ab704e3",
   "duplicates": [
    "levels/gdmod_ru/mrg/62.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_EvilTH_1191756451__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__GDTEX_EvilTH_1191756451__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_EvilTH_1191756451__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_EvilTH_1191756451__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__GDTEX_EvilTH_1191756451__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_EvilTH_1191756451__levels.mrg"
   ],
   "fixes": [
    {
@@ -8729,8 +8729,8 @@
   "repaired_sha256": "fcddc5544d1a237ac0f8cfe5c6afa3af38f3d68f6cab4f5bf0e96d5eece54e4b",
   "duplicates": [
    "levels/gdmod_ru/mrg/63.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_SlakeWarior2_1191756464__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_SlakeWarior2_1191756464__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_SlakeWarior2_1191756464__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_SlakeWarior2_1191756464__levels.mrg"
   ],
   "fixes": [
    {
@@ -8963,9 +8963,9 @@
   "duplicates": [
    "levels/gdtr_net/mrg/964.mrg",
    "levels/gdmod_ru/mrg/66.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_kurchatov_1191756528__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_kurchatov_1191756528__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_kurchatov_1191756528__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_kurchatov_1191756528__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_kurchatov_1191756528__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_kurchatov_1191756528__levels.mrg"
   ],
   "fixes": [
    {
@@ -9277,9 +9277,9 @@
   "repaired_sha256": "7ae0cef74148fce69886fa56f68e00cf16eb836d82c241382357a99ff8ac9609",
   "duplicates": [
    "levels/gdmod_ru/mrg/69.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_CTAC_1191756567__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__GDTEX_CTAC_1191756567__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_CTAC_1191756567__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_CTAC_1191756567__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__GDTEX_CTAC_1191756567__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_CTAC_1191756567__levels.mrg"
   ],
   "fixes": [
    {
@@ -9419,9 +9419,9 @@
   "repaired_sha256": "cfdb9add1c27e3204f777ba7deeeae2017cf9f4c6c2d9c6b86a12d10a9703b43",
   "duplicates": [
    "levels/gdmod_ru/mrg/70.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_A_Drovovoz_1191756580__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__GDTEX_A_Drovovoz_1191756580__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_A_Drovovoz_1191756580__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_A_Drovovoz_1191756580__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__GDTEX_A_Drovovoz_1191756580__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_A_Drovovoz_1191756580__levels.mrg"
   ],
   "fixes": [
    {
@@ -10329,9 +10329,9 @@
   "repaired_sha256": "2865be3b4e82c0a6528def71ff7d10b098156cf5da41367b846852b19f95b93f",
   "duplicates": [
    "levels/gdmod_ru/mrg/75.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_LEX_1191756681__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_LEX_1191756681__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_LEX_1191756681__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_LEX_1191756681__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_LEX_1191756681__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_LEX_1191756681__levels.mrg"
   ],
   "fixes": [
    {
@@ -10453,8 +10453,8 @@
   "repaired_sha256": "d3828a7c355bac1571bb4f2b496c632b6d84442f8318962f74f4bd4a6169a1fd",
   "duplicates": [
    "levels/gdmod_ru/mrg/76.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Patrik_1191756692__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Patrik_1191756692__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Patrik_1191756692__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Patrik_1191756692__levels.mrg"
   ],
   "fixes": [
    {
@@ -10998,9 +10998,9 @@
   "repaired_sha256": "21e43f8a412f787f1d1a60292c0aa77fb274a44a6631833624c4652048aa657a",
   "duplicates": [
    "levels/gdmod_ru/mrg/79.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Zdorovyak_007_1191756731__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_Zdorovyak_007_1191756731__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_Zdorovyak_007_1191756731__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_Zdorovyak_007_1191756731__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_Zdorovyak_007_1191756731__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_Zdorovyak_007_1191756731__levels.mrg"
   ],
   "fixes": [
    {
@@ -11460,10 +11460,10 @@
   "repaired_sha256": "037ae3fa93480a595ceda4294db2bd0b018e8547d9b9806b1ec625e849ba5113",
   "duplicates": [
    "levels/gdmod_ru/mrg/81.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_NewKrendel_1191756765__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__GDTEX__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_NewKrendel_1191756765__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_NewKrendel_1191756765__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_NewKrendel_1191756765__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__GDTEX__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_NewKrendel_1191756765__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_NewKrendel_1191756765__levels.mrg"
   ],
   "fixes": [
    {
@@ -12607,9 +12607,9 @@
   "repaired_sha256": "73b6d40e7d1b87320cb052b99e44efde252e83fe91500057302500960b4262d9",
   "duplicates": [
    "levels/gdmod_ru/mrg/87.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_vlad92_1191756844__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_vlad92_1191756844__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_vlad92_1191756844__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_vlad92_1191756844__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_vlad92_1191756844__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_vlad92_1191756844__levels.mrg"
   ],
   "fixes": [
    {
@@ -12827,9 +12827,9 @@
   "repaired_sha256": "9d3cdb578a483719aae4e886e0f97fce294ca14d96d253a2cebb50df5ee11bef",
   "duplicates": [
    "levels/gdmod_ru/mrg/88.mrg",
-   "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_EvilTH_1191756854__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__GDTEX_EvilTH_1191756854__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_EvilTH_1191756854__levels.mrg"
+   "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_EvilTH_1191756854__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__GDTEX_EvilTH_1191756854__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_EvilTH_1191756854__levels.mrg"
   ],
   "fixes": [
    {
@@ -16687,24 +16687,24 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/125528_Gravity_preved__new_levels__Gravity_preved__new_levels__levels.mrg",
+  "original": "levels/motofan/mrg/125528_Gravity_preved__new_levels__Gravity_preved__new_levels__levels.mrg",
   "sha256": "67ebf078c211c2ef706d9ecbddc084d5339aebc265c373943deb7a1835a1646c",
   "repaired": "levels/repaired/motofan/125528_Gravity_preved__new_levels__Gravity_preved__new_levels__levels.mrg",
   "repaired_sha256": "5480419dc8a6ed4acb38af6a5457061d1e814cfb3180ed7b645467cfda9715cb",
   "duplicates": [
-   "forums/motofan/extracted_mrg/126191_d1aVOL__Gravity_d1aVOL___levels.mrg",
-   "forums/motofan/extracted_mrg/126596_GD__GravityDefied_2X__levels.mrg",
-   "forums/motofan/extracted_mrg/128021_Gravity_Defied_new_levels__GDTR_adapted__levels.mrg",
-   "forums/motofan/extracted_mrg/128760_Gravity_Defied__Gravity__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__14_gravity_defied____0_levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__14_gravity_defied____2_levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__Gravity_defied_mega_pack___0_levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__Gravity_defied_mega_pack___2_levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__Graviti_Defied_601_Level__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_601_Tracks__levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_New__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___0_levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___2_levels.mrg",
+   "levels/motofan/mrg/126191_d1aVOL__Gravity_d1aVOL___levels.mrg",
+   "levels/motofan/mrg/126596_GD__GravityDefied_2X__levels.mrg",
+   "levels/motofan/mrg/128021_Gravity_Defied_new_levels__GDTR_adapted__levels.mrg",
+   "levels/motofan/mrg/128760_Gravity_Defied__Gravity__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__14_gravity_defied____0_levels.mrg",
+   "levels/motofan/mrg/187047_________part1__14_gravity_defied____2_levels.mrg",
+   "levels/motofan/mrg/187047_________part1__Gravity_defied_mega_pack___0_levels.mrg",
+   "levels/motofan/mrg/187047_________part1__Gravity_defied_mega_pack___2_levels.mrg",
+   "levels/motofan/mrg/187450_________part2__Graviti_Defied_601_Level__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__Gravity_Defied_601_Tracks__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__Gravity_Defied_New__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___0_levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___2_levels.mrg",
    "levels/dinedi_ru/mrg/213-20.mrg"
   ],
   "fixes": [
@@ -16789,7 +16789,7 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/126262_my__Gravity__levels.mrg",
+  "original": "levels/motofan/mrg/126262_my__Gravity__levels.mrg",
   "sha256": "7f9f518c1424feb215c34d48a04e2e7a4a86ea8f272deeb833d604f833e1aadc",
   "repaired": "levels/repaired/motofan/126262_my__Gravity__levels.mrg",
   "repaired_sha256": "68ad3e826cb3da0fafd531f366f5e883c2440e391e1eca4b5f2798a0ad6127bc",
@@ -16804,7 +16804,7 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/128744_Gravity_Defied_2_601__118832_Gravity_Defied_2_601__levels.mrg",
+  "original": "levels/motofan/mrg/128744_Gravity_Defied_2_601__118832_Gravity_Defied_2_601__levels.mrg",
   "sha256": "0266750d517c9dce0bae6cfcc38535bfe109759c9df9f0916522f9d94c7cf5af",
   "repaired": "levels/repaired/motofan/128744_Gravity_Defied_2_601__118832_Gravity_Defied_2_601__levels.mrg",
   "repaired_sha256": "a7b17b47ce36516735875397ad33740088dac0e3394eee59f17468626126f3c6",
@@ -16911,12 +16911,12 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_-_RASUS_-_1191754461__levels.mrg",
+  "original": "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_-_RASUS_-_1191754461__levels.mrg",
   "sha256": "e4fb940dbac9bac915cbb59dc37af42003e49cda8411e4b659cf5f9d115c0378",
   "repaired": "levels/repaired/motofan/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_-_RASUS_-_1191754461__levels.mrg",
   "repaired_sha256": "1233a811930b5d4d523eb41f7b6848598d1883e55f46ca234ddf74aa7630482c",
   "duplicates": [
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_-_RASUS_-_1191754461__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_-_RASUS_-_1191754461__levels.mrg",
    "levels/dinedi_ru/mrg/213-3.mrg"
   ],
   "fixes": [
@@ -17097,13 +17097,13 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_VirusKiller_1191754764__levels.mrg",
+  "original": "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_VirusKiller_1191754764__levels.mrg",
   "sha256": "bf149277054ff497e0ed354d2cd5aa4563dd98fe89ce0eb9a38250d6f45cc5d3",
   "repaired": "levels/repaired/motofan/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_VirusKiller_1191754764__levels.mrg",
   "repaired_sha256": "506848570d63d68878b6133d958d0a2a00b531bcceea86ca4c219be35154d40a",
   "duplicates": [
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_VirusKiller_1191754764__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_VirusKiller_1191754764__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_VirusKiller_1191754764__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_VirusKiller_1191754764__levels.mrg",
    "levels/dinedi_ru/mrg/213-9.mrg"
   ],
   "fixes": [
@@ -17140,13 +17140,13 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_meinhold_1191754561__levels.mrg",
+  "original": "levels/motofan/mrg/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_meinhold_1191754561__levels.mrg",
   "sha256": "812c4e4638a78d3d52668ae547b36152aa63fd30c6227524cf65af381530d3a3",
   "repaired": "levels/repaired/motofan/175883_GRAVITY_DEFIED_COLLECTION__GDTEX_meinhold_1191754561__levels.mrg",
   "repaired_sha256": "9275877959d0881a6c04a21a090cc81664306a760497b334efea9e9a24bd4f56",
   "duplicates": [
-   "forums/motofan/extracted_mrg/187450_________part2__GDTEX_meinhold_1191754561__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection__GDTEX_meinhold_1191754561__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__GDTEX_meinhold_1191754561__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection__GDTEX_meinhold_1191754561__levels.mrg",
    "levels/dinedi_ru/mrg/213-12.mrg"
   ],
   "fixes": [
@@ -17159,12 +17159,12 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/185921_______meds__levels.mrg",
+  "original": "levels/motofan/mrg/185921_______meds__levels.mrg",
   "sha256": "261b789256f88ca61bf1308477272ee785132685f708e163ffe50148d6fe6c99",
   "repaired": "levels/repaired/motofan/185921_______meds__levels.mrg",
   "repaired_sha256": "398cf3880d1725d7a471262877f6720065ee1cdfecac5caf15d7b984074798e5",
   "duplicates": [
-   "forums/motofan/extracted_mrg/223564_Gravity_Defied_5203_________106_meds__levels.mrg",
+   "levels/motofan/mrg/223564_Gravity_Defied_5203_________106_meds__levels.mrg",
    "levels/dinedi_ru/mrg/106.mrg"
   ],
   "fixes": [
@@ -24155,15 +24155,15 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/187047_________part1__14_gravity_defied____1_levels.mrg",
+  "original": "levels/motofan/mrg/187047_________part1__14_gravity_defied____1_levels.mrg",
   "sha256": "4ba25a0a7b3e9218d0d99fe24b229f3a06be8afe2b4620e1840141e1c08d26d9",
   "repaired": "levels/repaired/motofan/187047_________part1__14_gravity_defied____1_levels.mrg",
   "repaired_sha256": "4f5a3a15e5a4c5def0bae085c782b9a612124025c16e779f01a4c1e94987a713",
   "duplicates": [
-   "forums/motofan/extracted_mrg/187047_________part1__Gravity_defied_1714__levels.mrg",
-   "forums/motofan/extracted_mrg/187047_________part1__Gravity_defied_mega_pack___1_levels.mrg",
-   "forums/motofan/extracted_mrg/187450_________part2__Gravity_defied_171__levels.mrg",
-   "forums/motofan/extracted_mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___1_levels.mrg",
+   "levels/motofan/mrg/187047_________part1__Gravity_defied_1714__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__Gravity_defied_mega_pack___1_levels.mrg",
+   "levels/motofan/mrg/187450_________part2__Gravity_defied_171__levels.mrg",
+   "levels/motofan/mrg/226293_gravity_defied_collection___gravity_defied_mega_pack___1_levels.mrg",
    "levels/dinedi_ru/mrg/213-27.mrg"
   ],
   "fixes": [
@@ -24212,12 +24212,12 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/187047_________part1__16_GD666byANTIGER__levels.mrg",
+  "original": "levels/motofan/mrg/187047_________part1__16_GD666byANTIGER__levels.mrg",
   "sha256": "aa6dd31ff488562f19479e436cd3882a54b6fdf86460dff4eb2171c6edda5645",
   "repaired": "levels/repaired/motofan/187047_________part1__16_GD666byANTIGER__levels.mrg",
   "repaired_sha256": "8a3cc635572de630296644938cceaa2dfb724154a823f6176b6ba8cad920de2e",
   "duplicates": [
-   "forums/motofan/extracted_mrg/187047_________part1__17_gravity_defied____1_levels.mrg"
+   "levels/motofan/mrg/187047_________part1__17_gravity_defied____1_levels.mrg"
   ],
   "fixes": [
    {
@@ -24229,7 +24229,7 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/187047_________part1__Dravity_Defied_Gpitaly_beta_bt_giangio_1986__levels.mrg",
+  "original": "levels/motofan/mrg/187047_________part1__Dravity_Defied_Gpitaly_beta_bt_giangio_1986__levels.mrg",
   "sha256": "f410e492853b44d818a17d5e94827940b5c9624276bc2765d72c3ffd58727b9b",
   "repaired": "levels/repaired/motofan/187047_________part1__Dravity_Defied_Gpitaly_beta_bt_giangio_1986__levels.mrg",
   "repaired_sha256": "3bd51efa6d95e50218e938d9146aa9e7de4189a3b46a32d59c641de743610b32",
@@ -24264,12 +24264,12 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/187047_________part1__Fwank_Defied1__levels.mrg",
+  "original": "levels/motofan/mrg/187047_________part1__Fwank_Defied1__levels.mrg",
   "sha256": "93cdbff0df7ab1e0990cdeb91339e734e52433791d1278146f25263663798498",
   "repaired": "levels/repaired/motofan/187047_________part1__Fwank_Defied1__levels.mrg",
   "repaired_sha256": "6ef361899c4a8b477156e07a9582eb24d4d74f766b96ee2cdce9063dff40a08b",
   "duplicates": [
-   "forums/motofan/extracted_mrg/187047_________part1__Fwank_Defied__levels.mrg",
+   "levels/motofan/mrg/187047_________part1__Fwank_Defied__levels.mrg",
    "levels/dinedi_ru/mrg/213-26.mrg"
   ],
   "fixes": [
@@ -24348,12 +24348,12 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/187450_________part2__GravityDefiedAPOKALIPSIS__levels.mrg",
+  "original": "levels/motofan/mrg/187450_________part2__GravityDefiedAPOKALIPSIS__levels.mrg",
   "sha256": "df31572004adadf5298cc743c804f4c2c1fdc338ac8f919c4f7767b8783abcd0",
   "repaired": "levels/repaired/motofan/187450_________part2__GravityDefiedAPOKALIPSIS__levels.mrg",
   "repaired_sha256": "86017cf68ec272e025dd84336963f36f86a21ad36927fd07daf05f8dc4f2f858",
   "duplicates": [
-   "forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_APOKALIPSIS__levels.mrg",
+   "levels/motofan/mrg/187450_________part2__Gravity_Defied_APOKALIPSIS__levels.mrg",
    "levels/dinedi_ru/mrg/213-17.mrg"
   ],
   "fixes": [
@@ -24366,7 +24366,7 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/187450_________part2__Gravity_Defied_101_Tracks__levels.mrg",
+  "original": "levels/motofan/mrg/187450_________part2__Gravity_Defied_101_Tracks__levels.mrg",
   "sha256": "a0861a00c5156fbe00e018f023ddeb5589ea2bc20ed28cfaaef2e7f2831d895c",
   "repaired": "levels/repaired/motofan/187450_________part2__Gravity_Defied_101_Tracks__levels.mrg",
   "repaired_sha256": "aedb01563dcfd39c8670c0cde745d94473feaf56ddff6457904b0359ee861087",
@@ -24503,7 +24503,7 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/187450_________part2__Hottabych_Gravity_3__levels.mrg",
+  "original": "levels/motofan/mrg/187450_________part2__Hottabych_Gravity_3__levels.mrg",
   "sha256": "ce26e2300dbfdf60bd2d31d0f6097f9c2ee10642648c69043c737dd0dfd9d5ef",
   "repaired": "levels/repaired/motofan/187450_________part2__Hottabych_Gravity_3__levels.mrg",
   "repaired_sha256": "25564223ba043440f7150b3fae8667a359a84a7d758dd8c8e07d4a945c32f8d2",
@@ -24556,7 +24556,7 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/187450_________part2__Hottabych_Gravity__levels.mrg",
+  "original": "levels/motofan/mrg/187450_________part2__Hottabych_Gravity__levels.mrg",
   "sha256": "2c4f605834b1f26175859be4ca8c8ff0400c5c2cfef605d5a8458f750f73a172",
   "repaired": "levels/repaired/motofan/187450_________part2__Hottabych_Gravity__levels.mrg",
   "repaired_sha256": "f108f9bcf0ef87f01dc523067aaa65f43e0f1398ed4f78ac3068c17dd8674386",
@@ -24579,13 +24579,13 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/187450_________part2__Hottabych_Gravity__rop.mrg",
+  "original": "levels/motofan/mrg/187450_________part2__Hottabych_Gravity__rop.mrg",
   "sha256": "da52db63b114195e760738f027b56938b1eff83c33b120a42601a735e5e6d86d",
   "repaired": "levels/repaired/motofan/187450_________part2__Hottabych_Gravity__rop.mrg",
   "repaired_sha256": "131ebb23edccb654ac8d536c2e1541833707b4d1cfd95c3876fed4cb60631888",
   "duplicates": [
-   "forums/motofan/extracted_mrg/193121_PeDaKTOP___levels.mrg",
-   "forums/motofan/extracted_mrg/193121_PeDaKTOP___rop.mrg"
+   "levels/motofan/mrg/193121_PeDaKTOP___levels.mrg",
+   "levels/motofan/mrg/193121_PeDaKTOP___rop.mrg"
   ],
   "fixes": [
    {
@@ -24599,14 +24599,14 @@
   ]
  },
  {
-  "original": "forums/motofan/extracted_mrg/193121_PeDaKTOP___levels.new.mrg",
+  "original": "levels/motofan/mrg/193121_PeDaKTOP___levels.new.mrg",
   "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
   "repaired": null,
   "duplicates": [],
   "error": "no playable tracks"
  },
  {
-  "original": "forums/motofan/extracted_mrg/44982_Gravity_Defied_Demo__Gravity_Defied_Demo__levels.mrg",
+  "original": "levels/motofan/mrg/44982_Gravity_Defied_Demo__Gravity_Defied_Demo__levels.mrg",
   "sha256": "9d46a63fd5f4b26af4db8fb8e43e6d6a15796b5cbba738d996b3d1cccc518a78",
   "repaired": "levels/repaired/motofan/44982_Gravity_Defied_Demo__Gravity_Defied_Demo__levels.mrg",
   "repaired_sha256": "a7857eb4c78d038dcdb57ee43a755d7cef7ef84c0b7458b7e38b5cda2129683d",
@@ -34420,6 +34420,597 @@
     "track": 9,
     "name": "Wheelie!",
     "fix": "point count 28 in the header, 284 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/dinedi_213_ce014dd1.mrg",
+  "sha256": "ce014dd102ecb4d7d9b803d133678a304980294799f750d1ae3f7f57dea1b8be",
+  "repaired": "levels/repaired/mod_jars/dinedi_213_ce014dd1.mrg",
+  "repaired_sha256": "2b7e82aebc4f287b0a0ab022e7ee297d62d1603f6c963587f613416d4fd68b03",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 13,
+    "name": "Other",
+    "fix": "finish (x=10297344) is past the end of the track (x=9060352): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/dinedi_237_444bd058.mrg",
+  "sha256": "444bd058ade38ae7090c810f17b6d733a27dc32d43a80a73dc8806864f0dd562",
+  "repaired": "levels/repaired/mod_jars/dinedi_237_444bd058.mrg",
+  "repaired_sha256": "67201db869d4847fb81e2cea340e284e2112ee5dba47aa06680563fab36c2f77",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 2,
+    "name": "NFS_Most_Wanted",
+    "fix": "finish (x=4071424) is past the end of the track (x=1867776): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 5,
+    "name": "Vonizma",
+    "fix": "finish (x=6103040) is past the end of the track (x=5292032): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 8,
+    "name": "Blin",
+    "fix": "finish (x=4071424) is past the end of the track (x=3039232): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 9,
+    "name": "Supra",
+    "fix": "finish (x=6103040) is past the end of the track (x=5275648): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 10,
+    "name": "yx_e",
+    "fix": "finish (x=4071424) is past the end of the track (x=3096576): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 12,
+    "name": "Zidenkoe_Gavneco",
+    "fix": "finish (x=4071424) is past the end of the track (x=4022272): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 13,
+    "name": "Super_puper_zavorot",
+    "fix": "finish (x=4071424) is past the end of the track (x=3072000): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 18,
+    "name": "M.A.F.I.A.",
+    "fix": "finish (x=4071424) is past the end of the track (x=2957312): moved to the last point"
+   },
+   {
+    "league": 1,
+    "fix": "league was empty: given league 3's tracks"
+   },
+   {
+    "league": 2,
+    "fix": "league was empty: given league 1's tracks"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/dinedi_2832_29832406.mrg",
+  "sha256": "29832406137c4144e9673dd64377a4f77bd0427a6f4de0c658dae8d26b831638",
+  "repaired": "levels/repaired/mod_jars/dinedi_2832_29832406.mrg",
+  "repaired_sha256": "f1d6921aee96005418677947168d78f13be45d8013f0994064d0a8fbcd835de7",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 1,
+    "name": "9-XBoCTbIY",
+    "fix": "finish (x=12328960) is past the end of the track (x=12189696): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 4,
+    "name": "Makaka",
+    "fix": "finish (x=12328960) is past the end of the track (x=10665984): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/dinedi_2841_eca07255.mrg",
+  "sha256": "eca0725511dbb0875ba49bf0b0d9c9d2dc0b30425e97208c049507e624c7c145",
+  "repaired": "levels/repaired/mod_jars/dinedi_2841_eca07255.mrg",
+  "repaired_sha256": "88395dc0c826d94f8ec2b000fd6e33e53de41efa668d5d6eb465e5a1a13964d5",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 2,
+    "name": "nachalo",
+    "fix": "finish (x=24518656) is past the end of the track (x=23560192): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/dinedi_2882_b758178b.mrg",
+  "sha256": "b758178b939004e3cc7fe275297a52c2c4cef268728eef4c9812eb6d1e0731bf",
+  "repaired": "levels/repaired/mod_jars/dinedi_2882_b758178b.mrg",
+  "repaired_sha256": "de4f6afb00c365c45620d3cab8dc0981117d4e21ef094719e3ad70b942eb94b6",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 8,
+    "name": "7",
+    "fix": "start (y=0) is in the ground, the rider falls through the ground: lifted to 854264"
+   },
+   {
+    "league": 1,
+    "track": 16,
+    "name": "15",
+    "fix": "start (y=0) is in the ground, the rider crashes at once: lifted to 65547"
+   },
+   {
+    "league": 1,
+    "track": 19,
+    "name": "18",
+    "fix": "start (y=0) is in the ground, the rider crashes at once: lifted to 65547"
+   },
+   {
+    "league": 1,
+    "track": 23,
+    "name": "22",
+    "fix": "start (y=0) is in the ground, the rider crashes at once: lifted to 752256"
+   },
+   {
+    "league": 1,
+    "track": 56,
+    "name": "55",
+    "fix": "start (y=0) is in the ground, the rider crashes at once: lifted to 65538"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/dinedi_409_ec472cb6.mrg",
+  "sha256": "ec472cb6b3e875ac291cc155c1aa52f61c5fd02544e9fb2dee0620d86077f475",
+  "repaired": "levels/repaired/mod_jars/dinedi_409_ec472cb6.mrg",
+  "repaired_sha256": "5ed9623f84075a957a659dea38690db9f601823aee7f7d82771e3c8a3f8424e0",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 8,
+    "name": "-27-",
+    "fix": "start (y=0) is in the ground, the rider falls through the ground: lifted to 715046"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/dinedi_431_e1bfd314.mrg",
+  "sha256": "e1bfd3146fa088845033ca6d2aff30720466f8cb32706fc6036abc02be4ae6c9",
+  "repaired": "levels/repaired/mod_jars/dinedi_431_e1bfd314.mrg",
+  "repaired_sha256": "765423490214d09274e040534aac91b4f0fe5c0b4f8bbd72f470fba156754e56",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 4,
+    "name": "2x4",
+    "fix": "finish (x=16392192) is past the end of the track (x=13910016): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_118_bac8a7a1.mrg",
+  "sha256": "bac8a7a192d71a2aafc20415812d5f54d906401572f48940ff4075868643595d",
+  "repaired": "levels/repaired/mod_jars/gd_club_118_bac8a7a1.mrg",
+  "repaired_sha256": "8f743d399831ff29677edbf4e85ef7c5298b7807945a0f489fcdcd9293c49c71",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 16,
+    "name": "16",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 198912"
+   },
+   {
+    "league": 1,
+    "track": 39,
+    "name": "39",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 318123"
+   },
+   {
+    "league": 1,
+    "track": 42,
+    "name": "42",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 374290"
+   },
+   {
+    "league": 1,
+    "track": 46,
+    "name": "46",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to -98304"
+   },
+   {
+    "league": 2,
+    "track": 53,
+    "name": "153",
+    "fix": "finish (x=5521408) is past the end of the track (x=-385024): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 24,
+    "name": "224",
+    "fix": "start (y=-811008) is in the ground, the rider falls through the ground: lifted to 430080"
+   },
+   {
+    "league": 3,
+    "track": 89,
+    "name": "289",
+    "fix": "finish (x=5226496) is past the end of the track (x=4489216): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_128_c87282a9.mrg",
+  "sha256": "c87282a9ecedf5764e0949a922b89f6de60ad59638041b6531faa612257d9935",
+  "repaired": "levels/repaired/mod_jars/gd_club_128_c87282a9.mrg",
+  "repaired_sha256": "4bda90dbf1226629ca8e1565ba09c7442246c94dd5c737d476ce6466ca5c14e3",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "fix": "league was empty: given league 1's tracks"
+   },
+   {
+    "league": 3,
+    "fix": "league was empty: given league 2's tracks"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_139_c632d2bc.mrg",
+  "sha256": "c632d2bc536fc5abb258a1cf65ddbda23083a45a09e4572e4378a3d3a73dafaa",
+  "repaired": "levels/repaired/mod_jars/gd_club_139_c632d2bc.mrg",
+  "repaired_sha256": "27510692e76fa588d3d0daba3b319e50c7ffe61d09bd1da3469a52ccbc2f8d79",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 14,
+    "name": "Fourer",
+    "fix": "start (y=-1318912) is in the ground, the rider crashes at once: lifted to -1277322"
+   },
+   {
+    "league": 3,
+    "track": 64,
+    "name": "3.4",
+    "fix": "point count 0 in the header, 256 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_153_733d3561.mrg",
+  "sha256": "733d3561afb755c89e185183337618bf1618bdf6d1d7a4406bffa72cb7d6904e",
+  "repaired": "levels/repaired/mod_jars/gd_club_153_733d3561.mrg",
+  "repaired_sha256": "82e432818bb7123767f08b7e8c129cbb64b65a6fac630dc655027055e966b03a",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 6,
+    "name": "Verx_nogami",
+    "fix": "start (y=0) is in the ground, the rider falls through the ground: lifted to 403828"
+   },
+   {
+    "league": 3,
+    "track": 7,
+    "name": "Smachno",
+    "fix": "start (y=0) is in the ground, the rider crashes at once: lifted to 23286"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_191_31a1ccb9.mrg",
+  "sha256": "31a1ccb9eedca9927c6bfc255cde797823c60d74b9b1e2f8cbba1a238dabd2fb",
+  "repaired": "levels/repaired/mod_jars/gd_club_191_31a1ccb9.mrg",
+  "repaired_sha256": "0673e982087dc1f42a2f63df69149670fbb47569bc0f042bcbe19eb13f8b8be4",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 13,
+    "name": "Hey}I{eJIu_BCE???",
+    "fix": "finish (x=12328960) is past the end of the track (x=11788288): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_211_419b54f5.mrg",
+  "sha256": "419b54f5e73fb2443f6efe087920ac37e157ec24ad84ee5053f65a1191f9b428",
+  "repaired": "levels/repaired/mod_jars/gd_club_211_419b54f5.mrg",
+  "repaired_sha256": "6bab64b7ad8d60dd6e112a0ffbc9c017aed1e24ce7fa94a93ebb8988f19cbab1",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 1,
+    "name": "Sea",
+    "fix": "point count 4 in the header, 260 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_211_da928e45.mrg",
+  "sha256": "da928e4577f7e1ecc96051b0fac10de8ddfbce25d2c80ec4e23d9178e39d8c2e",
+  "repaired": "levels/repaired/mod_jars/gd_club_211_da928e45.mrg",
+  "repaired_sha256": "540e2761dc4da40cb205422ac11f8669b2d8721ff9f869c0bb0dc9c28c213e60",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 1,
+    "name": "Sea",
+    "fix": "point count 4 in the header, 260 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_213_d6a1125e.mrg",
+  "sha256": "d6a1125eadf4fcab8cd55cc61b5b11b34e9319feb32a5eccd5e7c83000970dfe",
+  "repaired": "levels/repaired/mod_jars/gd_club_213_d6a1125e.mrg",
+  "repaired_sha256": "122da5a187a8bba4c83ff7ddc636714ca24d334a9ffe118fe0163169e56c51cd",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "fix": "league was empty: given league 1's tracks"
+   },
+   {
+    "league": 3,
+    "fix": "league was empty: given league 2's tracks"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_230_132a9a3d.mrg",
+  "sha256": "132a9a3d000b2bd067e49a76d639c125c988b0b7a154bb220fdd07acf0d5c107",
+  "repaired": "levels/repaired/mod_jars/gd_club_230_132a9a3d.mrg",
+  "repaired_sha256": "42f1436e847011e008b742dc2cd6beafec295ffcf7e10997b50a95c115123115",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 36,
+    "name": "1X6",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 198912"
+   },
+   {
+    "league": 1,
+    "track": 59,
+    "name": "3X9",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 318123"
+   },
+   {
+    "league": 1,
+    "track": 62,
+    "name": "4X2",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 374290"
+   },
+   {
+    "league": 1,
+    "track": 66,
+    "name": "4X6",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 0"
+   },
+   {
+    "league": 1,
+    "track": 156,
+    "name": "Long_Jump",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 335872"
+   },
+   {
+    "league": 1,
+    "track": 157,
+    "name": "Extrime",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 290484"
+   },
+   {
+    "league": 1,
+    "track": 198,
+    "name": "Shnur",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 8192"
+   },
+   {
+    "league": 2,
+    "track": 73,
+    "name": "5X3",
+    "fix": "finish (x=5521408) is past the end of the track (x=-385024): moved to the last point"
+   },
+   {
+    "league": 2,
+    "track": 143,
+    "name": "DELUX",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to -155648"
+   },
+   {
+    "league": 3,
+    "track": 43,
+    "name": "2X4",
+    "fix": "start (y=-811008) is in the ground, the rider falls through the ground: lifted to 430080"
+   },
+   {
+    "league": 3,
+    "track": 109,
+    "name": "9X!",
+    "fix": "finish (x=5226496) is past the end of the track (x=4489216): moved to the last point"
+   },
+   {
+    "league": 3,
+    "track": 143,
+    "name": "Fack",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to -679936"
+   },
+   {
+    "league": 3,
+    "track": 164,
+    "name": "Milana",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 139264"
+   },
+   {
+    "league": 3,
+    "track": 181,
+    "name": "Sea",
+    "fix": "point count 4 in the header, 260 points in the data"
+   },
+   {
+    "league": 3,
+    "track": 371,
+    "name": "forest",
+    "fix": "start (y=-811008) is in the ground, the rider crashes at once: lifted to -548864"
+   },
+   {
+    "league": 3,
+    "track": 374,
+    "name": "forpost",
+    "fix": "start (y=-811008) is in the ground, the rider crashes at once: lifted to -688128"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_263_6b1aaa81.mrg",
+  "sha256": "6b1aaa8121acd07a21cb7c2c01ed97ba7d3776a63c3d8aade2c9eaf19eccc30e",
+  "repaired": "levels/repaired/mod_jars/gd_club_263_6b1aaa81.mrg",
+  "repaired_sha256": "8a2b6fdde74df4404d65a9e1296fb0a075e3a9b079f92d3f50c160d13aa9aae7",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "fix": "league was empty: given league 1's tracks"
+   },
+   {
+    "league": 3,
+    "fix": "league was empty: given league 2's tracks"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_276_4c1ca595.mrg",
+  "sha256": "4c1ca5950a31fc533a1bf59a2cdbb560201f946fcf523b93c4e05218e1741a67",
+  "repaired": "levels/repaired/mod_jars/gd_club_276_4c1ca595.mrg",
+  "repaired_sha256": "f1376c8e789bb1145f96c6d280362d44c5dd4e5fc4cffb97fc9f5ab2b361a44e",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "track": 7,
+    "name": "SH4E_......",
+    "fix": "point count 96 in the header, 352 points in the data"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_283_5bb02456.mrg",
+  "sha256": "5bb02456ff58f68fc7292bdb0cf0952df87ec2adda2815345b000878612b1066",
+  "repaired": "levels/repaired/mod_jars/gd_club_283_5bb02456.mrg",
+  "repaired_sha256": "43963ae5c69edaec363cfd6263b4c739720062ce6312cf7f057090e10aec1de9",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 89,
+    "name": "Polit_vorona",
+    "fix": "start (y=0) is in the ground, the rider falls through the ground: lifted to 808041"
+   },
+   {
+    "league": 2,
+    "track": 79,
+    "name": "Polit_lastochku",
+    "fix": "start (y=0) is in the ground, the rider crashes at once: lifted to -146079744"
+   },
+   {
+    "league": 3,
+    "track": 18,
+    "name": "Cho_za_delo?",
+    "fix": "point count 24 in the header, 280 points in the data"
+   },
+   {
+    "league": 3,
+    "track": 56,
+    "name": "Super_puper_tyzgko!!",
+    "fix": "finish (x=14491648) is past the end of the track (x=13926400): moved to the last point"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_307_a359e6ba.mrg",
+  "sha256": "a359e6ba9be4237e8d14a7604224eb4e3f4dc1d593686a2ac4686f026847b7be",
+  "repaired": "levels/repaired/mod_jars/gd_club_307_a359e6ba.mrg",
+  "repaired_sha256": "c059ecdd0ed7b595718d180e5e65cc1a6750875bd1296c7dd00bfd1779220673",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 2,
+    "fix": "league was empty: given league 1's tracks"
+   },
+   {
+    "league": 3,
+    "fix": "league was empty: given league 2's tracks"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_347_12bb968b.mrg",
+  "sha256": "12bb968b4eb918c21b8e47ea5858ce1dd3d0b83e673e1196532fe340a1f1d117",
+  "repaired": "levels/repaired/mod_jars/gd_club_347_12bb968b.mrg",
+  "repaired_sha256": "99d9a4a81f16b0de818c6a6bbbbcd4bba8e45a1745b2cec28ad7c70250939cbb",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "track": 23,
+    "name": "DKKNEZZ!!!",
+    "fix": "start (y=-1318912) is in the ground, the rider falls through the ground: lifted to 24576"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_362_e73ac7d2.mrg",
+  "sha256": "e73ac7d240dd900f4bf6af8943e2d961fdb02b08cfa74dda20190b27734ef105",
+  "repaired": "levels/repaired/mod_jars/gd_club_362_e73ac7d2.mrg",
+  "repaired_sha256": "d2ed1f6ddd26c6a1a1896aae651cbc2e647447915bc7e1ce747b9278d91a206e",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 3,
+    "fix": "league was empty: given league 2's tracks"
+   }
+  ]
+ },
+ {
+  "original": "levels/mod_jars/mrg/gd_club_66_0206ce8b.mrg",
+  "sha256": "0206ce8b2585e647ca2f5b7e457a72fce94565cee09177538bce21322fbff8ba",
+  "repaired": "levels/repaired/mod_jars/gd_club_66_0206ce8b.mrg",
+  "repaired_sha256": "ed3aebe42a77fd19d8a827864bc1972fbd0da5cf0efa615928fc68fde20dc2aa",
+  "duplicates": [],
+  "fixes": [
+   {
+    "league": 1,
+    "track": 4,
+    "name": "*Spawm*",
+    "fix": "finish (x=8265728) is past the end of the track (x=6471680): moved to the last point"
+   },
+   {
+    "league": 3,
+    "fix": "league was empty: given league 2's tracks"
    }
   ]
  }

@@ -16,12 +16,29 @@ export interface ExhibitStats {
   points: number
 }
 
+/** A bike and rider: the sprite sheets a mod changed, by part. Parts not listed are the original's. */
+export type BikeParts = Partial<Record<'arm' | 'body' | 'leg' | 'engine' | 'fender' | 'helmet' | 'sprites' | 'wheels', string>>
+
+/** What the mods that carried the pack brought along (build_museum.mjs). */
+export type AssetTag =
+  | 'bike' | 'machine' | 'rider' | 'wheels' | 'garage' | 'splash' | 'logo' | 'backdrop' | 'icon' | 'font'
+  | 'music' | 'effects' | 'code' | 'readme'
+
 export interface ExhibitAssetsSummary {
+  /** Pictures that are not a mod builder's stock art. */
   images: number
-  skins: number
+  /** Distinct custom bikes. */
+  bikes: number
   sounds: number
   classes: number
+  /** Splash or logo for the cartridge's label. */
   label: string | null
+  bike: BikeParts | null
+  /** How many mods rode that same bike. */
+  bikeCount?: number
+  /** The sounds the game plays with the pack. */
+  play?: { menu?: string; crash?: string; wheelie?: string; finish?: string }
+  tags: AssetTag[]
 }
 
 export interface Exhibit {
@@ -46,6 +63,13 @@ export interface Exhibit {
   /** Set when the original loads but has dead ends: a restored copy. */
   restored: string | null
   fixes: number
+  /** Tracks the restored copy mends, and tracks it leaves out because nothing of them could be ridden. */
+  mended?: number
+  dropped?: number
+  /** A mod that kept Codebrew's tracks and changed the looks or sounds. */
+  redressed?: boolean
+  /** The pack was hidden in its JAR under this name. */
+  disguise?: string
   cover: string | null
   covers: string[]
   /** Box art of collections (megapacks) that carried this pack. */
@@ -91,13 +115,23 @@ export interface Review {
 }
 
 export interface ModAssets {
-  site: string
   midlet: string | null
-  jar: string
-  images: { name: string; kind: string; w: number | null; h: number | null; src: string }[]
-  sounds: string[]
+  vendor: string | null
+  version: string | null
+  about: string | null
+  readme: string | null
+  /** The files that hold this mod: often the same one on several sites. */
+  found: { site: string; jar: string }[]
+  /** `jars`: how many of the archive's JARs have the same file. `src` is null for a picture left out of the museum. */
+  images: { name: string; kind: string; w: number | null; h: number | null; src: string | null; jars: number; withheld?: string }[]
+  sounds: { name: string; role: 'menu' | 'crash' | 'wheelie' | 'finish' | 'intro' | null; src: string; jars: number }[]
+  /** `variant` tells a mod's bikes apart when it has several (one per engine class, or a choice in a menu). */
+  bikes: { variant: string; jars: number; parts: BikeParts }[]
   classes: number
 }
+
+/** What a repair did to a track: [league, track, repair, track in the restored copy or −1], counted from 0; track −1 is the whole league. */
+export type Fix = [number, number, 'finish' | 'start' | 'swapped' | 'points' | 'dropped' | 'league' | 'directory', number]
 
 const base = import.meta.env.BASE_URL
 
@@ -127,6 +161,7 @@ function load<T>(name: string): Promise<T> {
 export const loadCatalog = (): Promise<Catalog> => load<Catalog>('catalog.json')
 export const loadReviews = (): Promise<Record<string, Review[]>> => load('reviews.json')
 export const loadAssets = (): Promise<Record<string, ModAssets[]>> => load('assets.json')
+export const loadFixes = (): Promise<Record<string, Fix[]>> => load('fixes.json')
 /** Every track name of every exhibit, newline-separated: for search. */
 export const loadNames = (): Promise<Record<string, string>> => load('names.json')
 

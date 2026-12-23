@@ -252,7 +252,9 @@
   left: 4px;
   bottom: 4px;
   display: flex;
+  flex-wrap: wrap-reverse;
   gap: 3px;
+  white-space: nowrap;
 }
 .cart-badge {
   padding: 0 4px;
@@ -321,7 +323,7 @@
   inset: 0;
   z-index: 2;
   overflow-y: auto;
-  background: light-dark(rgba(239, 230, 207, 0.97), rgba(14, 16, 20, 0.97));
+  background: light-dark(#efe6cf, #0e1014);
 }
 .museum-case-inner {
   max-width: 1180px;
@@ -638,4 +640,277 @@
   border-left: 3px solid var(--m-accent);
   color: var(--m-ink);
   font-size: 13px;
+}
+
+/* Filters: a labelled row of chips per subject. */
+.museum-filters {
+  gap: 6px 20px;
+  margin-bottom: 8px;
+}
+.museum-filtergroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.museum-filtername {
+  color: var(--m-dim);
+  font-size: 12px;
+}
+.museum-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.museum-selects .museum-sort {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+.museum-chip.is-clear {
+  color: var(--m-accent);
+}
+
+/* A mod's bike on the label: the white screen it was drawn for. */
+.cart-paper {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#fff 75%, hsl(var(--hue) 45% 84%) 75%);
+}
+.cart-bike {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cart-restored {
+  position: absolute;
+  top: 118px;
+  left: 10px;
+  padding: 1px 8px 1px 6px;
+  border-radius: 0 3px 3px 0;
+  background: #2f7d5b;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cart.is-big .cart-restored {
+  top: 200px;
+  left: 14px;
+}
+.museum-restored {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid #2f7d5b;
+  font-size: 13px;
+}
+.track-fix {
+  flex: none;
+  margin-left: auto;
+  padding: 0 6px;
+  border: 1px solid light-dark(#b3541e, #e39a6b);
+  border-radius: 999px;
+  color: light-dark(#9a4312, #f0b08a);
+  font-size: 11px;
+}
+.track-fix.is-mended {
+  border-color: light-dark(#2f7d5b, #6cc79d);
+  color: light-dark(#1f6547, #86dab3);
+}
+
+/* The exhibit's phone. */
+.phone-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  align-items: flex-start;
+}
+.phone {
+  flex: none;
+  width: 236px;
+  padding: 12px 14px 18px;
+  border-radius: 30px 30px 40px 40px;
+  background: linear-gradient(100deg, #596070, #2c313b 30%, #20242c 75%, #3b414e);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 14px 30px rgba(0, 0, 0, 0.35);
+}
+.phone-ear {
+  width: 48px;
+  height: 5px;
+  margin: 2px auto 12px;
+  border-radius: 4px;
+  background: #12151a;
+}
+.phone-glass {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 176 / 208;
+  overflow: hidden;
+  border: 3px solid #12151a;
+  border-radius: 6px;
+  background: #fff;
+}
+.phone-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.phone-picture {
+  max-width: 100%;
+  max-height: 100%;
+  zoom: 1.15;
+  image-rendering: pixelated;
+}
+.phone-error {
+  padding: 12px;
+  color: #333;
+  font-size: 13px;
+}
+.phone-pause {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 22, 28, 0.55);
+  color: #fff !important;
+  font-size: 10px !important;
+  cursor: pointer;
+}
+.phone-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  margin-top: 12px;
+}
+.phone-tab {
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #e8e4d8 !important;
+  font-size: 12px !important;
+  cursor: pointer;
+}
+.phone-tab[aria-pressed='true'] {
+  background: #f0b65a;
+  color: #1a1408 !important;
+}
+.phone-keys {
+  height: 58px;
+  margin: 12px 18px 0;
+  border-radius: 8px;
+  background: radial-gradient(ellipse 14px 6px at 50% 50%, #4c5361 95%, transparent) 0 0 / 33.33% 14.5px;
+}
+.phone-side {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.phone-side h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.phone-pick {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.phone-pick select {
+  max-width: 100%;
+}
+.phone-about {
+  margin: 0 0 10px;
+}
+.phone-garage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.phone-bike {
+  display: grid;
+  gap: 1px;
+  justify-items: center;
+  padding: 0 0 6px;
+  overflow: hidden;
+  border: 1px solid var(--m-line);
+  border-radius: 8px;
+  background: var(--m-card);
+  font-size: 13px !important;
+  cursor: pointer;
+}
+.phone-bike canvas {
+  width: 112px;
+  height: 84px;
+  background: #fff;
+}
+.phone-bike small {
+  color: var(--m-dim);
+}
+.phone-bike[aria-pressed='true'] {
+  border-color: var(--m-accent);
+  box-shadow: 0 0 0 1px var(--m-accent);
+}
+.phone-sounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.phone-sound {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid var(--m-line);
+  border-radius: 999px;
+  background: var(--m-card);
+  font-size: 13px !important;
+  cursor: pointer;
+}
+.phone-sound small {
+  color: var(--m-dim);
+  font-variant-numeric: tabular-nums;
+}
+.phone-play {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--m-accent);
+  clip-path: polygon(28% 14%, 88% 50%, 28% 86%);
+}
+.phone-sound[aria-pressed='true'] {
+  border-color: var(--m-accent);
+}
+.phone-sound[aria-pressed='true'] .phone-play {
+  clip-path: inset(22%);
+}
+
+.museum-more {
+  margin: 10px 0;
+}
+.museum-more summary {
+  color: var(--m-accent);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.museum-more[open] summary {
+  margin-bottom: 8px;
+}
+.museum-readme {
+  max-height: 340px;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--m-card);
+  font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
 }

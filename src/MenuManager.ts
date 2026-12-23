@@ -21,6 +21,8 @@ import { MultiplayerMenus } from './mp/MultiplayerMenus.ts'
 import { TextEntryMenu } from './mp/TextEntryMenu.ts'
 import ALT_CAREER_MRG_URL from './assets/alt-career.mrg?url'
 import LEVELS_MRG_URL from './assets/levels.mrg?url'
+import { packSounds } from './audio/packSounds.ts'
+import { fetchExhibitPack, fileUrl, loadCatalog } from './museum/catalog.ts'
 import type { CartridgeMuseum, MuseumMode } from './museum/Museum.ts'
 import type { Exhibit } from './museum/catalog.ts'
 import RASTER_URL from './assets/raster.png?url'
@@ -88,6 +90,7 @@ export class MenuManager implements IMenuManager {
   private lookAheadSetting: SettingsStringRender | null = null
   private zoomSetting: SettingsStringRender | null = null
   private darkModeSetting: SettingsStringRender | null = null
+  private packSoundsSetting: SettingsStringRender | null = null
   private loadLevelsPlayItem: TimerOrMotoPartOrMenuElem | null = null
   private loadLevelsOptionsItem: TimerOrMotoPartOrMenuElem | null = null
   private gameMenuLevelLoader: GameMenu | null = null
@@ -402,6 +405,7 @@ export class MenuManager implements IMenuManager {
         this.lookAheadSetting = new SettingsStringRender('Look ahead', this.isDisableLookAhead, this, this.toggleOptionNames, true, this.micro, this.gameMenuOptions, false)
         this.zoomSetting = new SettingsStringRender('Zoom', this.zoomIndex, this, this.zoomNames, false, this.micro, this.gameMenuOptions, false)
         this.darkModeSetting = new SettingsStringRender('Dark mode', themeManager.getModeIndex(), this, ThemeManager.LABELS, false, this.micro, this.gameMenuOptions, false)
+        this.packSoundsSetting = new SettingsStringRender('Pack sounds', packSounds.enabled ? 0 : 1, this, this.toggleOptionNames, true, this.micro, this.gameMenuOptions, false)
         this.clearHighscoreSetting = new TimerOrMotoPartOrMenuElem('Clear highscore', this.gameMenuConfirmClear, this)
         return
       case 6:
@@ -413,6 +417,7 @@ export class MenuManager implements IMenuManager {
         this.gameMenuOptions?.addMenuElement(this.lookAheadSetting!)
         this.gameMenuOptions?.addMenuElement(this.zoomSetting!)
         this.gameMenuOptions?.addMenuElement(this.darkModeSetting!)
+        this.gameMenuOptions?.addMenuElement(this.packSoundsSetting!)
         this.gameMenuOptions?.addMenuElement(this.loadLevelsOptionsItem!)
         this.gameMenuOptions?.addMenuElement(this.clearHighscoreSetting!)
         this.gameMenuOptions?.addMenuElement(this.settingStringBack!)
@@ -1091,7 +1096,6 @@ export class MenuManager implements IMenuManager {
     } else if (save.packId.startsWith('museum:')) {
       const [id, variant] = save.packId.slice('museum:'.length).split(':')
       try {
-        const { loadCatalog, fetchExhibitPack } = await import('./museum/catalog.ts')
         const exhibit = (await loadCatalog()).exhibits.find((e) => e.id === id)
         if (exhibit !== undefined) {
           this.insertMuseumCartridge(exhibit, await fetchExhibitPack(exhibit, variant === 'restored'), variant === 'restored', null)
@@ -1191,6 +1195,11 @@ export class MenuManager implements IMenuManager {
       }
       themeManager.setModeIndex(this.darkModeSetting.getCurrentOptionPos())
       this.repaint()
+      return
+    }
+
+    if (menuElement === this.packSoundsSetting) {
+      packSounds.setEnabled(this.packSoundsSetting.getCurrentOptionPos() === 0)
       return
     }
 
@@ -1476,6 +1485,8 @@ export class MenuManager implements IMenuManager {
     this.zoomSetting?.setCurrentOptionPos(0)
     themeManager.setModeIndex(0)
     this.darkModeSetting?.setCurrentOptionPos(0)
+    packSounds.setEnabled(true)
+    this.packSoundsSetting?.setCurrentOptionPos(0)
     this.settingsStringLeague?.setCurrentOptionPos(0)
     this.settingsStringLeague?.setAvailableOptions(3)
     this.settingStringLevel?.setCurrentOptionPos(0)
@@ -1758,6 +1769,7 @@ export class MenuManager implements IMenuManager {
     this.recordManager?.setPackPrefix(packPrefix)
     this.activePackLabel = label
     this.activeMuseumId = null
+    packSounds.setPack(null)
     this.loadedFileHandle = fileHandle
     this.levelNames = this.micro.levelLoader.levelNames
     for (let i = 0; i < 3; ++i) {
@@ -1832,10 +1844,14 @@ export class MenuManager implements IMenuManager {
       const [label, prefix] = exhibit.id === 'original' ? ['Original', ''] : ['100% Pro Career', 'alt100_']
       this.applyLoadedLevelPack(bytes, label, prefix, null)
     } else {
-      const label = restored ? `${exhibit.title} (restored)` : exhibit.title
+      const label = restored || exhibit.original !== null ? `${exhibit.title} (restored)` : exhibit.title
       this.applyLoadedLevelPack(bytes, label, `museum_${exhibit.id}${restored ? 'r' : ''}_`, null)
       if (this.activePackLabel !== label) return
       this.activeMuseumId = restored ? `${exhibit.id}:restored` : exhibit.id
+      const sounds = exhibit.assets?.play
+      if (sounds !== undefined) {
+        packSounds.setPack(Object.fromEntries(Object.entries(sounds).map(([event, file]) => [event, fileUrl(file)])), LevelLoader.hashPack(new Uint8Array(bytes)))
+      }
       this.saveCareerState()
     }
     const loader = this.micro.levelLoader
