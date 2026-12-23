@@ -5,6 +5,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { find, has, termsOf, type Query } from '../src/museum/facets.ts'
 import type { Catalog, Fix, ModAssets } from '../src/museum/catalog.ts'
+import { nameDecoder } from '../src/museum/trackNames.ts'
 import { parsePack } from '../src/editor/mrg.ts'
 import { museumFiles } from './museumPlugin.ts'
 import { repoRoot } from './testUtil.ts'
@@ -63,6 +64,17 @@ test('track names are read in the encoding their pack was written in', () => {
   const exhibit = (id: string) => catalog.exhibits.find((e) => e.id === id)!
   assert.equal(exhibit('0a251610e15a').featured, 'Végveszély')
   assert.equal(exhibit('b049d9c74e2f').leagues[0][0], 'ФФ!')
+})
+
+test('a pack\'s encoding is told from the letters alone in its Latin words', () => {
+  // As the game holds them: each byte one character.
+  const read = (...names: string[]) => names.map(nameDecoder(names))
+  assert.deepEqual(read('Hagyd ki!', 'Vigy\xe1zz!'), ['Hagyd ki!', 'Vigyázz!'])
+  assert.deepEqual(read('\xc8ern\xfd smrad', 'Tr\xe9ning', '\xf8\xf8\xf8\xf8'), ['Černý smrad', 'Tréning', 'řřřř'])
+  assert.deepEqual(read('Nu j\xe4klar era r\xf6var', 'L\xe5ngkalsong'), ['Nu jäklar era rövar', 'Långkalsong'])
+  // Russian words anywhere, or Latin and Cyrillic look-alikes mixed in one word, mean windows-1251.
+  assert.deepEqual(read('\xcd\xe0\xf7\xe0\xeb\xee', 'Xana\xe9!'), ['Начало', 'Xanaй!'])
+  assert.deepEqual(read('Motor\xeela', 'D\xfbrka', 'BO\xc4A'), ['Motorоla', 'Dыrka', 'BOДA'])
 })
 
 test('what the museum and the catalogs publish holds no contact details', () => {
