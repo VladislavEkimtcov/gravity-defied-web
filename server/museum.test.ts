@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { find, has, termsOf, type Query } from '../src/museum/facets.ts'
 import type { Catalog, Fix, ModAssets } from '../src/museum/catalog.ts'
 import { nameDecoder } from '../src/museum/trackNames.ts'
-import { parsePack } from '../src/editor/mrg.ts'
+import { decodeBytes, parsePack } from '../src/editor/mrg.ts'
 import { redact } from '../archive/scripts/redact.mjs'
 import { museumFiles } from './museumPlugin.ts'
 import { repoRoot } from './testUtil.ts'
@@ -90,6 +90,10 @@ test('track names are read in the encoding their pack was written in', () => {
   const exhibit = (id: string) => catalog.exhibits.find((e) => e.id === id)!
   assert.equal(exhibit('0a251610e15a').featured, 'Végveszély')
   assert.equal(exhibit('b049d9c74e2f').leagues[0][0], 'ФФ!')
+  const as1252 = (...bytes: number[]) => decodeBytes(Uint8Array.from(bytes), 'cp1252')
+  const read = (...names: string[]) => names.map(nameDecoder(names))
+  assert.deepEqual(read('Je' + as1252(0x9d) + ' a sko' + as1252(0xe8)), ['Jeť a skoč'])
+  assert.deepEqual(read(as1252(0xca, 0xee, 0xed, 0xe5, 0xf6, 0x85), 'Jed' + as1252(0x9f)), ['Конец…', 'Jedź'])
 })
 
 test('a pack\'s encoding is told from the letters alone in its Latin words', () => {
