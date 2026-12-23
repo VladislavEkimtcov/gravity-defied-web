@@ -281,6 +281,9 @@ for (const e of motofanManifest) {
 // ---------------------------------------------------------------------------------------------
 // Geometry: what the tracks look like, to describe and draw an exhibit without loading it.
 
+// The game keeps positions as 32-bit numbers shifted by 13 bits. A track that goes further holds a damaged point.
+const ENGINE_MAX_X = 2 ** 31 / ENGINE_SCALE
+
 function trackFacts(t) {
   const { kept, startFlag, finishFlag } = engineFlags(t)
   const pts = kept.map(i => t.points[i])
@@ -421,7 +424,7 @@ for (const p of packs.values()) {
     copies: p.copies.length,
     stats: {
       length: Math.round(median(facts.map(f => f.length))),
-      longest: Math.max(0, ...facts.map(f => f.length)),
+      longest: Math.max(0, ...facts.map(f => f.length).filter(l => l < ENGINE_MAX_X)),
       height: Math.round(median(facts.map(f => f.height))),
       steep: Math.max(0, ...facts.map(f => f.steep)),
       spikes: Math.round(facts.reduce((s, f) => s + f.spikes, 0) / Math.max(facts.length, 1) * 10) / 10,

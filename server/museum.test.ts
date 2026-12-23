@@ -7,6 +7,7 @@ import { find, has, termsOf, type Query } from '../src/museum/facets.ts'
 import type { Catalog, Fix, ModAssets } from '../src/museum/catalog.ts'
 import { nameDecoder } from '../src/museum/trackNames.ts'
 import { parsePack } from '../src/editor/mrg.ts'
+import { redact } from '../archive/scripts/redact.mjs'
 import { museumFiles } from './museumPlugin.ts'
 import { repoRoot } from './testUtil.ts'
 
@@ -46,6 +47,16 @@ test('repairs point at tracks of both copies', () => {
 
 test('nothing withheld is served', () => {
   for (const mods of Object.values(assets)) for (const m of mods) for (const i of m.images) if (i.withheld) assert.equal(i.src, null)
+})
+
+test('contact numbers are masked in the names the build writes', () => {
+  assert.equal(redact('uin 123456789'), 'uin [number]')
+  assert.equal(redact('ICQ: 123-456-789'), 'ICQ: [number]')
+  assert.equal(redact('Quinta 12345'), 'Quinta 12345')
+})
+
+test('no track is longer than the game can hold', () => {
+  for (const e of catalog.exhibits) assert.ok(e.stats.longest < 2 ** 18, `${e.id}: ${e.stats.longest}`)
 })
 
 test('search finds packs by their bikes, sounds, tracks and JARs; filters narrow it', () => {
